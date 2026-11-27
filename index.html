@@ -166,6 +166,9 @@ button{font-family:var(--font-display); cursor:pointer; border:none; color:inher
 #mission-list .li{min-width:0; display:flex; align-items:center; gap:8px; background:rgba(255,255,255,.08); border-radius:8px; padding:4px 8px;}
 #mission-list .li img{width:22px; height:22px; flex:none;}
 #mission-list .li .ck{margin-left:auto; flex:none; width:18px; height:18px; border-radius:50%; border:2px solid rgba(255,255,255,.45); display:flex; align-items:center; justify-content:center; font-size:11px;}
+#mission-list .li.goal{background:rgba(47,124,246,.28);}
+#mission-list .li.goal .q{width:22px; height:22px; flex:none; border-radius:50%; background:#2f7cf6; display:flex; align-items:center; justify-content:center; font-size:13px;}
+#mission-list .li.goal.done span{text-decoration:none; opacity:1;}
 #mission-list .li.done .ck{background:var(--green-ok); border-color:var(--green-ok);}
 #mission-list .li.done span{text-decoration:line-through; opacity:.7;}
 .mission-bar-row{display:flex; align-items:center; gap:8px; margin-top:8px;}
@@ -325,6 +328,8 @@ button{font-family:var(--font-display); cursor:pointer; border:none; color:inher
   #mission-list.two{display:grid; grid-template-columns:1fr 1fr; gap:3px; font-size:12px;}
   #mission-list.two .li{padding:3px 6px; gap:4px;}
   #mission-list.two .li img{display:none;}
+  #mission-list.two .li.goal{grid-column:1 / -1;}
+  #mission-list.two .li.goal .q{width:16px; height:16px; font-size:11px;}
   #mission-list.two .li span:nth-child(2){white-space:normal; line-height:1.1;}
   #mission-list.two .li .ck{width:16px; height:16px;}
 }
@@ -414,6 +419,7 @@ button{font-family:var(--font-display); cursor:pointer; border:none; color:inher
       <div class="row-card"><span class="k">Arrastar</span>Lado direito da tela: olhar ao redor</div>
       <div class="row-card"><span class="k">Botão</span>Pegar produto, responder e pagar</div>
     </div>
+    <div class="row-card" style="background:#eef4ff;border-color:#cfe0ff;">Para passar de etapa: acerte os desafios <b style="margin:0 4px">de primeira</b> e compre tudo da lista.</div>
     <div class="flow"><span>Totens de desafio</span><i>→</i><span>Ganhe R$</span><i>→</i><span>Compre</span><i>→</i><span>Calcule o troco</span></div>
     <div style="text-align:center; margin-top:18px;"><button class="btn small" data-close="tutorial-modal">Entendi!</button></div>
   </div>
@@ -872,7 +878,7 @@ const SAVE_VERSION = 2;
 function saveState(){
   try{ localStorage.setItem(SAVE_KEY, JSON.stringify({
     v:SAVE_VERSION, wallet:GameState.wallet, points:GameState.points, missionIndex:GameState.missionIndex, missionDone:GameState.missionDone,
-    randomList:GameState.randomList, bestStreak:GameState.bestStreak,
+    randomList:GameState.randomList, listPaid:!!GameState._listComplete, stageCorrect:GameState.currentMissionStats.correct, bestStreak:GameState.bestStreak,
     difficultyLevel:GameState.difficultyLevel, unlocked:GameState.unlocked, soundOn:GameState.soundOn,
     quality:GameState.quality, avatarCfg:GameState.avatarCfg,
     moneyEarnedTotal:GameState.moneyEarnedTotal, moneySpentTotal:GameState.moneySpentTotal, correctCount:GameState.correctCount
@@ -892,6 +898,7 @@ function loadState(){
     Object.assign(GameState, {
       wallet:d.wallet||0, points:d.points||0, missionIndex: sameVersion ? Math.max(0, d.missionIndex||0) : 0,
       missionDone: sameVersion ? !!d.missionDone : false, randomList: list, bestStreak:d.bestStreak||0,
+      _listComplete: sameVersion && !!d.listPaid, _savedStageCorrect: sameVersion ? (d.stageCorrect||0) : 0,
       difficultyLevel: clamp(d.difficultyLevel||1, 1, 6), unlocked:Object.assign({}, GameState.unlocked, d.unlocked||{}),
       soundOn: d.soundOn!==undefined ? d.soundOn : true, quality: d.quality || GameState.quality, avatarCfg: cfg,
       moneyEarnedTotal:d.moneyEarnedTotal||0, moneySpentTotal:d.moneySpentTotal||0, correctCount:d.correctCount||0
@@ -904,42 +911,48 @@ function loadState(){
    pegar tudo, levar ao caixa e acertar o troco. Ao fim das listas fixas,
    o jogo sorteia "listas surpresa" sem parar. */
 const MISSIONS = [
-  { title:'Primeiro dinheiro', desc:'Responda 3 desafios nos totens azuis para ganhar dinheiro.', reward:10, type:'answer_count', target:3 },
-  { title:'Café da manhã',   reward:5,  type:'list', list:[['pao',1],['leite',1],['manteiga',1]] },
-  { title:'Almoço de domingo', reward:10, type:'list', list:[['arroz',1],['feijao',1],['batata',1],['cenoura',1],['alface',1]] },
-  { title:'Lanche da tarde', reward:10, type:'list', list:[['pao',1],['mortadela',1],['mussarela',1],['iogurte',2],['suco',1]] },
-  { title:'Salada de frutas', reward:15, type:'list', list:[['maca',2],['banana',3],['laranja',2],['uva',1],['morango',1]] },
-  { title:'Compra do mês',   reward:20, type:'list', list:[['arroz',1],['feijao',1],['macarrao',1],['oleo',1],['acucar',1],['ovos',1],['leite',2]] },
+  { title:'Primeiro dinheiro', desc:'Acerte 3 desafios de primeira nos totens azuis para ganhar dinheiro.', reward:10, type:'answer_count', target:3 },
+  { title:'Café da manhã',     reward:5,  type:'list', answers:3, list:[['pao',1],['leite',1],['manteiga',1]] },
+  { title:'Lanche da tarde',   reward:5,  type:'list', answers:4, list:[['pao',1],['mortadela',1],['mussarela',1],['suco',1]] },
+  { title:'Almoço de domingo', reward:10, type:'list', answers:5, list:[['arroz',1],['feijao',1],['batata',1],['cenoura',1],['alface',1]] },
+  { title:'Salada de frutas',  reward:10, type:'list', answers:6, list:[['maca',2],['banana',3],['laranja',2],['uva',1],['morango',1],['iogurte',1]] },
+  { title:'Compra do mês',     reward:15, type:'list', answers:7, list:[['arroz',1],['feijao',1],['macarrao',1],['oleo',1],['acucar',1],['ovos',1],['leite',2]] },
 ];
-function makeRandomList(){
-  const n = randInt(4,6); const items = pickN(PRODUCTS, n); let total = 0; const out = [];
-  items.forEach(p=>{ const q = (p.price <= 4 && Math.random() < 0.45) ? randInt(2,3) : 1; if(total + p.price*q > 48 && out.length >= 3) return; total += p.price*q; out.push([p.id, q]); });
+// listas surpresa: continuam crescendo (8, 9, 10 itens) e pedindo mais acertos
+function makeRandomList(k){
+  const n = Math.min(10, 7 + k); const items = pickN(PRODUCTS, n); let units = 0; const out = [];
+  items.forEach(p=>{ const q = (p.price <= 4 && Math.random() < 0.4) ? 2 : 1; if(units + q > 16) return; units += q; out.push([p.id, q]); });
   return out;
 }
 function currentMission(){
   const i = GameState.missionIndex;
   if(i < MISSIONS.length) return MISSIONS[i];
-  if(!GameState.randomList){ GameState.randomList = makeRandomList(); saveState(); }
-  return { title:`Lista surpresa ${i - MISSIONS.length + 1}`, reward:10, type:'list', list:GameState.randomList };
+  const k = i - MISSIONS.length + 1;
+  if(!GameState.randomList){ GameState.randomList = makeRandomList(k); saveState(); }
+  return { title:`Lista surpresa ${k}`, reward:15, type:'list', answers: Math.min(10, 7 + k), list:GameState.randomList };
 }
-function currentList(){ const m = currentMission(); return (m.type === 'list' && !GameState.missionDone) ? m.list : []; }
+function currentList(){ const m = currentMission(); return (m.type === 'list' && !GameState.missionDone && !GameState._listComplete) ? m.list : []; }
 function cartCounts(){ const c = {}; GameState.cart.forEach(i=>{ c[i.id] = (c[i.id]||0)+1; }); return c; }
 function listTotal(list){ return list.reduce((s,[id,q])=>s + PRODUCT_BY_ID[id].price*q, 0); }
 function listSatisfied(list, counts){ return list.filter(([id,q])=>(counts[id]||0) >= q).length; }
+function answersDone(m){ return Math.min(m.answers||m.target||0, GameState.currentMissionStats.correct); }
 function missionProgress(m){
-  if(m.type === 'answer_count') return [Math.min(m.target, GameState.currentMissionStats.correct), m.target];
-  return [GameState._listComplete ? m.list.length : listSatisfied(m.list, cartCounts()), m.list.length];
+  if(m.type === 'answer_count') return [answersDone(m), m.target];
+  const got = GameState._listComplete ? m.list.length : listSatisfied(m.list, cartCounts());
+  return [answersDone(m) + got, m.answers + m.list.length];
 }
 function missionDesc(m){
   if(m.type !== 'list') return m.desc;
-  return `Compre tudo da lista (R$ ${listTotal(m.list)}) e pague no caixa.`;
+  if(GameState._listComplete){ const n = m.answers - answersDone(m); return `Lista comprada! Falta acertar ${n} ${n>1?'desafios':'desafio'} nos totens azuis.`; }
+  return `Acerte ${m.answers} desafios de primeira e compre tudo da lista (R$ ${listTotal(m.list)}).`;
 }
 function resetMissionStats(){ GameState.currentMissionStats = { answered:0, correct:0, wrong:0, earned:0, spent:0 }; }
 function checkMissionProgress(){
   // A recompensa de cada etapa é paga UMA vez (antes repetia a cada acerto/compra).
   if(!GameState.missionDone){
     const m = currentMission();
-    const done = m.type === 'answer_count' ? GameState.currentMissionStats.correct >= m.target : GameState._listComplete === true;
+    // etapa de lista: precisa da lista paga E dos acertos de primeira (não dá para passar só com dinheiro guardado)
+    const done = m.type === 'answer_count' ? answersDone(m) >= m.target : (GameState._listComplete === true && answersDone(m) >= m.answers);
     if(done) completeMission(m);
   }
   updateMissionHUD();
@@ -2688,7 +2701,7 @@ let nearestInteractable = null;
 function interactionLabel(it){
   if(!it) return null;
   if(it.type === 'product') return { verb:'Pegar', title: it.data.name, sub: it.data.category, price: it.data.price, thumb: THUMBS[it.data.id] };
-  if(it.type === 'challenge') return { verb:'Responder', title:'Totem de desafio', sub:'Matemática e português', icon:'?' };
+  if(it.type === 'challenge') return { verb:'Responder', title:'Totem de desafio', sub:'Acerte de primeira e ganhe dinheiro', icon:'?' };
   if(it.type === 'cart_pickup') return Player.cartMesh ? null : { verb:'Pegar', title:'Carrinho', sub:'Para levar as compras', icon:'cart' };
   if(it.type === 'checkout') return { verb:'Pagar', title:`Caixa ${it.data.lane}`, sub: GameState.cart.length ? `${GameState.cart.length} ${GameState.cart.length>1?'itens':'item'} • total R$ ${cartTotal()}` : 'Carrinho vazio', icon:'R$' };
   return null;
@@ -2884,7 +2897,11 @@ function finalizePurchase(total){
   GameState.currentMissionStats.spent += total;
   GameState.purchases = (GameState.purchases||0) + 1;
   const m = currentMission();
-  if(m.type === 'list' && !GameState.missionDone && listSatisfied(m.list, cartCounts()) === m.list.length) GameState._listComplete = true;
+  if(m.type === 'list' && !GameState.missionDone && !GameState._listComplete && listSatisfied(m.list, cartCounts()) === m.list.length){
+    GameState._listComplete = true;
+    const left = m.answers - answersDone(m);
+    if(left > 0) setTimeout(()=>showToast(`Lista comprada! Agora acerte mais ${left} desafio${left>1?'s':''}.`, 'points'), 1700);
+  }
   GameState.cart = [];
   rebuildCartVisual();
   renderCartPanel(); updateHUD(); saveState();
@@ -2924,7 +2941,13 @@ function answerChallenge(idx){
   const buttons = document.querySelectorAll('#challenge-options .opt-btn');
   const fb = $('challenge-feedback');
   GameState.currentMissionStats.answered++;
-  if(correct){
+  if(correct && challengeMissed){
+    // acertou depois de errar: aprende a resposta, mas não ganha dinheiro nem conta para a etapa
+    buttons[idx].classList.add('correct');
+    fb.textContent = 'Agora sim! Para ganhar dinheiro, acerte de primeira no próximo.';
+    Audio1.click();
+    setTimeout(()=>{ closeModal('challenge-modal'); updateMissionHUD(); }, 1700);
+  } else if(correct){
     buttons[idx].classList.add('correct');
     GameState.correctCount++; GameState.currentMissionStats.correct++;
     GameState.streak++; GameState.bestStreak = Math.max(GameState.bestStreak, GameState.streak);
@@ -2932,18 +2955,18 @@ function answerChallenge(idx){
     if(GameState.streak % 3 === 0){ bonus = 20; showToast(`${GameState.streak} acertos seguidos! +${bonus} pontos`, 'streak'); }
     GameState.wallet += reward; GameState.moneyEarnedTotal += reward; GameState.currentMissionStats.earned += reward;
     GameState.points += 10 + bonus;
-    fb.textContent = challengeMissed ? 'Isso! Agora você acertou!' : 'Muito bem! Resposta certa!';
+    fb.textContent = 'Muito bem! Resposta certa!';
     showToast(`+ R$ ${reward}`, 'money');
     Audio1.correct(); setTimeout(()=>Audio1.coin(), 200);
     if(avatarRig) avatarRig.state.celebrate = 1.0;
-    adaptDifficulty(!challengeMissed);
+    adaptDifficulty(true);
     updateHUD(); saveState();
     setTimeout(()=>{ closeModal('challenge-modal'); checkMissionProgress(); }, 1100);
   } else {
     buttons[idx].classList.add('wrong');
     if(!challengeMissed){ GameState.wrongCount++; GameState.currentMissionStats.wrong++; GameState.streak = 0; adaptDifficulty(false); }
     challengeMissed = true;
-    fb.textContent = 'Quase! Leia a dica e tente de novo.';
+    fb.textContent = 'Quase! Leia a dica e descubra a resposta certa.';
     Audio1.wrong();
     $('challenge-hint-text').style.display = 'block';
     setTimeout(()=>{ challengeAnswered = false; buttons[idx].disabled = true; buttons[idx].style.opacity = .45; buttons[idx].classList.remove('wrong'); }, 800);
@@ -2977,13 +3000,17 @@ function updateMissionHUD(){
   $('mission-title').textContent = m.title;
   let desc = missionDesc(m);
   if(GameState.missionDone) desc = 'Concluída! Toque aqui para ir para a próxima etapa.';
-  else if(m.type === 'list' && !GameState.hasCart) desc = 'Primeiro, pegue um carrinho perto da entrada.';
+  else if(m.type === 'list' && !GameState.hasCart && GameState.wallet >= listTotal(m.list) && answersDone(m) >= m.answers) desc = 'Primeiro, pegue um carrinho perto da entrada.';
   $('mission-desc').textContent = desc;
   if(m.type === 'list' && !GameState.missionDone){
     const counts = cartCounts();
     list.classList.toggle('two', m.list.length > 4);
+    const ad = answersDone(m), aok = ad >= m.answers;
+    const goal = document.createElement('div'); goal.className = 'li goal' + (aok?' done':'');
+    goal.innerHTML = `<b class="q">?</b><span>Desafios certos: ${ad} de ${m.answers}</span><span class="ck">${aok?'✓':''}</span>`;
+    list.appendChild(goal);
     m.list.forEach(([id,q])=>{
-      const p = PRODUCT_BY_ID[id]; const have = Math.min(q, counts[id]||0); const done = have >= q;
+      const p = PRODUCT_BY_ID[id]; const have = GameState._listComplete ? q : Math.min(q, counts[id]||0); const done = have >= q;
       const li = document.createElement('div'); li.className = 'li' + (done?' done':'');
       li.innerHTML = `<img src="${THUMBS[id]||''}" alt=""><span>${q>1?q+'× ':''}${p.name}</span><span class="ck">${done?'✓':(q>1&&have>0?have:'')}</span>`;
       list.appendChild(li);
@@ -3291,6 +3318,7 @@ async function boot(){
     $('toggle-sound').textContent = GameState.soundOn ? 'LIGADO' : 'DESLIGADO';
     $('toggle-quality').textContent = GameState.quality === 'high' ? 'ALTA' : 'LEVE';
     resetMissionStats();
+    GameState.currentMissionStats.correct = GameState._savedStageCorrect || 0;
     updateMissionHUD();
     renderCartPanel();
     renderer.compile(scene, camera);
