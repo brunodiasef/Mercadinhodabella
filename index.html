@@ -156,6 +156,11 @@ button{font-family:var(--font-display); cursor:pointer; border:none; color:inher
   border-radius:16px; padding:11px 13px 12px; border:1px solid var(--glass-line); box-shadow:0 6px 16px rgba(0,0,0,.22);
 }
 .mission-top{display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; color:var(--yellow);}
+#mission-toggle{pointer-events:auto; background:rgba(255,255,255,.16); color:#fff; font-family:var(--font-display); font-weight:800; font-size:12px; letter-spacing:.3px; text-transform:none; padding:5px 10px; border-radius:9px; line-height:1;}
+#mission-toggle:active{transform:translateY(1px);}
+#mission-card.collapsed #mission-desc, #mission-card.collapsed #mission-list{display:none !important;}
+#mission-card.collapsed{padding-bottom:10px;}
+#mission-card.collapsed .mission-bar-row{margin-top:5px;}
 #mission-title{font-size:17px; font-weight:800; margin:3px 0 2px; line-height:1.1;}
 #mission-desc{font-family:var(--font-body); font-size:13px; font-weight:700; color:rgba(255,255,255,.8); line-height:1.3;}
 #mission-list{margin-top:7px; display:flex; flex-direction:column; gap:4px; font-family:var(--font-body); font-weight:800; font-size:13px;}
@@ -465,7 +470,7 @@ button{font-family:var(--font-display); cursor:pointer; border:none; color:inher
       <button class="icon-btn" id="btn-settings-ingame" title="Ajustes"><svg class="ic"><use href="#i-gear"/></svg></button>
     </div>
     <div id="mission-card">
-      <div class="mission-top"><span id="mission-label">Etapa 1</span></div>
+      <div class="mission-top"><span id="mission-label">Etapa 1</span><button id="mission-toggle" aria-expanded="true">Fechar ▴</button></div>
       <div id="mission-title"></div>
       <div id="mission-desc"></div>
       <div id="mission-list"></div>
@@ -868,6 +873,7 @@ const GameState = {
   wallet: 0, points: 0, streak: 0, bestStreak: 0,
   correctCount: 0, wrongCount: 0, moneyEarnedTotal: 0, moneySpentTotal: 0,
   difficultyLevel: 1, missionIndex: 0, missionDone: false, randomList: null,
+  listOpen: !IS_MOBILE,   // no celular a lista começa fechada para não tampar a tela
   hasCart: false, cart: [],
   unlocked: { cart2:false, outfit:false, area:false, special:false },
   currentMissionStats: { answered:0, correct:0, wrong:0, earned:0, spent:0 },
@@ -880,7 +886,7 @@ function saveState(){
     v:SAVE_VERSION, wallet:GameState.wallet, points:GameState.points, missionIndex:GameState.missionIndex, missionDone:GameState.missionDone,
     randomList:GameState.randomList, listPaid:!!GameState._listComplete, stageCorrect:GameState.currentMissionStats.correct, bestStreak:GameState.bestStreak,
     difficultyLevel:GameState.difficultyLevel, unlocked:GameState.unlocked, soundOn:GameState.soundOn,
-    quality:GameState.quality, avatarCfg:GameState.avatarCfg,
+    quality:GameState.quality, avatarCfg:GameState.avatarCfg, listOpen:GameState.listOpen,
     moneyEarnedTotal:GameState.moneyEarnedTotal, moneySpentTotal:GameState.moneySpentTotal, correctCount:GameState.correctCount
   })); }catch(e){}
 }
@@ -900,6 +906,7 @@ function loadState(){
       missionDone: sameVersion ? !!d.missionDone : false, randomList: list, bestStreak:d.bestStreak||0,
       _listComplete: sameVersion && !!d.listPaid, _savedStageCorrect: sameVersion ? (d.stageCorrect||0) : 0,
       difficultyLevel: clamp(d.difficultyLevel||1, 1, 6), unlocked:Object.assign({}, GameState.unlocked, d.unlocked||{}),
+      listOpen: d.listOpen!==undefined ? !!d.listOpen : GameState.listOpen,
       soundOn: d.soundOn!==undefined ? d.soundOn : true, quality: d.quality || GameState.quality, avatarCfg: cfg,
       moneyEarnedTotal:d.moneyEarnedTotal||0, moneySpentTotal:d.moneySpentTotal||0, correctCount:d.correctCount||0
     });
@@ -3016,6 +3023,7 @@ function updateMissionHUD(){
       list.appendChild(li);
     });
   }
+  if(GameState.missionDone) setMissionCardOpen(true, true); else setMissionCardOpen(GameState.listOpen);
   const [a,b] = GameState.missionDone ? [1,1] : missionProgress(m);
   $('mission-bar').style.width = (Math.min(1, a/b)*100) + '%';
   $('mission-count').textContent = b > 1 ? `${a}/${b}` : '';
@@ -3106,7 +3114,15 @@ function openMissionCompleteModal(m){
 }
 $('btn-next-mission').addEventListener('click', ()=>{ closeModal('mission-complete-modal'); advanceMission(); });
 $('btn-replay-mission').addEventListener('click', ()=>closeModal('mission-complete-modal'));
-$('mission-card').addEventListener('click', ()=>{ if(GameState.missionDone) advanceMission(); });
+// cartão da etapa: o botão abre/fecha a lista; com a etapa concluída, tocar no cartão avança
+function setMissionCardOpen(open, temporary){
+  if(!temporary) GameState.listOpen = open;
+  $('mission-card').classList.toggle('collapsed', !open);
+  const t = $('mission-toggle'); t.setAttribute('aria-expanded', String(open));
+  t.textContent = open ? 'Fechar ▴' : (currentMission().type === 'list' ? 'Ver lista ▾' : 'Abrir ▾');
+}
+$('mission-toggle').addEventListener('click', e=>{ e.stopPropagation(); Audio1.click(); setMissionCardOpen(!GameState.listOpen); saveState(); });
+$('mission-card').addEventListener('click', ()=>{ if(GameState.missionDone) advanceMission(); else { setMissionCardOpen(!GameState.listOpen); saveState(); } });
 function advanceMission(){
   if(!GameState.missionDone) return;
   GameState.missionIndex++;
