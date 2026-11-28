@@ -326,6 +326,14 @@ button{font-family:var(--font-display); cursor:pointer; border:none; color:inher
 .lt-tile.used{opacity:.25; box-shadow:none;}
 .lt-tile.bad{background:#fde5e5; border-color:var(--red); animation:shake .35s ease;}
 #lt-feedback{margin-top:14px; font-weight:800; min-height:22px; color:var(--brand-dark);}
+#moves-modal .modal-card{max-width:480px; text-align:center;}
+#mv-tiles{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px;}
+.mv-tile{border-radius:18px; padding:16px 8px; color:#fff; display:flex; flex-direction:column; align-items:center; gap:2px; box-shadow:0 5px 0 rgba(0,0,0,.25); opacity:.82; transition:transform .08s, opacity .1s, filter .1s;}
+.mv-tile b{font-size:40px; line-height:1;} .mv-tile span{font-family:var(--font-display); font-weight:800; font-size:15px; letter-spacing:.5px;}
+.mv-tile.lit{opacity:1; transform:scale(1.07); filter:brightness(1.35); box-shadow:0 0 0 5px #fff, 0 5px 0 rgba(0,0,0,.25);}
+.mv-tile.bad{animation:shake .35s ease; filter:grayscale(.7);}
+#mv-tiles.showing .mv-tile{pointer-events:none;}
+#mv-feedback{margin-top:14px; font-weight:800; min-height:22px; color:var(--brand-dark);}
 #confetti-canvas{position:fixed; inset:0; z-index:90; pointer-events:none; display:none;}
 .achv .k{min-width:40px;}
 
@@ -364,6 +372,7 @@ button{font-family:var(--font-display); cursor:pointer; border:none; color:inher
 @media (max-height:560px){
   .hm-story{font-size:17px; padding:12px; line-height:1.4;} #lt-img{width:60px; height:60px;} .lt-tile{width:44px; height:46px; font-size:24px;} #lt-slots span{width:38px; height:42px; font-size:24px;}
   #home-modal .modal-card{max-width:620px;}
+  #moves-modal .modal-card{max-width:640px;} #mv-tiles{grid-template-columns:repeat(4,1fr);} .mv-tile{padding:10px 6px;} .mv-tile b{font-size:30px;}
   #checkout-modal .modal-card{max-width:780px; flex-direction:row; align-items:stretch;}
   #checkout-modal .receipt{flex:0 0 44%; margin:14px 0 14px 14px; max-height:none; border-radius:8px;}
   #checkout-modal .receipt::after{display:none;}
@@ -613,6 +622,16 @@ button{font-family:var(--font-display); cursor:pointer; border:none; color:inher
     <div id="lt-slots"></div>
     <div id="lt-tiles"></div>
     <div id="lt-feedback"></div>
+  </div>
+</div>
+
+<!-- ACADEMIA: siga os movimentos -->
+<div class="modal-overlay" id="moves-modal">
+  <div class="modal-card">
+    <button class="close-x" data-close="moves-modal">✕</button>
+    <span class="challenge-badge" id="mv-badge" style="background:#8e44d8">SIGA OS MOVIMENTOS</span>
+    <div id="mv-tiles"></div>
+    <div id="mv-feedback"></div>
   </div>
 </div>
 
@@ -951,7 +970,7 @@ const GameState = {
   gameStarted:false, customizing:false, onTitle:true,
   avatarCfg: { hairStyle:'cacheado', hairColor:0x3b2517, outfitColor:0xff2e88, costume:'hero', skin:0xd9a07a },
 };
-const SAVE_VERSION = 3;
+const SAVE_VERSION = 4;
 function saveState(){
   try{ localStorage.setItem(SAVE_KEY, JSON.stringify({
     v:SAVE_VERSION, wallet:GameState.wallet, points:GameState.points, missionIndex:GameState.missionIndex, missionDone:GameState.missionDone,
@@ -971,11 +990,11 @@ function loadState(){
     if(!HAIR_STYLES.some(h=>h.id===cfg.hairStyle)) cfg.hairStyle = 'cacheado';
     if(!COSTUMES.some(c=>c.id===cfg.costume)) cfg.costume = 'hero';
     // as etapas mudaram na versão 2: quem vem de um save antigo mantém dinheiro e pontos, mas recomeça as etapas
-    const fromV2 = d.v === 2;
-    const sameVersion = d.v === SAVE_VERSION || fromV2;
+    const old = d.v === 2 || d.v === 3;
+    const sameVersion = d.v === SAVE_VERSION || old;
     const list = sameVersion && Array.isArray(d.randomList) && d.randomList.every(e=>PRODUCT_BY_ID[e[0]]) ? d.randomList : null;
     Object.assign(GameState, {
-      wallet:d.wallet||0, points:d.points||0, missionIndex: sameVersion ? (fromV2 ? migrateIndex(Math.max(0, d.missionIndex||0)) : Math.max(0, d.missionIndex||0)) : 0,
+      wallet:d.wallet||0, points:d.points||0, missionIndex: sameVersion ? (old ? migrateIndex(Math.max(0, d.missionIndex||0), d.v) : Math.max(0, d.missionIndex||0)) : 0,
       missionDone: sameVersion ? !!d.missionDone : false, randomList: list, bestStreak:d.bestStreak||0,
       _school: Object.assign({}, d.school||{}), schoolTotals: Object.assign({}, d.schoolTotals||{}),
       _listComplete: sameVersion && !!d.listPaid, _listSeen: sameVersion && (!!d.listSeen || !!d.listPaid), _putAway: sameVersion && !!d.putAway, guardian: d.guardian || 'mamae', _savedStageCorrect: sameVersion ? (d.stageCorrect||0) : 0,
@@ -993,18 +1012,32 @@ function loadState(){
    o jogo sorteia "listas surpresa" sem parar. */
 const MISSIONS = [
   { title:'Primeiro dinheiro', desc:'Acerte 3 desafios de primeira nos totens azuis. Tem um na calçada de casa, um na praça e vários no mercado.', reward:10, type:'answer_count', target:3 },
-  { title:'Café da manhã',       reward:5,  type:'list', answers:3, list:[['pao',1],['leite',1],['manteiga',1]] },
-  { title:'Primeiro dia de aula', reward:10, type:'school', tasks:{ lesson:1 } },
-  { title:'Lanche da tarde',     reward:5,  type:'list', answers:4, list:[['pao',1],['mortadela',1],['mussarela',1],['suco',1]] },
-  { title:'Hora da leitura',     reward:10, type:'school', tasks:{ book:1, letters:1 } },
-  { title:'Almoço de domingo',   reward:10, type:'list', answers:5, list:[['arroz',1],['feijao',1],['batata',1],['cenoura',1],['alface',1]] },
-  { title:'Salada de frutas',    reward:10, type:'list', answers:6, list:[['maca',2],['banana',3],['laranja',2],['uva',1],['morango',1],['iogurte',1]] },
-  { title:'Dia de desafios na escola', reward:15, type:'school', tasks:{ lesson:1, book:1, seq:1 } },
-  { title:'Compra do mês',       reward:15, type:'list', answers:7, list:[['arroz',1],['feijao',1],['macarrao',1],['oleo',1],['acucar',1],['ovos',1],['leite',2]] },
+  { title:'Café da manhã',        reward:5,  type:'list', answers:3, list:[['pao',1],['leite',1],['manteiga',1]] },
+  { title:'Primeiro dia de aula', reward:10, type:'tasks', place:'school', tasks:{ lesson:1 } },
+  { title:'Lanche da tarde',      reward:5,  type:'list', answers:4, list:[['pao',1],['mortadela',1],['mussarela',1],['suco',1]] },
+  { title:'Tarde no clube',       reward:10, type:'tasks', place:'club', tasks:{ court:1, snack:1 } },
+  { title:'Hora da leitura',      reward:10, type:'tasks', place:'school', tasks:{ book:1, letters:1 } },
+  { title:'Almoço de domingo',    reward:10, type:'list', answers:5, list:[['arroz',1],['feijao',1],['batata',1],['cenoura',1],['alface',1]] },
+  { title:'Dia de academia',      reward:10, type:'tasks', place:'gym', tasks:{ circuit:1, weights:1 } },
+  { title:'Salada de frutas',     reward:10, type:'list', answers:6, list:[['maca',2],['banana',3],['laranja',2],['uva',1],['morango',1],['iogurte',1]] },
+  { title:'Dia de desafios na escola', reward:15, type:'tasks', place:'school', tasks:{ lesson:1, book:1, seq:1 } },
+  { title:'Fim de semana no clube', reward:15, type:'tasks', place:'club', tasks:{ pool:1, signs:1, court:1 } },
+  { title:'Compra do mês',        reward:15, type:'list', answers:7, list:[['arroz',1],['feijao',1],['macarrao',1],['oleo',1],['acucar',1],['ovos',1],['leite',2]] },
+  { title:'Campeã da academia',   reward:15, type:'tasks', place:'gym', tasks:{ circuit:1, weights:1, moves:1 } },
 ];
-// na versão 3 entraram as etapas da escola no meio: converte o número da etapa de quem já jogava
+const PLACES_INFO = {
+  school:{ name:'escola', inside:'Faça as atividades da lista. Cada sala tem uma!', way:'Hoje tem aula! A escola fica do outro lado da avenida, depois da Rua do Sol.' },
+  club:{ name:'clube', inside:'Faça as atividades da lista: procure as estrelas roxas.', way:'Hoje é dia de clube! Ele fica na calçada da sua casa, depois da praça (atravesse a Rua do Sol).' },
+  gym:{ name:'academia', inside:'Faça as atividades da lista: procure as estrelas roxas.', way:'Hoje tem academia! Ela fica do outro lado da avenida, ao lado da padaria.' },
+};
+// conversão do número da etapa de quem já jogava versões antigas (entraram etapas novas no meio)
 const V2_TO_V3 = [0, 1, 3, 5, 6, 8];
-function migrateIndex(i){ return i < V2_TO_V3.length ? V2_TO_V3[i] : i + 3; }
+const V3_TO_V4 = [0, 1, 2, 3, 5, 6, 8, 9, 11];
+function migrateIndex(i, from){
+  if(from <= 2) i = i < V2_TO_V3.length ? V2_TO_V3[i] : i + 3;
+  if(from <= 3) i = i < V3_TO_V4.length ? V3_TO_V4[i] : i + 4;
+  return i;
+}
 // listas surpresa: continuam crescendo (8, 9, 10 itens) e pedindo mais acertos
 function makeRandomList(k){
   const n = Math.min(10, 7 + k); const items = pickN(PRODUCTS, n); let units = 0; const out = [];
@@ -1021,7 +1054,7 @@ function currentMission(){
 // Passos de uma etapa de lista: ver a lista em casa -> comprar -> guardar em casa (+ acertos exigidos)
 function stageStep(m){
   if(m.type === 'answer_count') return 'answers';
-  if(m.type === 'school') return 'school';
+  if(m.tasks) return 'tasks';
   if(!GameState._listSeen) return 'see';
   if(!GameState._listComplete) return 'shop';
   if(!GameState._putAway) return 'home';
@@ -1035,14 +1068,14 @@ function answersDone(m){ return Math.min(m.answers||m.target||0, GameState.curre
 function schoolTaskDone(m, k){ return Math.min(m.tasks[k], GameState._school[k]||0); }
 function missionProgress(m){
   if(m.type === 'answer_count') return [answersDone(m), m.target];
-  if(m.type === 'school'){ const ks = Object.keys(m.tasks); return [ks.reduce((a,k)=>a + schoolTaskDone(m,k), 0), ks.reduce((a,k)=>a + m.tasks[k], 0)]; }
+  if(m.tasks){ const ks = Object.keys(m.tasks); return [ks.reduce((a,k)=>a + schoolTaskDone(m,k), 0), ks.reduce((a,k)=>a + m.tasks[k], 0)]; }
   const got = GameState._listComplete ? m.list.length : (GameState._listSeen ? listSatisfied(m.list, cartCounts()) : 0);
   return [answersDone(m) + got + (GameState._putAway ? 1 : 0), m.answers + m.list.length + 1];
 }
 function missionDesc(m){
   const step = stageStep(m), where = zone ? zone.id : 'home';
   if(step === 'answers') return m.desc;
-  if(step === 'school') return where === 'school' ? 'Faça as atividades da lista. Cada sala tem uma!' : 'Hoje tem aula! A escola fica do outro lado da avenida, depois da Rua do Sol.';
+  if(step === 'tasks') return where === m.place ? PLACES_INFO[m.place].inside : PLACES_INFO[m.place].way;
   if(step === 'see') return where === 'home' ? 'Abra a geladeira para ver o que está faltando em casa.' : 'Volte para casa e abra a geladeira para ver a lista de compras.';
   if(step === 'shop') return where === 'market' ? `Acerte ${m.answers} desafios de primeira e compre tudo da lista (R$ ${listTotal(m.list)}).` : `Vá ao mercado comprar a lista (R$ ${listTotal(m.list)}). Atravesse só na faixa, com o sinal verde.`;
   if(step === 'home') return where === 'home' ? 'Abra a geladeira para guardar as compras.' : 'Compras feitas! Leve a sacola para casa e guarde tudo.';
@@ -1055,8 +1088,8 @@ function checkMissionProgress(){
   if(!GameState.missionDone){
     const m = currentMission();
     // etapa de lista: precisa da lista paga E dos acertos de primeira (não dá para passar só com dinheiro guardado)
-    const pr = m.type === 'school' ? missionProgress(m) : null;
-    const done = m.type === 'answer_count' ? answersDone(m) >= m.target : m.type === 'school' ? pr[0] >= pr[1] : stageStep(m) === 'done';
+    const pr = m.tasks ? missionProgress(m) : null;
+    const done = m.type === 'answer_count' ? answersDone(m) >= m.target : m.tasks ? pr[0] >= pr[1] : stageStep(m) === 'done';
     if(done) completeMission(m);
   }
   updateMissionHUD();
@@ -2641,7 +2674,7 @@ function spawnNPCs(defs){
 }
 function updateNPCs(dt){
   npcs.forEach(n=>{
-    const d = n.def; let speed = 0;
+    const d = n.def; let speed = d.anim === 'run' ? 3.4 : 0;
     if(d.path){
       if(n.wait > 0){ n.wait -= dt; }
       else {
@@ -3072,10 +3105,10 @@ function buildCity(){
   addCollider(8, 40, -40, -8.4, 7);
   interactables.push({ pos:{x:24, z:-7.4}, type:'door', data:{ to:'school', spawn:'gate', label:'Escola Aprender Brincando', sub:'Entrar na escola', fade:'Entrando na escola…' }, radius:2.0, markerY:2.7 });
   building(47, -15, 12, 11, 7.5, facadeTex({ wall:'#f3c9a0', floors:2, cols:4, shop:{ name:'PADARIA PÃO QUENTE', color:'#a35a12', sub:'Pão fresquinho' } }), 0x7a4a2a);
-  building(60, -15, 12, 11, 9, facadeTex({ wall:'#cfd8e6', floors:3, cols:4, shop:{ name:'ACADEMIA CORPO ATIVO', color:'#e5484d', sub:'Em breve' } }), 0x6a7078);
+  building(60, -15, 12, 11, 9, facadeTex({ wall:'#cfd8e6', floors:3, cols:4, shop:{ name:'ACADEMIA CORPO ATIVO', color:'#e5484d', sub:'Venha treinar' } }), 0x6a7078);
   [[47,0xff8a1f],[60,0xe5484d]].forEach(([x,c])=>{ const aw = new THREE.Mesh(boxG(10.5, 0.1, 1.5), mat(c, 0.8)); aw.position.set(x, 2.9, -8.9); aw.rotation.x = 0.22; aw.castShadow = true; Z.add(aw); });
   addCollider(40, 67, -40, -9.4, 9);
-  interactables.push({ pos:{x:60, z:-8.3}, type:'door', data:{ label:'Academia', sub:'Abre em breve', locked:'A academia abre em breve!' }, radius:2.0, markerY:2.7 });
+  interactables.push({ pos:{x:60, z:-8.3}, type:'door', data:{ to:'gym', spawn:'door', label:'Academia Corpo Ativo', sub:'Entrar na academia', fade:'Entrando na academia…' }, radius:2.0, markerY:2.7 });
   // ponto de ônibus
   [[12.2],[15.8]].forEach(([x])=>addStatic('alu', xf(new THREE.CylinderGeometry(0.04,0.04,2.4,6), x, 1.2, -7.7)));
   sBox('glassCase', 3.8, 1.5, 0.04, 14, 1.4, -7.75); sBox('brand', 4.1, 0.08, 1.3, 14, 2.42, -7.2); sBox('wood', 2.6, 0.06, 0.4, 14, 0.5, -7.5);
@@ -3115,7 +3148,7 @@ function buildCity(){
   cl.position.set(54, 1.7, 9.13); cl.rotation.y = Math.PI; Z.add(cl);
   [44,49,59,64].forEach(x=>{ addStatic('trunk', xf(new THREE.CylinderGeometry(0.16,0.24,6.5,7), x, 3.25, 13)); for(let i=0;i<7;i++){ const a = i/7*6.28; addStatic('leaf', xf(new THREE.ConeGeometry(0.35, 2.6, 4), x+Math.cos(a)*1.0, 6.4, 13+Math.sin(a)*1.0, Math.sin(a)*1.15, 0, -Math.cos(a)*1.15)); } });
   addCollider(40.6, 67, 9.1, 40, 3.6);
-  interactables.push({ pos:{x:54, z:8.1}, type:'door', data:{ label:'Clube', sub:'Abre em breve', locked:'O clube abre em breve! Vai ter piscina e quadra.' }, radius:2.0, markerY:2.7 });
+  interactables.push({ pos:{x:54, z:8.1}, type:'door', data:{ to:'club', spawn:'gate', label:'Clube da Cidade', sub:'Entrar no clube', fade:'Entrando no clube…' }, radius:2.0, markerY:2.7 });
 
   // ---------- fundo: prédios ao longe e nuvens ----------
   const texA = facadeTex({ wall:'#d9c7b0', floors:5, cols:5 }), texB = facadeTex({ wall:'#b9c9d9', floors:6, cols:4 }), texC = facadeTex({ wall:'#e6d5a8', floors:4, cols:6 });
@@ -3317,7 +3350,7 @@ function onFridge(){
   Audio1.click();
   if(GameState.missionDone){ showToast('Tudo guardado! Toque no cartão da etapa para começar a próxima.', 'info'); return; }
   if(step === 'answers'){ showToast('A geladeira está cheia por enquanto. Procure um totem azul lá fora!', 'info'); return; }
-  if(step === 'school'){ showToast('A geladeira está cheia. Hoje é dia de escola!', 'info'); return; }
+  if(step === 'tasks'){ showToast(`A geladeira está cheia. Hoje é dia de ${PLACES_INFO[m.place].name}!`, 'info'); return; }
   if(step === 'see'){
     showHomeModal('Está faltando em casa', listHtml(m), 'Vamos ao mercado!', ()=>{ GameState._listSeen = true; setMissionCardOpen(true); saveState(); updateMissionHUD(); showToast('Lista anotada! Atravesse só na faixa, com o sinal verde.', 'points'); });
     return;
@@ -3330,7 +3363,7 @@ function guidanceText(){
   const m = currentMission(); const step = stageStep(m);
   if(GameState.missionDone) return 'Parabéns, Bella! Você terminou esta etapa. Toque no cartão da etapa para começar a próxima.';
   if(step === 'answers') return 'Bom dia, Bella! Que tal ganhar um dinheirinho? Procure os totens azuis de desafio: tem um na calçada, um na praça e vários no mercado.';
-  if(step === 'school') return 'Hoje tem aula, Bella! A escola fica do outro lado da avenida, depois da Rua do Sol. Atravesse só na faixa, com o bonequinho verde.';
+  if(step === 'tasks') return PLACES_INFO[m.place].way + ' Atravesse só na faixa, com o bonequinho verde.';
   if(step === 'see') return 'Bella, está faltando comida em casa! Abra a geladeira para ver a lista de compras.';
   if(step === 'shop') return 'A lista já está com você. Para ir ao mercado, atravesse a avenida só na faixa e espere o bonequinho verde.';
   if(step === 'home') return 'Que bom que você voltou! Vamos guardar as compras? É só abrir a geladeira.';
@@ -3427,7 +3460,7 @@ function marketExitCheck(){
 defineZone('city', { name:'Cidade', build: buildCity, camDist:5.0,
   bounds:{ minX:-64, maxX:64, minZ:-12, maxZ:31.6 },
   light:{ hemi:0.8, sun:1.2, dir:[-12,22,12], fog:[80,220] },
-  spawns:{ home:[-30, 10.7, Math.PI], market:[-35, -9.4, 0], school:[24, -6.9, 0] },
+  spawns:{ home:[-30, 10.7, Math.PI], market:[-35, -9.4, 0], school:[24, -6.9, 0], club:[54, 7.2, Math.PI], gym:[60, -7.4, 0] },
   onEnter(){ Traffic.lastSafe.x = Player.x; Traffic.lastSafe.z = Player.z; Traffic.token = null; Traffic.entered = null; },
   guard: cityGuard, banner: cityBanner, titleCam: cityTitleCam, drawMap: cityDrawMap });
 defineZone('home', { name:'Casa', build: buildHome, camDist:2.9, ceil:2.9, pitch:0.58,
@@ -3697,6 +3730,262 @@ defineZone('school', { name:'Escola', build: buildSchool, camDist:3.4, ceil:3.4,
   bounds:{ minX:-12, maxX:12, minZ:-8, maxZ:8 },
   light:{ hemi:0.68, sun:0.42, dir:[1.5,16,2], fog:[30,90] },
   spawns:{ gate:[0, 6.3, Math.PI] } });
+</script>
+
+<script>
+/* ============================ 44. CLUBE E ACADEMIA ============================
+   Clube (ao ar livre): piscina, quadra com placar, lanchonete e placas.
+   Academia (interna): esteiras, pesos, circuito infantil e sala de movimentos. */
+Object.assign(SCHOOL_TASKS, {
+  court:   { label:'Placar da quadra',     where:'quadra' },
+  snack:   { label:'Conta da lanchonete',  where:'lanchonete' },
+  pool:    { label:'Desafio da piscina',   where:'piscina' },
+  signs:   { label:'Placas do clube',      where:'entrada da piscina' },
+  circuit: { label:'Circuito de exercícios', where:'tapetes coloridos' },
+  weights: { label:'Desafio dos pesos',    where:'estante de pesos' },
+  moves:   { label:'Siga os movimentos',   where:'sala de ginástica' },
+});
+function kidNPC(x, z, yaw, skin, hair, style, color, costume, extra){ return Object.assign({ role:'player', kid:true, scale:1, cfg:{ skin, hairColor:hair, hairStyle:style, outfitColor:color, costume }, pos:[x,z], yaw }, extra||{}); }
+function initClubMaterials(){
+  M.poolWater = new THREE.MeshStandardMaterial({ roughness:0.08, metalness:0.1, emissive:0x1a6a9a, emissiveIntensity:0.35, map: ctex(256,256,(g,w,h)=>{ g.fillStyle='#3fb6ea'; g.fillRect(0,0,w,h); g.strokeStyle='rgba(255,255,255,.35)'; g.lineWidth=3; for(let i=0;i<26;i++){ g.beginPath(); const x=rand()*w, y=rand()*h; g.moveTo(x,y); g.bezierCurveTo(x+30,y-18,x+60,y+18,x+90,y); g.stroke(); } g.strokeStyle='rgba(20,90,150,.25)'; g.lineWidth=2; for(let i=0;i<=4;i++){ g.beginPath(); g.moveTo(i*64,0); g.lineTo(i*64,h); g.stroke(); g.beginPath(); g.moveTo(0,i*64); g.lineTo(w,i*64); g.stroke(); } }, {wrap:true, repeat:[5,4]}) });
+  M.poolTile = mat(0x8fd6f2, 0.3);
+  M.rope = new THREE.MeshStandardMaterial({ roughness:0.6, map: ctex(64,16,(g,w,h)=>{ g.fillStyle='#fff'; g.fillRect(0,0,w,h); g.fillStyle='#e5484d'; g.fillRect(0,0,w/2,h); }, {wrap:true, repeat:[1,22]}) });
+  M.court = new THREE.MeshStandardMaterial({ roughness:0.7, map: ctex(750,600,(g,w,h)=>{ g.fillStyle='#2a8f6a'; g.fillRect(0,0,w,h); g.fillStyle='#2f7cc4'; g.fillRect(40,40,w-80,h-80); g.strokeStyle='#fff'; g.lineWidth=7; g.strokeRect(40,40,w-80,h-80); g.beginPath(); g.moveTo(w/2,40); g.lineTo(w/2,h-40); g.stroke(); g.beginPath(); g.arc(w/2,h/2,70,0,7); g.stroke(); [40,w-40].forEach((x,i)=>{ g.beginPath(); g.arc(x,h/2,130,i?Math.PI/2:-Math.PI/2,i?Math.PI*1.5:Math.PI/2); g.stroke(); }); }) });
+  M.umbrellaR = mat(0xe5484d, 0.8); M.umbrellaY = mat(0xffc93c, 0.8); M.umbrellaB = mat(0x2f7cf6, 0.8);
+  M.rubberFloor = new THREE.MeshStandardMaterial({ roughness:0.85, map: ctex(128,128,(g,w,h)=>{ g.fillStyle='#34373b'; g.fillRect(0,0,w,h); for(let i=0;i<500;i++){ g.fillStyle = rpick(['rgba(255,255,255,.18)','rgba(229,72,77,.35)','rgba(47,124,246,.3)']); g.fillRect(rand()*w, rand()*h, 2, 2); } g.strokeStyle='rgba(0,0,0,.3)'; g.strokeRect(0,0,w,h); }, {wrap:true}) });
+  M.gymWall = mat(0xe9ecef, 0.9);
+  M.mirror = new THREE.MeshStandardMaterial({ color:0xcfe3ee, roughness:0.06, metalness:0.95 });
+  M.matR = mat(0xe5484d, 0.9); M.matB = mat(0x2f7cf6, 0.9); M.matY = mat(0xffc93c, 0.9); M.matG = mat(0x2fa765, 0.9);
+}
+function umbrella(x, z, key){ addStatic('alu', xf(new THREE.CylinderGeometry(0.04,0.04,2.3,6), x, 1.15, z)); addStatic(key, xf(new THREE.ConeGeometry(1.5, 0.55, 10), x, 2.45, z)); }
+function palm(x, z){ addStatic('trunk', xf(new THREE.CylinderGeometry(0.16,0.25,5.5,7), x, 2.75, z)); for(let i=0;i<7;i++){ const a = i/7*6.28; addStatic('leaf', xf(new THREE.ConeGeometry(0.34, 2.5, 4), x+Math.cos(a)*0.95, 5.4, z+Math.sin(a)*0.95, Math.sin(a)*1.15, 0, -Math.cos(a)*1.15)); } addCollider(x-0.28, x+0.28, z-0.28, z+0.28, 5); }
+function activity(x, z, cx, cz, kind, label, sub, y){ interactables.push({ pos:{x, z}, center:{x:cx, z:cz}, type:'activity', data:{ kind, label, sub }, radius:1.6, markerY:y||2.4 }); }
+
+function buildClub(){
+  // chão: piso de pedra, gramados e muro
+  hplane('paving', 40, 28, 0, 0, 0, 2);
+  hplane('grass', 12, 5, -11.5, 0.02, 11.4, 3); hplane('grass', 5, 6, 0.3, 0.02, 11, 3);
+  sBox('wall', 40.4, 2.4, 0.3, 0, 1.2, 14.15); sBox('wall', 0.3, 2.4, 28.4, -20.15, 1.2, 0); sBox('wall', 0.3, 2.4, 28.4, 20.15, 1.2, 0);
+  [[-20,-2.2],[2.2,20]].forEach(([a,b])=>sBox('wall', b-a, 2.4, 0.3, (a+b)/2, 1.2, -14.15));
+  sBox('brandOrange', 40, 0.12, 0.34, 0, 2.46, 14.15); sBox('brandOrange', 0.34, 0.12, 28, -20.15, 2.46, 0); sBox('brandOrange', 0.34, 0.12, 28, 20.15, 2.46, 0);
+  for(let x=-18.5; x<=19; x+=1.5){ addStatic('hedge', xf(new THREE.SphereGeometry(0.7, 7, 5), x, 0.45, 13.5, 0,0,0, 1, 0.9, 0.7)); }
+  // portão de saída (norte)
+  sBox('brick', 0.6, 3.0, 0.6, -2.4, 1.5, -14); sBox('brick', 0.6, 3.0, 0.6, 2.4, 1.5, -14); sBox('brand', 5.6, 0.6, 0.4, 0, 3.1, -14);
+  const gs = makeSign(4.6, 0.5, 920, 100, (g,w,h)=>{ g.fillStyle='#1f9bd1'; g.fillRect(0,0,w,h); textC(g,'CLUBE DA CIDADE', w/2, h/2+4, w-40, 76, '#fff', 800); }); gs.position.set(0, 3.1, -13.78); Z.add(gs);
+  interactables.push({ pos:{x:0, z:-12.8}, type:'door', data:{ to:'city', spawn:'club', label:'Portão do clube', sub:'Sair para a rua', fade:'Saindo do clube…' }, radius:1.9, markerY:2.7 });
+  // vestiário
+  sBox('wall', 8, 3.0, 3, -14.5, 1.5, -12.3); sBox('brand', 8.3, 0.2, 3.3, -14.5, 3.1, -12.3);
+  const vs = makeSign(3.2, 0.5, 640, 100, (g,w,h)=>{ g.fillStyle='#1f7a4d'; rr(g,0,0,w,h,20); g.fill(); textC(g,'VESTIÁRIO', w/2, h/2+4, w-40, 70, '#fff', 800); }); vs.position.set(-14.5, 2.4, -10.78); Z.add(vs);
+  [-16,-13].forEach(x=>sBox('woodDark', 1.0, 2.1, 0.06, x, 1.05, -10.78)); addCollider(-18.6, -10.4, -14, -10.7, 3);
+
+  // ---------------- PISCINA ----------------
+  const px0 = -17, px1 = -4, pz0 = -4, pz1 = 7, pcx = (px0+px1)/2, pcz = (pz0+pz1)/2;
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(px1-px0, pz1-pz0), M.poolWater); water.rotation.x = -Math.PI/2; water.position.set(pcx, 0.035, pcz); water.renderOrder = 2; Z.add(water);
+  animated.push({ update(dt,t){ M.poolWater.map.offset.set(Math.sin(t*0.3)*0.05, t*0.02); } });
+  sBox('curb', px1-px0+1.2, 0.16, 0.6, pcx, 0.08, pz0-0.3); sBox('curb', px1-px0+1.2, 0.16, 0.6, pcx, 0.08, pz1+0.3); sBox('curb', 0.6, 0.16, pz1-pz0, px0-0.3, 0.08, pcz); sBox('curb', 0.6, 0.16, pz1-pz0, px1+0.3, 0.08, pcz);
+  [-1.25, 1.5, 4.25].forEach(z=>addStatic('rope', xf(new THREE.CylinderGeometry(0.07, 0.07, px1-px0, 6), pcx, 0.07, z, 0, 0, Math.PI/2)));
+  [-2.62, 0.12, 2.88, 5.62].forEach((z,i)=>{ sBox('white', 0.6, 0.45, 0.6, px1+0.5, 0.28, z); const n = makeSign(0.4, 0.4, 100, 100, (g,w,h)=>{ g.fillStyle='#2f7cf6'; g.fillRect(0,0,w,h); textC(g, String(i+1), w/2, h/2+4, 70, 76, '#fff', 800); }); n.position.set(px1+0.81, 0.28, z); n.rotation.y = Math.PI/2; Z.add(n); });
+  [[px0+0.4, pz0],[px0+0.4, pz1]].forEach(([x,z])=>{ [-0.25,0.25].forEach(o=>addStatic('chrome', xf(new THREE.TorusGeometry(0.4, 0.03, 6, 12, Math.PI), x+o, 0.1, z, 0, Math.PI/2, 0))); });
+  [[-12,2.5,'umbrellaR'],[-8,5.2,'umbrellaY'],[-14,-1.5,'umbrellaB']].forEach(([x,z,k])=>addStatic(k, xf(new THREE.TorusGeometry(0.42, 0.14, 8, 16), x, 0.12, z, Math.PI/2, 0, 0)));
+  addCollider(px0-0.25, px1+0.25, pz0-0.25, pz1+0.25, 0.3); addCollider(px1+0.1, px1+0.85, pz0+1, pz1-1, 0.7);
+  // espreguiçadeiras e guarda-sóis
+  [[-16,'umbrellaR'],[-13,'umbrellaY'],[-10,'umbrellaB'],[-7,'umbrellaR']].forEach(([x,k])=>{ sBox('white', 0.7, 0.12, 1.9, x, 0.32, 9.6); sBox('white', 0.7, 0.5, 0.1, x, 0.6, 10.5, 0); [[-0.3,-0.8],[0.3,-0.8],[-0.3,0.8],[0.3,0.8]].forEach(([a,c])=>sBox('alu', 0.04, 0.28, 0.04, x+a, 0.14, 9.6+c)); umbrella(x+1.1, 10.1, k); addCollider(x-0.45, x+0.45, 8.6, 10.6, 0.7); });
+  // cadeira do salva-vidas + chuveiro + piscina infantil
+  [[-0.35,-0.35],[0.35,-0.35],[-0.35,0.35],[0.35,0.35]].forEach(([a,c])=>addStatic('white', xf(new THREE.CylinderGeometry(0.04,0.04,1.9,6), -10.5+a, 0.95, -5.6+c))); sBox('plasticRed', 0.9, 0.08, 0.9, -10.5, 1.9, -5.6); sBox('plasticRed', 0.9, 0.7, 0.08, -10.5, 2.25, -6.05); addCollider(-11, -10, -6.1, -5.1, 2.4);
+  addStatic('chrome', xf(new THREE.CylinderGeometry(0.035,0.035,2.3,6), -2.8, 1.15, 8.4)); sBox('chrome', 0.5, 0.04, 0.04, -3.05, 2.28, 8.4); addStatic('chrome', xf(new THREE.CylinderGeometry(0.1,0.06,0.06,10), -3.3, 2.24, 8.4)); hplane('poolTile', 1.2, 1.2, -3.2, 0.012, 8.4);
+  // placas de regras
+  [[-2.4, 'NÃO CORRA', '#e5484d'], [-1.6, 'DUCHA ANTES', '#2f7cf6']].forEach(([x,t,c])=>{ addStatic('alu', xf(new THREE.CylinderGeometry(0.03,0.03,1.9,6), x, 0.95, -6.6)); const s = twoSided(()=>makeSign(0.72, 0.5, 290, 200, (g,w,h)=>{ g.fillStyle='#fff'; rr(g,0,0,w,h,20); g.fill(); g.fillStyle=c; rr(g,10,10,w-20,h-20,14); g.fill(); const p = t.split(' '); textC(g, p[0], w/2, h*0.36, w-40, 64, '#fff', 800); textC(g, p.slice(1).join(' '), w/2, h*0.7, w-40, 54, '#fff', 800); })); s.position.set(x, 1.7, -6.6); Z.add(s); });
+  addCollider(-2.7, -1.3, -6.8, -6.4, 2);
+  activity(-2.0, -5.3, -2.0, -6.6, 'signs', 'Placas do clube', 'Leia e responda', 2.5);
+  activity(-2.3, 1.5, -3.4, 1.5, 'pool', 'Desafio da piscina', 'Metros, voltas e horas', 1.5);
+
+  // ---------------- QUADRA ----------------
+  const court = new THREE.Mesh(new THREE.PlaneGeometry(15, 12), M.court); court.rotation.x = -Math.PI/2; court.position.set(10.5, 0.015, 0); court.receiveShadow = true; Z.add(court);
+  [3.4, 17.6].forEach((x,i)=>{ const s = i ? -1 : 1; [[-1.5],[1.5]].forEach(([z])=>addStatic('white', xf(new THREE.CylinderGeometry(0.05,0.05,2,6), x, 1, z))); addStatic('white', xf(new THREE.CylinderGeometry(0.05,0.05,3,6), x, 2, 0, Math.PI/2, 0, 0)); addStatic('wire', xf(uvScale(new THREE.PlaneGeometry(3, 2), 8, 5), x - s*0.5, 1, 0, 0, Math.PI/2, 0.25*s)); addCollider(x-0.15, x+0.15, -1.6, 1.6, 2); });
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.17, 14, 10), new THREE.MeshStandardMaterial({ roughness:0.5, map: ctex(128,64,(g,w,h)=>{ g.fillStyle='#fff'; g.fillRect(0,0,w,h); g.fillStyle='#1d2b24'; for(let i=0;i<6;i++){ g.beginPath(); g.arc(12+i*21, 20+(i%2)*24, 8, 0, 7); g.fill(); } }) })); ball.position.set(10.5, 0.17, 0.6); ball.castShadow = true; Z.add(ball);
+  animated.push({ update(dt,t){ ball.position.x = 10.5 + Math.sin(t*0.9)*3.2; ball.position.z = 0.6 + Math.sin(t*1.7)*1.8; ball.rotation.z -= dt*4; ball.position.y = 0.17 + Math.abs(Math.sin(t*3.1))*0.12; } });
+  addStatic('metalDark', xf(new THREE.CylinderGeometry(0.07,0.07,3.4,8), 9.0, 1.7, -7.3)); addStatic('metalDark', xf(new THREE.CylinderGeometry(0.07,0.07,3.4,8), 12.0, 1.7, -7.3));
+  const sb = makeSign(4.4, 1.5, 880, 300, (g,w,h)=>{ g.fillStyle='#14181c'; rr(g,0,0,w,h,24); g.fill(); textC(g,'PLACAR', w/2, 44, 300, 40, '#fff', 800); g.fillStyle='#2f7cf6'; rr(g,40,86,330,180,18); g.fill(); g.fillStyle='#e5484d'; rr(g,w-370,86,330,180,18); g.fill(); textC(g,'AZUL', 205, 122, 280, 40, '#fff', 800); textC(g,'VERMELHO', w-205, 122, 280, 40, '#fff', 800); textC(g,'12', 205, 204, 200, 110, '#ffd23f', 800); textC(g,'8', w-205, 204, 200, 110, '#ffd23f', 800); textC(g,'×', w/2, 190, 60, 70, '#fff', 800); }, {glow:0.35});
+  sb.position.set(10.5, 2.75, -7.25); Z.add(sb); addCollider(8.8, 12.2, -7.5, -7.1, 3.5);
+  bench(6, -7.2, 0); bench(15, -7.2, 0);
+  activity(10.5, -6.0, 10.5, -7.2, 'court', 'Placar da quadra', 'Contas com os pontos', 4.0);
+
+  // ---------------- LANCHONETE ----------------
+  sBox('woodDark', 6.4, 2.7, 0.2, 12.5, 1.35, 13.3); sBox('woodDark', 0.2, 2.7, 2.4, 9.4, 1.35, 12.2); sBox('woodDark', 0.2, 2.7, 2.4, 15.6, 1.35, 12.2);
+  sBox('wood', 6.4, 1.05, 0.5, 12.5, 0.525, 11.0); sBox('stone', 6.6, 0.05, 0.7, 12.5, 1.08, 10.95);
+  for(let i=0;i<8;i++){ const aw = new THREE.Mesh(boxG(0.82, 0.06, 1.7), i%2 ? M.umbrellaR : M.white); aw.position.set(9.63+i*0.82, 2.75, 10.9); aw.rotation.x = -0.28; aw.castShadow = true; Z.add(aw); }
+  const MENU_TXT = SNACK_MENU.map(m=>m[0] + '  R$ ' + m[1]);
+  const menu = makeSign(5.6, 1.3, 1120, 260, (g,w,h)=>{ g.fillStyle='#23302a'; rr(g,0,0,w,h,18); g.fill(); textC(g,'LANCHONETE', w/2, 40, 500, 44, '#ffd23f', 800); MENU_TXT.forEach((t,i)=>{ textC(g, t, 150 + (i%4)*275, 110 + Math.floor(i/4)*70, 250, 38, '#fff', 800); }); });
+  menu.position.set(12.5, 2.0, 13.18); menu.rotation.y = Math.PI; Z.add(menu);
+  ['suco','agua','suco','refrigerante'].forEach((id,i)=>{ const k = getSku(id); addInst('sku:'+id, k.geo, k.material, 10.6+i*0.4, 1.11, 11.0, Math.PI); });
+  addCollider(9.2, 15.8, 10.6, 14, 2.7);
+  [[6.6,10.6,'umbrellaY'],[17.8,9.2,'umbrellaB']].forEach(([x,z,k])=>{ addStatic('wood', xf(new THREE.CylinderGeometry(0.6,0.6,0.05,16), x, 0.72, z)); umbrella(x, z, k); [[-0.9,0],[0.9,0]].forEach(([a,c])=>{ addStatic('chairBlue', xf(new THREE.CylinderGeometry(0.2,0.2,0.05,10), x+a, 0.42, z+c)); addStatic('metalDark', xf(new THREE.CylinderGeometry(0.03,0.03,0.42,6), x+a, 0.21, z+c)); }); addCollider(x-1.15, x+1.15, z-0.65, z+0.65, 0.8); });
+  activity(12.5, 9.7, 12.5, 11.0, 'snack', 'Lanchonete', 'Somar o lanche e ver o troco', 3.3);
+  [[-19,-9],[-19,8],[1.5,6.5],[19,-11],[19,12.5],[1.2,-9.5]].forEach(([x,z])=>palm(x,z));
+
+  spawnNPCs([
+    { role:'shopper', cfg:{ skin:0xb07650, hairColor:0x1a1311, hairStyle:'curto', outfitColor:0xe5484d, costume:'casual' }, pos:[-9.4,-5.6], yaw:Math.PI*0.9, scale:1.28 },
+    { role:'cashier', cfg:{ skin:0xf3c9a4, hairColor:0x6b3f22, hairStyle:'preso', outfitColor:0x1f7a4d, costume:'casual' }, pos:[12.5,12.0], yaw:Math.PI, scale:1.22 },
+    kidNPC(7,-2,0, 0x7a4a2e, 0x1a1311, 'curto', 0x2f7cf6, 'sport', { pos:undefined, path:[[6.5,-3],[14.5,3.2]], speed:2.0 }),
+    kidNPC(14,2,0, 0xf3c9a4, 0xd9b26f, 'preso', 0xe5484d, 'sport', { pos:undefined, path:[[14.8,-3.5],[6.2,2.6]], speed:1.8 }),
+    kidNPC(9,4,0, 0xd9a07a, 0x3b2517, 'cacheado', 0x2f7cf6, 'sport', { pos:undefined, path:[[8,4.5],[13.5,-1]], speed:1.6 }),
+    kidNPC(-1,3,0, 0xb07650, 0x3b2517, 'coque', 0xffc93c, 'casual', { pos:undefined, path:[[-1.2,9],[-1.2,-3.5]], speed:0.9 }),
+  ]);
+}
+
+function buildGym(){
+  const H = 3.6;
+  hplane('rubberFloor', 20, 14, 0, 0, 0, 1); hplane('woodFloor', 6.4, 3.6, 0, 0.012, -5.2, 2);
+  addStatic('ceilHome', xf(new THREE.PlaneGeometry(20, 14), 0, H, 0, Math.PI/2, 0, 0));
+  for(let x=-7.5; x<=7.5; x+=5) for(let z=-4.5; z<=4.5; z+=4.5) sBox('lightEmit', 1.4, 0.05, 0.3, x, H-0.03, z);
+  sBox('gymWall', 20.3, H, 0.15, 0, H/2, -7.07); sBox('gymWall', 20.3, H, 0.15, 0, H/2, 7.07); sBox('gymWall', 0.15, H, 14.3, -10.07, H/2, 0); sBox('gymWall', 0.15, H, 14.3, 10.07, H/2, 0);
+  sBox('red', 20, 0.3, 0.02, 0, 2.95, 6.98); sBox('red', 0.02, 0.3, 14, -9.98, 2.95, 0); sBox('red', 0.02, 0.3, 14, 9.98, 2.95, 0);
+  // espelhos e telão
+  [[-6.7],[6.7]].forEach(([x])=>{ sBox('mirror', 6.2, 2.3, 0.03, x, 1.5, -6.97); sBox('alu', 6.3, 0.05, 0.05, x, 2.67, -6.96); sBox('alu', 6.3, 0.05, 0.05, x, 0.33, -6.96); [-2.07,0,2.07].forEach(o=>sBox('alu', 0.03, 2.3, 0.04, x+o, 1.5, -6.955)); });
+  const tv = makeSign(3.0, 1.5, 600, 300, (g,w,h)=>{ const gr = g.createLinearGradient(0,0,w,h); gr.addColorStop(0,'#8e44d8'); gr.addColorStop(1,'#2f7cf6'); g.fillStyle=gr; g.fillRect(0,0,w,h); textC(g,'SIGA OS', w/2, 84, w-60, 72, '#fff', 800); textC(g,'MOVIMENTOS', w/2, 170, w-60, 72, '#ffd23f', 800); ['↑','↓','←','→'].forEach((c,i)=>textC(g, c, 150+i*100, 250, 60, 50, '#fff', 800)); }, {glow:0.6});
+  tv.position.set(0, 2.2, -6.96); Z.add(tv); sBox('black', 3.14, 1.64, 0.04, 0, 2.2, -6.985);
+  // porta de saída e recepção
+  sBox('glassCase', 1.8, 2.3, 0.04, 0, 1.15, 6.97); sBox('alu', 1.9, 0.08, 0.08, 0, 2.34, 6.96); sBox('alu', 0.06, 2.3, 0.08, 0, 1.15, 6.96);
+  interactables.push({ pos:{x:0, z:6.0}, type:'door', data:{ to:'city', spawn:'gym', label:'Porta da academia', sub:'Sair para a rua', fade:'Saindo da academia…' }, radius:1.6, markerY:2.7 });
+  sBox('white', 3.2, 1.05, 0.6, 6.6, 0.525, 5.0); sBox('red', 3.2, 0.2, 0.02, 6.6, 0.75, 4.69); sBox('stone', 3.3, 0.05, 0.7, 6.6, 1.08, 5.0); addCollider(4.9, 8.3, 4.6, 5.4, 1.1);
+  roomSign('RECEPÇÃO', '#e5484d', 6.6, 2.5, 6.97, Math.PI);
+  [2.2, 2.8, 3.4].forEach((z,i)=>sBox(['locker1','locker2','locker3'][i], 0.45, 1.8, 0.56, 9.72, 0.9, z)); addCollider(9.45, 10, 1.85, 3.75, 1.8);
+  sBox('alu', 0.36, 1.0, 0.36, -9.6, 0.5, 6.4); addStatic('poolTile', xf(new THREE.CylinderGeometry(0.15,0.15,0.4,10), -9.6, 1.2, 6.4)); addCollider(-9.85, -9.35, 6.15, 6.65, 1.4);
+  // esteiras e bicicletas
+  [-4.6, -2.9, -1.2, 0.5].forEach(z=>{ sBox('metalDark', 1.8, 0.16, 0.72, -8.5, 0.1, z); sBox('black', 1.5, 0.02, 0.5, -8.45, 0.19, z); [-0.3,0.3].forEach(o=>sBox('alu', 0.05, 1.15, 0.05, -7.8, 0.72, z+o)); sBox('metalDark', 0.1, 0.34, 0.66, -7.82, 1.36, z); sBox('lightEmit', 0.02, 0.2, 0.36, -7.88, 1.38, z); [-0.3,0.3].forEach(o=>sBox('alu', 0.7, 0.04, 0.04, -8.15, 1.1, z+o)); addCollider(-9.45, -7.6, z-0.4, z+0.4, 1.4); });
+  [2.6, 4.2].forEach(z=>{ addStatic('metalDark', xf(new THREE.TorusGeometry(0.3, 0.04, 6, 16), -8.2, 0.34, z)); sBox('red', 0.9, 0.08, 0.1, -8.6, 0.55, z); sBox('metalDark', 0.06, 0.6, 0.06, -8.9, 0.8, z); sBox('black', 0.26, 0.06, 0.2, -8.95, 1.1, z); sBox('metalDark', 0.06, 0.75, 0.06, -8.2, 0.9, z); sBox('alu', 0.05, 0.05, 0.46, -8.15, 1.28, z); addCollider(-9.2, -7.8, z-0.35, z+0.35, 1.3); });
+  // pesos
+  sBox('metalDark', 0.5, 0.06, 4.4, 9.5, 0.5, -3.4); sBox('metalDark', 0.5, 0.06, 4.4, 9.5, 1.0, -3.4); [-5.5,-1.3].forEach(z=>sBox('metalDark', 0.5, 1.05, 0.06, 9.5, 0.52, z));
+  [['matG',1],['matY',2],['matB',3],['matR',4],['locker2',5],['brand',6]].forEach(([k,kg],i)=>{ [0.5,1.0].forEach((y,row)=>{ const z = -5.1 + i*0.68; const r = 0.07 + kg*0.012; addStatic(k, xf(new THREE.CylinderGeometry(r, r, 0.09, 10), 9.5, y+0.05+r, z-0.11, Math.PI/2, 0, 0)); addStatic(k, xf(new THREE.CylinderGeometry(r, r, 0.09, 10), 9.5, y+0.05+r, z+0.11, Math.PI/2, 0, 0)); addStatic('chrome', xf(new THREE.CylinderGeometry(0.02, 0.02, 0.24, 6), 9.5, y+0.05+r, z, Math.PI/2, 0, 0)); }); });
+  const kgs = makeSign(4.2, 0.26, 1050, 65, (g,w,h)=>{ g.fillStyle='#14181c'; g.fillRect(0,0,w,h); [1,2,3,4,5,6].forEach((kg,i)=>textC(g, kg+' kg', 100+i*170, h/2+3, 150, 46, '#ffd23f', 800)); });
+  kgs.position.set(9.92, 1.65, -3.4); kgs.rotation.y = -Math.PI/2; Z.add(kgs);
+  addCollider(9.2, 10, -5.7, -1.1, 1.3);
+  sBox('black', 0.5, 0.1, 1.3, 6.6, 0.45, -3.2); sBox('metalDark', 0.4, 0.4, 0.08, 6.6, 0.2, -3.7); sBox('metalDark', 0.4, 0.4, 0.08, 6.6, 0.2, -2.7); addCollider(6.3, 6.9, -3.9, -2.5, 0.6);
+  [[4.6,-5.9],[5.3,-5.9],[6.0,-5.9]].forEach(([x,z],i)=>{ addStatic(['matR','matB','matY'][i], xf(new THREE.SphereGeometry(0.16, 10, 8), x, 0.16, z)); addStatic('metalDark', xf(new THREE.TorusGeometry(0.09, 0.025, 6, 12), x, 0.36, z)); });
+  activity(8.2, -3.4, 9.5, -3.4, 'weights', 'Estante de pesos', 'Somar e comparar quilos', 2.2);
+  // circuito infantil
+  [['matR',-4.6,2.2],['matB',-3.0,2.2],['matY',-1.4,2.2],['matG',0.2,2.2]].forEach(([k,x,z])=>sBox(k, 1.5, 0.05, 1.5, x, 0.027, z));
+  [[-4.6,4.3],[-3.6,4.9],[-2.6,4.3],[-1.6,4.9],[-0.6,4.3]].forEach(([x,z])=>addStatic('brandOrange', xf(new THREE.ConeGeometry(0.14, 0.36, 10), x, 0.18, z)));
+  [['matR',1.6,4.2],['matY',2.5,4.8],['matB',3.4,4.2]].forEach(([k,x,z])=>addStatic(k, xf(new THREE.TorusGeometry(0.38, 0.03, 6, 18), x, 0.04, z, Math.PI/2, 0, 0)));
+  sBox('wood', 2.4, 0.12, 0.16, 2.6, 0.12, 2.0); sBox('woodDark', 0.2, 0.1, 0.4, 1.6, 0.05, 2.0); sBox('woodDark', 0.2, 0.1, 0.4, 3.6, 0.05, 2.0);
+  sBox('matB', 0.7, 0.25, 0.5, 4.6, 0.125, 3.0); sBox('matR', 0.7, 0.45, 0.5, 5.3, 0.225, 3.0);
+  activity(-2.2, 0.8, -2.2, 2.2, 'circuit', 'Circuito de exercícios', 'Contar os exercícios', 1.6);
+  activity(0, -3.2, 0, -5.4, 'moves', 'Siga os movimentos', 'Olhe e repita na ordem', 3.3);
+  spawnNPCs([
+    { role:'shopper', cfg:{ skin:0x7a4a2e, hairColor:0x1a1311, hairStyle:'curto', outfitColor:0x2f7cf6, costume:'casual' }, pos:[-8.4,-2.9], yaw:Math.PI/2, scale:1.28, anim:'run' },
+    { role:'shopper', cfg:{ skin:0xf3c9a4, hairColor:0xd9b26f, hairStyle:'preso', outfitColor:0xff2e88, costume:'casual' }, pos:[-8.4,0.5], yaw:Math.PI/2, scale:1.2, anim:'run' },
+    { role:'shopper', cfg:{ skin:0xd9a07a, hairColor:0x3b2517, hairStyle:'coque', outfitColor:0xe5484d, costume:'casual' }, pos:[1.8,-5.9], yaw:0, scale:1.24 },
+    { role:'cashier', cfg:{ skin:0xb07650, hairColor:0x1a1311, hairStyle:'curto', outfitColor:0x1f7a4d, costume:'casual' }, pos:[6.6,5.9], yaw:Math.PI, scale:1.26 },
+    kidNPC(-3.0, 2.2, Math.PI, 0xf3c9a4, 0xb5531c, 'curto', 0x2fa765, 'sport'),
+  ]);
+}
+
+/* ============================== 45. PERGUNTAS ============================== */
+function numQ(text, correct, hint, spread, extra){
+  const opts = new Set([correct]); let g = 0;
+  [correct+1, correct-1, correct+10, correct-10, correct+2].forEach(v=>{ if(opts.size < 4 && v >= 0 && Math.random() < 0.6) opts.add(v); });
+  while(opts.size < 4 && g++ < 200){ const v = correct + randInt(-(spread||4), spread||4); if(v >= 0) opts.add(v); }
+  let k = 1; while(opts.size < 4) opts.add(correct + (spread||4) + k++);
+  const options = shuffle(Array.from(opts));
+  return Object.assign({ subject:'math', text, correct, options, correctIndex: options.indexOf(correct), hint }, extra||{});
+}
+function txtQ(text, correct, wrong, hint, subject){ const options = shuffle([correct].concat(wrong.slice(0,3))); return { subject: subject||'pt', text, correct, options, correctIndex: options.indexOf(correct), hint }; }
+const SNACK_MENU = [['Suco',4],['Pastel',6],['Água',2],['Sorvete',5],['Sanduíche',8],['Pipoca',3],['Açaí',9],['Coxinha',5]];
+function courtQ(){
+  const r = Math.random(); const a = randInt(4,15), b = randInt(3,12);
+  if(r < 0.3) return numQ(`O time azul tinha ${a} pontos e fez mais ${b}. Quantos pontos tem agora?`, a+b, `Some os pontos: ${a} + ${b}.`);
+  if(r < 0.55){ const hi = Math.max(a,b)+randInt(1,6), lo = Math.min(a,b); return numQ(`Azul tem ${hi} pontos e Vermelho tem ${lo}. Quantos pontos de diferença?`, hi-lo, `Faça ${hi} − ${lo}.`); }
+  if(r < 0.8){ const goal = a + randInt(3,9); return numQ(`O time vermelho tem ${a} pontos. Quantos faltam para chegar a ${goal}?`, goal-a, `Faça ${goal} − ${a}.`); }
+  const x = randInt(3,14), k = randInt(1,6); const y = (x - k >= 0 && Math.random() < 0.5) ? x - k : x + k; const win = x > y ? 'Azul' : 'Vermelho';
+  return txtQ(`Placar: Azul ${x} × ${y} Vermelho. Quem está ganhando?`, win, [win === 'Azul' ? 'Vermelho' : 'Azul', 'Está empatado', 'Ninguém fez ponto'], 'Ganha quem tem o número maior.', 'math');
+}
+function snackQ(){
+  const r = Math.random(); const [m1, m2] = pickN(SNACK_MENU, 2);
+  if(r < 0.4) return numQ(`Na lanchonete: ${m1[0]} custa R$ ${m1[1]} e ${m2[0]} custa R$ ${m2[1]}. Quanto dão os dois?`, m1[1]+m2[1], `Some: ${m1[1]} + ${m2[1]}.`, 3, {money:true});
+  if(r < 0.75){ const total = m1[1]+m2[1]; const paid = total < 10 ? 10 : 20; return numQ(`Você pede ${m1[0]} (R$ ${m1[1]}) e ${m2[0]} (R$ ${m2[1]}) e paga com R$ ${paid}. Qual é o troco?`, paid-total, `A conta é ${m1[1]} + ${m2[1]} = ${total}. Depois faça ${paid} − ${total}.`, 3, {money:true}); }
+  const have = randInt(1, m1[1]-1); return numQ(`${m1[0]} custa R$ ${m1[1]} e você tem R$ ${have}. Quanto falta?`, m1[1]-have, `Faça ${m1[1]} − ${have}.`, 3, {money:true});
+}
+function poolQ(){
+  const r = Math.random();
+  if(r < 0.25) return numQ('A piscina tem 25 metros. Nadar ida e volta dá quantos metros?', 50, 'Ida e volta são duas vezes: 25 + 25.', 6);
+  if(r < 0.5){ const a = randInt(2,9), b = randInt(2,9); return numQ(`A Bella nadou ${a} voltas e a amiga nadou ${b}. Quantas voltas as duas nadaram juntas?`, a+b, `Some: ${a} + ${b}.`); }
+  if(r < 0.75){ const occ = randInt(1,5); return numQ(`A piscina tem 6 raias e ${occ} ${occ>1?'estão ocupadas':'está ocupada'}. Quantas estão livres?`, 6-occ, `Faça 6 − ${occ}.`, 3); }
+  const st = randInt(7,10), du = randInt(1,2); const ok = st+du;
+  return txtQ(`A aula de natação começa às ${st} horas e dura ${du} ${du>1?'horas':'hora'}. A que horas termina?`, `${ok} horas`, [ok+1, ok+2, ok-1, st, st-1].filter((v,i,arr)=>v !== ok && arr.indexOf(v) === i).slice(0,3).map(v=>`${v} horas`), `Conte ${du} ${du>1?'horas':'hora'} depois das ${st}: ${st} + ${du}.`, 'math');
+}
+const CLUB_SIGNS = [
+  ['PROIBIDO CORRER NA BORDA DA PISCINA', 'O que a placa pede?', 'Andar devagar perto da piscina', ['Correr bem rápido','Pular na piscina','Sair do clube'], 'Proibido correr quer dizer que não pode correr.'],
+  ['TOME UMA DUCHA ANTES DE ENTRAR NA PISCINA', 'O que fazer antes de entrar na piscina?', 'Tomar uma ducha', ['Comer um lanche','Jogar bola','Dormir'], 'A placa diz: tome uma ducha antes de entrar.'],
+  ['CRIANÇAS SÓ ENTRAM NA PISCINA COM UM ADULTO', 'Com quem a criança entra na piscina?', 'Com um adulto', ['Sozinha','Com o cachorro','Com a bola'], 'A placa diz: só com um adulto.'],
+  ['JOGUE O LIXO NA LIXEIRA', 'Onde colocamos o lixo?', 'Na lixeira', ['No chão','Na piscina','Na quadra'], 'A placa diz: jogue o lixo na lixeira.'],
+  ['LANCHONETE ABERTA DAS 9 ÀS 5 HORAS', 'A que horas a lanchonete abre?', 'Às 9 horas', ['Às 5 horas','Às 7 horas','Ao meio-dia'], 'Das 9 às 5: abre às 9 e fecha às 5.'],
+  ['USE TÊNIS PARA JOGAR NA QUADRA', 'O que usar nos pés para jogar na quadra?', 'Tênis', ['Chinelo','Bota','Nada'], 'A placa diz: use tênis.'],
+  ['NÃO ENTRE NA PISCINA DEPOIS DE COMER', 'Quando não devemos entrar na piscina?', 'Logo depois de comer', ['De manhã','Com sol','De maiô'], 'A placa diz: não entre depois de comer.'],
+];
+let _signI = 0;
+function signsQ(){ const s = CLUB_SIGNS[_signI++ % CLUB_SIGNS.length]; return txtQ(`Placa: "${s[0]}". ${s[1]}`, s[2], s[3], s[4]); }
+function circuitQ(){
+  const r = Math.random();
+  if(r < 0.5){ const step = pick([2,5,10]); const start = step * randInt(1,3); const seq = [0,1,2,3].map(i=>start+i*step); return numQ(`Polichinelos de ${step} em ${step}: ${seq.join(', ')}, __`, start+4*step, `Aumenta de ${step} em ${step}: ${seq[3]} + ${step}.`, step+2); }
+  if(r < 0.8){ const a = randInt(5,12), b = randInt(4,9); return numQ(`Você fez ${a} pulos e depois mais ${b}. Quantos pulos ao todo?`, a+b, `Some: ${a} + ${b}.`); }
+  const tot = randInt(12,20), done = randInt(4,9); return numQ(`O treino tem ${tot} agachamentos. Você já fez ${done}. Quantos faltam?`, tot-done, `Faça ${tot} − ${done}.`);
+}
+function weightsQ(){
+  const r = Math.random(); const a = randInt(1,6), b = randInt(1,6);
+  if(r < 0.35) return numQ(`Um peso de ${a} kg e outro de ${b} kg. Quantos quilos juntos?`, a+b, `Some: ${a} + ${b}.`, 3);
+  if(r < 0.55){ const c = randInt(1,5); return numQ(`Três pesos: ${a} kg, ${b} kg e ${c} kg. Quantos quilos ao todo?`, a+b+c, `Some dois de cada vez: ${a} + ${b} = ${a+b}, depois + ${c}.`, 3); }
+  let x = randInt(1,9), y = randInt(1,9); if(x === y) y = x === 9 ? 3 : x+1;
+  if(r < 0.8){ const heavy = Math.random() < 0.5; const corr = heavy ? Math.max(x,y) : Math.min(x,y); const o = [x, y, x+y, Math.abs(x-y) || x+2].filter((v,i,arr)=>arr.indexOf(v)===i); while(o.length < 4) o.push(o[o.length-1]+3); return txtQ(`Qual é o mais ${heavy?'pesado':'leve'}: ${x} kg ou ${y} kg?`, `${corr} kg`, o.filter(v=>v!==corr).map(v=>`${v} kg`), heavy ? 'Mais pesado é o número maior.' : 'Mais leve é o número menor.', 'math'); }
+  const hi = Math.max(x,y), lo = Math.min(x,y); return numQ(`Um peso tem ${hi} kg e o outro ${lo} kg. Quantos quilos de diferença?`, hi-lo, `Faça ${hi} − ${lo}.`, 3);
+}
+/* siga os movimentos: olhar a sequência e repetir na mesma ordem */
+const MOVES = [ ['PULAR','↑','#e5484d'], ['AGACHAR','↓','#2f7cf6'], ['ESQUERDA','←','#ffb000'], ['DIREITA','→','#2fa765'] ];
+let movesState = null;
+function startMoves(){ movesState = { round:0, lens:[3,4,5], right:0 }; openModal('moves-modal'); newMovesRound(); }
+function newMovesRound(){
+  const S = movesState; S.seq = Array.from({length:S.lens[S.round]}, ()=>randInt(0,3)); S.pos = 0; S.missed = false;
+  $('mv-badge').textContent = `SIGA OS MOVIMENTOS • ${S.round+1} de ${S.lens.length}`;
+  const box = $('mv-tiles');
+  if(!box.children.length) MOVES.forEach((m,i)=>{ const b = document.createElement('button'); b.className = 'mv-tile'; b.style.background = m[2]; b.innerHTML = `<b>${m[1]}</b><span>${m[0]}</span>`; b.addEventListener('click', ()=>tapMove(i)); box.appendChild(b); });
+  playMoves();
+}
+function playMoves(){
+  const S = movesState; S.showing = true; $('mv-feedback').textContent = 'Olhe com atenção…';
+  const tiles = $('mv-tiles').children; $('mv-tiles').classList.add('showing');
+  S.seq.forEach((m, i)=>{ setTimeout(()=>{ if(movesState !== S) return; tiles[m].classList.add('lit'); Audio1.beep(); setTimeout(()=>tiles[m].classList.remove('lit'), 480); }, 500 + i*800); });
+  setTimeout(()=>{ if(movesState !== S) return; S.showing = false; S.pos = 0; $('mv-tiles').classList.remove('showing'); $('mv-feedback').textContent = `Sua vez! Repita os ${S.seq.length} movimentos.`; }, 500 + S.seq.length*800);
+}
+function tapMove(i){
+  const S = movesState; if(!S || S.showing) return;
+  const tiles = $('mv-tiles').children;
+  if(i === S.seq[S.pos]){
+    tiles[i].classList.add('lit'); setTimeout(()=>tiles[i].classList.remove('lit'), 220); Audio1.pick(); S.pos++;
+    if(avatarRig) avatarRig.state.celebrate = 0.35;
+    if(S.pos >= S.seq.length){
+      S.showing = true;
+      if(!S.missed){ S.right++; rewardCorrect(); $('mv-feedback').textContent = 'Perfeito! Você lembrou de tudo!'; } else $('mv-feedback').textContent = 'Conseguiu! Na próxima, tente de primeira.';
+      setTimeout(()=>{ if(movesState !== S) return; S.round++; if(S.round < S.lens.length){ newMovesRound(); return; } movesState = null; closeModal('moves-modal'); finishRun({ task:'moves', n:S.lens.length, right:S.right, doneTitle:'Movimentos completos!' }); }, 1200);
+    }
+  } else {
+    S.missed = true; tiles[i].classList.add('bad'); setTimeout(()=>tiles[i].classList.remove('bad'), 400); Audio1.wrong();
+    $('mv-feedback').textContent = 'Ops! Veja a sequência de novo.'; S.showing = true; setTimeout(()=>{ if(movesState === S) playMoves(); }, 900);
+  }
+}
+const _startActivityBase = startActivity;
+startActivity = function(kind){
+  const R = { court:[4,'PLACAR DA QUADRA','#2f7cf6',courtQ,'Placar conferido!'], snack:[3,'LANCHONETE','#ff8a1f',snackQ,'Lanche pago!'], pool:[3,'PISCINA','#1f9bd1',poolQ,'Desafio da piscina completo!'], signs:[3,'PLACAS DO CLUBE','#e5484d',signsQ,'Placas lidas!'], circuit:[4,'CIRCUITO','#2fa765',circuitQ,'Circuito completo!'], weights:[4,'PESOS','#3a3d42',weightsQ,'Treino de pesos completo!'] }[kind];
+  if(R){ Audio1.click(); startRun({ task:kind, n:R[0], badge:R[1], color:R[2], gen:R[3], doneTitle:R[4] }); return; }
+  if(kind === 'moves'){ Audio1.click(); startMoves(); return; }
+  _startActivityBase(kind);
+};
+defineZone('club', { name:'Clube', build: buildClub, camDist:5.0,
+  bounds:{ minX:-20, maxX:20, minZ:-14, maxZ:14 },
+  light:{ hemi:0.85, sun:1.25, dir:[-10,22,-8], fog:[70,200] },
+  spawns:{ gate:[0, -12.2, 0] } });
+defineZone('gym', { name:'Academia', build: buildGym, camDist:3.6, ceil:3.6, pitch:0.5,
+  bounds:{ minX:-10, maxX:10, minZ:-7, maxZ:7 },
+  light:{ hemi:0.7, sun:0.42, dir:[1.5,16,2], fog:[30,90] },
+  spawns:{ door:[0, 5.3, Math.PI] } });
 </script>
 
 <script>
@@ -4181,7 +4470,7 @@ function updateMissionHUD(){
   if(GameState.missionDone) desc = 'Concluída! Toque aqui para ir para a próxima etapa.';
   else if(m.type === 'list' && stageStep(m) === 'shop' && zone && zone.id === 'market' && !GameState.hasCart) desc = 'Pegue um carrinho perto da entrada, acerte os desafios e compre a lista.';
   $('mission-desc').textContent = desc;
-  if(m.type === 'school' && !GameState.missionDone){
+  if(m.tasks && !GameState.missionDone){
     list.classList.remove('two');
     Object.keys(m.tasks).forEach(k=>{ const done = schoolTaskDone(m,k) >= m.tasks[k]; const li = document.createElement('div'); li.className = 'li goal' + (done?' done':''); li.innerHTML = `<b class="q" style="background:#8e44d8">★</b><span>${SCHOOL_TASKS[k].label}</span><span class="ck">${done?'✓':''}</span>`; list.appendChild(li); });
   }
@@ -4274,7 +4563,7 @@ function closeTopOverlay(){
   if(open.length){ const top = open[open.length-1]; if(top.id !== 'mission-complete-modal') closeModal(top.id); return; }
   if($('cart-panel').classList.contains('show')) closeCartPanel();
 }
-document.querySelectorAll('[data-close]').forEach(btn=>btn.addEventListener('click', ()=>{ closeModal(btn.dataset.close); if(btn.dataset.close === 'challenge-modal'){ run = null; homeQuiz = null; } if(btn.dataset.close === 'letters-modal') lettersState = null; }));
+document.querySelectorAll('[data-close]').forEach(btn=>btn.addEventListener('click', ()=>{ closeModal(btn.dataset.close); if(btn.dataset.close === 'challenge-modal'){ run = null; homeQuiz = null; } if(btn.dataset.close === 'letters-modal') lettersState = null; if(btn.dataset.close === 'moves-modal') movesState = null; }));
 document.querySelectorAll('.modal-overlay').forEach(ov=>ov.addEventListener('click', e=>{ if(e.target === ov && ov.id !== 'mission-complete-modal' && ov.id !== 'checkout-modal') closeModal(ov.id); }));
 function showToast(text, kind, img){
   const container = $('toast-container');
@@ -4345,6 +4634,8 @@ function renderAchievements(){
     { done: (GameState.schoolTotals.book||0)>=3, label:'Ler 3 livros na biblioteca' },
     { done: (GameState.schoolTotals.letters||0)>=1 && (GameState.schoolTotals.seq||0)>=1, label:'Jogar letras e amarelinha' },
     { done: (GameState.safeCrossings||0)>=10, label:'Atravessar a rua certinho 10 vezes' },
+    { done: ['court','snack','pool','signs'].every(k=>(GameState.schoolTotals[k]||0)>=1), label:'Fazer tudo no clube' },
+    { done: ['circuit','weights','moves'].every(k=>(GameState.schoolTotals[k]||0)>=1), label:'Fazer tudo na academia' },
     { done: GameState.missionIndex>=MISSIONS.length, label:'Completar todas as etapas fixas' },
     { done: GameState.missionIndex>=MISSIONS.length+3, label:'Completar 3 listas surpresa' },
     { done: GameState.bestStreak>=3, label:'3 acertos seguidos' },
@@ -4516,7 +4807,7 @@ async function boot(){
     try{ await Promise.race([ Promise.all([document.fonts.load('800 40px "Baloo 2"'), document.fonts.load('800 20px Nunito')]), new Promise(r=>setTimeout(r, 2500)) ]); }catch(e){}
     initScene();
     await step(20, 'Misturando as tintas…');
-    initMaterials(); initWorldMaterials(); initHomeMaterials(); initSchoolMaterials();
+    initMaterials(); initWorldMaterials(); initHomeMaterials(); initSchoolMaterials(); initClubMaterials();
     await step(30, 'Etiquetando os preços…');
     renderThumbnails();
     await step(45, 'Asfaltando as ruas da cidade…');
