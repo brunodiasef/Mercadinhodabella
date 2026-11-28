@@ -38,7 +38,7 @@
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none;}
 html,body{margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:var(--brand-deep); font-family:var(--font-body); color:var(--ink); touch-action:none; overscroll-behavior:none;}
-#game-canvas{position:fixed; inset:0; width:100%; height:100%; display:block; outline:none;}
+#game-canvas{position:fixed; inset:0; width:100% !important; height:100% !important; display:block; outline:none;}
 svg.ic{width:1em; height:1em; display:inline-block; vertical-align:-0.14em; flex:none;}
 .hidden{display:none !important;}
 
@@ -1423,12 +1423,14 @@ function initScene(){
 
   clock = new THREE.Clock();
   window.addEventListener('resize', onResize);
+  window.addEventListener('orientationchange', onResize);
+  if(window.visualViewport) window.visualViewport.addEventListener('resize', onResize);
 }
 function applyQuality(){
   if(!renderer) return;
   const hi = GameState.quality === 'high';
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, hi ? 2 : 1.25));
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  _fitW = 0; fitRenderer();
 }
 function applyShadowQuality(){
   if(!sunLight) return;
@@ -1442,12 +1444,21 @@ function applyShadowQuality(){
   renderer.shadowMap.type = hi ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
   renderer.shadowMap.needsUpdate = true;
 }
-function onResize(){
-  camera.aspect = window.innerWidth/window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
+/* Ajusta o desenho ao tamanho REAL da tela. O CSS deixa o canvas sempre em 100%; aqui só
+   igualamos a resolução interna. É chamado a cada quadro porque, no iPhone, o aviso de giro
+   de tela às vezes chega com a medida antiga (o jogo ficava ocupando só metade da tela). */
+let _fitW = 0, _fitH = 0;
+function fitRenderer(){
+  if(!renderer) return;
+  const cv = renderer.domElement;
+  const w = cv.clientWidth || window.innerWidth, h = cv.clientHeight || window.innerHeight;
+  if(w === _fitW && h === _fitH) return;
+  _fitW = w; _fitH = h;
+  renderer.setSize(w, h, false);          // false = não mexe no tamanho CSS do canvas
+  camera.aspect = w/h; camera.updateProjectionMatrix();
   if(GameState.customizing) applyCustomizeViewOffset();
 }
+function onResize(){ fitRenderer(); setTimeout(fitRenderer, 250); setTimeout(fitRenderer, 800); }
 /* Mapa de ambiente: uma "sala" com faixas de luz no teto -> reflexos suaves no piso e no metal */
 function buildEnvironmentMap(){
   const pm = new THREE.PMREMGenerator(renderer);
@@ -4405,7 +4416,7 @@ function renderCustomizeUI(){
   options('cz-guardian-row', GUARDIANS, guardian().id, v=>{ GameState.guardian = v; saveState(); refreshGuardian(); renderCustomizeUI(); Audio1.click(); });
 }
 function applyCustomizeViewOffset(){
-  const w = window.innerWidth, h = window.innerHeight;
+  const w = _fitW || window.innerWidth, h = _fitH || window.innerHeight;
   const panelW = Math.min(380, w*0.46);
   camera.setViewOffset(w, h, panelW/2, 0, w, h);
 }
@@ -4464,6 +4475,7 @@ function renderThumbnails(){
 let elapsed = 0, minimapT = 0;
 function animate(){
   requestAnimationFrame(animate);
+  fitRenderer();
   const dt = Math.min(0.05, clock.getDelta());
   elapsed += dt;
   animated.forEach(a=>a.update(dt, elapsed));
