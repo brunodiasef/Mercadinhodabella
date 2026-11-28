@@ -288,6 +288,24 @@ button{font-family:var(--font-display); cursor:pointer; border:none; color:inher
 @keyframes toastPop{from{transform:translateY(-10px) scale(.9); opacity:0;} to{transform:none; opacity:1;}}
 @keyframes toastOut{to{opacity:0; transform:translateY(-12px);}}
 
+/* ---------- TROCA DE LUGAR, AVISO DO SEMÁFORO, CASA ---------- */
+#fade{position:fixed; inset:0; z-index:95; background:#0c2a1d; opacity:0; pointer-events:none; transition:opacity .35s ease; display:flex; align-items:center; justify-content:center;}
+#fade.on{opacity:1; pointer-events:auto;}
+#fade-text{color:#fff; font-family:var(--font-display); font-weight:800; font-size:24px;}
+#zone-banner{position:fixed; top:64px; left:50%; transform:translateX(-50%) translateY(-8px); z-index:22; display:flex; gap:8px; opacity:0; transition:all .18s ease; pointer-events:none;}
+#zone-banner.show{opacity:1; transform:translateX(-50%);}
+.sg{display:flex; align-items:center; gap:7px; font-family:var(--font-display); font-weight:700; font-size:15px; color:#fff; padding:7px 13px; border-radius:12px; background:var(--glass); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border:2px solid transparent; white-space:nowrap;}
+.sg i{width:14px; height:14px; border-radius:50%; background:#e5484d; box-shadow:0 0 10px #e5484d;}
+.sg.go{border-color:#22e36a;} .sg.go i{background:#22e36a; box-shadow:0 0 10px #22e36a;} .sg.go b{color:#7dffb0;}
+.sg.stop b{color:#ffb0b0;}
+.chip.place{font-size:15px; padding:7px 13px;}
+#home-modal .modal-card{max-width:440px; text-align:center;}
+.hm-list{display:flex; flex-direction:column; gap:6px; text-align:left;}
+.hm-li{display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:6px 12px; font-weight:800;}
+.hm-li img{width:36px; height:36px; object-fit:contain;} .hm-li span{flex:1;} .hm-li b{font-family:var(--font-display);}
+.hm-total{display:flex; justify-content:space-between; font-family:var(--font-display); font-weight:800; font-size:20px; color:var(--brand-dark); padding:12px 6px 0;}
+.hm-say{font-size:18px; font-weight:700; line-height:1.4; margin:0; background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px;}
+.q-thumb{display:block; width:84px; height:84px; margin:0 auto 6px; object-fit:contain;}
 #confetti-canvas{position:fixed; inset:0; z-index:90; pointer-events:none; display:none;}
 .achv .k{min-width:40px;}
 
@@ -304,6 +322,9 @@ button{font-family:var(--font-display); cursor:pointer; border:none; color:inher
   #interact-prompt{bottom:auto; top:12px; font-size:15px;}
   #interact-prompt .thumb{width:38px; height:38px;}
   #toast-container{top:64px;}
+  #zone-banner{top:auto; bottom:14px;}
+  .sg{font-size:13px; padding:6px 10px;}
+  .chip.place{display:none;}
   .cz-panel{padding:14px 16px;}
   .cz-panel h2{font-size:20px;}
   .modal-card{padding:20px 18px 16px;}
@@ -375,7 +396,7 @@ button{font-family:var(--font-display); cursor:pointer; border:none; color:inher
       </div>
     </div>
     <h1>Mercadinho<br>da <span>Izabella</span></h1>
-    <div class="sub">Responda desafios de matemática e português, ganhe dinheiro e faça as compras da lista!</div>
+    <div class="sub">Ande pela cidade, atravesse na faixa, responda desafios e faça as compras de casa!</div>
     <div class="start-buttons">
       <button class="btn big" id="btn-start"><svg class="ic"><use href="#i-play"/></svg><span id="btn-start-label">Começar</span></button>
       <div class="start-row">
@@ -402,6 +423,7 @@ button{font-family:var(--font-display); cursor:pointer; border:none; color:inher
     <div class="cz-group"><div class="cz-label">Penteado</div><div class="cz-row" id="cz-hairstyle-row"></div></div>
     <div class="cz-group"><div class="cz-label">Cor do cabelo</div><div class="cz-row" id="cz-haircolor-row"></div></div>
     <div class="cz-group"><div class="cz-label">Tom de pele</div><div class="cz-row" id="cz-skin-row"></div></div>
+    <div class="cz-group"><div class="cz-label">Quem fica em casa com você</div><div class="cz-row" id="cz-guardian-row"></div></div>
     <div class="cz-spacer"></div>
     <button class="btn big block" id="btn-cz-confirm"><svg class="ic"><use href="#i-play"/></svg>Vamos às compras!</button>
   </div>
@@ -424,7 +446,8 @@ button{font-family:var(--font-display); cursor:pointer; border:none; color:inher
       <div class="row-card"><span class="k">Arrastar</span>Lado direito da tela: olhar ao redor</div>
       <div class="row-card"><span class="k">Botão</span>Pegar produto, responder e pagar</div>
     </div>
-    <div class="row-card" style="background:#eef4ff;border-color:#cfe0ff;">Para passar de etapa: acerte os desafios <b style="margin:0 4px">de primeira</b> e compre tudo da lista.</div>
+    <div class="row-card" style="background:#eef4ff;border-color:#cfe0ff;">Em cada etapa: veja a lista na geladeira, vá ao mercado, compre tudo e guarde em casa.</div>
+    <div class="row-card" style="background:#eafaf0;border-color:#c5ecd3;">Na rua, atravesse só na faixa e com o bonequinho verde.</div>
     <div class="flow"><span>Totens de desafio</span><i>→</i><span>Ganhe R$</span><i>→</i><span>Compre</span><i>→</i><span>Calcule o troco</span></div>
     <div style="text-align:center; margin-top:18px;"><button class="btn small" data-close="tutorial-modal">Entendi!</button></div>
   </div>
@@ -462,6 +485,7 @@ button{font-family:var(--font-display); cursor:pointer; border:none; color:inher
 <div id="hud" class="hidden">
   <div class="hud-tl">
     <div class="chip" id="chip-wallet"><span class="coin">R$</span><span id="hud-wallet">0</span></div>
+    <div class="chip place" id="chip-zone"><span id="chip-zone-name">Casa</span></div>
     <div class="chip" id="chip-points"><span class="star"><svg class="ic"><use href="#i-star"/></svg></span><span id="hud-points">0</span></div>
   </div>
   <div class="hud-tr">
@@ -480,6 +504,9 @@ button{font-family:var(--font-display); cursor:pointer; border:none; color:inher
   </div>
 </div>
 <div class="hud-bottom-hint hidden" id="hud-bottom-hint"><span><kbd>WASD</kbd>andar</span><span><kbd>Mouse</kbd>olhar</span><span><kbd>E</kbd>interagir</span><span><kbd>C</kbd>carrinho</span></div>
+
+<div id="zone-banner"></div>
+<div id="fade"><div id="fade-text"></div></div>
 
 <div id="interact-prompt"></div>
 
@@ -543,6 +570,15 @@ button{font-family:var(--font-display); cursor:pointer; border:none; color:inher
       <button class="btn secondary" id="btn-open-cart-from-insuf">Ver carrinho</button>
       <button class="btn" id="btn-back-to-challenges">Entendi</button>
     </div>
+  </div>
+</div>
+
+<!-- CASA: lista da geladeira e conversa -->
+<div class="modal-overlay" id="home-modal">
+  <div class="modal-card">
+    <h2 id="hm-title"></h2>
+    <div id="hm-body"></div>
+    <div class="modal-actions"><button class="btn" id="hm-btn">Tá bom!</button></div>
   </div>
 </div>
 
@@ -873,6 +909,7 @@ const GameState = {
   wallet: 0, points: 0, streak: 0, bestStreak: 0,
   correctCount: 0, wrongCount: 0, moneyEarnedTotal: 0, moneySpentTotal: 0,
   difficultyLevel: 1, missionIndex: 0, missionDone: false, randomList: null,
+  guardian: 'mamae',
   listOpen: !IS_MOBILE,   // no celular a lista começa fechada para não tampar a tela
   hasCart: false, cart: [],
   unlocked: { cart2:false, outfit:false, area:false, special:false },
@@ -884,7 +921,7 @@ const SAVE_VERSION = 2;
 function saveState(){
   try{ localStorage.setItem(SAVE_KEY, JSON.stringify({
     v:SAVE_VERSION, wallet:GameState.wallet, points:GameState.points, missionIndex:GameState.missionIndex, missionDone:GameState.missionDone,
-    randomList:GameState.randomList, listPaid:!!GameState._listComplete, stageCorrect:GameState.currentMissionStats.correct, bestStreak:GameState.bestStreak,
+    randomList:GameState.randomList, listPaid:!!GameState._listComplete, listSeen:!!GameState._listSeen, putAway:!!GameState._putAway, guardian:GameState.guardian, stageCorrect:GameState.currentMissionStats.correct, bestStreak:GameState.bestStreak,
     difficultyLevel:GameState.difficultyLevel, unlocked:GameState.unlocked, soundOn:GameState.soundOn,
     quality:GameState.quality, avatarCfg:GameState.avatarCfg, listOpen:GameState.listOpen,
     moneyEarnedTotal:GameState.moneyEarnedTotal, moneySpentTotal:GameState.moneySpentTotal, correctCount:GameState.correctCount
@@ -904,7 +941,7 @@ function loadState(){
     Object.assign(GameState, {
       wallet:d.wallet||0, points:d.points||0, missionIndex: sameVersion ? Math.max(0, d.missionIndex||0) : 0,
       missionDone: sameVersion ? !!d.missionDone : false, randomList: list, bestStreak:d.bestStreak||0,
-      _listComplete: sameVersion && !!d.listPaid, _savedStageCorrect: sameVersion ? (d.stageCorrect||0) : 0,
+      _listComplete: sameVersion && !!d.listPaid, _listSeen: sameVersion && (!!d.listSeen || !!d.listPaid), _putAway: sameVersion && !!d.putAway, guardian: d.guardian || 'mamae', _savedStageCorrect: sameVersion ? (d.stageCorrect||0) : 0,
       difficultyLevel: clamp(d.difficultyLevel||1, 1, 6), unlocked:Object.assign({}, GameState.unlocked, d.unlocked||{}),
       listOpen: d.listOpen!==undefined ? !!d.listOpen : GameState.listOpen,
       soundOn: d.soundOn!==undefined ? d.soundOn : true, quality: d.quality || GameState.quality, avatarCfg: cfg,
@@ -918,7 +955,7 @@ function loadState(){
    pegar tudo, levar ao caixa e acertar o troco. Ao fim das listas fixas,
    o jogo sorteia "listas surpresa" sem parar. */
 const MISSIONS = [
-  { title:'Primeiro dinheiro', desc:'Acerte 3 desafios de primeira nos totens azuis para ganhar dinheiro.', reward:10, type:'answer_count', target:3 },
+  { title:'Primeiro dinheiro', desc:'Acerte 3 desafios de primeira nos totens azuis. Tem um na calçada de casa, um na praça e vários no mercado.', reward:10, type:'answer_count', target:3 },
   { title:'Café da manhã',     reward:5,  type:'list', answers:3, list:[['pao',1],['leite',1],['manteiga',1]] },
   { title:'Lanche da tarde',   reward:5,  type:'list', answers:4, list:[['pao',1],['mortadela',1],['mussarela',1],['suco',1]] },
   { title:'Almoço de domingo', reward:10, type:'list', answers:5, list:[['arroz',1],['feijao',1],['batata',1],['cenoura',1],['alface',1]] },
@@ -938,20 +975,32 @@ function currentMission(){
   if(!GameState.randomList){ GameState.randomList = makeRandomList(k); saveState(); }
   return { title:`Lista surpresa ${k}`, reward:15, type:'list', answers: Math.min(10, 7 + k), list:GameState.randomList };
 }
-function currentList(){ const m = currentMission(); return (m.type === 'list' && !GameState.missionDone && !GameState._listComplete) ? m.list : []; }
+// Passos de uma etapa de lista: ver a lista em casa -> comprar -> guardar em casa (+ acertos exigidos)
+function stageStep(m){
+  if(m.type === 'answer_count') return 'answers';
+  if(!GameState._listSeen) return 'see';
+  if(!GameState._listComplete) return 'shop';
+  if(!GameState._putAway) return 'home';
+  return answersDone(m) < m.answers ? 'more' : 'done';
+}
+function currentList(){ const m = currentMission(); return (m.type === 'list' && !GameState.missionDone && GameState._listSeen && !GameState._listComplete) ? m.list : []; }
 function cartCounts(){ const c = {}; GameState.cart.forEach(i=>{ c[i.id] = (c[i.id]||0)+1; }); return c; }
 function listTotal(list){ return list.reduce((s,[id,q])=>s + PRODUCT_BY_ID[id].price*q, 0); }
 function listSatisfied(list, counts){ return list.filter(([id,q])=>(counts[id]||0) >= q).length; }
 function answersDone(m){ return Math.min(m.answers||m.target||0, GameState.currentMissionStats.correct); }
 function missionProgress(m){
   if(m.type === 'answer_count') return [answersDone(m), m.target];
-  const got = GameState._listComplete ? m.list.length : listSatisfied(m.list, cartCounts());
-  return [answersDone(m) + got, m.answers + m.list.length];
+  const got = GameState._listComplete ? m.list.length : (GameState._listSeen ? listSatisfied(m.list, cartCounts()) : 0);
+  return [answersDone(m) + got + (GameState._putAway ? 1 : 0), m.answers + m.list.length + 1];
 }
 function missionDesc(m){
-  if(m.type !== 'list') return m.desc;
-  if(GameState._listComplete){ const n = m.answers - answersDone(m); return `Lista comprada! Falta acertar ${n} ${n>1?'desafios':'desafio'} nos totens azuis.`; }
-  return `Acerte ${m.answers} desafios de primeira e compre tudo da lista (R$ ${listTotal(m.list)}).`;
+  const step = stageStep(m), where = zone ? zone.id : 'home';
+  if(step === 'answers') return m.desc;
+  if(step === 'see') return where === 'home' ? 'Abra a geladeira para ver o que está faltando em casa.' : 'Volte para casa e abra a geladeira para ver a lista de compras.';
+  if(step === 'shop') return where === 'market' ? `Acerte ${m.answers} desafios de primeira e compre tudo da lista (R$ ${listTotal(m.list)}).` : `Vá ao mercado comprar a lista (R$ ${listTotal(m.list)}). Atravesse só na faixa, com o sinal verde.`;
+  if(step === 'home') return where === 'home' ? 'Abra a geladeira para guardar as compras.' : 'Compras feitas! Leve a sacola para casa e guarde tudo.';
+  const n = m.answers - answersDone(m);
+  return `Compras guardadas! Falta acertar ${n} ${n>1?'desafios':'desafio'} nos totens azuis.`;
 }
 function resetMissionStats(){ GameState.currentMissionStats = { answered:0, correct:0, wrong:0, earned:0, spent:0 }; }
 function checkMissionProgress(){
@@ -959,7 +1008,7 @@ function checkMissionProgress(){
   if(!GameState.missionDone){
     const m = currentMission();
     // etapa de lista: precisa da lista paga E dos acertos de primeira (não dá para passar só com dinheiro guardado)
-    const done = m.type === 'answer_count' ? answersDone(m) >= m.target : (GameState._listComplete === true && answersDone(m) >= m.answers);
+    const done = m.type === 'answer_count' ? answersDone(m) >= m.target : stageStep(m) === 'done';
     if(done) completeMission(m);
   }
   updateMissionHUD();
@@ -979,7 +1028,7 @@ function completeMission(m){
 
 <script>
 /* ========================= 7. RENDER / UTILITÁRIOS ========================= */
-let scene, camera, renderer, clock, maxAniso = 4, sunLight = null;
+let scene, camera, renderer, clock, maxAniso = 4, sunLight = null, hemiLight = null;
 const FONT = '"Baloo 2", Nunito, "Arial Rounded MT Bold", Arial, sans-serif';
 const FONT_B = 'Nunito, Arial, sans-serif';
 const M = {};               // registro de materiais compartilhados
@@ -987,7 +1036,8 @@ const staticBuckets = {};   // geometrias estáticas agrupadas por material (vir
 const instBuckets = {};     // instâncias agrupadas por modelo (InstancedMesh)
 let colliders = [];         // {minX,maxX,minZ,maxZ,h}
 let interactables = [];     // {pos,type,data,radius,marker,hidden,...}
-const animated = [];        // objetos com update(dt,t)
+let animated = [];          // objetos com update(dt,t)
+let Z = null;               // grupo do lugar que está sendo construído (cada lugar tem o seu)
 
 function hexCss(h){ return '#' + (h>>>0).toString(16).padStart(6,'0'); }
 function shade(hex, amt){ // amt -1..1  (escurece/clareia)
@@ -1082,7 +1132,7 @@ function flushStatic(opts){
     const noShadow = /glass|light|emit|decal|sign|poster|curtain|ceil|^ao$/.test(key);
     mesh.castShadow = !noShadow && !opts.noCast; mesh.receiveShadow = !/glass|light|emit|^ao$/.test(key); if(key==='ao') mesh.renderOrder = 1;
     mesh.matrixAutoUpdate = false; mesh.updateMatrix();
-    scene.add(mesh);
+    Z.add(mesh);
     staticBuckets[key] = [];
   });
 }
@@ -1121,7 +1171,7 @@ function flushInstances(){
       im.frustumCulled = true;
       im.castShadow = false; im.receiveShadow = true;
       im.matrixAutoUpdate = false; im.updateMatrix();
-      scene.add(im);
+      Z.add(im);
     });
     b.items = [];
   });
@@ -1312,7 +1362,7 @@ function initScene(){
   buildEnvironmentMap();
   const hemi = new THREE.HemisphereLight(0xfffdf6, 0x9d8f7a, 0.5);
   hemi.color.convertSRGBToLinear(); hemi.groundColor.convertSRGBToLinear();
-  scene.add(hemi);
+  scene.add(hemi); hemiLight = hemi;
   sunLight = new THREE.DirectionalLight(0xfff8ee, 0.85);
   sunLight.position.set(7, 24, 9);
   sunLight.target.position.set(0, 0, 0);
@@ -1446,10 +1496,10 @@ function buildShell(){
   const W = STORE.halfW*2, D = STORE.halfD*2, H = STORE.ceil;
   // piso
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, D), M.floor);
-  floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; scene.add(floor);
+  floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; Z.add(floor);
   // teto
   const ceil = new THREE.Mesh(new THREE.PlaneGeometry(W, D), M.ceil);
-  ceil.rotation.x = Math.PI/2; ceil.position.y = H; scene.add(ceil);
+  ceil.rotation.x = Math.PI/2; ceil.position.y = H; Z.add(ceil);
   // luminárias lineares (LED)
   const lx = [-20, -11.9, -4.25, 3.25, 10.75, 17.9];
   lx.forEach(x=>{ for(let z=-15; z<=14; z+=3.6){ sBox('lightEmit', 0.22, 0.05, 2.4, x, H-0.04, z); sBox('alu', 0.3, 0.04, 2.5, x, H-0.01, z); } });
@@ -1489,7 +1539,7 @@ function buildShell(){
     const fr2 = fr.clone(); fr2.position.y = 0.04; d.add(fr2);
     const st = new THREE.Mesh(boxG(0.06, 2.85, 0.06), M.alu); st.position.set(s*0.88, 1.45, 0); d.add(st);
     const st2 = st.clone(); st2.position.x = -s*0.88; d.add(st2);
-    d.position.set(s*0.9, 0, zf-0.1); scene.add(d);
+    d.position.set(s*0.9, 0, zf-0.1); Z.add(d);
   });
   const doorState = { open:0 };
   animated.push({ update(dt){
@@ -1502,22 +1552,22 @@ function buildShell(){
   }});
   // tapete da entrada
   const mat1 = new THREE.Mesh(new THREE.PlaneGeometry(5, 2.2), new THREE.MeshStandardMaterial({ roughness:0.95, map: ctex(512,220,(g,w,h)=>{ g.fillStyle='#24543d'; g.fillRect(0,0,w,h); g.strokeStyle='#ffc93c'; g.lineWidth=6; g.strokeRect(10,10,w-20,h-20); textC(g,'BEM-VINDO!', w/2, h/2, w-60, 80, '#ffc93c', 800); }) }));
-  mat1.rotation.x = -Math.PI/2; mat1.position.set(0, 0.005, zf-1.4); mat1.receiveShadow = true; scene.add(mat1);
+  mat1.rotation.x = -Math.PI/2; mat1.position.set(0, 0.005, zf-1.4); mat1.receiveShadow = true; Z.add(mat1);
   // placa interna sobre a porta
   const ent = makeSign(3.4, 0.6, 680, 120, (g,w,h)=>{ g.fillStyle='#1f7a4d'; rr(g,0,0,w,h,24); g.fill(); textC(g,'ENTRADA  •  SAÍDA', w/2, h/2+4, w-40, 70, '#fff', 800); });
-  ent.position.set(0, 3.45, zf-0.05); ent.rotation.y = Math.PI; scene.add(ent);
+  ent.position.set(0, 3.45, zf-0.05); ent.rotation.y = Math.PI; Z.add(ent);
 
   // cartazes nas vitrines
   [[-21,'OFERTAS','DA SEMANA','#e5484d'],[-6.2,'PÃO','QUENTINHO','#ff8a1f'],[12.5,'FRUTAS','FRESQUINHAS','#2fa765'],[20.5,'PAGUE','COM TROCO CERTO','#2f7cf6']].forEach(([x,t1,t2,col])=>{
     const p = makeSign(1.6, 2.0, 320, 400, (g,w,h)=>{ g.fillStyle='#fff'; g.fillRect(0,0,w,h); g.fillStyle=col; g.fillRect(0,0,w,h*0.62); g.fillStyle='rgba(255,255,255,.18)'; for(let i=0;i<6;i++){ g.beginPath(); g.arc(rand()*w, rand()*h*0.6, 20+rand()*40, 0, 7); g.fill(); } textC(g,t1,w/2,h*0.28,w-30,90,'#fff',800); textC(g,t2,w/2,h*0.46,w-30,40,'#fff',800); g.fillStyle='#1d2b24'; textC(g,'Mercadinho da Izabella',w/2,h*0.82,w-40,28,'#1d2b24',800); });
-    p.position.set(x, 1.85, zf-0.08); p.rotation.y = Math.PI; scene.add(p);
+    p.position.set(x, 1.85, zf-0.08); p.rotation.y = Math.PI; Z.add(p);
   });
 
   // EXTERIOR (visto pelas vitrines)
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(160, 70), M.asphalt);
-  ground.rotation.x = -Math.PI/2; ground.position.set(0,-0.02, zf+35.3); ground.receiveShadow = true; scene.add(ground);
+  ground.rotation.x = -Math.PI/2; ground.position.set(0,-0.02, zf+35.3); ground.receiveShadow = true; Z.add(ground);
   const walk = new THREE.Mesh(new THREE.PlaneGeometry(160, 4), M.concrete);
-  walk.rotation.x = -Math.PI/2; walk.position.set(0, 0.0, zf+2.3); scene.add(walk);
+  walk.rotation.x = -Math.PI/2; walk.position.set(0, 0.0, zf+2.3); Z.add(walk);
   sBox('concrete', 160, 0.15, 0.3, 0, 0.07, zf+4.3);
   for(let x=-30; x<=30; x+=3.2){ if(Math.abs(x) < 4) continue; addStatic('paint', xf(new THREE.PlaneGeometry(0.12, 5), x, 0.0, zf+8.5, -Math.PI/2, 0, 0)); }
   for(let x=-30; x<=30; x+=3.2){ if(Math.abs(x) < 4) continue; addStatic('paint', xf(new THREE.PlaneGeometry(0.12, 5), x, 0.0, zf+17, -Math.PI/2, 0, 0)); }
@@ -1531,13 +1581,13 @@ function buildShell(){
 
   // sinalização de parede
   const sHorti = makeSign(7, 1.3, 1400, 260, (g,w,h)=>{ textC(g,'HORTIFRUTI', w/2, h/2, w-20, 210, '#2a6b4c', 800); }, {transparent:true});
-  sHorti.position.set(-STORE.halfW+0.04, 3.55, -4); sHorti.rotation.y = Math.PI/2; scene.add(sHorti);
+  sHorti.position.set(-STORE.halfW+0.04, 3.55, -4); sHorti.rotation.y = Math.PI/2; Z.add(sHorti);
   const sFrios = makeSign(10, 1.2, 2000, 240, (g,w,h)=>{ textC(g,'FRIOS & LATICÍNIOS', w/2, h/2, w-20, 200, '#1d5fd1', 800); }, {transparent:true});
-  sFrios.position.set(0, 3.55, -STORE.halfD+0.04); scene.add(sFrios);
+  sFrios.position.set(0, 3.55, -STORE.halfD+0.04); Z.add(sFrios);
   const sPad = makeSign(6, 1.3, 1200, 260, (g,w,h)=>{ textC(g,'PADARIA', w/2, h/2, w-20, 220, '#a35a12', 800); }, {transparent:true});
-  sPad.position.set(STORE.halfW-0.04, 3.55, -4.5); sPad.rotation.y = -Math.PI/2; scene.add(sPad);
+  sPad.position.set(STORE.halfW-0.04, 3.55, -4.5); sPad.rotation.y = -Math.PI/2; Z.add(sPad);
   const sLogo = makeSign(9, 1.0, 1800, 200, (g,w,h)=>{ textC(g,'Mercadinho da Izabella', w/2, h/2, w-20, 170, '#1f7a4d', 800); }, {transparent:true});
-  sLogo.position.set(-STORE.halfW+0.04, 3.55, 12); sLogo.rotation.y = Math.PI/2; scene.add(sLogo);
+  sLogo.position.set(-STORE.halfW+0.04, 3.55, 12); sLogo.rotation.y = Math.PI/2; Z.add(sLogo);
 }
 
 /* placa pendurada no teto (dupla face) */
@@ -1552,7 +1602,7 @@ function hangingSign(x, z, num, title, color, rotY){
   g.add(twoSided(face));
   [-1.1,1.1].forEach(dx=>{ const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.008,0.008, STORE.ceil-4.3, 4), M.metalDark); wire.position.set(dx, (STORE.ceil-4.3)/2+0.4, 0); g.add(wire); });
   g.position.set(x, 3.9, z); g.rotation.y = rotY || 0;
-  scene.add(g);
+  Z.add(g);
 }
 
 /* ============================ 12. GÔNDOLAS =============================== */
@@ -1632,8 +1682,8 @@ function buildGondolas(){
             m.position.set(side*(0.6 - k.d/2), y, p.spot.z - (n-1)*(k.w+0.02)/2 + i*(k.w+0.02)); m.rotation.y = side*Math.PI/2;
             grp.add(m);
           }
-          grp.position.x = x; scene.add(grp);
-          const wb = wobbler(p.price, p.name); wb.position.set(x + side*0.76, y + 0.36, p.spot.z + 0.42); wb.rotation.y = 0; scene.add(wb);
+          grp.position.x = x; Z.add(grp);
+          const wb = wobbler(p.price, p.name); wb.position.set(x + side*0.76, y + 0.36, p.spot.z + 0.42); wb.rotation.y = 0; Z.add(wb);
           registerProduct(p, x + side*1.25, p.spot.z, y + 0.3, grp);
         });
       });
@@ -1650,7 +1700,7 @@ function buildGondolas(){
       if(0.12 + (layer+1)*k.h > 1.25) break;
     }
     const promoSign = makeSign(1.2, 0.5, 480, 200, (g,w,h)=>{ g.fillStyle='#e5484d'; rr(g,0,0,w,h,26); g.fill(); g.fillStyle='#ffd23f'; rr(g,10,10,w-20,h-20,20); g.fill(); textC(g,'OFERTA!', w/2, h/2+6, w-50, 120, '#c62828', 800); });
-    promoSign.position.set(x, 2.25, G.z1 + 0.05); scene.add(promoSign);
+    promoSign.position.set(x, 2.25, G.z1 + 0.05); Z.add(promoSign);
     addCollider(x-0.68, x+0.68, G.z0-0.05, G.z1+0.8, 2.0);
     contactShadowStrip(x, G.z0, G.z1+0.75, 1.3);
     hangingSign(x, -3.5, G.num, G.title, G.color);
@@ -1757,8 +1807,8 @@ function produceSign(name, price, x, y, z, ry){
     textC(g, `R$ ${price}`, w/2, h*0.64, w-40, 72, '#ffd23f', 800);
     textC(g, 'cada', w/2, h*0.85, w-40, 22, 'rgba(255,255,255,.7)', 700, FONT_B);
   });
-  s.position.set(x,y,z); s.rotation.y = ry; scene.add(s);
-  const stick = new THREE.Mesh(boxG(0.015, 0.2, 0.015), M.woodDark); stick.position.set(x, y-0.22, z); scene.add(stick);
+  s.position.set(x,y,z); s.rotation.y = ry; Z.add(s);
+  const stick = new THREE.Mesh(boxG(0.015, 0.2, 0.015), M.woodDark); stick.position.set(x, y-0.22, z); Z.add(stick);
 }
 function buildProduce(){
   const tx = -16.5, z0 = -10.8, z1 = 6.9, len = z1 - z0, top = 0.74;
@@ -1815,7 +1865,7 @@ function buildProduce(){
   const wmMat = new THREE.MeshStandardMaterial({ roughness:0.5, vertexColors:true, map: ctex(256,128,(g,w,h)=>{ g.fillStyle='#2f6b22'; g.fillRect(0,0,w,h); g.fillStyle='#4e9a32'; for(let x=0;x<w;x+=22){ g.beginPath(); g.moveTo(x,0); for(let y=0;y<=h;y+=8) g.lineTo(x+Math.sin(y*0.2)*5, y); g.lineTo(x+10,h); g.lineTo(x+10,0); g.fill(); } }) });
   for(let i=0;i<4;i++) for(let j=0;j<3;j++) addInst('fruit:watermelon', wm, wmMat, bx-0.6+i*0.4, 0.42 + (i+j)%2*0.03, bz-0.38+j*0.38, rand()*7, rrange(0.85,1.05), 0xffffff, rrange(-0.3,0.3), rrange(-0.3,0.3));
   const wsign = makeSign(0.5,0.32,300,190,(g,w,h)=>{ g.fillStyle='#23302a'; rr(g,0,0,w,h,14); g.fill(); textC(g,'MELANCIA',w/2,h*0.35,w-30,46,'#fff',800); textC(g,'DOCINHA!',w/2,h*0.7,w-30,46,'#ffd23f',800); });
-  wsign.position.set(bx, 0.85, bz+0.62); scene.add(wsign);
+  wsign.position.set(bx, 0.85, bz+0.62); Z.add(wsign);
   addCollider(bx-0.9, bx+0.9, bz-0.65, bz+0.65, 0.8);
 }
 
@@ -1849,8 +1899,8 @@ function buildCoolers(){
       const k = getSku(feat.id); const grp = new THREE.Group();
       const n = Math.max(3, Math.min(5, Math.floor(0.82/(k.w+0.03))));
       for(let i=0;i<n;i++){ const m = new THREE.Mesh(k.geo, k.material); m.castShadow = true; m.position.set(feat.spot.x - (n-1)*(k.w+0.03)/2 + i*(k.w+0.03), y, front - k.d/2); grp.add(m); }
-      scene.add(grp);
-      const wb = wobbler(feat.price, feat.name); wb.position.set(feat.spot.x + 0.5, y + 0.42, front + 0.1); wb.rotation.y = Math.PI/2; scene.add(wb);
+      Z.add(grp);
+      const wb = wobbler(feat.price, feat.name); wb.position.set(feat.spot.x + 0.5, y + 0.42, front + 0.1); wb.rotation.y = Math.PI/2; Z.add(wb);
       registerProduct(feat, feat.spot.x, zf + 0.9, y + 0.3, grp);
     });
   });
@@ -1885,7 +1935,7 @@ function buildBakery(){
     else { for(let i=0;i<6;i++) addInst('roll', breadRollGeo(), M.fruitMatte, cx-0.2+(i%3)*0.2, 1.03, z-0.15+Math.floor(i/3)*0.3, rand()*7, 1.1, rpick([0xffffff,0xf0e0d0])); }
   }
   const front = makeSign(len, 0.5, 2048, 140, (g,w,h)=>{ g.fillStyle='#6b4428'; g.fillRect(0,0,w,h); g.fillStyle='#ffd9a0'; for(let i=0;i<5;i++) textC(g, 'PÃO QUENTINHO TODA HORA', w*(0.1+i*0.2), h/2, w*0.18, 56, '#ffe7c2', 800); });
-  front.position.set(cx-0.505, 0.55, cz); front.rotation.y = -Math.PI/2; scene.add(front);
+  front.position.set(cx-0.505, 0.55, cz); front.rotation.y = -Math.PI/2; Z.add(front);
   addCollider(cx-0.55, wx, z0-0.05, z1+0.05, 1.5);
   contactShadowStrip(cx+0.4, z0, z1, 1.8);
   // prateleira de pão de forma (produto comprável)
@@ -1895,8 +1945,8 @@ function buildBakery(){
   [[-0.29,-0.63],[0.29,-0.63],[-0.29,0.63],[0.29,0.63]].forEach(([dx,dz])=>sBox('woodDark', 0.04, 1.2, 0.04, rx+dx, 0.6, rz+dz));
   const k = getSku('pao'); const grp = new THREE.Group();
   [0.32, 0.74, 1.16].forEach(y=>{ for(let i=0;i<4;i++){ const m = new THREE.Mesh(k.geo, k.material); m.castShadow = true; m.position.set(rx - 0.12, y, rz - 0.45 + i*0.3); m.rotation.y = -Math.PI/2; grp.add(m); } });
-  scene.add(grp);
-  const wb = wobbler(feat.price, feat.name); wb.position.set(rx - 0.35, 1.55, rz); wb.rotation.y = Math.PI/2; scene.add(wb);
+  Z.add(grp);
+  const wb = wobbler(feat.price, feat.name); wb.position.set(rx - 0.35, 1.55, rz); wb.rotation.y = Math.PI/2; Z.add(wb);
   addCollider(rx-0.34, rx+0.34, rz-0.68, rz+0.68, 1.3);
   registerProduct(feat, rx - 1.0, rz, 0.9, grp);
 }
@@ -1918,7 +1968,7 @@ function buildCheckouts(){
     sBox('brand', 0.012, 0.2, len, x+0.405, 0.62, cz);
     sBox('stone', 0.86, 0.04, len+0.04, x, 0.88, cz);
     // esteira
-    const belt = new THREE.Mesh(uvScale(boxG(0.56, 0.015, 1.9), 1, 4), M.belt); belt.position.set(x, 0.905, z0+1.05); belt.receiveShadow = true; scene.add(belt);
+    const belt = new THREE.Mesh(uvScale(boxG(0.56, 0.015, 1.9), 1, 4), M.belt); belt.position.set(x, 0.905, z0+1.05); belt.receiveShadow = true; Z.add(belt);
     sBox('chrome', 0.02, 0.03, 1.9, x-0.29, 0.915, z0+1.05); sBox('chrome', 0.02, 0.03, 1.9, x+0.29, 0.915, z0+1.05);
     // scanner
     sBox('black', 0.36, 0.01, 0.32, x, 0.903, z0+2.25);
@@ -1928,7 +1978,7 @@ function buildCheckouts(){
     addStatic('metalDark', xf(new THREE.CylinderGeometry(0.02,0.02,0.32,6), x-0.3, 1.06, z0+2.7));
     sBox('black', 0.05, 0.24, 0.34, x-0.3, 1.32, z0+2.7);
     const scr = makeSign(0.3, 0.2, 240, 160, (g,w,h)=>{ g.fillStyle='#0e2a4a'; g.fillRect(0,0,w,h); textC(g,`CAIXA ${C.num}`, w/2, h*0.32, w-20, 34, '#fff', 800); textC(g, C.open?'Bem-vindo!':'Fechado', w/2, h*0.68, w-20, 26, '#7fd1ff', 700); }, {glow:0.9});
-    scr.position.set(x-0.27, 1.32, z0+2.7); scr.rotation.y = Math.PI/2; scene.add(scr);
+    scr.position.set(x-0.27, 1.32, z0+2.7); scr.rotation.y = Math.PI/2; Z.add(scr);
     sBox('black', 0.1, 0.03, 0.16, x+0.25, 0.915, z0+2.6);
     sBox('metalDark', 0.08, 0.12, 0.05, x+0.25, 0.97, z0+2.6);
     // área de empacotar com sacolas
@@ -1936,7 +1986,7 @@ function buildCheckouts(){
     for(let i=0;i<5;i++) sBox('white', 0.3, 0.02, 0.4, x+0.05, 0.91 + i*0.015, z1-0.45);
     // poste com número do caixa
     addStatic('chrome', xf(new THREE.CylinderGeometry(0.03,0.03,1.5,8), x-0.35, 1.6, z0+0.12));
-    const lamp = twoSided(()=>laneLamp(C.num, C.open)); lamp.position.set(x-0.35, 2.48, z0+0.12); scene.add(lamp);
+    const lamp = twoSided(()=>laneLamp(C.num, C.open)); lamp.position.set(x-0.35, 2.48, z0+0.12); Z.add(lamp);
     // banco da operadora
     addStatic('metalDark', xf(new THREE.CylinderGeometry(0.03,0.03,0.6,6), x-0.95, 0.3, cz+0.3));
     addStatic('black', xf(new THREE.CylinderGeometry(0.18,0.18,0.06,14), x-0.95, 0.63, cz+0.3));
@@ -1953,7 +2003,7 @@ function buildCheckouts(){
   });
   M.emitRed = M.emitRed || new THREE.MeshStandardMaterial({ color:0x220000, emissive:0xff2020, emissiveIntensity:0.6, roughness:0.2 });
   const caixas = new THREE.Group(); caixas.add(twoSided(()=>makeSign(4.2, 0.75, 840, 150, (g,w,h)=>{ g.fillStyle='#ff8a1f'; rr(g,0,0,w,h,26); g.fill(); textC(g,'CAIXAS', w/2, h/2+5, w-40, 110, '#fff', 800); })));
-  caixas.position.set(-13.6, 3.7, 7.6); scene.add(caixas);
+  caixas.position.set(-13.6, 3.7, 7.6); Z.add(caixas);
   animated.push({ update(dt){ CHECKOUTS.forEach(C=>{ if(C.beltMesh){ C.beltMesh.material.map.offset.y -= dt*0.25; } }); } });
 }
 
@@ -1996,14 +2046,14 @@ let pickupCart = null;
 function buildCartCorral(){
   const x = 7.5;
   for(let i=0;i<4;i++){
-    const c = buildCartModel(); c.position.set(x, 0, 16.5 - i*0.36); scene.add(c);
+    const c = buildCartModel(); c.position.set(x, 0, 16.5 - i*0.36); Z.add(c);
     if(i===3){ pickupCart = c; }
   }
   sBox('chrome', 0.03, 0.9, 2.2, x-0.42, 0.45, 15.8); sBox('chrome', 0.03, 0.9, 2.2, x+0.42, 0.45, 15.8);
   addStatic('chrome', xf(new THREE.CylinderGeometry(0.02,0.02,2.2,6), x-0.42, 0.9, 15.8, Math.PI/2,0,0));
   addStatic('chrome', xf(new THREE.CylinderGeometry(0.02,0.02,2.2,6), x+0.42, 0.9, 15.8, Math.PI/2,0,0));
   const sign = makeSign(0.8, 0.4, 320, 160, (g,w,h)=>{ g.fillStyle='#ff8a1f'; rr(g,0,0,w,h,20); g.fill(); textC(g,'CARRINHOS', w/2, h/2+4, w-30, 58, '#fff', 800); });
-  sign.position.set(x, 1.45, 17.0); sign.rotation.y = Math.PI; scene.add(sign);
+  sign.position.set(x, 1.45, 17.0); sign.rotation.y = Math.PI; Z.add(sign);
   addCollider(x-0.5, x+0.5, 14.6, 17.4, 1.0);
   interactables.push({ pos:{x, z:14.0}, type:'cart_pickup', data:{}, radius:1.7, markerY:1.7 });
 }
@@ -2019,24 +2069,24 @@ function totemScreenTex(){
     textC(g, 'DESAFIO', w/2, h*0.85, w-40, 40, '#fff', 800);
   });
 }
+let _totemMat = null, _totemN = 0;
+function addTotem(x, z, faceZ){
+  // faceZ: +1 = a criança chega pelo lado +z; -1 = pelo lado -z
+  if(!_totemMat){ const t = totemScreenTex(); _totemMat = new THREE.MeshStandardMaterial({ map:t, emissive:0xffffff, emissiveMap:t, emissiveIntensity:0.85, roughness:0.2 }); }
+  addStatic('metalDark', xf(new THREE.CylinderGeometry(0.3,0.32,0.05,20), x, 0.025, z));
+  sBox('brand', 0.16, 1.1, 0.12, x, 0.6, z);
+  const head = new THREE.Group();
+  const body = new THREE.Mesh(boxG(0.56, 0.46, 0.1), M.white); body.castShadow = true; head.add(body);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.39), _totemMat); scr.position.z = 0.051; head.add(scr);
+  const scr2 = scr.clone(); scr2.rotation.y = Math.PI; scr2.position.z = -0.051; head.add(scr2);
+  const cap = new THREE.Mesh(boxG(0.58, 0.05, 0.12), M.brandOrange); cap.position.y = 0.25; head.add(cap);
+  head.position.set(x, 1.38, z); head.rotation.x = -0.08; head.rotation.y = faceZ < 0 ? Math.PI : 0; Z.add(head);
+  addCollider(x-0.3, x+0.3, z-0.3, z+0.3, 1.7);
+  interactables.push({ pos:{x, z: z + faceZ*0.95}, center:{x,z}, type:'challenge', data:{id:'ch'+(_totemN++)}, radius:1.7, markerY:2.1 });
+}
 function buildTotems(){
-  const scrTex = totemScreenTex();
-  const scrMat = new THREE.MeshStandardMaterial({ map:scrTex, emissive:0xffffff, emissiveMap:scrTex, emissiveIntensity:0.85, roughness:0.2 });
-  TOTEMS.forEach(([x,z], i)=>{
-    const g = new THREE.Group();
-    addStatic('metalDark', xf(new THREE.CylinderGeometry(0.3,0.32,0.05,20), x, 0.025, z));
-    sBox('brand', 0.16, 1.1, 0.12, x, 0.6, z);
-    const head = new THREE.Group();
-    const body = new THREE.Mesh(boxG(0.56, 0.46, 0.1), M.white); body.castShadow = true; head.add(body);
-    const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.39), scrMat); scr.position.z = 0.051; head.add(scr);
-    const scr2 = scr.clone(); scr2.rotation.y = Math.PI; scr2.position.z = -0.051; head.add(scr2);
-    const cap = new THREE.Mesh(boxG(0.58, 0.05, 0.12), M.brandOrange); cap.position.y = 0.25; head.add(cap);
-    head.position.set(x, 1.38, z); head.rotation.x = -0.08; scene.add(head);
-    head.rotation.y = (z > 0) ? Math.PI : 0;
-    addCollider(x-0.3, x+0.3, z-0.3, z+0.3, 1.7);
-    interactables.push({ pos:{x, z: z + (z>0? -0.95 : 0.95)}, center:{x,z}, type:'challenge', data:{id:'ch'+i}, radius:1.7, markerY:2.1 });
-  });
-  animated.push({ update(dt,t){ scrMat.emissiveIntensity = 0.7 + Math.sin(t*3)*0.2; } });
+  TOTEMS.forEach(([x,z])=>addTotem(x, z, z > 0 ? -1 : 1));
+  animated.push({ update(dt,t){ _totemMat.emissiveIntensity = 0.7 + Math.sin(t*3)*0.2; } });
 }
 
 /* ======================== 19. MARCADORES FLUTUANTES ======================= */
@@ -2049,7 +2099,8 @@ function markerTexture(kind, data){
   const draw = (img)=>{
     g.clearRect(0,0,256,256);
     g.save(); g.shadowColor='rgba(0,0,0,.35)'; g.shadowBlur=14; g.shadowOffsetY=5;
-    const col = kind==='challenge' ? '#2f7cf6' : kind==='checkout' ? '#1f7a4d' : kind==='cart_pickup' ? '#ff8a1f' : '#ffffff';
+    const locked = kind==='door' && data && data.locked;
+    const col = kind==='challenge' ? '#2f7cf6' : kind==='checkout' ? '#1f7a4d' : kind==='cart_pickup' ? '#ff8a1f' : kind==='door' ? (locked ? '#8a9199' : '#2fa765') : kind==='fridge' ? '#1f9bd1' : kind==='talk' ? '#ff8a1f' : '#ffffff';
     g.fillStyle = col; g.beginPath(); g.arc(128, 116, 92, 0, 7); g.fill();
     g.beginPath(); g.moveTo(98, 196); g.lineTo(128, 236); g.lineTo(158, 196); g.fill();
     g.restore();
@@ -2058,6 +2109,9 @@ function markerTexture(kind, data){
     else if(kind==='checkout') textC(g, 'R$', 128, 122, 140, 92, '#ffffff', 800);
     else if(kind==='cart_pickup'){ g.save(); g.translate(56,44); g.scale(6,6); g.strokeStyle='#fff'; g.lineWidth=2.2; g.lineCap='round'; g.lineJoin='round'; g.stroke(new Path2D(ICON_PATHS.cart)); g.fillStyle='#fff'; g.beginPath(); g.arc(9.5,20,1.6,0,7); g.fill(); g.beginPath(); g.arc(17.5,20,1.6,0,7); g.fill(); g.restore(); }
     else if(kind==='product'){ if(img) g.drawImage(img, 52, 40, 152, 152); }
+    else if(kind==='door'){ g.fillStyle='#fff'; rr(g, 88, 58, 80, 122, 10); g.fill(); g.fillStyle = locked ? '#8a9199' : '#2fa765'; g.beginPath(); g.arc(152, 122, 8, 0, 7); g.fill(); if(locked){ g.lineWidth=9; g.strokeStyle='#8a9199'; g.beginPath(); g.moveTo(100,70); g.lineTo(156,168); g.stroke(); } }
+    else if(kind==='fridge'){ g.fillStyle='#fff'; rr(g, 82, 54, 92, 126, 10); g.fill(); g.fillStyle='#1f9bd1'; for(let i=0;i<4;i++){ g.fillRect(98, 76+i*26, 60-(i%2)*16, 9); } }
+    else if(kind==='talk'){ g.fillStyle='#fff'; rr(g, 70, 66, 116, 80, 22); g.fill(); g.beginPath(); g.moveTo(104,144); g.lineTo(96,176); g.lineTo(134,144); g.fill(); g.fillStyle='#ff8a1f'; [100,128,156].forEach(x=>{ g.beginPath(); g.arc(x,106,9,0,7); g.fill(); }); }
     tex.needsUpdate = true;
   };
   draw(null);
@@ -2074,7 +2128,7 @@ function attachMarkers(){
     sp.position.set(c.x, it.markerY || 2.0, c.z);
     if(it.type === 'product' && it.markerAt) sp.position.set(it.markerAt.x, it.markerAt.y, it.markerAt.z);
     it.marker = sp; it.markerBase = base; it.markerY0 = sp.position.y;
-    scene.add(sp);
+    Z.add(sp);
   });
 }
 function registerProduct(p, ix, iz, y, displayGroup, fruitKind){
@@ -2088,7 +2142,6 @@ function registerProduct(p, ix, iz, y, displayGroup, fruitKind){
 }
 
 function buildStore(){
-  initMaterials();
   buildShell();
   buildGondolas();
   buildProduce();
@@ -2097,8 +2150,9 @@ function buildStore(){
   buildCheckouts();
   buildCartCorral();
   buildTotems();
-  flushStatic();
-  flushInstances();
+  buildStoreNPCs();
+  // porta de saída para a rua
+  interactables.push({ pos:{x:0, z:16.3}, type:'door', data:{ to:'city', spawn:'market', label:'Sair para a rua', sub:'Voltar para a cidade', fade:'Saindo do mercado…', check:()=>marketExitCheck() }, radius:1.9, markerY:2.3 });
 }
 </script>
 
@@ -2453,7 +2507,7 @@ function animateCharacter(P, dt, speed, opts){
   if(S.blinkT <= 0){ S.blink = 0.14; S.blinkT = 2 + Math.random()*3.5; }
   if(S.blink > 0) S.blink -= dt;
   const closed = S.blink > 0 ? Math.sin((S.blink/0.14)*Math.PI) : 0;
-  P.eyes.forEach(e=>{ e.lid.scale.y = 0.01 + closed*1.0; e.lid.position.y = 0.03*(1-closed) ; e.eye.scale.y = 1 - closed*0.15; });
+  P.eyes.forEach(e=>{ e.lid.visible = closed > 0.04; e.lid.scale.y = 0.01 + closed*1.0; e.lid.position.y = 0.03*(1-closed) ; e.eye.scale.y = 1 - closed*0.15; });
   // capa e rabo de cavalo
   if(P.cape){ P.cape.rotation.x = 0.1 + k*0.55 + Math.sin(S.t*7)*0.05*k + Math.sin(S.t*1.6)*0.02; P.cape.rotation.z = Math.sin(ph)*0.06*k; }
   if(P.tail){ P.tail.rotation.x = 0.15 + k*0.35 + Math.sin(ph*2)*0.08*k; P.tail.rotation.z = Math.sin(ph)*0.18*k + Math.sin(S.t*1.3)*0.04; }
@@ -2489,15 +2543,16 @@ function buildAvatar(){
   compactRig(avatar); linearizeScene(avatar);
   scene.add(avatar);
 }
-const npcs = [];
-function buildNPCs(){
-  const defs = [
+let npcs = [];
+const STORE_NPCS = [
     { role:'cashier', cfg:{ skin:0xb07650, hairColor:0x1a1311, hairStyle:'coque', outfitColor:0x1f7a4d, costume:'casual' }, pos:[-19.15, 10.6], yaw:Math.PI/2, scale:1.24, anim:'scanning' },
     { role:'cashier', cfg:{ skin:0xf3c9a4, hairColor:0x6b3f22, hairStyle:'preso', outfitColor:0x1f7a4d, costume:'casual' }, pos:[-14.55, 10.6], yaw:Math.PI/2, scale:1.22, anim:'scanning' },
     { role:'baker', cfg:{ skin:0xd9a07a, hairColor:0x2a1a12, hairStyle:'curto', outfitColor:0xffffff, costume:'casual' }, pos:[23.0, -7.2], yaw:-Math.PI/2, scale:1.3 },
     { role:'shopper', cfg:{ skin:0x7a4a2e, hairColor:0x1a1311, hairStyle:'cacheado', outfitColor:0x8e44d8, costume:'casual' }, path:[[-14,-15.3],[13,-15.3]], speed:0.9, scale:1.25, basket:true },
     { role:'shopper', cfg:{ skin:0xf3c9a4, hairColor:0xd9b26f, hairStyle:'liso', outfitColor:0x2fa765, costume:'casual' }, path:[[-2,6.4],[16,6.4]], speed:0.8, scale:1.2, basket:true },
   ];
+function buildStoreNPCs(){ spawnNPCs(STORE_NPCS); }
+function spawnNPCs(defs){
   defs.forEach(d=>{
     const rig = buildCharacter(d.cfg, d.role);
     rig.root.scale.setScalar(d.scale || 1.22);
@@ -2506,7 +2561,7 @@ function buildNPCs(){
     rig.root.position.set(start[0], 0, start[1]);
     rig.root.rotation.y = d.yaw || 0;
     compactRig(rig.root);
-    scene.add(rig.root);
+    Z.add(rig.root);
     if(d.basket){
       const b = new THREE.Group();
       const bm = new THREE.Mesh(boxG(0.32,0.16,0.22), new THREE.MeshStandardMaterial({ color:0xd7262e, roughness:0.4 })); bm.position.y = -0.1; b.add(bm);
@@ -2545,10 +2600,785 @@ function updateNPCs(dt){
 </script>
 
 <script>
+/* ============================ 34. LUGARES (ZONAS) ===========================
+   O jogo tem vários lugares (casa, cidade, mercado…). Só o lugar atual é
+   desenhado, o que mantém o jogo leve no celular. Cada lugar guarda seus
+   próprios obstáculos, objetos interativos, animações e personagens. */
+const Zones = {};
+let zone = null, traveling = false;
+const sunOffset = new THREE.Vector3(7, 24, 9);
+function defineZone(id, def){ Zones[id] = Object.assign({ id, built:false, camDist:4.2, ceil:Infinity }, def); }
+function buildZone(id){
+  const z = Zones[id]; if(z.built) return z;
+  const save = [colliders, interactables, animated, npcs];
+  Z = new THREE.Group(); Z.name = id; colliders = []; interactables = []; animated = []; npcs = [];
+  z.build(); flushStatic(); flushInstances(); linearizeScene(Z); attachMarkers();
+  Object.assign(z, { root:Z, colliders, interactables, animated, npcs, built:true });
+  Z.visible = false; scene.add(Z);
+  [colliders, interactables, animated, npcs] = save;
+  return z;
+}
+function activateZone(id, spawn){
+  const z = buildZone(id);
+  if(zone && zone !== z){ zone.root.visible = false; if(zone.onLeave) zone.onLeave(); }
+  zone = z; z.root.visible = true;
+  colliders = z.colliders; interactables = z.interactables; animated = z.animated; npcs = z.npcs;
+  const L = z.light;
+  hemiLight.intensity = L.hemi; sunLight.intensity = L.sun; sunOffset.set(L.dir[0], L.dir[1], L.dir[2]);
+  scene.fog.near = L.fog[0]; scene.fog.far = L.fog[1];
+  if(spawn && z.spawns[spawn]){ const s = z.spawns[spawn]; Player.x = s[0]; Player.z = s[1]; Player.yaw = s[2]; Player.vx = Player.vz = 0; CameraCtl.yaw = s[2]; CameraCtl.curDist = 1; }
+  CameraCtl.distance = z.camDist * (IS_MOBILE ? 1.1 : 1);
+  CameraCtl.pitch = z.pitch || 0.34;
+  nearestInteractable = null; _lastPromptKey = '';
+  $('chip-zone-name').textContent = z.name;
+  $('zone-banner').classList.remove('show');
+  if(z.onEnter) z.onEnter(spawn);
+  updateSun(true);
+}
+function updateSun(force){
+  // a luz (e a sombra) acompanha a jogadora; anda de 2 em 2 metros para a sombra não tremer
+  const tx = Math.round(Player.x/2)*2, tz = Math.round(Player.z/2)*2;
+  if(!force && sunLight.target.position.x === tx && sunLight.target.position.z === tz) return;
+  sunLight.target.position.set(tx, 0, tz);
+  sunLight.position.set(tx + sunOffset.x, sunOffset.y, tz + sunOffset.z);
+  sunLight.target.updateMatrixWorld();
+}
+function travel(to, spawn, label){
+  if(traveling) return; traveling = true;
+  const f = $('fade'); $('fade-text').textContent = label || ''; f.classList.add('on');
+  Audio1.door();
+  setTimeout(()=>{
+    activateZone(to, spawn);
+    avatar.position.set(Player.x, 0, Player.z); avatar.rotation.y = Player.yaw;
+    updateBags(); updateMissionHUD(); saveState();
+    setTimeout(()=>{ f.classList.remove('on'); traveling = false; }, 220);
+  }, 420);
+}
+function useDoor(it){
+  const d = it.data;
+  if(d.locked){ showToast(d.locked, 'info'); Audio1.click(); return; }
+  if(d.check){ const msg = d.check(); if(msg){ showToast(msg, 'info'); Audio1.wrong(); return; } }
+  travel(d.to, d.spawn, d.fade || '');
+}
+
+/* ============================ 35. MATERIAIS DO MUNDO ========================= */
+const SIG = {};
+function lampMat(hex){ return new THREE.MeshStandardMaterial({ color:0x111111, emissive:hex, emissiveIntensity:0.05, roughness:0.4 }); }
+function initWorldMaterials(){
+  M.road = new THREE.MeshStandardMaterial({ roughness:0.95, map: ctex(256,256,(g,w,h)=>{ g.fillStyle='#4a4d50'; g.fillRect(0,0,w,h); for(let i=0;i<3800;i++){ const v = rand()<0.5 ? 20 : 235; g.fillStyle = `rgba(${v},${v},${v},${0.04+rand()*0.1})`; g.fillRect(rand()*w, rand()*h, 1+rand()*2, 1+rand()*2); } }, {wrap:true}) });
+  M.sidewalk = new THREE.MeshStandardMaterial({ roughness:0.9, map: ctex(256,256,(g,w,h)=>{ g.fillStyle='#c9c4ba'; g.fillRect(0,0,w,h); noiseFill(g,w,h,0.07,1800); g.strokeStyle='#a9a398'; g.lineWidth=3; for(let i=0;i<=2;i++){ g.beginPath(); g.moveTo(i*128,0); g.lineTo(i*128,h); g.stroke(); g.beginPath(); g.moveTo(0,i*128); g.lineTo(w,i*128); g.stroke(); } }, {wrap:true}) });
+  M.paving = new THREE.MeshStandardMaterial({ roughness:0.85, map: ctex(256,256,(g,w,h)=>{ g.fillStyle='#d9c9ad'; g.fillRect(0,0,w,h); for(let i=0;i<4;i++) for(let j=0;j<8;j++){ g.fillStyle = rand()<0.5 ? '#cdbb9c' : '#e0d2b8'; g.fillRect(i*64+((j%2)*32)+2, j*32+2, 60, 28); } }, {wrap:true}) });
+  M.grass = new THREE.MeshStandardMaterial({ roughness:1, map: ctex(256,256,(g,w,h)=>{ g.fillStyle='#5fa346'; g.fillRect(0,0,w,h); for(let i=0;i<2600;i++){ g.fillStyle = `rgba(${40+rand()*50},${120+rand()*70},${30+rand()*40},${0.25+rand()*0.3})`; g.fillRect(rand()*w, rand()*h, 2, 3+rand()*4); } }, {wrap:true}) });
+  M.paintY = new THREE.MeshBasicMaterial({ color:0xf2c230 });
+  M.paintW = new THREE.MeshBasicMaterial({ color:0xf1f1ee });
+  M.curb = mat(0xb9b6ae, 0.85);
+  M.roofTile = new THREE.MeshStandardMaterial({ roughness:0.8, map: ctex(128,128,(g,w,h)=>{ g.fillStyle='#b5532f'; g.fillRect(0,0,w,h); for(let y=0;y<h;y+=16){ g.fillStyle='#8e3d20'; g.fillRect(0,y,w,3); for(let x=(y/16%2)*8;x<w;x+=16){ g.fillStyle='rgba(60,20,10,.25)'; g.fillRect(x,y,2,16); } } }, {wrap:true}) });
+  M.hedge = mat(0x2f7a34, 0.95);
+  M.water = new THREE.MeshStandardMaterial({ color:0x4fb4e8, roughness:0.08, metalness:0.2, emissive:0x1a5a8a, emissiveIntensity:0.25 });
+  M.cloud = new THREE.MeshBasicMaterial({ color:0xffffff, fog:false });
+  M.tlBox = mat(0x1b1d20, 0.5);
+  M.fence = mat(0xf2f2ee, 0.6);
+  M.brick = new THREE.MeshStandardMaterial({ roughness:0.9, map: ctex(128,128,(g,w,h)=>{ g.fillStyle='#b8674a'; g.fillRect(0,0,w,h); g.fillStyle='#d8cfc2'; for(let y=0;y<h;y+=16){ g.fillRect(0,y,w,2); for(let x=(y/16%2)*16;x<w;x+=32) g.fillRect(x,y,2,16); } }, {wrap:true}) });
+  M.flowerR = mat(0xe5484d, 0.7); M.flowerY = mat(0xffc93c, 0.7); M.flowerP = mat(0xd66bd6, 0.7);
+  M.carGlass = new THREE.MeshStandardMaterial({ color:0x1b2530, roughness:0.08, metalness:0.6 });
+  M.tire = mat(0x161616, 0.9);
+  M.hub = mat(0xb9bec6, 0.35, {metalness:0.7});
+  M.headlight = new THREE.MeshStandardMaterial({ color:0xffffff, emissive:0xfff2c4, emissiveIntensity:0.9 });
+  M.taillight = new THREE.MeshStandardMaterial({ color:0x550000, emissive:0xff1a1a, emissiveIntensity:0.7 });
+  ['aveR','crossR','pedAveR','pedCrossR'].forEach(k=>SIG[k] = lampMat(0xff2a1a));
+  ['aveY','crossY'].forEach(k=>SIG[k] = lampMat(0xffc21a));
+  ['aveG','crossG','pedAveG','pedCrossG'].forEach(k=>SIG[k] = lampMat(0x22e36a));
+}
+function hplane(key, w, d, x, y, z, tile){ const g = new THREE.PlaneGeometry(w, d); if(tile) uvScale(g, w/tile, d/tile); addStatic(key, xf(g, x, y, z, -Math.PI/2, 0, 0)); }
+
+/* fachada desenhada: paredes, janelas por andar e loja no térreo */
+function facadeTex(o){
+  return ctex(o.px || 512, 512, (g,W,H)=>{
+    g.fillStyle = o.wall; g.fillRect(0,0,W,H); noiseFill(g,W,H,0.04,1200);
+    const floors = o.floors || 2, fh = H/floors, cols = o.cols || 4;
+    for(let f=0; f<floors; f++){
+      const y0 = f*fh; const ground = f === floors-1;
+      if(ground && o.shop){
+        const s = o.shop;
+        g.fillStyle = s.color; g.fillRect(0, y0+fh*0.06, W, fh*0.26);
+        g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(0, y0+fh*0.06, W, fh*0.05);
+        textC(g, s.name, W/2, y0+fh*0.2, W*0.9, fh*0.19, s.fg || '#fff', 800);
+        g.fillStyle = '#20303a'; g.fillRect(W*0.05, y0+fh*0.4, W*0.9, fh*0.56);
+        const gl = g.createLinearGradient(0, y0+fh*0.4, W, y0+fh); gl.addColorStop(0,'#9fd0e6'); gl.addColorStop(0.5,'#d5eef7'); gl.addColorStop(1,'#86bcd6');
+        g.fillStyle = gl; const n = s.panes || 4; for(let i=0;i<n;i++){ g.fillRect(W*0.06 + i*(W*0.88/n) + 3, y0+fh*0.42, W*0.88/n - 6, fh*0.52); }
+        g.fillStyle = '#20303a'; g.fillRect(W*0.5-3, y0+fh*0.42, 6, fh*0.54);
+        g.fillStyle = 'rgba(255,255,255,.55)'; g.fillRect(W*0.5-26, y0+fh*0.66, 8, fh*0.1); g.fillRect(W*0.5+18, y0+fh*0.66, 8, fh*0.1);
+        if(s.sub){ g.fillStyle = 'rgba(255,255,255,.85)'; rr(g, W*0.1, y0+fh*0.5, W*0.26, fh*0.2, 8); g.fill(); textC(g, s.sub, W*0.23, y0+fh*0.6, W*0.24, fh*0.08, '#1d2b24', 800); }
+      } else {
+        for(let c=0;c<cols;c++){
+          const ww = W/cols*0.56, wx = c*W/cols + (W/cols-ww)/2, wy = y0+fh*0.22, wh = fh*0.52;
+          g.fillStyle = o.trim || '#ffffff'; g.fillRect(wx-5, wy-5, ww+10, wh+10);
+          const gl = g.createLinearGradient(wx, wy, wx+ww, wy+wh); gl.addColorStop(0,'#7fb0cf'); gl.addColorStop(0.5,'#c9e6f3'); gl.addColorStop(1,'#6ea3c4');
+          g.fillStyle = gl; g.fillRect(wx, wy, ww, wh);
+          g.fillStyle = o.trim || '#ffffff'; g.fillRect(wx+ww/2-2, wy, 4, wh); g.fillRect(wx, wy+wh*0.45, ww, 4);
+          if(rand() < 0.35){ g.fillStyle = 'rgba(255,240,200,.5)'; g.fillRect(wx, wy+wh*0.47, ww, wh*0.53); }
+          g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(wx-5, wy+wh+5, ww+10, 5);
+        }
+      }
+      g.fillStyle = 'rgba(0,0,0,.1)'; g.fillRect(0, y0, W, 4);
+    }
+  });
+}
+function building(x, z, w, d, h, tex, roofColor){
+  const m = new THREE.Mesh(boxG(w, h, d), new THREE.MeshStandardMaterial({ map:tex, roughness:0.85 }));
+  m.position.set(x, h/2, z); m.castShadow = true; m.receiveShadow = true; Z.add(m);
+  const roof = new THREE.Mesh(boxG(w+0.3, 0.25, d+0.3), mat(roofColor || 0x8a8f96, 0.8)); roof.position.set(x, h+0.12, z); Z.add(roof);
+}
+function tree(x, z, s, collide){
+  s = s || 1;
+  addStatic('trunk', xf(new THREE.CylinderGeometry(0.13*s, 0.2*s, 2.4*s, 7), x, 1.2*s, z));
+  for(let k=0;k<4;k++) addStatic('leaf', xf(new THREE.IcosahedronGeometry((1.1+rand()*0.5)*s, 1), x+rrange(-0.7,0.7)*s, (3.0+rand()*1.1)*s, z+rrange(-0.7,0.7)*s));
+  if(collide !== false) addCollider(x-0.25, x+0.25, z-0.25, z+0.25, 3);
+}
+function lampPost(x, z, side){
+  addStatic('metalDark', xf(new THREE.CylinderGeometry(0.06, 0.09, 5, 8), x, 2.5, z));
+  sBox('metalDark', 0.08, 0.08, 1.3, x, 5, z - side*0.6);
+  sBox('lightEmit', 0.22, 0.06, 0.5, x, 4.94, z - side*1.1);
+  addCollider(x-0.12, x+0.12, z-0.12, z+0.12, 5);
+}
+function bench(x, z, ry){
+  const g = [ boxG(1.6,0.06,0.45).translate(0,0.45,0), boxG(1.6,0.4,0.06).translate(0,0.75,-0.22), boxG(0.08,0.45,0.4).translate(-0.7,0.22,0), boxG(0.08,0.45,0.4).translate(0.7,0.22,0) ];
+  g.forEach(q=>addStatic('wood', xf(q, x, 0, z, 0, ry||0, 0)));
+  const r = Math.abs(Math.sin(ry||0)) > 0.5 ? [0.3,0.85] : [0.85,0.3]; addCollider(x-r[0], x+r[0], z-r[1], z+r[1], 1);
+}
+
+/* ================================ 36. CARROS ================================ */
+function makeCar(kind, colorHex){
+  const g = new THREE.Group();
+  const V = (a)=>a.map(p=>new THREE.Vector2(p[0], p[1]));
+  const ext = (pts, width, bevel)=>{ const geo = new THREE.ExtrudeGeometry(new THREE.Shape(V(pts)), { depth: width - bevel*2, bevelEnabled:true, bevelThickness:bevel, bevelSize:bevel*0.7, bevelSegments:2, curveSegments:4 }); geo.translate(0, 0, -(width - bevel*2)/2); return geo; };
+  let L = 4.2, W = 1.78, bodyPts, cabPts, roof;
+  if(kind === 'bus'){
+    L = 9.2; W = 2.5;
+    const body = ext([[-4.6,0.45],[-4.6,2.9],[-4.4,3.05],[4.3,3.05],[4.6,2.7],[4.6,0.45]], W, 0.08);
+    const bm = new THREE.Mesh(body, mat(colorHex, 0.4, {metalness:0.2})); bm.castShadow = true; g.add(bm);
+    const glassG = []; for(let i=0;i<7;i++){ [-1,1].forEach(s=>glassG.push(xf(new THREE.PlaneGeometry(1.0, 0.85), -3.7 + i*1.12, 2.2, s*(W/2+0.012), 0, s>0?0:Math.PI, 0))); }
+    glassG.push(xf(new THREE.PlaneGeometry(W-0.4, 1.2), 4.52, 2.1, 0, 0, Math.PI/2, 0.25));
+    g.add(new THREE.Mesh(mergeGeos(glassG), M.carGlass));
+    const stripe = new THREE.Mesh(boxG(9.0, 0.3, W+0.03), mat(0x1d2b24, 0.5)); stripe.position.set(0, 1.35, 0); g.add(stripe);
+    const sign = makeSign(1.5, 0.3, 300, 60, (c,w,h)=>{ c.fillStyle='#111'; c.fillRect(0,0,w,h); textC(c,'ESCOLAR', w/2, h/2+2, w-10, 44, '#ffd23f', 800); }); sign.position.set(4.62, 2.82, 0); sign.rotation.y = Math.PI/2; g.add(sign);
+  } else {
+    if(kind === 'hatch'){ L = 3.8; bodyPts = [[-1.9,0.32],[-1.9,0.8],[-1.8,0.9],[0.85,0.93],[1.8,0.82],[1.9,0.68],[1.9,0.32]]; cabPts = [[-1.82,0.9],[-1.55,1.42],[0.25,1.44],[0.9,0.93]]; roof = [-1.55, 0.25, 1.44]; }
+    else if(kind === 'suv'){ L = 4.4; bodyPts = [[-2.2,0.4],[-2.2,1.0],[-2.05,1.1],[1.1,1.12],[2.1,1.0],[2.2,0.85],[2.2,0.4]]; cabPts = [[-2.08,1.1],[-1.85,1.72],[0.45,1.74],[1.15,1.12]]; roof = [-1.85, 0.45, 1.74]; W = 1.9; }
+    else if(kind === 'pickup'){ L = 4.8; bodyPts = [[-2.4,0.4],[-2.4,1.0],[1.3,1.02],[2.3,0.95],[2.4,0.8],[2.4,0.4]]; cabPts = [[-0.5,1.02],[-0.35,1.62],[0.75,1.64],[1.35,1.02]]; roof = [-0.35, 0.75, 1.64]; W = 1.9; }
+    else { bodyPts = [[-2.1,0.32],[-2.1,0.76],[-1.98,0.88],[-1.1,0.93],[1.0,0.93],[1.95,0.84],[2.1,0.7],[2.1,0.32]]; cabPts = [[-1.3,0.93],[-0.82,1.38],[0.42,1.4],[1.05,0.93]]; roof = [-0.82, 0.42, 1.4]; }
+    const paint = mat(colorHex, 0.32, {metalness:0.35});
+    const body = new THREE.Mesh(ext(bodyPts, W, 0.07), paint); body.castShadow = true; g.add(body);
+    g.add(new THREE.Mesh(ext(cabPts, W-0.16, 0.05), M.carGlass));
+    const rf = new THREE.Mesh(boxG(roof[1]-roof[0]+0.12, 0.05, W-0.2), paint); rf.position.set((roof[0]+roof[1])/2, roof[2]+0.01, 0); g.add(rf);
+    // colunas das portas
+    [-1,1].forEach(s=>{ const pl = new THREE.Mesh(boxG(0.07, roof[2]-bodyPts[bodyPts.length>6?3:2][1], 0.04), paint); pl.position.set((roof[0]+roof[1])/2 - 0.1, (roof[2]+0.93)/2, s*(W/2-0.085)); g.add(pl); });
+    const bump = new THREE.Mesh(boxG(L+0.04, 0.16, W-0.1), mat(0x24272b, 0.6)); bump.position.set(0, 0.36, 0); g.add(bump);
+  }
+  const half = L/2;
+  const wheels = [], hubs = [];
+  const wr = kind === 'bus' ? 0.48 : (kind === 'suv' || kind === 'pickup') ? 0.38 : 0.32;
+  const wx = kind === 'bus' ? [-3.0, 3.0] : [-half*0.62, half*0.62];
+  wx.forEach(x=>[-1,1].forEach(s=>{ wheels.push(xf(new THREE.CylinderGeometry(wr, wr, 0.24, 14), x, wr, s*(W/2-0.1), Math.PI/2, 0, 0)); hubs.push(xf(new THREE.CylinderGeometry(wr*0.55, wr*0.55, 0.02, 10), x, wr, s*(W/2+0.025), Math.PI/2, 0, 0)); }));
+  g.add(new THREE.Mesh(mergeGeos(wheels), M.tire)); g.add(new THREE.Mesh(mergeGeos(hubs), M.hub));
+  const hy = kind === 'bus' ? 0.9 : bodyPts[bodyPts.length-2][1] - 0.02;
+  const hl = [], tl = [];
+  [-1,1].forEach(s=>{ hl.push(boxG(0.05, 0.14, 0.34).translate(half+0.01, hy, s*(W/2-0.3))); tl.push(boxG(0.05, 0.13, 0.36).translate(-half-0.01, hy+0.02, s*(W/2-0.3))); });
+  g.add(new THREE.Mesh(mergeGeos(hl), M.headlight)); g.add(new THREE.Mesh(mergeGeos(tl), M.taillight));
+  g.userData.len = L;
+  return g;
+}
+
+/* ============================= 37. SEMÁFOROS ================================
+   Ciclo: avenida verde -> amarelo -> vermelho; rua verde -> amarelo -> vermelho.
+   O pedestre atravessa a AVENIDA enquanto os carros da avenida estão parados,
+   e atravessa a RUA enquanto os carros da rua estão parados. */
+const Traffic = { t: 3, cars: [], st: { ave:'g', cross:'r', pedAve:'r', pedCross:'g' }, token:null, lastSafe:{x:0,z:0}, warnT:0, rewardT:0, entered:null };
+const CYCLE = 29;
+function signalState(t){
+  const c = t % CYCLE; const blink = Math.floor(t*3) % 2 === 0;
+  if(c < 9)    return { ave:'g', cross:'r', pedAve:'r', pedCross: c < 6.5 ? 'g' : (blink ? 'g' : 'o'), walkCross:true };
+  if(c < 11.5) return { ave:'y', cross:'r', pedAve:'r', pedCross:'r' };
+  if(c < 12.5) return { ave:'r', cross:'r', pedAve:'r', pedCross:'r' };
+  if(c < 25)   return { ave:'r', cross:'g', pedAve: c < 21.5 ? 'g' : (blink ? 'g' : 'o'), pedCross:'r', walkAve:true };
+  if(c < 27.5) return { ave:'r', cross:'y', pedAve:'r', pedCross:'r' };
+  return { ave:'r', cross:'r', pedAve:'r', pedCross:'r' };
+}
+function applySignals(s){
+  const on = (m, v)=>{ m.emissiveIntensity = v ? 1.7 : 0.04; };
+  on(SIG.aveR, s.ave==='r'); on(SIG.aveY, s.ave==='y'); on(SIG.aveG, s.ave==='g');
+  on(SIG.crossR, s.cross==='r'); on(SIG.crossY, s.cross==='y'); on(SIG.crossG, s.cross==='g');
+  on(SIG.pedAveR, s.pedAve==='r'); on(SIG.pedAveG, s.pedAve==='g');
+  on(SIG.pedCrossR, s.pedCross==='r'); on(SIG.pedCrossG, s.pedCross==='g');
+}
+function signalPole(sx, sz){
+  // um poste por esquina: 1 semáforo de carros + 2 de pedestres
+  const x = sx*4.35, z = sz*4.85;
+  addStatic('metalDark', xf(new THREE.CylinderGeometry(0.07, 0.09, 4.2, 8), x, 2.1, z));
+  addCollider(x-0.14, x+0.14, z-0.14, z+0.14, 4);
+  // carros: SO olha para oeste (avenida), NE para leste (avenida), NO para norte (rua), SE para sul (rua)
+  const forAve = (sx*sz < 0);
+  const dir = forAve ? [sx, 0] : [0, sz];        // a face aponta para os carros que chegam
+  const hx = x + dir[0]*0.02, hz = z + dir[1]*0.02;
+  const ry = Math.atan2(dir[0], dir[1]);
+  sBox('tlBox', 0.34, 1.0, 0.26, hx, 3.7, hz, ry);
+  ['R','Y','G'].forEach((k,i)=>{ const m = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 8), SIG[(forAve?'ave':'cross')+k]); m.position.set(hx + dir[0]*0.14, 4.0 - i*0.3, hz + dir[1]*0.14); Z.add(m); });
+  // pedestres: uma face para quem atravessa a avenida (olhando no eixo z) e outra para quem atravessa a rua (eixo x)
+  [['pedAve', 0, -sz], ['pedCross', -sx, 0]].forEach(([key, dx, dz])=>{
+    const px = x + dx*0.16, pz = z + dz*0.16, r = Math.atan2(dx, dz);
+    sBox('tlBox', 0.3, 0.62, 0.16, px, 2.45, pz, r);
+    const red = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.24), SIG[key+'R']); red.position.set(px + dx*0.085, 2.6, pz + dz*0.085); red.rotation.y = r; Z.add(red);
+    const grn = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.24), SIG[key+'G']); grn.position.set(px + dx*0.085, 2.3, pz + dz*0.085); grn.rotation.y = r; Z.add(grn);
+  });
+}
+const LANES = [
+  { ax:'x', dir: 1, c: 2.25, stop:-8.6, sig:'ave',   range:88 },   // avenida, sentido leste
+  { ax:'x', dir:-1, c:-2.25, stop: 8.6, sig:'ave',   range:88 },   // avenida, sentido oeste
+  { ax:'z', dir: 1, c:-2.0,  stop:-9.2, sig:'cross', range:62 },   // rua, sentido sul
+  { ax:'z', dir:-1, c: 2.0,  stop: 9.2, sig:'cross', range:62 },   // rua, sentido norte
+];
+function spawnTraffic(){
+  const colors = [0xd32f2f, 0xf2f2f2, 0x2f5fb3, 0x2b2f36, 0xb9bec6, 0x1f7a4d, 0xff8a1f, 0x7a4b9a, 0xe9c46a];
+  const plan = [ [0,'sedan',-60],[0,'bus',-30],[0,'hatch',30],[0,'suv',62], [1,'hatch',-50],[1,'sedan',-14],[1,'pickup',36],[1,'sedan',70], [2,'sedan',-40],[2,'hatch',25], [3,'suv',44],[3,'sedan',-30] ];
+  Traffic.cars = plan.map(([li, kind, p], i)=>{
+    const lane = LANES[li];
+    const mesh = makeCar(kind, kind === 'bus' ? 0xf2b705 : colors[i % colors.length]);
+    mesh.rotation.y = lane.ax === 'x' ? (lane.dir > 0 ? 0 : Math.PI) : (lane.dir > 0 ? -Math.PI/2 : Math.PI/2);
+    Z.add(mesh);
+    return { mesh, lane, p, v: 6, len: mesh.userData.len, vmax: kind === 'bus' ? 6 : 7 + (i%3)*0.8 };
+  });
+}
+function updateTraffic(dt){
+  Traffic.t += dt;
+  const s = Traffic.st = signalState(Traffic.t); applySignals(s);
+  const inCity = zone && zone.id === 'city' && GameState.gameStarted;
+  Traffic.cars.forEach(car=>{
+    const L = car.lane, front = car.p + L.dir*car.len/2;
+    let want = car.vmax;
+    const d = (L.stop - front)*L.dir;                                   // distância até a faixa de retenção
+    const sig = s[L.sig];
+    if(d > -0.4 && d < 40 && (sig === 'r' || (sig === 'y' && d > 3.5))) want = Math.min(want, d < 0.5 ? 0 : d*0.85);
+    Traffic.cars.forEach(o=>{ if(o === car || o.lane !== L) return; let gap = (o.p - L.dir*o.len/2 - front)*L.dir; if(gap < -L.range) gap += L.range*2; if(gap > 0 && gap < 14) want = Math.min(want, gap < 2.6 ? 0 : (gap-2.6)*0.9); });
+    if(inCity){ // nunca atropela: freia se a jogadora estiver na frente
+      const pa = L.ax === 'x' ? Player.x : Player.z, pl = L.ax === 'x' ? Player.z : Player.x;
+      const rel = (pa - front)*L.dir;
+      if(Math.abs(pl - L.c) < 1.9 && rel > -1.5 && rel < 11) want = Math.min(want, rel < 3 ? 0 : (rel-3)*0.9);
+    }
+    car.v += clamp(want - car.v, -10*dt, 3.5*dt); if(car.v < 0.02) car.v = 0;
+    car.p += L.dir*car.v*dt;
+    if(car.p*L.dir > L.range) car.p -= L.dir*L.range*2;
+    if(L.ax === 'x') car.mesh.position.set(car.p, 0, L.c); else car.mesh.position.set(L.c, 0, car.p);
+  });
+}
+/* Regras de pedestre: só na faixa e só com o bonequinho verde */
+function roadState(x, z){
+  const inAve = Math.abs(z) < 4.3, inCross = Math.abs(x) < 3.8;
+  if(!inAve && !inCross) return null;
+  if(inAve && inCross) return { road:'box' };
+  if(inAve) return { road:'ave', onZebra: Math.abs(x) > 3.9 && Math.abs(x) < 7.9 };
+  return { road:'cross', onZebra: Math.abs(z) > 4.4 && Math.abs(z) < 8.3 };
+}
+function cityGuard(dt){
+  const T = Traffic; T.warnT -= dt; T.rewardT -= dt;
+  const r = roadState(Player.x, Player.z);
+  if(!r){
+    if(T.token && T.entered){ // terminou de atravessar: foi para o outro lado?
+      const crossed = T.token === 'ave' ? Math.sign(Player.z) !== Math.sign(T.entered.z) : Math.sign(Player.x) !== Math.sign(T.entered.x);
+      if(crossed && T.rewardT <= 0){ T.rewardT = 25; GameState.points += 5; GameState.safeCrossings = (GameState.safeCrossings||0)+1; showToast('Atravessou certinho! +5 pontos', 'points'); Audio1.correct(); updateHUD(); }
+    }
+    T.token = null; T.entered = null; T.lastSafe.x = Player.x; T.lastSafe.z = Player.z; return;
+  }
+  if(T.token && r.road === T.token && r.onZebra) return;          // já começou certo: pode terminar
+  const green = r.road === 'ave' ? T.st.walkAve : (r.road === 'cross' ? T.st.walkCross : false);
+  if(r.road !== 'box' && r.onZebra && green){ T.token = r.road; T.entered = { x:T.lastSafe.x, z:T.lastSafe.z }; return; }
+  // errou: volta para a calçada
+  const msg = (r.road !== 'box' && r.onZebra) ? 'O sinal está vermelho. Espere o bonequinho verde!' : 'Opa! Só atravesse na faixa de pedestres.';
+  Player.x = T.lastSafe.x; Player.z = T.lastSafe.z; Player.vx = Player.vz = 0; T.token = null;
+  if(T.warnT <= 0){ T.warnT = 2.2; showToast(msg, 'streak'); Audio1.wrong(); }
+}
+function cityBanner(){
+  const el = $('zone-banner');
+  const ax = Math.abs(Player.x), az = Math.abs(Player.z);
+  const near = ax > 3.6 && ax < 9.5 && az > 4.1 && az < 10;       // numa das quatro esquinas
+  const crossing = !!Traffic.token;
+  if(!near && !crossing){ el.classList.remove('show'); return; }
+  const chip = (label, ok)=>`<span class="sg ${ok?'go':'stop'}"><i></i>${label}: <b>${ok?'PODE IR':'ESPERE'}</b></span>`;
+  const html = chip('Avenida', Traffic.st.pedAve !== 'r' && Traffic.st.walkAve) + chip('Rua', Traffic.st.pedCross !== 'r' && Traffic.st.walkCross);
+  if(el._h !== html){ el.innerHTML = html; el._h = html; }
+  el.classList.add('show');
+}
+
+/* ================================ 38. CIDADE ================================ */
+function house(x, zf, wall, roofCol, opts){
+  opts = opts || {};
+  const w = 9, d = 9, h = 3.2;
+  const body = new THREE.Mesh(boxG(w, h, d), mat(wall, 0.9)); body.position.set(x, h/2, zf + d/2); body.castShadow = true; body.receiveShadow = true; Z.add(body);
+  const front = makeSign(w, h, 720, 256, (g,W,H)=>{
+    g.fillStyle = hexCss(wall); g.fillRect(0,0,W,H); noiseFill(g,W,H,0.04,600);
+    g.fillStyle = hexCss(shade(wall,-0.12)); g.fillRect(0,H*0.86,W,H*0.14);
+    const door = opts.door || '#7a4a2a';
+    g.fillStyle = '#fff'; g.fillRect(W*0.44, H*0.27, W*0.12, H*0.73); g.fillStyle = door; g.fillRect(W*0.45, H*0.3, W*0.1, H*0.7);
+    g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(W*0.46, H*0.34, W*0.08, H*0.26); g.fillRect(W*0.46, H*0.66, W*0.08, H*0.26);
+    g.fillStyle = '#ffd23f'; g.beginPath(); g.arc(W*0.535, H*0.65, 5, 0, 7); g.fill();
+    [0.2, 0.8].forEach(c=>{ g.fillStyle='#fff'; g.fillRect(W*c-70, H*0.3, 140, H*0.38); const gl = g.createLinearGradient(0,H*0.3,W,H*0.68); gl.addColorStop(0,'#8fc0dc'); gl.addColorStop(1,'#d5eef7'); g.fillStyle = gl; g.fillRect(W*c-62, H*0.33, 124, H*0.32); g.fillStyle='#fff'; g.fillRect(W*c-3, H*0.33, 6, H*0.32); g.fillRect(W*c-62, H*0.48, 124, 5); g.fillStyle = hexCss(opts.box || 0xe5484d); g.fillRect(W*c-70, H*0.68, 140, 12); });
+    if(opts.plate){ g.fillStyle='#fff'; rr(g, W*0.5-78, H*0.08, 156, 40, 8); g.fill(); textC(g, opts.plate, W*0.5, H*0.08+22, 146, 26, '#1d2b24', 800); }
+  });
+  front.position.set(x, h/2, zf - 0.02); front.rotation.y = Math.PI; Z.add(front);
+  // telhado de duas águas (cumeeira paralela à rua)
+  const tri = new THREE.Shape([new THREE.Vector2(-d/2-0.5, 0), new THREE.Vector2(d/2+0.5, 0), new THREE.Vector2(0, 2.3)]);
+  const rg = new THREE.ExtrudeGeometry(tri, { depth: w+0.8, bevelEnabled:false }); rg.translate(0, 0, -(w+0.8)/2); rg.rotateY(Math.PI/2);
+  uvScale(rg, 0.6, 0.6);
+  const roof = new THREE.Mesh(rg, new THREE.MeshStandardMaterial({ color: roofCol, roughness:0.8, map: M.roofTile.map })); roof.position.set(x, h, zf + d/2); roof.castShadow = true; Z.add(roof);
+  // jardim, muro baixo e caminho até a porta
+  hplane('grass', 12.4, zf - 8.6, x, 0.03, (zf + 8.6)/2, 3);
+  hplane('paving', 1.6, zf - 8.0, x, 0.045, (zf + 8.0)/2, 1.6);
+  [[x-6.2, x-1.0], [x+1.0, x+6.2]].forEach(([a,b])=>{ sBox('fence', b-a, 0.75, 0.14, (a+b)/2, 0.375, 8.6); });
+  sBox('fence', 0.14, 0.75, zf-8.6, x-6.2, 0.375, (zf+8.6)/2); sBox('fence', 0.14, 0.75, zf-8.6, x+6.2, 0.375, (zf+8.6)/2);
+  for(let i=0;i<7;i++){ const fx = x + (rand()<0.5?-1:1)*rrange(1.6,5.4), fz = rrange(9.3, zf-0.6); addStatic(rpick(['flowerR','flowerY','flowerP']), xf(new THREE.SphereGeometry(0.13, 6, 5), fx, 0.28, fz)); addStatic('leaf', xf(new THREE.SphereGeometry(0.2, 6, 5), fx, 0.14, fz)); }
+  tree(x + (opts.treeSide||1)*4.2, 10.6, 0.8, false);
+}
+function buildCity(){
+  // ---------- chão ----------
+  hplane('grass', 260, 200, 0, -0.04, 0, 5);
+  hplane('road', 190, 9, 0, 0, 0, 5);
+  hplane('road', 8, 130, 0, 0.002, 0, 5);
+  // calçadas (quatro quarteirões) e meios-fios
+  [-1,1].forEach(sx=>[-1,1].forEach(sz=>{
+    hplane('sidewalk', 86, 3.5, sx*47, 0.05, sz*6.25, 1.75);
+    hplane('sidewalk', 3.5, 54, sx*5.75, 0.05, sz*35, 1.75);
+    sBox('curb', 86, 0.14, 0.18, sx*47, 0.06, sz*4.5);
+    sBox('curb', 0.18, 0.14, 54, sx*4.0, 0.06, sz*35);
+  }));
+  // faixas: centro amarelo, retenção e zebra
+  for(let x=-88; x<=88; x+=4){ if(Math.abs(x) < 10) continue; hplane('paintY', 2.2, 0.14, x, 0.012, 0); }
+  for(let z=-60; z<=60; z+=4){ if(Math.abs(z) < 10.5) continue; hplane('paintY', 0.14, 2.2, 0, 0.014, z); }
+  hplane('paintW', 0.4, 4.2, -8.4, 0.013, 2.25); hplane('paintW', 0.4, 4.2, 8.4, 0.013, -2.25);
+  hplane('paintW', 3.7, 0.4, -2.0, 0.015, -9.0); hplane('paintW', 3.7, 0.4, 2.0, 0.015, 9.0);
+  [-1,1].forEach(s=>{
+    for(let z=-4.0; z<=4.01; z+=1.0) hplane('paintW', 3.0, 0.55, s*5.9, 0.016, z);     // atravessar a avenida
+    for(let x=-3.5; x<=3.51; x+=1.0) hplane('paintW', 0.55, 3.0, x, 0.017, s*6.35);    // atravessar a rua
+  });
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sz])=>signalPole(sx, sz));
+  // placas com o nome das ruas
+  [[-7.2,-7.6],[7.2,7.6]].forEach(([x,z])=>{
+    addStatic('alu', xf(new THREE.CylinderGeometry(0.04,0.04,3.2,6), x, 1.6, z));
+    const a = twoSided(()=>makeSign(1.5, 0.3, 450, 90, (g,w,h)=>{ g.fillStyle='#1f5fa8'; rr(g,0,0,w,h,12); g.fill(); textC(g,'AV. DAS FLORES', w/2, h/2+3, w-24, 52, '#fff', 800); })); a.position.set(x, 3.05, z); Z.add(a);
+    const b = twoSided(()=>makeSign(1.3, 0.3, 390, 90, (g,w,h)=>{ g.fillStyle='#1f5fa8'; rr(g,0,0,w,h,12); g.fill(); textC(g,'RUA DO SOL', w/2, h/2+3, w-24, 52, '#fff', 800); })); b.position.set(x, 2.7, z); b.rotation.y = Math.PI/2; Z.add(b);
+  });
+  // postes e árvores nas calçadas da avenida
+  for(let x=-62; x<=62; x+=14){ if(Math.abs(x) < 10) continue; lampPost(x, 4.95, 1); lampPost(x+7, -4.95, -1); }
+  for(let x=-55; x<=62; x+=14){ if(Math.abs(x) < 12 || (x > -40 && x < -30)) continue; tree(x, 7.6, 0.75); }
+  for(let x=44; x<=62; x+=9) tree(x, -7.7, 0.7);
+
+  // ---------- NOROESTE: mercado ----------
+  hplane('paving', 48, 4.4, -35, 0.055, -10.2, 2);
+  const mk = new THREE.Mesh(boxG(48, 6.6, 26), mat(0xece3d2, 0.9)); mk.position.set(-35, 3.3, -25.4); mk.castShadow = true; Z.add(mk);
+  const mf = makeSign(48, 6.6, 2048, 282, (g,W,H)=>{
+    g.fillStyle = '#ece3d2'; g.fillRect(0,0,W,H);
+    g.fillStyle = '#1f7a4d'; g.fillRect(0, 0, W, H*0.36); g.fillStyle = '#ff8a1f'; g.fillRect(0, H*0.36, W, H*0.05);
+    textC(g, 'MERCADINHO DA IZABELLA', W/2, H*0.19, W*0.6, H*0.26, '#ffffff', 800);
+    const gl = g.createLinearGradient(0, H*0.45, W, H); gl.addColorStop(0,'#8fc4de'); gl.addColorStop(0.5,'#d8f0f8'); gl.addColorStop(1,'#7fb6d3');
+    g.fillStyle = '#3a4046'; g.fillRect(W*0.02, H*0.47, W*0.96, H*0.47); g.fillStyle = gl;
+    for(let i=0;i<14;i++) g.fillRect(W*0.025 + i*(W*0.95/14) + 4, H*0.5, W*0.95/14 - 8, H*0.42);
+    ['OFERTAS','PÃO QUENTINHO','FRUTAS','FRIOS'].forEach((t,i)=>{ const x = W*(0.13 + i*0.25) - (i>1?W*0.03:0); g.fillStyle = ['#e5484d','#ff8a1f','#2fa765','#2f7cf6'][i]; g.fillRect(x-70, H*0.56, 140, H*0.3); textC(g, t, x, H*0.71, 128, 30, '#fff', 800); });
+    g.fillStyle = '#20262b'; g.fillRect(W*0.5-150, H*0.5, 300, H*0.5); g.fillStyle = '#bfe6f5'; g.fillRect(W*0.5-140, H*0.53, 136, H*0.47); g.fillRect(W*0.5+4, H*0.53, 136, H*0.47);
+    textC(g, 'ENTRADA', W/2, H*0.455, 260, 26, '#1f7a4d', 800);
+  });
+  mf.position.set(-35, 3.3, -12.38); Z.add(mf);
+  sBox('brand', 9, 0.3, 2.6, -35, 3.2, -11.1);                         // marquise da entrada
+  [-38.8,-31.2].forEach(x=>addStatic('alu', xf(new THREE.CylinderGeometry(0.07,0.07,3.2,8), x, 1.6, -10.0)));
+  for(let i=0;i<5;i++){ const c = buildCartModel(); c.position.set(-27.5 + i*0.36, 0, -11.4); c.rotation.y = Math.PI/2; Z.add(c); }
+  [-52,-46,-20,-15].forEach(x=>{ sBox('brick', 1.5, 0.5, 1.0, x, 0.25, -10.9); addStatic('hedge', xf(new THREE.SphereGeometry(0.62, 8, 6), x, 0.85, -10.9, 0,0,0, 1.1, 0.8, 0.8)); addCollider(x-0.8, x+0.8, -11.5, -10.3, 1.2); });
+  addCollider(-60, -10.8, -40, -12.2, 7);
+  addCollider(-28.2, -25.4, -12.2, -10.9, 1.1);
+  interactables.push({ pos:{x:-35, z:-10.9}, type:'door', data:{ to:'market', spawn:'entrance', label:'Mercadinho da Izabella', sub:'Entrar no mercado', fade:'Entrando no mercado…' }, radius:2.4, markerY:2.6 });
+
+  // ---------- NORDESTE: escola, padaria e academia ----------
+  hplane('paving', 31, 12, 24, 0.04, -15, 2);
+  for(let x=8.5; x<=39.6; x+=1.55){ if(Math.abs(x-24) < 1.9) continue; sBox('fence', 0.07, 1.5, 0.07, x, 0.75, -8.6); }
+  [[8.5,22.1],[25.9,39.5]].forEach(([a,b])=>{ sBox('fence', b-a, 0.07, 0.07, (a+b)/2, 1.45, -8.6); sBox('fence', b-a, 0.07, 0.07, (a+b)/2, 0.3, -8.6); });
+  sBox('brick', 0.5, 2.0, 0.5, 22.1, 1.0, -8.6); sBox('brick', 0.5, 2.0, 0.5, 25.9, 1.0, -8.6);
+  sBox('metalDark', 3.3, 1.6, 0.06, 24, 0.85, -8.6);
+  const sch = facadeTex({ px:1024, wall:'#f6e3a6', trim:'#ffffff', floors:2, cols:9, shop:{ name:'ESCOLA APRENDER BRINCANDO', color:'#2f7cf6', panes:8 } });
+  building(24, -27, 30, 10, 7, sch, 0xb5532f);
+  addStatic('alu', xf(new THREE.CylinderGeometry(0.05,0.05,6,6), 13, 3, -12)); sBox('brand', 1.4, 0.9, 0.03, 13.75, 5.4, -12);
+  hplane('paintY', 8, 0.12, 30, 0.05, -12); hplane('paintY', 8, 0.12, 30, 0.05, -18); hplane('paintY', 0.12, 6, 26, 0.05, -15); hplane('paintY', 0.12, 6, 34, 0.05, -15);
+  tree(11, -17, 1, false); tree(37, -12, 0.9, false);
+  addCollider(8, 40, -40, -8.4, 7);
+  interactables.push({ pos:{x:24, z:-7.4}, type:'door', data:{ label:'Escola', sub:'Abre em breve', locked:'A escola abre em breve! Já já a Bella vai estudar aqui.' }, radius:2.0, markerY:2.7 });
+  building(47, -15, 12, 11, 7.5, facadeTex({ wall:'#f3c9a0', floors:2, cols:4, shop:{ name:'PADARIA PÃO QUENTE', color:'#a35a12', sub:'Pão fresquinho' } }), 0x7a4a2a);
+  building(60, -15, 12, 11, 9, facadeTex({ wall:'#cfd8e6', floors:3, cols:4, shop:{ name:'ACADEMIA CORPO ATIVO', color:'#e5484d', sub:'Em breve' } }), 0x6a7078);
+  [[47,0xff8a1f],[60,0xe5484d]].forEach(([x,c])=>{ const aw = new THREE.Mesh(boxG(10.5, 0.1, 1.5), mat(c, 0.8)); aw.position.set(x, 2.9, -8.9); aw.rotation.x = 0.22; aw.castShadow = true; Z.add(aw); });
+  addCollider(40, 67, -40, -9.4, 9);
+  interactables.push({ pos:{x:60, z:-8.3}, type:'door', data:{ label:'Academia', sub:'Abre em breve', locked:'A academia abre em breve!' }, radius:2.0, markerY:2.7 });
+  // ponto de ônibus
+  [[12.2],[15.8]].forEach(([x])=>addStatic('alu', xf(new THREE.CylinderGeometry(0.04,0.04,2.4,6), x, 1.2, -7.7)));
+  sBox('glassCase', 3.8, 1.5, 0.04, 14, 1.4, -7.75); sBox('brand', 4.1, 0.08, 1.3, 14, 2.42, -7.2); sBox('wood', 2.6, 0.06, 0.4, 14, 0.5, -7.5);
+  const bs = twoSided(()=>makeSign(0.5, 0.5, 160, 160, (g,w,h)=>{ g.fillStyle='#1f5fa8'; rr(g,0,0,w,h,20); g.fill(); textC(g,'ÔNIBUS', w/2, h*0.72, w-16, 30, '#fff', 800); g.fillStyle='#fff'; rr(g,w*0.22,h*0.16,w*0.56,h*0.34,10); g.fill(); })); bs.position.set(16.6, 2.6, -5.1); bs.rotation.y = Math.PI/2; Z.add(bs);
+  addStatic('alu', xf(new THREE.CylinderGeometry(0.035,0.035,2.9,6), 16.6, 1.45, -5.1));
+  addCollider(12, 16, -7.9, -7.3, 2.5);
+
+  // ---------- SUDOESTE: casas ----------
+  house(-58, 13.5, 0xa8d0e6, 0x9a4a30, { treeSide:-1 });
+  house(-44, 13.5, 0xf6c7a0, 0x7a3a26, { door:'#2a5a8a', box:0x2f7cf6 });
+  house(-30, 13.5, 0xffe08a, 0xb5532f, { door:'#d6336c', box:0xff2e88, plate:'CASA DA BELLA', treeSide:-1 });
+  house(-16, 13.5, 0xc9e4c5, 0x8a4a34, { door:'#5a3a1a', box:0xffc93c });
+  // muros dos quintais: só o caminho da casa da Bella fica aberto
+  addCollider(-67, -31.0, 8.5, 40, 3.4); addCollider(-29.0, -7.6, 8.5, 40, 3.4); addCollider(-31.2, -28.8, 13.3, 40, 3.4);
+  interactables.push({ pos:{x:-30, z:12.2}, type:'door', data:{ to:'home', spawn:'door', label:'Casa da Bella', sub:'Entrar em casa', fade:'Chegando em casa…' }, radius:2.0, markerY:2.7 });
+  addTotem(-21.5, 7.55, -1);
+
+  // ---------- SUDESTE: praça e clube ----------
+  hplane('paving', 3, 24.5, 24, 0.045, 20.25, 1.6); hplane('paving', 32, 3, 24, 0.046, 20, 1.6);
+  addStatic('curb', xf(new THREE.CylinderGeometry(2.4, 2.5, 0.5, 20), 24, 0.25, 20));
+  addStatic('water', xf(new THREE.CylinderGeometry(2.15, 2.15, 0.06, 20), 24, 0.48, 20));
+  addStatic('curb', xf(new THREE.CylinderGeometry(0.35, 0.5, 1.3, 10), 24, 0.9, 20)); addStatic('water', xf(new THREE.SphereGeometry(0.42, 10, 8), 24, 1.75, 20, 0,0,0, 1, 0.6, 1));
+  addCollider(21.5, 26.5, 17.5, 22.5, 1.4);
+  [[11,12],[37,12],[11,28.5],[37,28.5],[17.5,25.5],[30.5,14.5]].forEach(([x,z])=>tree(x, z, 1.1));
+  bench(19.5, 17.2, 0); bench(28.5, 22.9, Math.PI); bench(21.2, 24.5, Math.PI/2); bench(26.9, 15.4, -Math.PI/2);
+  [[15,16],[33,24],[15,24],[33,16]].forEach(([x,z])=>{ for(let i=0;i<9;i++){ const a = i/9*6.28; addStatic(['flowerR','flowerY','flowerP'][i%3], xf(new THREE.SphereGeometry(0.16, 6, 5), x+Math.cos(a)*0.9, 0.22, z+Math.sin(a)*0.9)); } addStatic('hedge', xf(new THREE.SphereGeometry(0.6, 8, 6), x, 0.4, z, 0,0,0, 1, 0.7, 1)); addCollider(x-1.1, x+1.1, z-1.1, z+1.1, 0.8); });
+  // parquinho: balanço e escorregador
+  [[31.4,27.6],[34.6,27.6]].forEach(([x,z])=>{ addStatic('plasticRed', xf(new THREE.CylinderGeometry(0.05,0.05,2.4,6), x, 1.15, z-0.5, 0.25,0,0)); addStatic('plasticRed', xf(new THREE.CylinderGeometry(0.05,0.05,2.4,6), x, 1.15, z+0.5, -0.25,0,0)); });
+  addStatic('plasticRed', xf(new THREE.CylinderGeometry(0.05,0.05,3.4,6), 33, 2.28, 27.6, 0,0,Math.PI/2));
+  [32.3,33.7].forEach(x=>{ sBox('metalDark', 0.02, 1.5, 0.02, x-0.18, 1.5, 27.6); sBox('metalDark', 0.02, 1.5, 0.02, x+0.18, 1.5, 27.6); sBox('brandOrange', 0.46, 0.04, 0.2, x, 0.74, 27.6); });
+  addCollider(31, 35, 26.8, 28.4, 2.4);
+  for(let x=8.6; x<=40; x+=1.3){ addStatic('hedge', xf(new THREE.SphereGeometry(0.75, 7, 5), x, 0.5, 32.4, 0,0,0, 1, 0.9, 0.8)); }
+  addTotem(13.2, 19.0, 1);
+  // clube
+  sBox('wall', 26, 3.4, 0.5, 54, 1.7, 9.4);
+  const cl = makeSign(26, 3.4, 1300, 170, (g,W,H)=>{ g.fillStyle='#f4efe4'; g.fillRect(0,0,W,H); g.fillStyle='#1f9bd1'; g.fillRect(0,H*0.82,W,H*0.18); for(let i=0;i<26;i++){ g.fillStyle = i%2?'#2f7cf6':'#ffffff'; g.fillRect(i*50, H*0.76, 50, H*0.07); } g.fillStyle='#1f9bd1'; rr(g, W/2-230, H*0.06, 460, H*0.42, 22); g.fill(); textC(g,'CLUBE DA CIDADE', W/2, H*0.28, 430, 56, '#fff', 800); g.fillStyle='#3a4046'; g.fillRect(W/2-80, H*0.5, 160, H*0.5); g.fillStyle='#8fc4de'; g.fillRect(W/2-72, H*0.54, 68, H*0.46); g.fillRect(W/2+4, H*0.54, 68, H*0.46); });
+  cl.position.set(54, 1.7, 9.13); cl.rotation.y = Math.PI; Z.add(cl);
+  [44,49,59,64].forEach(x=>{ addStatic('trunk', xf(new THREE.CylinderGeometry(0.16,0.24,6.5,7), x, 3.25, 13)); for(let i=0;i<7;i++){ const a = i/7*6.28; addStatic('leaf', xf(new THREE.ConeGeometry(0.35, 2.6, 4), x+Math.cos(a)*1.0, 6.4, 13+Math.sin(a)*1.0, Math.sin(a)*1.15, 0, -Math.cos(a)*1.15)); } });
+  addCollider(40.6, 67, 9.1, 40, 3.6);
+  interactables.push({ pos:{x:54, z:8.1}, type:'door', data:{ label:'Clube', sub:'Abre em breve', locked:'O clube abre em breve! Vai ter piscina e quadra.' }, radius:2.0, markerY:2.7 });
+
+  // ---------- fundo: prédios ao longe e nuvens ----------
+  const texA = facadeTex({ wall:'#d9c7b0', floors:5, cols:5 }), texB = facadeTex({ wall:'#b9c9d9', floors:6, cols:4 }), texC = facadeTex({ wall:'#e6d5a8', floors:4, cols:6 });
+  M.bldA = new THREE.MeshStandardMaterial({ map:texA, roughness:0.9 }); M.bldB = new THREE.MeshStandardMaterial({ map:texB, roughness:0.9 }); M.bldC = new THREE.MeshStandardMaterial({ map:texC, roughness:0.9 });
+  const far = (x, z, w, d, h, k)=>addStatic(k, xf(boxG(w, h, d), x, h/2, z));
+  for(let x=-84; x<=84; x+=14){ if(Math.abs(x) < 8) continue; far(x, -50 - rand()*6, 12, 10, 12+rand()*10, rpick(['bldA','bldB','bldC'])); far(x, 46 + rand()*6, 12, 10, 10+rand()*9, rpick(['bldA','bldB','bldC'])); }
+  [-1,1].forEach(s=>{ for(let z=-36; z<=36; z+=13){ if(Math.abs(z) < 8) continue; far(s*84, z, 10, 11, 11+rand()*8, rpick(['bldA','bldB','bldC'])); } });
+  for(let i=0;i<14;i++){ const cx = rrange(-120,120), cz = rrange(-120,120), cy = rrange(38,52); for(let k=0;k<4;k++) addStatic('cloud', xf(new THREE.SphereGeometry(5+rand()*4, 8, 6), cx+k*5.5, cy+rrange(-1,1), cz+rrange(-2,2), 0,0,0, 1.3, 0.5, 1)); }
+
+  // ---------- vida: trânsito e pedestres ----------
+  spawnTraffic();
+  animated.push({ update(dt){ updateTraffic(dt); } });
+  animated.push({ update(dt,t){ if(_totemMat) _totemMat.emissiveIntensity = 0.7 + Math.sin(t*3)*0.2; } });
+  spawnNPCs([
+    { role:'shopper', cfg:{ skin:0xb07650, hairColor:0x1a1311, hairStyle:'curto', outfitColor:0x2f7cf6, costume:'casual' }, path:[[-62,6.2],[-12,6.2]], speed:1.1, scale:1.28 },
+    { role:'shopper', cfg:{ skin:0xf3c9a4, hairColor:0x6b3f22, hairStyle:'liso', outfitColor:0xe5484d, costume:'casual' }, path:[[60,-6.2],[10,-6.2]], speed:1.0, scale:1.22, basket:true },
+    { role:'shopper', cfg:{ skin:0x7a4a2e, hairColor:0x1a1311, hairStyle:'coque', outfitColor:0xffc93c, costume:'casual' }, path:[[13.5,12.6],[35,12.6]], speed:0.9, scale:1.22 },
+    { role:'shopper', cfg:{ skin:0xd9a07a, hairColor:0xcfcfcf, hairStyle:'curto', outfitColor:0x6a7078, costume:'casual' }, path:[[-58,-6.4],[-14,-6.4]], speed:0.8, scale:1.25 },
+  ]);
+}
+function cityTitleCam(t){
+  camera.position.set(-24 + Math.sin(t*0.8)*16, 6.2 + Math.sin(t*0.6)*1.0, 10.5);
+  camera.lookAt(-8 + Math.sin(t)*10, 1.5, -6);
+}
+function cityDrawMap(ctx, X, Zf, s){
+  ctx.fillStyle = 'rgba(40,44,48,.85)'; ctx.fillRect(X(-66), Zf(-4.5), 132*s, 9*s); ctx.fillRect(X(-4), Zf(-11), 8*s, 43*s);
+  ctx.fillStyle = '#f1f1ee'; [-1,1].forEach(k=>{ ctx.fillRect(X(k*5.9-1.5), Zf(-4.5), 3*s, 9*s); ctx.fillRect(X(-4), Zf(k*6.35-1.5), 8*s, 3*s); });
+}
+</script>
+
+<script>
+/* ================================= 39. CASA =================================
+   Planta: sala e cozinha na frente (norte); quarto da Bella, banheiro e área
+   de serviço nos fundos. A lista de compras nasce na geladeira e as compras
+   voltam para cá para serem guardadas no lugar certo. */
+const GUARDIANS = [
+  { id:'mamae', label:'Mamãe', hairStyle:'liso',  gray:false, outfit:0x2fa765, scale:1.26 },
+  { id:'papai', label:'Papai', hairStyle:'curto', gray:false, outfit:0x2f5fb3, scale:1.32 },
+  { id:'vovo',  label:'Vovó',  hairStyle:'coque', gray:true,  outfit:0x8e44d8, scale:1.2 },
+  { id:'vovoh', label:'Vovô',  hairStyle:'curto', gray:true,  outfit:0x7a5a3a, scale:1.26 },
+];
+function guardian(){ return GUARDIANS.find(g=>g.id === GameState.guardian) || GUARDIANS[0]; }
+function guardianDef(){
+  const g = guardian(), a = GameState.avatarCfg;
+  return { role:'shopper', guardian:true, cfg:{ skin:a.skin, hairColor: g.gray ? 0xd2d2d2 : a.hairColor, hairStyle:g.hairStyle, outfitColor:g.outfit, costume:'casual' }, pos:[5.25,-0.95], yaw:-Math.PI/2, scale:g.scale };
+}
+function refreshGuardian(){
+  const z = Zones.home; if(!z || !z.built) return;
+  const old = z.npcs.findIndex(n=>n.def.guardian);
+  const saveZ = Z, saveN = npcs; Z = z.root; npcs = [];
+  spawnNPCs([guardianDef()]); linearizeScene(npcs[0].root);
+  if(old >= 0){ z.root.remove(z.npcs[old].root); z.npcs[old] = npcs[0]; } else z.npcs.push(npcs[0]);
+  Z = saveZ; npcs = (zone === z) ? z.npcs : saveN;
+}
+function initHomeMaterials(){
+  M.woodFloor = new THREE.MeshStandardMaterial({ roughness:0.55, map: ctex(256,256,(g,w,h)=>{ for(let i=0;i<8;i++){ const v = 150+Math.floor(rand()*30); g.fillStyle = `rgb(${v+30},${v-10},${v-60})`; g.fillRect(0, i*32, w, 32); g.fillStyle='rgba(60,30,10,.35)'; g.fillRect(0, i*32, w, 2); g.fillRect((i%2?90:200), i*32, 2, 32); for(let k=0;k<8;k++){ g.fillStyle='rgba(80,40,10,.08)'; g.fillRect(rand()*w, i*32+rand()*30, 30+rand()*60, 1); } } }, {wrap:true}) });
+  M.tileFloor = new THREE.MeshStandardMaterial({ roughness:0.3, map: ctex(128,128,(g,w,h)=>{ g.fillStyle='#e9ecef'; g.fillRect(0,0,w,h); g.fillStyle='#f7f8f9'; g.fillRect(3,3,58,58); g.fillRect(67,67,58,58); g.fillStyle='#dfe3e7'; g.fillRect(67,3,58,58); g.fillRect(3,67,58,58); }, {wrap:true}) });
+  M.homeWall = mat(0xf0dfc2, 0.92);
+  M.roomPink = mat(0xf7cfe0, 0.92);
+  M.ceilHome = mat(0xfbfaf6, 0.95);
+  M.sofa = mat(0x2f8f8a, 0.95); M.sofaL = mat(0x56b3ad, 0.95); M.cushion = mat(0xffc93c, 0.9);
+  M.bedding = mat(0xff8fb8, 0.9); M.sheet = mat(0xfdfdfb, 0.9);
+  M.fridge = mat(0xf2f4f6, 0.22, {metalness:0.25});
+  M.ceramic = mat(0xffffff, 0.15);
+  M.cabinet = mat(0x7fb3c8, 0.45);
+  M.backsplash = new THREE.MeshStandardMaterial({ roughness:0.25, map: ctex(128,128,(g,w,h)=>{ g.fillStyle='#fdfdfb'; g.fillRect(0,0,w,h); g.strokeStyle='#cfd8dc'; g.lineWidth=3; for(let i=0;i<=4;i++){ g.beginPath(); g.moveTo(i*32,0); g.lineTo(i*32,h); g.stroke(); g.beginPath(); g.moveTo(0,i*32); g.lineTo(w,i*32); g.stroke(); } g.fillStyle='#ffc93c'; g.fillRect(34,34,28,28); g.fillStyle='#7fb3c8'; g.fillRect(98,66,28,28); }, {wrap:true}) });
+  M.curtain = mat(0xffd98a, 0.95);
+  M.rug = new THREE.MeshStandardMaterial({ roughness:1, map: ctex(256,180,(g,w,h)=>{ g.fillStyle='#c9485b'; g.fillRect(0,0,w,h); g.strokeStyle='#ffe2b0'; g.lineWidth=8; g.strokeRect(12,12,w-24,h-24); g.lineWidth=3; g.strokeRect(30,30,w-60,h-60); for(let i=0;i<5;i++){ g.fillStyle='#ffe2b0'; g.beginPath(); g.arc(50+i*39, h/2, 10, 0, 7); g.fill(); } }) });
+  M.windowSky = new THREE.MeshBasicMaterial({ map: ctex(64,128,(g,w,h)=>{ const gr = g.createLinearGradient(0,0,0,h); gr.addColorStop(0,'#7fbdf0'); gr.addColorStop(0.7,'#d7efff'); gr.addColorStop(0.72,'#7cc46a'); gr.addColorStop(1,'#5fa346'); g.fillStyle=gr; g.fillRect(0,0,w,h); }) });
+  M.tv = new THREE.MeshBasicMaterial({ map: ctex(256,144,(g,w,h)=>{ const gr = g.createLinearGradient(0,0,0,h); gr.addColorStop(0,'#5cc0ff'); gr.addColorStop(1,'#b8f0c8'); g.fillStyle=gr; g.fillRect(0,0,w,h); g.fillStyle='#ffd23f'; g.beginPath(); g.arc(200,36,22,0,7); g.fill(); g.fillStyle='#4aa84a'; g.beginPath(); g.ellipse(70,150,120,50,0,0,7); g.fill(); g.fillStyle='#fff'; g.beginPath(); g.ellipse(80,40,34,14,0,0,7); g.fill(); }) });
+}
+function winFrame(x, y, z, w, h, ry){
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(w, h), M.windowSky); g.position.set(x, y, z); g.rotation.y = ry; Z.add(g);
+  const dx = Math.cos(ry), dz = -Math.sin(ry);
+  [[0,h/2],[0,-h/2],[0,0]].forEach(([_,oy])=>sBox('white', Math.abs(dx)*w + 0.06, 0.06, Math.abs(dz)*w + 0.06, x, y+oy, z));
+  [-w/2, 0, w/2].forEach(o=>sBox('white', 0.06, h, 0.06, x + dx*o, y, z + dz*o));
+}
+function buildHome(){
+  const H = 2.9;
+  // piso e teto
+  hplane('woodFloor', 8, 6, -3, 0, -2, 2); hplane('woodFloor', 6, 4, -4, 0, 3, 2);
+  hplane('tileFloor', 6, 6, 4, 0, -2, 1); hplane('tileFloor', 8, 4, 3, 0, 3, 1);
+  addStatic('ceilHome', xf(new THREE.PlaneGeometry(14, 10), 0, H, 0, Math.PI/2, 0, 0));
+  [[-3.2,-2],[4,-2],[-4,3],[1,3],[5,3]].forEach(([x,z])=>{ addStatic('lightEmit', xf(new THREE.CylinderGeometry(0.28,0.28,0.05,16), x, H-0.03, z)); });
+  // paredes externas
+  sBox('homeWall', 14.3, H, 0.15, 0, H/2, -5.07); sBox('homeWall', 14.3, H, 0.15, 0, H/2, 5.07);
+  sBox('homeWall', 0.15, H, 10.3, -7.07, H/2, 0); sBox('homeWall', 0.15, H, 10.3, 7.07, H/2, 0);
+  // parede do meio com 3 portas (quarto, banheiro, área de serviço)
+  [[-7,-4.6],[-3.4,0.4],[1.6,4.4],[5.6,7]].forEach(([a,b])=>{ sBox('homeWall', b-a, H, 0.14, (a+b)/2, H/2, 1); addCollider(a, b, 0.93, 1.07, H); });
+  [[-4.6,-3.4],[0.4,1.6],[4.4,5.6]].forEach(([a,b])=>{ sBox('homeWall', b-a, H-2.1, 0.14, (a+b)/2, 2.1+(H-2.1)/2, 1); sBox('woodDark', 0.07, 2.1, 0.18, a, 1.05, 1); sBox('woodDark', 0.07, 2.1, 0.18, b, 1.05, 1); });
+  [-1, 3].forEach(x=>{ sBox('homeWall', 0.14, H, 4, x, H/2, 3); addCollider(x-0.07, x+0.07, 1, 5, H); });
+  sBox('roomPink', 5.86, H, 0.02, -4, H/2, 4.98); sBox('roomPink', 0.02, H, 3.86, -6.98, H/2, 3);
+  // rodapés
+  sBox('white', 14, 0.1, 0.03, 0, 0.05, -4.98); sBox('white', 0.03, 0.1, 6, -6.98, 0.05, -2); sBox('white', 0.03, 0.1, 6, 6.98, 0.05, -2);
+  // porta de entrada + tapete
+  sBox('woodDark', 1.0, 2.1, 0.06, 0, 1.05, -4.97); sBox('white', 1.16, 2.2, 0.03, 0, 1.1, -4.985);
+  addStatic('chrome', xf(new THREE.SphereGeometry(0.04, 8, 6), 0.36, 1.0, -4.92));
+  hplane('rug', 1.0, 0.6, 0, 0.012, -4.4);
+  interactables.push({ pos:{x:0, z:-4.1}, type:'door', data:{ to:'city', spawn:'home', label:'Porta da rua', sub:'Sair de casa', fade:'Saindo de casa…' }, radius:1.5, markerY:2.45 });
+
+  // ---------------- SALA ----------------
+  winFrame(-4.4, 1.55, -4.98, 2.2, 1.3, 0);
+  [-5.75,-3.05].forEach(x=>sBox('curtain', 0.45, 1.7, 0.06, x, 1.6, -4.9)); sBox('woodDark', 3.3, 0.05, 0.05, -4.4, 2.48, -4.9);
+  sBox('sofa', 2.3, 0.42, 0.95, -1.9, 0.21, -2.95); sBox('sofa', 2.3, 0.62, 0.24, -1.9, 0.62, -3.33);
+  [-3.0,-0.8].forEach(x=>sBox('sofa', 0.24, 0.62, 0.95, x, 0.31, -2.95));
+  [-2.42,-1.38].forEach(x=>sBox('sofaL', 0.98, 0.14, 0.72, x, 0.49, -2.86));
+  sBox('cushion', 0.4, 0.4, 0.14, -2.7, 0.72, -3.12); sBox('cushion', 0.4, 0.4, 0.14, -1.1, 0.72, -3.12);
+  addCollider(-3.15, -0.65, -3.5, -2.45, 1);
+  hplane('rug', 2.9, 2.0, -1.9, 0.012, -1.05);
+  sBox('wood', 1.15, 0.05, 0.6, -1.9, 0.42, -1.25); [[-2.4,-1.5],[-1.4,-1.5],[-2.4,-1.0],[-1.4,-1.0]].forEach(([x,z])=>sBox('woodDark', 0.05, 0.4, 0.05, x, 0.2, z));
+  addCollider(-2.5, -1.3, -1.58, -0.92, 0.5);
+  sBox('woodDark', 2.1, 0.5, 0.42, -1.9, 0.25, 0.7); sBox('black', 1.55, 0.9, 0.05, -1.9, 1.25, 0.86);
+  const tv = new THREE.Mesh(new THREE.PlaneGeometry(1.45, 0.8), M.tv); tv.position.set(-1.9, 1.25, 0.83); tv.rotation.y = Math.PI; Z.add(tv);
+  addCollider(-3.0, -0.8, 0.45, 0.93, 1.7);
+  sBox('woodDark', 0.38, 1.9, 1.7, -6.78, 0.95, -1.6); [0.5,0.95,1.4].forEach(y=>{ for(let i=0;i<9;i++) sBox(['brand','flowerR','flowerY','brandOrange','flowerP'][(i+Math.round(y*10))%5], 0.24, 0.3, 0.13, -6.72, y+0.16, -2.3 + i*0.17); });
+  addCollider(-7, -6.55, -2.5, -0.7, 1.9);
+  addStatic('brandOrange', xf(new THREE.CylinderGeometry(0.22, 0.17, 0.4, 10), -6.4, 0.2, -4.4)); for(let i=0;i<6;i++) addStatic('leaf', xf(new THREE.SphereGeometry(0.2, 6, 5), -6.4+rrange(-0.25,0.25), 0.65+i*0.14, -4.4+rrange(-0.25,0.25), 0,0,0, 1, 1.5, 1));
+  addCollider(-6.7, -6.1, -4.7, -4.1, 1.5);
+  sBox('sofaL', 0.85, 0.42, 0.85, -5.1, 0.21, -1.0); sBox('sofaL', 0.2, 0.75, 0.85, -5.52, 0.6, -1.0); addCollider(-5.65, -4.65, -1.45, -0.55, 1);
+  const art = makeSign(0.9, 0.65, 270, 195, (g,w,h)=>{ g.fillStyle='#fff'; g.fillRect(0,0,w,h); g.fillStyle='#bfe3ff'; g.fillRect(12,12,w-24,h-24); g.fillStyle='#ffd23f'; g.beginPath(); g.arc(w*0.72,h*0.32,24,0,7); g.fill(); g.fillStyle='#6fbf6a'; g.beginPath(); g.moveTo(12,h-12); g.lineTo(w*0.4,h*0.4); g.lineTo(w*0.7,h-12); g.fill(); });
+  art.position.set(-6.98, 1.8, -3.6); art.rotation.y = Math.PI/2; Z.add(art);
+
+  // ---------------- COZINHA ----------------
+  sBox('fridge', 0.85, 1.9, 0.72, 5.9, 0.95, -4.6); sBox('metalDark', 0.86, 0.015, 0.02, 5.9, 1.25, -4.235);
+  sBox('chrome', 0.03, 0.5, 0.04, 5.58, 1.6, -4.22); sBox('chrome', 0.03, 0.7, 0.04, 5.58, 0.75, -4.22);
+  const note = makeSign(0.3, 0.38, 150, 190, (g,w,h)=>{ g.fillStyle='#fffbe0'; g.fillRect(0,0,w,h); textC(g,'LISTA', w/2, 30, w-20, 30, '#e5484d', 800); g.fillStyle='#8a8a7a'; for(let i=0;i<5;i++) g.fillRect(20, 62+i*24, w-40-(i%2)*24, 5); });
+  note.position.set(6.02, 1.55, -4.232); Z.add(note);
+  addCollider(5.42, 6.38, -5, -4.2, 1.9);
+  interactables.push({ pos:{x:5.9, z:-3.45}, center:{x:5.9, z:-4.3}, type:'fridge', data:{}, radius:1.35, markerY:2.3 });
+  sBox('woodDark', 1.05, 2.05, 0.5, 4.5, 1.025, -4.72); sBox('wood', 0.5, 1.9, 0.02, 4.24, 1.05, -4.46); sBox('wood', 0.5, 1.9, 0.02, 4.76, 1.05, -4.46);
+  addCollider(3.95, 5.05, -5, -4.4, 2.05);
+  sBox('cabinet', 0.62, 0.86, 4.3, 6.68, 0.43, -1.95); sBox('stone', 0.68, 0.05, 4.36, 6.66, 0.885, -1.95);
+  sBox('black', 0.5, 0.012, 0.62, 6.66, 0.916, -3.0); [[6.55,-3.14],[6.78,-3.14],[6.55,-2.86],[6.78,-2.86]].forEach(([x,z])=>addStatic('metalDark', xf(new THREE.TorusGeometry(0.07, 0.014, 5, 12), x, 0.93, z, Math.PI/2, 0, 0)));
+  sBox('black', 0.02, 0.45, 0.56, 6.365, 0.42, -3.0);
+  sBox('alu', 0.42, 0.02, 0.6, 6.66, 0.9, -1.3); sBox('metalDark', 0.36, 0.01, 0.52, 6.66, 0.912, -1.3);
+  addStatic('chrome', xf(new THREE.CylinderGeometry(0.018, 0.018, 0.28, 6), 6.9, 1.05, -1.3)); sBox('chrome', 0.18, 0.025, 0.025, 6.82, 1.19, -1.3);
+  sBox('cabinet', 0.36, 0.7, 2.0, 6.82, 2.0, -3.1);
+  addStatic('backsplash', xf(uvScale(new THREE.PlaneGeometry(4.3, 0.72), 10, 1.7), 6.985, 1.27, -1.95, 0, -Math.PI/2, 0));
+  winFrame(6.98, 1.65, -1.3, 1.2, 0.9, -Math.PI/2);
+  addCollider(6.35, 7, -4.15, 0.25, 1);
+  // mesa de jantar com fruteira
+  sBox('wood', 1.7, 0.05, 0.95, 3.3, 0.76, -2.2); [[2.55,-2.6],[4.05,-2.6],[2.55,-1.8],[4.05,-1.8]].forEach(([x,z])=>sBox('woodDark', 0.06, 0.74, 0.06, x, 0.37, z));
+  [[2.8,-3.0,0],[3.8,-3.0,0],[2.8,-1.4,1],[3.8,-1.4,1]].forEach(([x,z,b])=>{ sBox('wood', 0.42, 0.04, 0.42, x, 0.45, z); sBox('wood', 0.42, 0.5, 0.04, x, 0.72, z + (b?0.2:-0.2)); [[-0.18,-0.18],[0.18,-0.18],[-0.18,0.18],[0.18,0.18]].forEach(([a,c])=>sBox('woodDark', 0.04, 0.44, 0.04, x+a, 0.22, z+c)); });
+  addStatic('ceramic', xf(new THREE.CylinderGeometry(0.2, 0.12, 0.09, 14), 3.3, 0.83, -2.2));
+  [['apple',-0.07,0.04],['orange',0.07,0.03],['apple',0.0,-0.07],['banana',0.0,0.02]].forEach(([k,dx,dz],i)=>addInst('fruit:'+k, fruitGeo(k), M.fruit, 3.3+dx, k==='banana'?0.92:0.86, -2.2+dz, i*1.3, 1, 0xffffff));
+  addCollider(2.4, 4.2, -3.25, -1.15, 1);
+  const clock = makeSign(0.42, 0.42, 200, 200, (g,w,h)=>{ g.fillStyle='#1d2b24'; g.beginPath(); g.arc(100,100,98,0,7); g.fill(); g.fillStyle='#fff'; g.beginPath(); g.arc(100,100,88,0,7); g.fill(); for(let i=1;i<=12;i++){ const a = i/12*6.283 - 1.5708; textC(g, String(i), 100+Math.cos(a)*68, 102+Math.sin(a)*68, 30, 24, '#1d2b24', 800); } g.strokeStyle='#1d2b24'; g.lineCap='round'; g.lineWidth=8; g.beginPath(); g.moveTo(100,100); g.lineTo(100-42,100+24); g.stroke(); g.lineWidth=5; g.beginPath(); g.moveTo(100,100); g.lineTo(100,32); g.stroke(); }, {transparent:true});
+  clock.position.set(2.7, 2.15, -4.985); Z.add(clock);
+
+  // ---------------- QUARTO DA BELLA ----------------
+  sBox('wood', 1.15, 0.32, 2.15, -6.35, 0.16, 3.7); sBox('sheet', 1.05, 0.2, 2.05, -6.35, 0.42, 3.7); sBox('bedding', 1.09, 0.24, 1.35, -6.35, 0.44, 3.35);
+  sBox('sheet', 0.75, 0.12, 0.42, -6.35, 0.6, 4.45); sBox('wood', 1.2, 1.0, 0.08, -6.35, 0.5, 4.82);
+  addCollider(-6.95, -5.75, 2.6, 4.9, 1);
+  sBox('cabinet', 0.6, 2.05, 1.7, -1.38, 1.025, 3.9); sBox('roomPink', 0.02, 1.9, 0.02, -1.69, 1.0, 3.9); addStatic('chrome', xf(new THREE.SphereGeometry(0.03,6,5), -1.71, 1.05, 3.8)); addStatic('chrome', xf(new THREE.SphereGeometry(0.03,6,5), -1.71, 1.05, 4.0));
+  addCollider(-1.7, -1.07, 3.05, 4.75, 2.05);
+  sBox('wood', 1.25, 0.05, 0.55, -3.7, 0.72, 4.66); [[-4.27,4.45],[-3.13,4.45],[-4.27,4.87],[-3.13,4.87]].forEach(([x,z])=>sBox('woodDark', 0.05, 0.7, 0.05, x, 0.35, z));
+  sBox('brandOrange', 0.4, 0.04, 0.4, -3.7, 0.42, 4.0); sBox('brandOrange', 0.4, 0.42, 0.04, -3.7, 0.65, 3.82);
+  sBox('flowerP', 0.22, 0.04, 0.3, -4.0, 0.77, 4.66); sBox('brand', 0.22, 0.04, 0.3, -4.0, 0.81, 4.66); addStatic('flowerY', xf(new THREE.ConeGeometry(0.11, 0.16, 10), -3.3, 1.0, 4.7)); addStatic('metalDark', xf(new THREE.CylinderGeometry(0.015,0.05,0.24,6), -3.3, 0.86, 4.7));
+  addCollider(-4.35, -3.05, 3.75, 4.95, 1);
+  winFrame(-4.9, 1.6, 4.96, 1.5, 1.1, Math.PI);
+  sBox('flowerP', 0.7, 0.42, 0.5, -2.3, 0.21, 1.55); addStatic('trunk', xf(new THREE.SphereGeometry(0.16, 10, 8), -2.3, 0.6, 1.55)); addStatic('trunk', xf(new THREE.SphereGeometry(0.11, 8, 6), -2.3, 0.84, 1.55)); [-0.09,0.09].forEach(o=>addStatic('trunk', xf(new THREE.SphereGeometry(0.045, 6, 5), -2.3+o, 0.94, 1.55)));
+  addCollider(-2.7, -1.9, 1.25, 1.85, 1);
+  addStatic('bedding', xf(new THREE.CircleGeometry(0.9, 24), -4.2, 0.012, 2.9, -Math.PI/2, 0, 0));
+  const poster = makeSign(0.8, 1.0, 240, 300, (g,w,h)=>{ g.fillStyle='#fff'; g.fillRect(0,0,w,h); ['#e5484d','#ff8a1f','#ffc93c','#2fa765','#2f7cf6','#8e44d8'].forEach((c,i)=>{ g.strokeStyle=c; g.lineWidth=14; g.beginPath(); g.arc(w/2, h*0.62, 100-i*14, Math.PI, 0); g.stroke(); }); textC(g,'BELLA', w/2, h*0.83, w-30, 44, '#d6336c', 800); });
+  poster.position.set(-6.96, 1.75, 2.0); poster.rotation.y = Math.PI/2; Z.add(poster);
+
+  // ---------------- BANHEIRO ----------------
+  sBox('cabinet', 0.8, 0.8, 0.48, 0.2, 0.4, 4.74); sBox('ceramic', 0.84, 0.06, 0.52, 0.2, 0.83, 4.72); addStatic('alu', xf(new THREE.CylinderGeometry(0.17,0.12,0.05,12), 0.2, 0.845, 4.7)); addStatic('chrome', xf(new THREE.CylinderGeometry(0.015,0.015,0.2,6), 0.2, 0.95, 4.9));
+  sBox('chrome', 0.7, 0.8, 0.02, 0.2, 1.6, 4.985);
+  addCollider(-0.25, 0.65, 4.45, 5, 1);
+  sBox('ceramic', 0.4, 0.38, 0.55, 2.3, 0.19, 4.5); sBox('ceramic', 0.46, 0.5, 0.2, 2.3, 0.62, 4.86); sBox('ceramic', 0.42, 0.04, 0.5, 2.3, 0.4, 4.48);
+  addCollider(2.0, 2.6, 4.15, 5, 1);
+  hplane('rug', 0.9, 0.55, 1.25, 0.012, 3.9);
+  sBox('wood', 0.9, 0.04, 0.2, 1.25, 1.5, 4.9); ['shampoo','condicionador','sabonete'].forEach((id,i)=>{ const k = getSku(id); addInst('sku:'+id, k.geo, k.material, 0.98+i*0.26, 1.52, 4.9, Math.PI); });
+  // ---------------- ÁREA DE SERVIÇO ----------------
+  sBox('fridge', 0.7, 0.9, 0.65, 6.5, 0.45, 4.6); addStatic('metalDark', xf(new THREE.TorusGeometry(0.2, 0.03, 6, 18), 6.5, 0.48, 4.265)); addStatic('carGlass', xf(new THREE.CircleGeometry(0.19, 18), 6.5, 0.48, 4.268, 0, Math.PI, 0)); sBox('metalDark', 0.6, 0.06, 0.02, 6.5, 0.83, 4.27);
+  addCollider(6.1, 6.9, 4.2, 5, 1);
+  sBox('ceramic', 0.7, 0.3, 0.5, 5.2, 0.72, 4.7); sBox('cabinet', 0.06, 0.6, 0.45, 4.9, 0.3, 4.7); sBox('cabinet', 0.06, 0.6, 0.45, 5.5, 0.3, 4.7); addStatic('chrome', xf(new THREE.CylinderGeometry(0.015,0.015,0.25,6), 5.2, 1.0, 4.92));
+  addCollider(4.8, 5.6, 4.4, 5, 1);
+  sBox('wood', 1.3, 0.04, 0.24, 3.9, 1.45, 4.86); ['detergente','sanitaria','amaciante','sabao_po'].forEach((id,i)=>{ const k = getSku(id); addInst('sku:'+id, k.geo, k.material, 3.4+i*0.32, 1.47, 4.86, Math.PI); });
+  addStatic('wood', xf(new THREE.CylinderGeometry(0.015,0.015,1.4,6), 3.25, 0.72, 1.35, 0, 0, 0.12)); sBox('flowerY', 0.3, 0.14, 0.06, 3.33, 0.08, 1.35);
+  addStatic('plasticRed', xf(new THREE.CylinderGeometry(0.24,0.2,0.4,12,1,true), 3.6, 0.2, 4.3)); addCollider(3.3, 3.9, 4.0, 4.6, 0.6);
+
+  spawnNPCs([guardianDef()]);
+  interactables.push({ pos:{x:4.75, z:-0.5}, center:{x:5.25, z:-0.95}, type:'talk', data:{}, radius:1.25, markerY:2.25 });
+}
+
+/* ====================== 40. GELADEIRA, CONVERSA E SACOLAS ===================== */
+function showHomeModal(title, html, btn, onOk){
+  $('hm-title').textContent = title; $('hm-body').innerHTML = html; $('hm-btn').textContent = btn || 'Tá bom!';
+  $('hm-btn').onclick = ()=>{ closeModal('home-modal'); if(onOk) onOk(); };
+  openModal('home-modal');
+}
+function listHtml(m){
+  return '<div class="hm-list">' + m.list.map(([id,q])=>{ const p = PRODUCT_BY_ID[id]; return `<div class="hm-li"><img src="${THUMBS[id]||''}" alt=""><span>${q>1?q+'× ':''}${p.name}</span><b>R$ ${p.price*q}</b></div>`; }).join('') + `</div><div class="hm-total"><span>Total da lista</span><b>R$ ${listTotal(m.list)}</b></div>`;
+}
+function onFridge(){
+  const m = currentMission(); const step = stageStep(m);
+  Audio1.click();
+  if(GameState.missionDone){ showToast('Tudo guardado! Toque no cartão da etapa para começar a próxima.', 'info'); return; }
+  if(step === 'answers'){ showToast('A geladeira está cheia por enquanto. Procure um totem azul lá fora!', 'info'); return; }
+  if(step === 'see'){
+    showHomeModal('Está faltando em casa', listHtml(m), 'Vamos ao mercado!', ()=>{ GameState._listSeen = true; setMissionCardOpen(true); saveState(); updateMissionHUD(); showToast('Lista anotada! Atravesse só na faixa, com o sinal verde.', 'points'); });
+    return;
+  }
+  if(step === 'shop'){ showHomeModal('Lista de compras', listHtml(m), 'Entendi'); return; }
+  if(step === 'home'){ startPutAway(); return; }
+  showToast('As compras já estão guardadas. Falta acertar os desafios!', 'info');
+}
+function guidanceText(){
+  const m = currentMission(); const step = stageStep(m);
+  if(GameState.missionDone) return 'Parabéns, Bella! Você terminou esta etapa. Toque no cartão da etapa para começar a próxima.';
+  if(step === 'answers') return 'Bom dia, Bella! Que tal ganhar um dinheirinho? Procure os totens azuis de desafio: tem um na calçada, um na praça e vários no mercado.';
+  if(step === 'see') return 'Bella, está faltando comida em casa! Abra a geladeira para ver a lista de compras.';
+  if(step === 'shop') return 'A lista já está com você. Para ir ao mercado, atravesse a avenida só na faixa e espere o bonequinho verde.';
+  if(step === 'home') return 'Que bom que você voltou! Vamos guardar as compras? É só abrir a geladeira.';
+  return `Faltam ${m.answers - answersDone(m)} desafios para terminar a etapa. Tem totem na calçada e na praça!`;
+}
+function onTalk(){ Audio1.click(); showHomeModal(guardian().label, `<p class="hm-say">${guidanceText()}</p>`, 'Tá bom!'); }
+
+/* guardar as compras: cada coisa no seu lugar */
+const PLACES = {
+  geladeira:{ label:'Geladeira', why:'precisa ficar gelado, então vai na geladeira' },
+  armario:{ label:'Armário da cozinha', why:'fica guardado no armário da cozinha' },
+  fruteira:{ label:'Fruteira', why:'fica na fruteira, fora da geladeira' },
+  banheiro:{ label:'Banheiro', why:'é de higiene, então fica no banheiro' },
+  servico:{ label:'Área de serviço', why:'é de limpeza, então fica na área de serviço' },
+};
+const STORE_AT = { iogurte:'geladeira', manteiga:'geladeira', leite:'geladeira', mussarela:'geladeira', mortadela:'geladeira', ovos:'geladeira', alface:'geladeira', morango:'geladeira',
+  arroz:'armario', feijao:'armario', macarrao:'armario', cafe:'armario', acucar:'armario', oleo:'armario', biscoito:'armario', pao:'armario',
+  maca:'fruteira', banana:'fruteira', laranja:'fruteira', batata:'fruteira', cebola:'fruteira',
+  sabonete:'banheiro', shampoo:'banheiro', pastadente:'banheiro', papel:'banheiro', detergente:'servico', sabao_po:'servico' };
+let homeQuiz = null;
+function startPutAway(){
+  const ids = pickN(currentMission().list.map(e=>e[0]).filter(id=>STORE_AT[id]), 5);
+  if(!ids.length){ finishPutAway(); return; }
+  homeQuiz = { ids, i:0 };
+  showPutAwayQuestion();
+}
+function showPutAwayQuestion(){
+  const id = homeQuiz.ids[homeQuiz.i], p = PRODUCT_BY_ID[id], right = STORE_AT[id];
+  currentChallenge = null;
+  const badge = $('challenge-level-badge'); badge.textContent = `EM CASA • ${homeQuiz.i+1} de ${homeQuiz.ids.length}`; badge.style.background = '#1f7a4d';
+  $('challenge-reward').style.display = 'none'; $('challenge-hint-btn').style.display = 'none';
+  const qEl = $('challenge-question'); qEl.classList.add('long');
+  qEl.innerHTML = `<img class="q-thumb" src="${THUMBS[id]||''}" alt="">Onde guardamos: ${p.name}?`;
+  $('challenge-feedback').textContent = ''; const hint = $('challenge-hint-text'); hint.style.display = 'none';
+  const opts = shuffle([right].concat(pickN(Object.keys(PLACES).filter(k=>k!==right), 3)));
+  const box = $('challenge-options'); box.innerHTML = ''; let locked = false;
+  opts.forEach((k, idx)=>{
+    const btn = document.createElement('button'); btn.className = 'opt-btn text';
+    btn.innerHTML = `${IS_MOBILE?'':`<span class="kh">${idx+1}</span>`}${PLACES[k].label}`;
+    btn.addEventListener('click', ()=>{
+      if(locked || btn.disabled) return;
+      if(k === right){
+        locked = true; btn.classList.add('correct'); Audio1.correct();
+        $('challenge-feedback').textContent = `Isso! ${p.name} ${PLACES[right].why}.`;
+        setTimeout(()=>{ homeQuiz.i++; if(homeQuiz.i >= homeQuiz.ids.length){ closeModal('challenge-modal'); finishPutAway(); } else showPutAwayQuestion(); }, 1500);
+      } else {
+        btn.classList.add('wrong'); Audio1.wrong(); btn.disabled = true; setTimeout(()=>{ btn.classList.remove('wrong'); btn.style.opacity = .45; }, 500);
+        hint.textContent = `Dica: ${p.name} ${PLACES[right].why.split(',')[0]}.`; hint.style.display = 'block';
+      }
+    });
+    box.appendChild(btn);
+  });
+  openModal('challenge-modal');
+}
+function finishPutAway(){
+  homeQuiz = null;
+  GameState._putAway = true; GameState.points += 10;
+  updateBags(); updateHUD(); saveState();
+  showToast('Compras guardadas! +10 pontos', 'points');
+  if(avatarRig) avatarRig.state.celebrate = 1.0;
+  checkMissionProgress();
+}
+/* sacola de compras na mão, do caixa até em casa */
+let bagMesh = null;
+function updateBags(){
+  if(!avatarRig) return;
+  const show = !!GameState._listComplete && !GameState._putAway && !Player.cartMesh;
+  const hand = avatarRig.arms[1].hand;
+  if(show && (!bagMesh || bagMesh.parent !== hand)){
+    bagMesh = new THREE.Group();
+    const paper = new THREE.MeshStandardMaterial({ color:0xc9a56b, roughness:0.9 });
+    const b = new THREE.Mesh(boxG(0.24, 0.26, 0.15), paper); b.position.y = -0.2; b.castShadow = true; bagMesh.add(b);
+    const h1 = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.008, 5, 12, Math.PI), paper); h1.position.y = -0.07; bagMesh.add(h1);
+    [[0xe5484d,-0.06],[0x2fa765,0.0],[0xffc93c,0.06]].forEach(([c,x])=>{ const it = new THREE.Mesh(boxG(0.055, 0.12, 0.07), new THREE.MeshStandardMaterial({ color:c, roughness:0.6 })); it.position.set(x, -0.05, 0); bagMesh.add(it); });
+    bagMesh.position.set(0, -0.06, 0.02); linearizeScene(bagMesh); hand.add(bagMesh);
+  }
+  if(bagMesh) bagMesh.visible = show && bagMesh.parent === hand;
+}
+const _buildAvatarBase = buildAvatar;
+buildAvatar = function(){ _buildAvatarBase(); updateBags(); };
+
+function returnCart(){
+  const c = Player.cartMesh; if(!c) return;
+  c.position.set(7.5, 0, 16.5 - 3*0.36); c.rotation.y = 0;
+  Player.cartMesh = null; GameState.hasCart = false;
+  const it = Zones.market.interactables.find(i=>i.type === 'cart_pickup'); if(it) it.hidden = false;
+}
+function marketExitCheck(){
+  if(GameState.cart.length) return 'Antes de sair, pague as compras no caixa (ou tire do carrinho).';
+  returnCart(); return null;
+}
+
+/* ============================ 41. DEFINIÇÃO DOS LUGARES ========================= */
+defineZone('city', { name:'Cidade', build: buildCity, camDist:5.0,
+  bounds:{ minX:-64, maxX:64, minZ:-12, maxZ:31.6 },
+  light:{ hemi:0.8, sun:1.2, dir:[-12,22,12], fog:[80,220] },
+  spawns:{ home:[-30, 10.7, Math.PI], market:[-35, -9.4, 0] },
+  onEnter(){ Traffic.lastSafe.x = Player.x; Traffic.lastSafe.z = Player.z; Traffic.token = null; Traffic.entered = null; },
+  guard: cityGuard, banner: cityBanner, titleCam: cityTitleCam, drawMap: cityDrawMap });
+defineZone('home', { name:'Casa', build: buildHome, camDist:2.9, ceil:2.9, pitch:0.58,
+  bounds:{ minX:-7, maxX:7, minZ:-5, maxZ:5 },
+  light:{ hemi:0.66, sun:0.42, dir:[1.5,16,2], fog:[30,90] },
+  spawns:{ door:[0, -3.6, 0], start:[0.6, -1.9, Math.PI] } });
+defineZone('market', { name:'Mercado', build: buildStore, camDist:4.2, ceil:STORE.ceil,
+  bounds:{ minX:-STORE.halfW, maxX:STORE.halfW, minZ:-STORE.halfD, maxZ:STORE.halfD },
+  light:{ hemi:0.5, sun:0.85, dir:[7,24,9], fog:[38,120] },
+  spawns:{ entrance:[0, 14.4, Math.PI] } });
+</script>
+
+<script>
 /* ============================== 22. CÂMERA ================================= */
 const CameraCtl = { yaw: Math.PI, pitch: 0.34, distance: IS_MOBILE ? 4.6 : 4.2, curDist: 4.2, minPitch: 0.06, maxPitch: 0.95 };
 function cameraBlocked(x, y, z){
-  if(x < -STORE.halfW+0.25 || x > STORE.halfW-0.25 || z < -STORE.halfD+0.25 || z > STORE.halfD-0.3 || y > STORE.ceil-0.25) return true;
+  const B = zone.bounds;
+  if(x < B.minX+0.25 || x > B.maxX-0.25 || z < B.minZ+0.25 || z > B.maxZ-0.3 || y > zone.ceil-0.25) return true;
   for(const c of colliders){ if(y < c.h+0.12 && x > c.minX-0.12 && x < c.maxX+0.12 && z > c.minZ-0.12 && z < c.maxZ+0.12) return true; }
   return false;
 }
@@ -2570,9 +3400,10 @@ function updateCamera(dt){
 let titleT = 0;
 function updateTitleCamera(dt){
   titleT += dt*0.05;
-  const a = Math.sin(titleT)*0.55;
-  camera.position.set(4 + Math.sin(titleT*0.8)*6, 2.6, 11.5 + Math.cos(titleT)*0.8);
-  camera.lookAt(-1 + a*6, 1.3, -6);
+  if(zone.titleCam){ zone.titleCam(titleT); return; }
+  const r = Math.min(zone.camDist+1.5, 6);
+  camera.position.set(Player.x + Math.sin(titleT*3)*r, Math.min(2.2, zone.ceil-0.5), Player.z + Math.cos(titleT*3)*r);
+  camera.lookAt(Player.x, 1.0, Player.z);
 }
 
 /* ============================= 23. CONTROLES =============================== */
@@ -2626,7 +3457,7 @@ function cartCollides(x, z, yaw){
 }
 function moveAvatar(dt){
   let f=0, r=0;
-  if(!isAnyModalOpen()){
+  if(!isAnyModalOpen() && !traveling){
     if(IS_MOBILE){ f = -Joystick.vecY; r = -Joystick.vecX; }
     else { const km = readKeyboardMove(); f = km.f; r = km.r; }
   }
@@ -2651,8 +3482,9 @@ function moveAvatar(dt){
     if(okX) Player.x = nx; else Player.vx *= 0.3;
     const okZ = !collides(Player.x, nz) && !(hasCart && cartCollides(Player.x, nz, Player.yaw) && !cartCollides(Player.x, Player.z, Player.yaw));
     if(okZ) Player.z = nz; else Player.vz *= 0.3;
-    Player.x = clamp(Player.x, -STORE.halfW+0.6, STORE.halfW-0.6);
-    Player.z = clamp(Player.z, -STORE.halfD+0.6, STORE.halfD-0.7);
+    const B = zone.bounds;
+    Player.x = clamp(Player.x, B.minX+0.6, B.maxX-0.6);
+    Player.z = clamp(Player.z, B.minZ+0.6, B.maxZ-0.7);
   }
   return speed;
 }
@@ -2710,6 +3542,9 @@ function interactionLabel(it){
   if(it.type === 'product') return { verb:'Pegar', title: it.data.name, sub: it.data.category, price: it.data.price, thumb: THUMBS[it.data.id] };
   if(it.type === 'challenge') return { verb:'Responder', title:'Totem de desafio', sub:'Acerte de primeira e ganhe dinheiro', icon:'?' };
   if(it.type === 'cart_pickup') return Player.cartMesh ? null : { verb:'Pegar', title:'Carrinho', sub:'Para levar as compras', icon:'cart' };
+  if(it.type === 'door') return { verb: it.data.locked ? 'Olhar' : 'Entrar', title: it.data.label, sub: it.data.sub, icon:'door' };
+  if(it.type === 'fridge') return { verb:'Abrir', title:'Geladeira', sub: stageStep(currentMission()) === 'home' ? 'Guardar as compras' : 'Ver o que falta em casa', icon:'list' };
+  if(it.type === 'talk') return { verb:'Falar', title: guardian().label, sub:'O que eu faço agora?', icon:'talk' };
   if(it.type === 'checkout') return { verb:'Pagar', title:`Caixa ${it.data.lane}`, sub: GameState.cart.length ? `${GameState.cart.length} ${GameState.cart.length>1?'itens':'item'} • total R$ ${cartTotal()}` : 'Carrinho vazio', icon:'R$' };
   return null;
 }
@@ -2725,6 +3560,7 @@ function updateInteractables(dt, t){
       if(it.type === 'product'){ const inList = listIds.includes(it.data.id); visible = visible && (dm < 7.5 || inList); s *= inList ? 1.15 : 1; }
       if(it.type === 'checkout'){ visible = GameState.cart.length > 0; }
       if(it.type === 'cart_pickup'){ visible = !Player.cartMesh; }
+      if(it.type === 'door' && it.data.locked){ visible = dm < 16; }
       if(nearest === it) s *= 1.18;
       it.marker.visible = visible && GameState.gameStarted;
       it.marker.position.y = it.markerY0 + Math.sin(t*2.4 + it.pos.x)*0.05;
@@ -2743,19 +3579,23 @@ function updateInteractPrompt(){
   const key = lab.verb + lab.title + lab.sub;
   if(key !== _lastPromptKey){
     _lastPromptKey = key;
-    const thumb = lab.thumb ? `<img src="${lab.thumb}" alt="">` : (lab.icon === 'cart' ? `<svg class="ic" style="font-size:26px;color:#ff8a1f"><use href="#i-cart"/></svg>` : `<b style="color:${lab.icon==='?'?'#2f7cf6':'#1f7a4d'}">${lab.icon}</b>`);
+    const ICO = { door:['→','#2fa765'], list:['≡','#1f9bd1'], talk:['…','#ff8a1f'] };
+    const thumb = lab.thumb ? `<img src="${lab.thumb}" alt="">` : ICO[lab.icon] ? `<b style="color:${ICO[lab.icon][1]}">${ICO[lab.icon][0]}</b>` : (lab.icon === 'cart' ? `<svg class="ic" style="font-size:26px;color:#ff8a1f"><use href="#i-cart"/></svg>` : `<b style="color:${lab.icon==='?'?'#2f7cf6':'#1f7a4d'}">${lab.icon}</b>`);
     el.innerHTML = `<div class="thumb">${thumb}</div><div class="txt">${lab.title}<small>${lab.sub}</small></div>${lab.price!==undefined?`<span class="tag">R$ ${lab.price}</span>`:''}${IS_MOBILE?'':`<span class="key">E</span>`}`;
     $('interact-btn-label').textContent = lab.verb.toUpperCase();
   }
   el.classList.add('show'); mbtn.classList.add('ready');
 }
 function tryInteract(){
-  if(!GameState.gameStarted || isAnyModalOpen() || !nearestInteractable) return;
+  if(!GameState.gameStarted || isAnyModalOpen() || traveling || !nearestInteractable) return;
   const it = nearestInteractable;
   if(it.type === 'product') addProductToCart(it.data);
   else if(it.type === 'challenge'){ Audio1.click(); openChallengeModal(); }
   else if(it.type === 'cart_pickup') pickUpCart(it);
   else if(it.type === 'checkout') openCheckoutModal();
+  else if(it.type === 'door') useDoor(it);
+  else if(it.type === 'fridge') onFridge();
+  else if(it.type === 'talk') onTalk();
 }
 function pickUpCart(it){
   if(Player.cartMesh) return;
@@ -2764,6 +3604,7 @@ function pickUpCart(it){
   it.hidden = true;
   Audio1.pick();
   showToast('Carrinho pego! Agora é só escolher os produtos.', 'info');
+  updateBags();
   updateMissionHUD();
 }
 function updateCartFollow(dt){
@@ -2904,10 +3745,9 @@ function finalizePurchase(total){
   GameState.currentMissionStats.spent += total;
   GameState.purchases = (GameState.purchases||0) + 1;
   const m = currentMission();
-  if(m.type === 'list' && !GameState.missionDone && !GameState._listComplete && listSatisfied(m.list, cartCounts()) === m.list.length){
+  if(m.type === 'list' && !GameState.missionDone && GameState._listSeen && !GameState._listComplete && listSatisfied(m.list, cartCounts()) === m.list.length){
     GameState._listComplete = true;
-    const left = m.answers - answersDone(m);
-    if(left > 0) setTimeout(()=>showToast(`Lista comprada! Agora acerte mais ${left} desafio${left>1?'s':''}.`, 'points'), 1700);
+    setTimeout(()=>showToast('Lista comprada! Agora leve as compras para casa.', 'points'), 1700);
   }
   GameState.cart = [];
   rebuildCartVisual();
@@ -2919,6 +3759,7 @@ function finalizePurchase(total){
 /* ========================= 27. DESAFIO MATEMÁTICO =========================== */
 let currentChallenge = null, challengeAnswered = false, challengeMissed = false;
 function openChallengeModal(){
+  homeQuiz = null; $('challenge-reward').style.display = ''; $('challenge-hint-btn').style.display = '';
   currentChallenge = nextQuestion();
   currentChallenge.reward = REWARD_BY_LEVEL[currentChallenge.level-1] || 5;
   challengeAnswered = false; challengeMissed = false;
@@ -3007,9 +3848,9 @@ function updateMissionHUD(){
   $('mission-title').textContent = m.title;
   let desc = missionDesc(m);
   if(GameState.missionDone) desc = 'Concluída! Toque aqui para ir para a próxima etapa.';
-  else if(m.type === 'list' && !GameState.hasCart && GameState.wallet >= listTotal(m.list) && answersDone(m) >= m.answers) desc = 'Primeiro, pegue um carrinho perto da entrada.';
+  else if(m.type === 'list' && stageStep(m) === 'shop' && zone && zone.id === 'market' && !GameState.hasCart) desc = 'Pegue um carrinho perto da entrada, acerte os desafios e compre a lista.';
   $('mission-desc').textContent = desc;
-  if(m.type === 'list' && !GameState.missionDone){
+  if(m.type === 'list' && !GameState.missionDone && GameState._listSeen){
     const counts = cartCounts();
     list.classList.toggle('two', m.list.length > 4);
     const ad = answersDone(m), aok = ad >= m.answers;
@@ -3030,15 +3871,17 @@ function updateMissionHUD(){
 }
 const minimapCtx = $('minimap').getContext('2d');
 function drawMinimap(){
-  const ctx = minimapCtx, W = 300, H = 236;
+  const ctx = minimapCtx, W = 300, H = 236, B = zone.bounds;
   ctx.clearRect(0,0,W,H);
-  const s = Math.min((W-16)/(STORE.halfW*2), (H-16)/(STORE.halfD*2));
-  const ox = W/2, oz = H/2;
-  const X = x=>ox + x*s, Z = z=>oz + z*s;
-  ctx.fillStyle = 'rgba(255,255,255,0.08)'; rr(ctx, X(-STORE.halfW), Z(-STORE.halfD), STORE.halfW*2*s, STORE.halfD*2*s, 8); ctx.fill();
+  const bw = B.maxX-B.minX, bd = B.maxZ-B.minZ;
+  const s = Math.min((W-16)/bw, (H-16)/bd);
+  const ox = W/2 - (B.minX+B.maxX)/2*s, oz = H/2 - (B.minZ+B.maxZ)/2*s;
+  const X = x=>ox + x*s, Zf = z=>oz + z*s;
+  ctx.save(); ctx.beginPath(); ctx.rect(X(B.minX), Zf(B.minZ), bw*s, bd*s); ctx.clip();
+  ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fillRect(X(B.minX), Zf(B.minZ), bw*s, bd*s);
+  if(zone.drawMap) zone.drawMap(ctx, X, Zf, s);
   ctx.fillStyle = 'rgba(255,255,255,0.28)';
-  colliders.forEach(c=>{ ctx.fillRect(X(c.minX), Z(c.minZ), (c.maxX-c.minX)*s, (c.maxZ-c.minZ)*s); });
-  ctx.fillStyle = '#ffc93c'; ctx.fillRect(X(-3.6), Z(STORE.halfD)-2, 7.2*s, 3);
+  colliders.forEach(c=>{ ctx.fillRect(X(c.minX), Zf(c.minZ), (c.maxX-c.minX)*s, (c.maxZ-c.minZ)*s); });
   const listIds = currentList().map(e=>e[0]);
   interactables.forEach(it=>{
     if(it.hidden) return;
@@ -3048,10 +3891,14 @@ function drawMinimap(){
     if(it.type==='challenge'){ col = '#4b93ff'; r = 5; }
     else if(it.type==='checkout'){ col = '#34c77b'; r = 6; }
     else if(it.type==='cart_pickup'){ col = '#ff8a1f'; r = 6; }
+    else if(it.type==='door'){ col = it.data.locked ? '#9aa1a8' : '#34c77b'; r = it.data.locked ? 4 : 7; }
+    else if(it.type==='fridge'){ col = '#3fc1ff'; r = 6; }
+    else if(it.type==='talk'){ col = '#ff8a1f'; r = 5; }
     else if(it.type==='product'){ if(listIds.includes(it.data.id)){ col = '#ffc93c'; r = 5.5; } else { col = 'rgba(255,255,255,.75)'; r = 2.6; } }
-    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(X(c.x), Z(c.z), r, 0, 7); ctx.fill();
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(X(c.x), Zf(c.z), r, 0, 7); ctx.fill();
   });
-  ctx.save(); ctx.translate(X(Player.x), Z(Player.z)); ctx.rotate(-Player.yaw + Math.PI);
+  ctx.restore();
+  ctx.save(); ctx.translate(X(Player.x), Zf(Player.z)); ctx.rotate(-Player.yaw + Math.PI);
   ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#e5484d'; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(0,-11); ctx.lineTo(8,8); ctx.lineTo(0,4); ctx.lineTo(-8,8); ctx.closePath(); ctx.stroke(); ctx.fill();
   ctx.restore();
@@ -3128,8 +3975,8 @@ function advanceMission(){
   GameState.missionIndex++;
   GameState.missionDone = false;
   GameState.randomList = null;
-  GameState._listComplete = false;
-  resetMissionStats();
+  GameState._listComplete = false; GameState._listSeen = false; GameState._putAway = false;
+  resetMissionStats(); updateBags();
   const m = currentMission();
   saveState();
   showToast(`Nova etapa: ${m.title}`, 'points');
@@ -3183,7 +4030,7 @@ function refreshStartScreen(){
 }
 function goToTitle(){
   GameState.gameStarted = false; GameState.onTitle = true;
-  $('hud').classList.add('hidden'); $('hud-bottom-hint').classList.add('hidden'); $('interact-prompt').classList.remove('show');
+  $('hud').classList.add('hidden'); $('hud-bottom-hint').classList.add('hidden'); $('interact-prompt').classList.remove('show'); $('zone-banner').classList.remove('show');
   showMobileControls(false); closeCartPanel();
   refreshStartScreen();
   $('start-screen').classList.remove('hidden');
@@ -3195,13 +4042,15 @@ function startGame(){
   $('hud').classList.remove('hidden');
   if(!IS_MOBILE) $('hud-bottom-hint').classList.remove('hidden');
   showMobileControls(true);
-  avatar.rotation.y = Player.yaw;
-  CameraCtl.yaw = Player.yaw; CameraCtl.curDist = 0.9;
   const first = !GameState.gameStarted && !GameState._startedOnce;
+  if(first) activateZone('home', 'start');
+  avatar.position.set(Player.x, 0, Player.z); avatar.rotation.y = Player.yaw;
+  CameraCtl.yaw = Player.yaw; CameraCtl.curDist = 0.9;
   GameState.gameStarted = true; GameState._startedOnce = true;
   updateMissionHUD(); updateHUD();
   Audio1.coin();
-  if(first && GameState.missionIndex === 0 && GameState.points === 0) setTimeout(()=>showToast('Ache um totem azul de desafio para ganhar dinheiro!', 'info'), 600);
+  updateBags();
+  if(first) setTimeout(()=>showToast(`Fale com ${guardian().label.toLowerCase() === 'mamãe' ? 'a mamãe' : guardian().label === 'Papai' ? 'o papai' : guardian().label === 'Vovó' ? 'a vovó' : 'o vovô'} para saber o que fazer!`, 'info'), 700);
 }
 
 /* --------------------------- PERSONALIZAÇÃO --------------------------- */
@@ -3222,8 +4071,9 @@ function renderCustomizeUI(){
   options('cz-costume-row', COSTUMES, cfg.costume, v=>{ cfg.costume = v; apply(); });
   swatches('cz-outfitcolor-row', OUTFIT_COLORS, cfg.outfitColor, 'outfit', v=>{ cfg.outfitColor = v; apply(); });
   options('cz-hairstyle-row', HAIR_STYLES, cfg.hairStyle, v=>{ cfg.hairStyle = v; apply(); });
-  swatches('cz-haircolor-row', HAIR_COLORS, cfg.hairColor, 'hair', v=>{ cfg.hairColor = v; apply(); });
-  swatches('cz-skin-row', SKIN_TONES, cfg.skin, 'skin', v=>{ cfg.skin = v; apply(); });
+  swatches('cz-haircolor-row', HAIR_COLORS, cfg.hairColor, 'hair', v=>{ cfg.hairColor = v; apply(); refreshGuardian(); });
+  swatches('cz-skin-row', SKIN_TONES, cfg.skin, 'skin', v=>{ cfg.skin = v; apply(); refreshGuardian(); });
+  options('cz-guardian-row', GUARDIANS, guardian().id, v=>{ GameState.guardian = v; saveState(); refreshGuardian(); renderCustomizeUI(); Audio1.click(); });
 }
 function applyCustomizeViewOffset(){
   const w = window.innerWidth, h = window.innerHeight;
@@ -3302,7 +4152,11 @@ function animate(){
     let lookYaw = 0;
     if(nearestInteractable){ const c = nearestInteractable.center || nearestInteractable.markerAt || nearestInteractable.pos; const a = Math.atan2(c.x - Player.x, c.z - Player.z) - Player.yaw; lookYaw = Math.atan2(Math.sin(a), Math.cos(a)); }
     animateCharacter(avatarRig, dt, speed, { pushing: !!Player.cartMesh, lookYaw });
+    if(zone.guard && !traveling) zone.guard(dt);
+    if(zone.banner) zone.banner();
+    avatar.position.set(Player.x, 0, Player.z);
     updateCartFollow(dt);
+    updateSun();
     updateCamera(dt);
     updateInteractables(dt, elapsed);
     minimapT -= dt; if(minimapT <= 0){ drawMinimap(); minimapT = 1/20; }
@@ -3320,15 +4174,17 @@ async function boot(){
     await step(8, 'Acendendo as luzes…');
     try{ await Promise.race([ Promise.all([document.fonts.load('800 40px "Baloo 2"'), document.fonts.load('800 20px Nunito')]), new Promise(r=>setTimeout(r, 2500)) ]); }catch(e){}
     initScene();
-    await step(22, 'Arrumando as prateleiras…');
-    buildStore();
-    await step(55, 'Chamando a equipe do mercado…');
-    buildAvatar();
-    buildNPCs();
-    linearizeScene(scene);
-    await step(70, 'Etiquetando os preços…');
+    await step(20, 'Misturando as tintas…');
+    initMaterials(); initWorldMaterials(); initHomeMaterials();
+    await step(30, 'Etiquetando os preços…');
     renderThumbnails();
-    attachMarkers();
+    await step(45, 'Asfaltando as ruas da cidade…');
+    buildZone('city');
+    await step(68, 'Arrumando a casa da Bella…');
+    buildZone('home');
+    await step(78, 'Acordando a Bella…');
+    activateZone('city', 'home');
+    buildAvatar();
     await step(85, 'Abrindo as portas…');
     if(IS_MOBILE) setupMobileControls(); else setupDesktopControls();
     $('toggle-sound').textContent = GameState.soundOn ? 'LIGADO' : 'DESLIGADO';
@@ -3348,7 +4204,7 @@ async function boot(){
     }, 200);
   }catch(err){
     console.error(err);
-    txt.textContent = 'Não foi possível abrir o mercado neste aparelho.';
+    txt.textContent = 'Não foi possível abrir o jogo neste aparelho.';
   }
 }
 window.addEventListener('error', e=>console.error('ERRO NO JOGO:', e.message, e.filename, e.lineno));
