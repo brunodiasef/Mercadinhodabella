@@ -306,6 +306,26 @@ button{font-family:var(--font-display); cursor:pointer; border:none; color:inher
 .hm-total{display:flex; justify-content:space-between; font-family:var(--font-display); font-weight:800; font-size:20px; color:var(--brand-dark); padding:12px 6px 0;}
 .hm-say{font-size:18px; font-weight:700; line-height:1.4; margin:0; background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px;}
 .q-thumb{display:block; width:84px; height:84px; margin:0 auto 6px; object-fit:contain;}
+/* ---------- ESCOLA ---------- */
+.modal-card.board{background:#1f4d3a; border:10px solid #8a5a2b; color:#fff; box-shadow:0 30px 70px rgba(0,0,0,.5), inset 0 0 60px rgba(0,0,0,.25);}
+.modal-card.board #challenge-question{color:#fff; text-shadow:0 0 1px rgba(255,255,255,.6);}
+.modal-card.board #challenge-feedback{color:#ffe98a;}
+.modal-card.board #challenge-hint-btn{color:#9fe0ff;}
+.modal-card.board .close-x{background:rgba(255,255,255,.15); color:#fff;}
+.hm-story{font-size:21px; font-weight:700; line-height:1.55; text-align:left; background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px; margin:0 0 10px;}
+.hm-tip{font-size:14px; font-weight:800; color:var(--ink-soft); margin:0;}
+.run-stars{font-size:46px; color:#ffc93c; letter-spacing:6px; line-height:1; margin-bottom:10px;} .run-stars span{color:#e3dccb;}
+#letters-modal .modal-card{max-width:520px; text-align:center;}
+#lt-img{width:96px; height:96px; object-fit:contain; display:block; margin:8px auto 4px;}
+#lt-slots{display:flex; justify-content:center; gap:6px; margin:10px 0 14px; flex-wrap:wrap;}
+#lt-slots span{width:44px; height:52px; border-radius:10px; border:3px dashed #cfc5b0; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:800; font-size:28px; color:var(--brand-dark);}
+#lt-slots span.ok{border-style:solid; border-color:var(--green-ok); background:#dff7e7;}
+#lt-tiles{display:flex; justify-content:center; gap:8px; flex-wrap:wrap;}
+.lt-tile{width:52px; height:56px; border-radius:12px; background:#fff; border:2px solid var(--line); box-shadow:0 4px 0 #e2d9c6; font-family:var(--font-display); font-weight:800; font-size:28px; color:var(--brand-dark);}
+.lt-tile:active{transform:translateY(3px); box-shadow:0 1px 0 #e2d9c6;}
+.lt-tile.used{opacity:.25; box-shadow:none;}
+.lt-tile.bad{background:#fde5e5; border-color:var(--red); animation:shake .35s ease;}
+#lt-feedback{margin-top:14px; font-weight:800; min-height:22px; color:var(--brand-dark);}
 #confetti-canvas{position:fixed; inset:0; z-index:90; pointer-events:none; display:none;}
 .achv .k{min-width:40px;}
 
@@ -342,6 +362,8 @@ button{font-family:var(--font-display); cursor:pointer; border:none; color:inher
 }
 /* telas baixas (celular deitado): cupom e pergunta lado a lado */
 @media (max-height:560px){
+  .hm-story{font-size:17px; padding:12px; line-height:1.4;} #lt-img{width:60px; height:60px;} .lt-tile{width:44px; height:46px; font-size:24px;} #lt-slots span{width:38px; height:42px; font-size:24px;}
+  #home-modal .modal-card{max-width:620px;}
   #checkout-modal .modal-card{max-width:780px; flex-direction:row; align-items:stretch;}
   #checkout-modal .receipt{flex:0 0 44%; margin:14px 0 14px 14px; max-height:none; border-radius:8px;}
   #checkout-modal .receipt::after{display:none;}
@@ -579,6 +601,18 @@ button{font-family:var(--font-display); cursor:pointer; border:none; color:inher
     <h2 id="hm-title"></h2>
     <div id="hm-body"></div>
     <div class="modal-actions"><button class="btn" id="hm-btn">Tá bom!</button></div>
+  </div>
+</div>
+
+<!-- ESCOLA: jogo das letras -->
+<div class="modal-overlay" id="letters-modal">
+  <div class="modal-card">
+    <button class="close-x" data-close="letters-modal">✕</button>
+    <span class="challenge-badge" id="lt-badge" style="background:#2fa765">JOGO DAS LETRAS</span>
+    <img id="lt-img" alt="">
+    <div id="lt-slots"></div>
+    <div id="lt-tiles"></div>
+    <div id="lt-feedback"></div>
   </div>
 </div>
 
@@ -909,7 +943,7 @@ const GameState = {
   wallet: 0, points: 0, streak: 0, bestStreak: 0,
   correctCount: 0, wrongCount: 0, moneyEarnedTotal: 0, moneySpentTotal: 0,
   difficultyLevel: 1, missionIndex: 0, missionDone: false, randomList: null,
-  guardian: 'mamae',
+  guardian: 'mamae', _school: {}, schoolTotals: {},
   listOpen: !IS_MOBILE,   // no celular a lista começa fechada para não tampar a tela
   hasCart: false, cart: [],
   unlocked: { cart2:false, outfit:false, area:false, special:false },
@@ -917,10 +951,11 @@ const GameState = {
   gameStarted:false, customizing:false, onTitle:true,
   avatarCfg: { hairStyle:'cacheado', hairColor:0x3b2517, outfitColor:0xff2e88, costume:'hero', skin:0xd9a07a },
 };
-const SAVE_VERSION = 2;
+const SAVE_VERSION = 3;
 function saveState(){
   try{ localStorage.setItem(SAVE_KEY, JSON.stringify({
     v:SAVE_VERSION, wallet:GameState.wallet, points:GameState.points, missionIndex:GameState.missionIndex, missionDone:GameState.missionDone,
+    school:GameState._school, schoolTotals:GameState.schoolTotals,
     randomList:GameState.randomList, listPaid:!!GameState._listComplete, listSeen:!!GameState._listSeen, putAway:!!GameState._putAway, guardian:GameState.guardian, stageCorrect:GameState.currentMissionStats.correct, bestStreak:GameState.bestStreak,
     difficultyLevel:GameState.difficultyLevel, unlocked:GameState.unlocked, soundOn:GameState.soundOn,
     quality:GameState.quality, avatarCfg:GameState.avatarCfg, listOpen:GameState.listOpen,
@@ -936,11 +971,13 @@ function loadState(){
     if(!HAIR_STYLES.some(h=>h.id===cfg.hairStyle)) cfg.hairStyle = 'cacheado';
     if(!COSTUMES.some(c=>c.id===cfg.costume)) cfg.costume = 'hero';
     // as etapas mudaram na versão 2: quem vem de um save antigo mantém dinheiro e pontos, mas recomeça as etapas
-    const sameVersion = d.v === SAVE_VERSION;
+    const fromV2 = d.v === 2;
+    const sameVersion = d.v === SAVE_VERSION || fromV2;
     const list = sameVersion && Array.isArray(d.randomList) && d.randomList.every(e=>PRODUCT_BY_ID[e[0]]) ? d.randomList : null;
     Object.assign(GameState, {
-      wallet:d.wallet||0, points:d.points||0, missionIndex: sameVersion ? Math.max(0, d.missionIndex||0) : 0,
+      wallet:d.wallet||0, points:d.points||0, missionIndex: sameVersion ? (fromV2 ? migrateIndex(Math.max(0, d.missionIndex||0)) : Math.max(0, d.missionIndex||0)) : 0,
       missionDone: sameVersion ? !!d.missionDone : false, randomList: list, bestStreak:d.bestStreak||0,
+      _school: Object.assign({}, d.school||{}), schoolTotals: Object.assign({}, d.schoolTotals||{}),
       _listComplete: sameVersion && !!d.listPaid, _listSeen: sameVersion && (!!d.listSeen || !!d.listPaid), _putAway: sameVersion && !!d.putAway, guardian: d.guardian || 'mamae', _savedStageCorrect: sameVersion ? (d.stageCorrect||0) : 0,
       difficultyLevel: clamp(d.difficultyLevel||1, 1, 6), unlocked:Object.assign({}, GameState.unlocked, d.unlocked||{}),
       listOpen: d.listOpen!==undefined ? !!d.listOpen : GameState.listOpen,
@@ -956,12 +993,18 @@ function loadState(){
    o jogo sorteia "listas surpresa" sem parar. */
 const MISSIONS = [
   { title:'Primeiro dinheiro', desc:'Acerte 3 desafios de primeira nos totens azuis. Tem um na calçada de casa, um na praça e vários no mercado.', reward:10, type:'answer_count', target:3 },
-  { title:'Café da manhã',     reward:5,  type:'list', answers:3, list:[['pao',1],['leite',1],['manteiga',1]] },
-  { title:'Lanche da tarde',   reward:5,  type:'list', answers:4, list:[['pao',1],['mortadela',1],['mussarela',1],['suco',1]] },
-  { title:'Almoço de domingo', reward:10, type:'list', answers:5, list:[['arroz',1],['feijao',1],['batata',1],['cenoura',1],['alface',1]] },
-  { title:'Salada de frutas',  reward:10, type:'list', answers:6, list:[['maca',2],['banana',3],['laranja',2],['uva',1],['morango',1],['iogurte',1]] },
-  { title:'Compra do mês',     reward:15, type:'list', answers:7, list:[['arroz',1],['feijao',1],['macarrao',1],['oleo',1],['acucar',1],['ovos',1],['leite',2]] },
+  { title:'Café da manhã',       reward:5,  type:'list', answers:3, list:[['pao',1],['leite',1],['manteiga',1]] },
+  { title:'Primeiro dia de aula', reward:10, type:'school', tasks:{ lesson:1 } },
+  { title:'Lanche da tarde',     reward:5,  type:'list', answers:4, list:[['pao',1],['mortadela',1],['mussarela',1],['suco',1]] },
+  { title:'Hora da leitura',     reward:10, type:'school', tasks:{ book:1, letters:1 } },
+  { title:'Almoço de domingo',   reward:10, type:'list', answers:5, list:[['arroz',1],['feijao',1],['batata',1],['cenoura',1],['alface',1]] },
+  { title:'Salada de frutas',    reward:10, type:'list', answers:6, list:[['maca',2],['banana',3],['laranja',2],['uva',1],['morango',1],['iogurte',1]] },
+  { title:'Dia de desafios na escola', reward:15, type:'school', tasks:{ lesson:1, book:1, seq:1 } },
+  { title:'Compra do mês',       reward:15, type:'list', answers:7, list:[['arroz',1],['feijao',1],['macarrao',1],['oleo',1],['acucar',1],['ovos',1],['leite',2]] },
 ];
+// na versão 3 entraram as etapas da escola no meio: converte o número da etapa de quem já jogava
+const V2_TO_V3 = [0, 1, 3, 5, 6, 8];
+function migrateIndex(i){ return i < V2_TO_V3.length ? V2_TO_V3[i] : i + 3; }
 // listas surpresa: continuam crescendo (8, 9, 10 itens) e pedindo mais acertos
 function makeRandomList(k){
   const n = Math.min(10, 7 + k); const items = pickN(PRODUCTS, n); let units = 0; const out = [];
@@ -978,6 +1021,7 @@ function currentMission(){
 // Passos de uma etapa de lista: ver a lista em casa -> comprar -> guardar em casa (+ acertos exigidos)
 function stageStep(m){
   if(m.type === 'answer_count') return 'answers';
+  if(m.type === 'school') return 'school';
   if(!GameState._listSeen) return 'see';
   if(!GameState._listComplete) return 'shop';
   if(!GameState._putAway) return 'home';
@@ -988,14 +1032,17 @@ function cartCounts(){ const c = {}; GameState.cart.forEach(i=>{ c[i.id] = (c[i.
 function listTotal(list){ return list.reduce((s,[id,q])=>s + PRODUCT_BY_ID[id].price*q, 0); }
 function listSatisfied(list, counts){ return list.filter(([id,q])=>(counts[id]||0) >= q).length; }
 function answersDone(m){ return Math.min(m.answers||m.target||0, GameState.currentMissionStats.correct); }
+function schoolTaskDone(m, k){ return Math.min(m.tasks[k], GameState._school[k]||0); }
 function missionProgress(m){
   if(m.type === 'answer_count') return [answersDone(m), m.target];
+  if(m.type === 'school'){ const ks = Object.keys(m.tasks); return [ks.reduce((a,k)=>a + schoolTaskDone(m,k), 0), ks.reduce((a,k)=>a + m.tasks[k], 0)]; }
   const got = GameState._listComplete ? m.list.length : (GameState._listSeen ? listSatisfied(m.list, cartCounts()) : 0);
   return [answersDone(m) + got + (GameState._putAway ? 1 : 0), m.answers + m.list.length + 1];
 }
 function missionDesc(m){
   const step = stageStep(m), where = zone ? zone.id : 'home';
   if(step === 'answers') return m.desc;
+  if(step === 'school') return where === 'school' ? 'Faça as atividades da lista. Cada sala tem uma!' : 'Hoje tem aula! A escola fica do outro lado da avenida, depois da Rua do Sol.';
   if(step === 'see') return where === 'home' ? 'Abra a geladeira para ver o que está faltando em casa.' : 'Volte para casa e abra a geladeira para ver a lista de compras.';
   if(step === 'shop') return where === 'market' ? `Acerte ${m.answers} desafios de primeira e compre tudo da lista (R$ ${listTotal(m.list)}).` : `Vá ao mercado comprar a lista (R$ ${listTotal(m.list)}). Atravesse só na faixa, com o sinal verde.`;
   if(step === 'home') return where === 'home' ? 'Abra a geladeira para guardar as compras.' : 'Compras feitas! Leve a sacola para casa e guarde tudo.';
@@ -1008,7 +1055,8 @@ function checkMissionProgress(){
   if(!GameState.missionDone){
     const m = currentMission();
     // etapa de lista: precisa da lista paga E dos acertos de primeira (não dá para passar só com dinheiro guardado)
-    const done = m.type === 'answer_count' ? answersDone(m) >= m.target : stageStep(m) === 'done';
+    const pr = m.type === 'school' ? missionProgress(m) : null;
+    const done = m.type === 'answer_count' ? answersDone(m) >= m.target : m.type === 'school' ? pr[0] >= pr[1] : stageStep(m) === 'done';
     if(done) completeMission(m);
   }
   updateMissionHUD();
@@ -2100,7 +2148,7 @@ function markerTexture(kind, data){
     g.clearRect(0,0,256,256);
     g.save(); g.shadowColor='rgba(0,0,0,.35)'; g.shadowBlur=14; g.shadowOffsetY=5;
     const locked = kind==='door' && data && data.locked;
-    const col = kind==='challenge' ? '#2f7cf6' : kind==='checkout' ? '#1f7a4d' : kind==='cart_pickup' ? '#ff8a1f' : kind==='door' ? (locked ? '#8a9199' : '#2fa765') : kind==='fridge' ? '#1f9bd1' : kind==='talk' ? '#ff8a1f' : '#ffffff';
+    const col = kind==='challenge' ? '#2f7cf6' : kind==='checkout' ? '#1f7a4d' : kind==='cart_pickup' ? '#ff8a1f' : kind==='door' ? (locked ? '#8a9199' : '#2fa765') : kind==='fridge' ? '#1f9bd1' : kind==='talk' ? '#ff8a1f' : kind==='activity' ? '#8e44d8' : '#ffffff';
     g.fillStyle = col; g.beginPath(); g.arc(128, 116, 92, 0, 7); g.fill();
     g.beginPath(); g.moveTo(98, 196); g.lineTo(128, 236); g.lineTo(158, 196); g.fill();
     g.restore();
@@ -2110,6 +2158,7 @@ function markerTexture(kind, data){
     else if(kind==='cart_pickup'){ g.save(); g.translate(56,44); g.scale(6,6); g.strokeStyle='#fff'; g.lineWidth=2.2; g.lineCap='round'; g.lineJoin='round'; g.stroke(new Path2D(ICON_PATHS.cart)); g.fillStyle='#fff'; g.beginPath(); g.arc(9.5,20,1.6,0,7); g.fill(); g.beginPath(); g.arc(17.5,20,1.6,0,7); g.fill(); g.restore(); }
     else if(kind==='product'){ if(img) g.drawImage(img, 52, 40, 152, 152); }
     else if(kind==='door'){ g.fillStyle='#fff'; rr(g, 88, 58, 80, 122, 10); g.fill(); g.fillStyle = locked ? '#8a9199' : '#2fa765'; g.beginPath(); g.arc(152, 122, 8, 0, 7); g.fill(); if(locked){ g.lineWidth=9; g.strokeStyle='#8a9199'; g.beginPath(); g.moveTo(100,70); g.lineTo(156,168); g.stroke(); } }
+    else if(kind==='activity'){ g.fillStyle='#fff'; g.beginPath(); for(let i=0;i<10;i++){ const a = i*Math.PI/5 - Math.PI/2, r = i%2 ? 26 : 60; g.lineTo(128+Math.cos(a)*r, 116+Math.sin(a)*r); } g.closePath(); g.fill(); }
     else if(kind==='fridge'){ g.fillStyle='#fff'; rr(g, 82, 54, 92, 126, 10); g.fill(); g.fillStyle='#1f9bd1'; for(let i=0;i<4;i++){ g.fillRect(98, 76+i*26, 60-(i%2)*16, 9); } }
     else if(kind==='talk'){ g.fillStyle='#fff'; rr(g, 70, 66, 116, 80, 22); g.fill(); g.beginPath(); g.moveTo(104,144); g.lineTo(96,176); g.lineTo(134,144); g.fill(); g.fillStyle='#ff8a1f'; [100,128,156].forEach(x=>{ g.beginPath(); g.arc(x,106,9,0,7); g.fill(); }); }
     tex.needsUpdate = true;
@@ -2508,6 +2557,11 @@ function animateCharacter(P, dt, speed, opts){
   if(S.blink > 0) S.blink -= dt;
   const closed = S.blink > 0 ? Math.sin((S.blink/0.14)*Math.PI) : 0;
   P.eyes.forEach(e=>{ e.lid.visible = closed > 0.04; e.lid.scale.y = 0.01 + closed*1.0; e.lid.position.y = 0.03*(1-closed) ; e.eye.scale.y = 1 - closed*0.15; });
+  if(opts.sitting){ // sentado na carteira
+    [L, R].forEach(G=>{ G.hip.rotation.x = -1.5; G.knee.rotation.x = 1.5; G.ankle.rotation.x = 0; });
+    P.body.position.y = -0.2; P.upper.rotation.x = 0.04;
+    [AL, AR].forEach(A=>{ A.sh.rotation.x = -0.75; A.el.rotation.x = -0.9; A.sh.rotation.z = A.s*0.05; });
+  }
   // capa e rabo de cavalo
   if(P.cape){ P.cape.rotation.x = 0.1 + k*0.55 + Math.sin(S.t*7)*0.05*k + Math.sin(S.t*1.6)*0.02; P.cape.rotation.z = Math.sin(ph)*0.06*k; }
   if(P.tail){ P.tail.rotation.x = 0.15 + k*0.35 + Math.sin(ph*2)*0.08*k; P.tail.rotation.z = Math.sin(ph)*0.18*k + Math.sin(S.t*1.3)*0.04; }
@@ -2556,7 +2610,7 @@ function spawnNPCs(defs){
   defs.forEach(d=>{
     const rig = buildCharacter(d.cfg, d.role);
     rig.root.scale.setScalar(d.scale || 1.22);
-    rig.head && rig.head.scale.setScalar(0.88);
+    if(!d.kid) rig.head && rig.head.scale.setScalar(0.88);
     const start = d.pos || d.path[0];
     rig.root.position.set(start[0], 0, start[1]);
     rig.root.rotation.y = d.yaw || 0;
@@ -2594,7 +2648,7 @@ function updateNPCs(dt){
     const toP = Math.atan2(Player.x - n.root.position.x, Player.z - n.root.position.z) - n.root.rotation.y;
     const nearP = Math.hypot(Player.x - n.root.position.x, Player.z - n.root.position.z) < 4;
     let look = nearP ? Math.atan2(Math.sin(toP), Math.cos(toP)) : 0;
-    animateCharacter(n.rig, dt, speed, { basket: !!d.basket, scanning: d.anim==='scanning' && !nearP, lookYaw: look });
+    animateCharacter(n.rig, dt, speed, { basket: !!d.basket, scanning: d.anim==='scanning' && !nearP, lookYaw: look, sitting: !!d.sit });
   });
 }
 </script>
@@ -2998,14 +3052,14 @@ function buildCity(){
   for(let x=8.5; x<=39.6; x+=1.55){ if(Math.abs(x-24) < 1.9) continue; sBox('fence', 0.07, 1.5, 0.07, x, 0.75, -8.6); }
   [[8.5,22.1],[25.9,39.5]].forEach(([a,b])=>{ sBox('fence', b-a, 0.07, 0.07, (a+b)/2, 1.45, -8.6); sBox('fence', b-a, 0.07, 0.07, (a+b)/2, 0.3, -8.6); });
   sBox('brick', 0.5, 2.0, 0.5, 22.1, 1.0, -8.6); sBox('brick', 0.5, 2.0, 0.5, 25.9, 1.0, -8.6);
-  sBox('metalDark', 3.3, 1.6, 0.06, 24, 0.85, -8.6);
+  sBox('metalDark', 0.9, 1.6, 0.06, 22.8, 0.85, -8.9, 0.9); sBox('metalDark', 0.9, 1.6, 0.06, 25.2, 0.85, -8.9, -0.9);
   const sch = facadeTex({ px:1024, wall:'#f6e3a6', trim:'#ffffff', floors:2, cols:9, shop:{ name:'ESCOLA APRENDER BRINCANDO', color:'#2f7cf6', panes:8 } });
   building(24, -27, 30, 10, 7, sch, 0xb5532f);
   addStatic('alu', xf(new THREE.CylinderGeometry(0.05,0.05,6,6), 13, 3, -12)); sBox('brand', 1.4, 0.9, 0.03, 13.75, 5.4, -12);
   hplane('paintY', 8, 0.12, 30, 0.05, -12); hplane('paintY', 8, 0.12, 30, 0.05, -18); hplane('paintY', 0.12, 6, 26, 0.05, -15); hplane('paintY', 0.12, 6, 34, 0.05, -15);
   tree(11, -17, 1, false); tree(37, -12, 0.9, false);
   addCollider(8, 40, -40, -8.4, 7);
-  interactables.push({ pos:{x:24, z:-7.4}, type:'door', data:{ label:'Escola', sub:'Abre em breve', locked:'A escola abre em breve! Já já a Bella vai estudar aqui.' }, radius:2.0, markerY:2.7 });
+  interactables.push({ pos:{x:24, z:-7.4}, type:'door', data:{ to:'school', spawn:'gate', label:'Escola Aprender Brincando', sub:'Entrar na escola', fade:'Entrando na escola…' }, radius:2.0, markerY:2.7 });
   building(47, -15, 12, 11, 7.5, facadeTex({ wall:'#f3c9a0', floors:2, cols:4, shop:{ name:'PADARIA PÃO QUENTE', color:'#a35a12', sub:'Pão fresquinho' } }), 0x7a4a2a);
   building(60, -15, 12, 11, 9, facadeTex({ wall:'#cfd8e6', floors:3, cols:4, shop:{ name:'ACADEMIA CORPO ATIVO', color:'#e5484d', sub:'Em breve' } }), 0x6a7078);
   [[47,0xff8a1f],[60,0xe5484d]].forEach(([x,c])=>{ const aw = new THREE.Mesh(boxG(10.5, 0.1, 1.5), mat(c, 0.8)); aw.position.set(x, 2.9, -8.9); aw.rotation.x = 0.22; aw.castShadow = true; Z.add(aw); });
@@ -3252,6 +3306,7 @@ function onFridge(){
   Audio1.click();
   if(GameState.missionDone){ showToast('Tudo guardado! Toque no cartão da etapa para começar a próxima.', 'info'); return; }
   if(step === 'answers'){ showToast('A geladeira está cheia por enquanto. Procure um totem azul lá fora!', 'info'); return; }
+  if(step === 'school'){ showToast('A geladeira está cheia. Hoje é dia de escola!', 'info'); return; }
   if(step === 'see'){
     showHomeModal('Está faltando em casa', listHtml(m), 'Vamos ao mercado!', ()=>{ GameState._listSeen = true; setMissionCardOpen(true); saveState(); updateMissionHUD(); showToast('Lista anotada! Atravesse só na faixa, com o sinal verde.', 'points'); });
     return;
@@ -3264,6 +3319,7 @@ function guidanceText(){
   const m = currentMission(); const step = stageStep(m);
   if(GameState.missionDone) return 'Parabéns, Bella! Você terminou esta etapa. Toque no cartão da etapa para começar a próxima.';
   if(step === 'answers') return 'Bom dia, Bella! Que tal ganhar um dinheirinho? Procure os totens azuis de desafio: tem um na calçada, um na praça e vários no mercado.';
+  if(step === 'school') return 'Hoje tem aula, Bella! A escola fica do outro lado da avenida, depois da Rua do Sol. Atravesse só na faixa, com o bonequinho verde.';
   if(step === 'see') return 'Bella, está faltando comida em casa! Abra a geladeira para ver a lista de compras.';
   if(step === 'shop') return 'A lista já está com você. Para ir ao mercado, atravesse a avenida só na faixa e espere o bonequinho verde.';
   if(step === 'home') return 'Que bom que você voltou! Vamos guardar as compras? É só abrir a geladeira.';
@@ -3360,7 +3416,7 @@ function marketExitCheck(){
 defineZone('city', { name:'Cidade', build: buildCity, camDist:5.0,
   bounds:{ minX:-64, maxX:64, minZ:-12, maxZ:31.6 },
   light:{ hemi:0.8, sun:1.2, dir:[-12,22,12], fog:[80,220] },
-  spawns:{ home:[-30, 10.7, Math.PI], market:[-35, -9.4, 0] },
+  spawns:{ home:[-30, 10.7, Math.PI], market:[-35, -9.4, 0], school:[24, -6.9, 0] },
   onEnter(){ Traffic.lastSafe.x = Player.x; Traffic.lastSafe.z = Player.z; Traffic.token = null; Traffic.entered = null; },
   guard: cityGuard, banner: cityBanner, titleCam: cityTitleCam, drawMap: cityDrawMap });
 defineZone('home', { name:'Casa', build: buildHome, camDist:2.9, ceil:2.9, pitch:0.58,
@@ -3371,6 +3427,265 @@ defineZone('market', { name:'Mercado', build: buildStore, camDist:4.2, ceil:STOR
   bounds:{ minX:-STORE.halfW, maxX:STORE.halfW, minZ:-STORE.halfD, maxZ:STORE.halfD },
   light:{ hemi:0.5, sun:0.85, dir:[7,24,9], fog:[38,120] },
   spawns:{ entrance:[0, 14.4, Math.PI] } });
+</script>
+
+<script>
+/* ================================ 42. ESCOLA =================================
+   Corredor central com amarelinha; sala de aula e cantina a oeste; biblioteca e
+   sala de jogos a leste. Quatro atividades: aula na lousa, leitura na
+   biblioteca, jogo das letras e amarelinha dos números. */
+const SCHOOL_TASKS = {
+  lesson:  { label:'Aula na lousa',            where:'sala de aula' },
+  book:    { label:'Ler um livro',             where:'biblioteca' },
+  letters: { label:'Jogo das letras',          where:'sala de jogos' },
+  seq:     { label:'Amarelinha dos números',   where:'corredor' },
+};
+function initSchoolMaterials(){
+  M.schoolWall = mat(0xfff0c2, 0.92);
+  M.boardGreen = mat(0x1f4d3a, 0.95);
+  M.carpet = new THREE.MeshStandardMaterial({ roughness:1, map: ctex(128,128,(g,w,h)=>{ g.fillStyle='#3f6fb0'; g.fillRect(0,0,w,h); for(let i=0;i<900;i++){ g.fillStyle = `rgba(${rand()<.5?255:0},${rand()<.5?255:0},255,${0.04+rand()*0.06})`; g.fillRect(rand()*w, rand()*h, 2, 2); } }, {wrap:true}) });
+  M.eva = new THREE.MeshStandardMaterial({ roughness:0.9, map: ctex(128,128,(g,w,h)=>{ ['#e5484d','#ffc93c','#2fa765','#2f7cf6'].forEach((c,i)=>{ g.fillStyle = c; g.fillRect((i%2)*64, Math.floor(i/2)*64, 64, 64); }); g.strokeStyle='rgba(255,255,255,.5)'; g.lineWidth=3; g.strokeRect(1,1,62,62); g.strokeRect(65,1,62,62); g.strokeRect(1,65,62,62); g.strokeRect(65,65,62,62); }, {wrap:true}) });
+  M.bookMat = new THREE.MeshStandardMaterial({ color:0xffffff, roughness:0.7 });
+  M.desk = mat(0xe9c98f, 0.6);
+  M.chairBlue = mat(0x2f7cf6, 0.5); M.locker1 = mat(0x2f7cf6, 0.4, {metalness:0.2}); M.locker2 = mat(0xff8a1f, 0.4, {metalness:0.2}); M.locker3 = mat(0x2fa765, 0.4, {metalness:0.2});
+}
+function schoolDesk(x, z){
+  sBox('desk', 0.6, 0.04, 0.5, x, 0.62, z); sBox('metalDark', 0.04, 0.6, 0.44, x-0.26, 0.3, z); sBox('metalDark', 0.5, 0.03, 0.4, x-0.02, 0.5, z);
+  sBox('chairBlue', 0.36, 0.035, 0.36, x+0.5, 0.38, z); sBox('chairBlue', 0.035, 0.34, 0.34, x+0.68, 0.62, z);
+  [[0.34,-0.16],[0.34,0.16],[0.66,-0.16],[0.66,0.16]].forEach(([a,c])=>sBox('metalDark', 0.025, 0.38, 0.025, x+a, 0.19, z+c));
+  addCollider(x-0.34, x+0.72, z-0.29, z+0.29, 1);
+}
+function roomSign(text, color, x, y, z, ry){
+  const s = makeSign(1.8, 0.4, 540, 120, (g,w,h)=>{ g.fillStyle = color; rr(g,0,0,w,h,24); g.fill(); textC(g, text, w/2, h/2+4, w-40, 70, '#fff', 800); });
+  s.position.set(x, y, z); s.rotation.y = ry; Z.add(s);
+}
+function buildSchool(){
+  const H = 3.4;
+  // pisos
+  hplane('tileFloor', 4, 16, 0, 0, 0, 1);
+  hplane('woodFloor', 10, 10.5, -7, 0, -2.75, 2); hplane('tileFloor', 10, 5.5, -7, 0, 5.25, 1);
+  hplane('carpet', 10, 9.5, 7, 0, -3.25, 1.5); hplane('eva', 10, 6.5, 7, 0, 4.75, 1.4);
+  addStatic('ceilHome', xf(new THREE.PlaneGeometry(24, 16), 0, H, 0, Math.PI/2, 0, 0));
+  for(let x=-9; x<=9; x+=4.5) for(let z=-5.5; z<=5.5; z+=3.6){ sBox('lightEmit', 1.3, 0.05, 0.3, x, H-0.03, z); }
+  // paredes externas
+  sBox('schoolWall', 24.3, H, 0.15, 0, H/2, -8.07); sBox('schoolWall', 24.3, H, 0.15, 0, H/2, 8.07);
+  sBox('schoolWall', 0.15, H, 16.3, -12.07, H/2, 0); sBox('schoolWall', 0.15, H, 16.3, 12.07, H/2, 0);
+  // paredes do corredor (com portas) e divisórias
+  const wallX = (x, segs)=>segs.forEach(([a,b])=>{ sBox('schoolWall', 0.14, H, b-a, x, H/2, (a+b)/2); addCollider(x-0.07, x+0.07, a, b, H); });
+  const lintel = (x, gaps)=>gaps.forEach(([a,b])=>{ sBox('schoolWall', 0.14, H-2.2, b-a, x, 2.2+(H-2.2)/2, (a+b)/2); sBox('woodDark', 0.2, 2.2, 0.07, x, 1.1, a); sBox('woodDark', 0.2, 2.2, 0.07, x, 1.1, b); });
+  wallX(-2, [[-8,-0.6],[0.8,4.2],[6.4,8]]); lintel(-2, [[-0.6,0.8],[4.2,6.4]]);
+  wallX(2, [[-8,-3.4],[-2.0,4.2],[5.6,8]]); lintel(2, [[-3.4,-2.0],[4.2,5.6]]);
+  sBox('schoolWall', 10, H, 0.14, -7, H/2, 2.5); addCollider(-12, -2, 2.43, 2.57, H);
+  sBox('schoolWall', 10, H, 0.14, 7, H/2, 1.5); addCollider(2, 12, 1.43, 1.57, H);
+  // faixa verde nas paredes do corredor
+  [-1.92, 1.92].forEach(x=>sBox('wallLow', 0.02, 1.0, 16, x, 0.5, 0));
+  // porta de saída
+  sBox('woodDark', 1.6, 2.3, 0.06, 0, 1.15, 7.97); sBox('glassCase', 0.55, 0.8, 0.02, -0.38, 1.6, 7.93); sBox('glassCase', 0.55, 0.8, 0.02, 0.38, 1.6, 7.93);
+  interactables.push({ pos:{x:0, z:7.0}, type:'door', data:{ to:'city', spawn:'school', label:'Portão da escola', sub:'Sair para a rua', fade:'Saindo da escola…' }, radius:1.6, markerY:2.6 });
+  roomSign('SALA DE AULA', '#e5484d', -1.9, 2.6, 0.1, Math.PI/2); roomSign('CANTINA', '#ff8a1f', -1.9, 2.6, 5.3, Math.PI/2);
+  roomSign('BIBLIOTECA', '#2f7cf6', 1.9, 2.6, -2.7, -Math.PI/2); roomSign('SALA DE JOGOS', '#2fa765', 1.9, 2.6, 4.9, -Math.PI/2);
+
+  // ---------------- CORREDOR ----------------
+  const hop = makeSign(1.5, 5.2, 300, 1040, (g,w,h)=>{
+    g.clearRect(0,0,w,h); const cols = ['#e5484d','#ff8a1f','#ffc93c','#2fa765','#2f7cf6','#8e44d8'];
+    const cell = (n, x, y, cw)=>{ g.fillStyle = cols[n%6]; rr(g, x, y, cw, 118, 14); g.fill(); g.strokeStyle='#fff'; g.lineWidth=6; rr(g, x, y, cw, 118, 14); g.stroke(); textC(g, String(n), x+cw/2, y+62, cw-20, 80, '#fff', 800); };
+    let y = h-130; cell(1, 80, y, 140); y -= 126; cell(2, 10, y, 136); cell(3, 154, y, 136); y -= 126; cell(4, 80, y, 140); y -= 126; cell(5, 10, y, 136); cell(6, 154, y, 136); y -= 126; cell(7, 80, y, 140); y -= 126; cell(8, 10, y, 136); cell(9, 154, y, 136); y -= 126; cell(10, 80, y, 140);
+    g.fillStyle = '#8fd0ff'; g.beginPath(); g.arc(w/2, 150, 128, Math.PI, 0); g.fill(); textC(g, 'CÉU', w/2, 100, 200, 60, '#fff', 800);
+  }, {transparent:true});
+  hop.rotation.x = -Math.PI/2; hop.position.set(0, 0.012, -4.2); Z.add(hop);
+  interactables.push({ pos:{x:0, z:-1.2}, center:{x:0, z:-3.6}, type:'activity', data:{ kind:'seq', label:'Amarelinha dos números', sub:'Complete as sequências' }, radius:1.5, markerY:1.9 });
+  [[-0.4,'locker1'],[0.2,'locker2'],[0.8,'locker3'],[1.4,'locker1'],[2.0,'locker2'],[2.6,'locker3'],[3.2,'locker1']].forEach(([z,k])=>{ sBox(k, 0.4, 1.8, 0.56, 1.72, 0.9, z); sBox('metalDark', 0.02, 0.1, 0.04, 1.51, 1.1, z+0.18); });
+  addCollider(1.5, 2, -0.75, 3.55, 1.8);
+  const mural = makeSign(2.4, 1.3, 600, 325, (g,w,h)=>{ g.fillStyle='#b98a5a'; g.fillRect(0,0,w,h); g.fillStyle='#d9b98a'; g.fillRect(14,14,w-28,h-28); textC(g,'MURAL DA TURMA', w/2, 48, w-80, 40, '#6b4428', 800); [['#fff',60,90],['#ffe7a0',220,100],['#c9f0d0',390,86],['#ffd0dc',120,200],['#cfe4ff',320,196]].forEach(([c,x,y],i)=>{ g.save(); g.translate(x,y); g.rotate((i-2)*0.06); g.fillStyle=c; g.fillRect(0,0,130,96); g.fillStyle=['#e5484d','#2f7cf6','#2fa765','#ff8a1f','#8e44d8'][i]; g.beginPath(); g.arc(40+ i*8, 48, 22, 0, 7); g.fill(); g.fillRect(74, 30, 40, 8); g.fillRect(74, 50, 30, 8); g.restore(); }); });
+  mural.position.set(-1.91, 1.75, 2.5); mural.rotation.y = Math.PI/2; Z.add(mural);
+  sBox('wood', 0.4, 0.06, 1.6, -1.7, 0.42, 2.5); sBox('metalDark', 0.3, 0.42, 0.06, -1.7, 0.21, 1.9); sBox('metalDark', 0.3, 0.42, 0.06, -1.7, 0.21, 3.1); addCollider(-2, -1.5, 1.65, 3.35, 0.6);
+  sBox('alu', 0.36, 1.0, 0.36, 1.74, 0.5, -5.6); addStatic('chrome', xf(new THREE.CylinderGeometry(0.015,0.015,0.14,6), 1.7, 1.07, -5.6)); addCollider(1.5, 2, -5.85, -5.35, 1);
+  const trophy = makeSign(2.6, 0.5, 780, 150, (g,w,h)=>{ g.fillStyle='#1f7a4d'; rr(g,0,0,w,h,24); g.fill(); textC(g,'ESCOLA APRENDER BRINCANDO', w/2, h/2+4, w-50, 64, '#fff', 800); });
+  trophy.position.set(0, 2.75, -7.98); Z.add(trophy);
+  sBox('woodDark', 2.2, 0.06, 0.34, 0, 1.2, -7.8); [-0.7,0,0.7].forEach(x=>{ addStatic('flowerY', xf(new THREE.CylinderGeometry(0.1,0.05,0.18,10), x, 1.41, -7.8)); addStatic('flowerY', xf(new THREE.CylinderGeometry(0.04,0.08,0.1,8), x, 1.28, -7.8)); });
+
+  // ---------------- SALA DE AULA ----------------
+  sBox('woodDark', 0.07, 1.5, 4.5, -11.95, 1.7, -2.8); sBox('boardGreen', 0.04, 1.3, 4.3, -11.9, 1.7, -2.8); sBox('wood', 0.12, 0.04, 4.3, -11.84, 1.02, -2.8);
+  const chalk = makeSign(4.2, 1.2, 1050, 300, (g,w,h)=>{ g.clearRect(0,0,w,h); g.fillStyle='rgba(255,255,255,.92)'; g.textAlign='left'; g.textBaseline='middle'; g.font = `700 54px ${FONT}`; g.fillText('2º ANO B', 40, 50); g.font = `600 40px ${FONT_B}`; g.fillText('Hoje: Matemática e Português', 40, 120); g.font = `700 64px ${FONT}`; g.fillStyle='#ffe98a'; g.fillText('8 + 7 = 15', 60, 215); g.fillStyle='#9fe0ff'; g.fillText('BA - NA - NA', 520, 215); g.strokeStyle='rgba(255,255,255,.5)'; g.lineWidth=4; g.strokeRect(500, 165, 440, 100); }, {transparent:true});
+  chalk.position.set(-11.87, 1.72, -2.8); chalk.rotation.y = Math.PI/2; Z.add(chalk);
+  const abc = makeSign(7.4, 0.5, 1850, 125, (g,w,h)=>{ g.fillStyle='#fff'; g.fillRect(0,0,w,h); 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach((c,i)=>{ g.fillStyle = ['#e5484d','#ff8a1f','#2fa765','#2f7cf6','#8e44d8'][i%5]; rr(g, 8+i*70.8, 10, 62, h-20, 12); g.fill(); textC(g, c, 39+i*70.8, h/2+4, 54, 76, '#fff', 800); }); });
+  abc.position.set(-7, 2.85, -7.98); Z.add(abc);
+  winFrame(-9.3, 1.75, -7.98, 2.4, 1.3, 0); winFrame(-4.6, 1.75, -7.98, 2.4, 1.3, 0);
+  const nums = makeSign(3.2, 0.42, 960, 126, (g,w,h)=>{ g.fillStyle='#fffbe0'; g.fillRect(0,0,w,h); for(let i=0;i<=10;i++){ textC(g, String(i*10), 44+i*87, h/2+4, 70, 56, i%2?'#2f7cf6':'#e5484d', 800); } });
+  nums.position.set(-7, 2.75, 2.42); nums.rotation.y = Math.PI; Z.add(nums);
+  [-9, -7, -5].forEach(x=>[-6.2, -4.2, -2.2, -0.2].forEach(z=>schoolDesk(x, z)));
+  sBox('wood', 0.8, 0.05, 1.5, -10.6, 0.76, 0.9); sBox('woodDark', 0.74, 0.72, 0.05, -10.6, 0.38, 0.2); sBox('woodDark', 0.74, 0.72, 0.05, -10.6, 0.38, 1.6);
+  addInst('fruit:apple', fruitGeo('apple'), M.fruit, -10.6, 0.79, 0.5, 0, 1.2, 0xffffff); sBox('brand', 0.3, 0.05, 0.22, -10.6, 0.81, 1.2); sBox('flowerR', 0.3, 0.05, 0.22, -10.6, 0.86, 1.2);
+  addCollider(-11.05, -10.15, 0.1, 1.7, 1);
+  sBox('woodDark', 3.6, 1.1, 0.4, -5.5, 0.55, 2.2); [0,1,2,3,4,5].forEach(i=>{ sBox(['flowerR','brand','flowerY','locker1','flowerP','brandOrange'][i], 0.42, 0.42, 0.22, -7.0+i*0.6, 0.8, 2.12); }); addCollider(-7.35, -3.65, 1.95, 2.45, 1.1);
+  interactables.push({ pos:{x:-10.3, z:-2.8}, center:{x:-11.6, z:-2.8}, type:'activity', data:{ kind:'lesson', label:'Aula na lousa', sub:'5 perguntas com a professora' }, radius:1.5, markerY:2.75 });
+
+  // ---------------- CANTINA ----------------
+  sBox('white', 0.7, 1.0, 4.4, -11.5, 0.5, 5.3); sBox('stone', 0.78, 0.05, 4.5, -11.48, 1.02, 5.3); addCollider(-12, -11.1, 3.05, 7.55, 1.1);
+  const menu = makeSign(2.6, 1.0, 650, 250, (g,w,h)=>{ g.fillStyle='#23302a'; rr(g,0,0,w,h,18); g.fill(); textC(g,'LANCHE DE HOJE', w/2, 44, w-60, 40, '#ffd23f', 800); ['Pão com queijo','Suco de laranja','Banana'].forEach((t,i)=>textC(g, t, w/2, 106+i*50, w-80, 36, '#fff', 700, FONT_B)); });
+  menu.position.set(-11.98, 2.1, 5.3); menu.rotation.y = Math.PI/2; Z.add(menu);
+  [3.9, 6.6].forEach(z=>{ sBox('desk', 4.2, 0.05, 0.8, -6.3, 0.72, z); [-8.2,-4.4].forEach(x=>sBox('metalDark', 0.06, 0.7, 0.7, x, 0.35, z)); [-0.62,0.62].forEach(o=>{ sBox('chairBlue', 4.0, 0.05, 0.3, -6.3, 0.42, z+o); [-8,-4.6].forEach(x=>sBox('metalDark', 0.05, 0.4, 0.26, x, 0.2, z+o)); }); addCollider(-8.5, -4.1, z-0.8, z+0.8, 1); });
+  ['suco','leite','suco'].forEach((id,i)=>{ const k = getSku(id); addInst('sku:'+id, k.geo, k.material, -11.45, 1.05, 4.2+i*0.5, Math.PI/2); });
+  addStatic('ceramic', xf(new THREE.CylinderGeometry(0.22,0.14,0.1,14), -11.45, 1.1, 6.6)); [['banana',0,0.0],['apple',0.08,0.08],['orange',-0.08,0.06]].forEach(([k,dx,dz])=>addInst('fruit:'+k, fruitGeo(k), M.fruit, -11.45+dx, 1.14, 6.6+dz, 1, 1, 0xffffff));
+
+  // ---------------- BIBLIOTECA ----------------
+  const shelf = (x, z, len, ry)=>{
+    const along = Math.abs(Math.sin(ry)) > 0.5;       // true = comprimento no eixo z
+    sBox('woodDark', along?0.36:len, 2.0, along?len:0.36, x, 1.0, z);
+    [0.35, 0.85, 1.35, 1.82].forEach((y, li)=>{ const n = Math.floor(len/0.085); for(let i=0;i<n;i++){ if(rand() < 0.08) continue; const o = -len/2 + 0.06 + i*0.085; const hh = rrange(0.85,1.15); const col = rpick([0xe5484d,0xff8a1f,0xffc93c,0x2fa765,0x2f7cf6,0x8e44d8,0xf2f2f2,0x1f7a4d]); const off = Math.cos(ry) * 0.14, offx = Math.sin(ry)*0.14; addInst('book', boxG(0.07, 0.26, 0.2), M.bookMat, along ? x + offx : x + o, y + 0.13*hh - 0.1, along ? z + o : z + off, along ? Math.PI/2 : 0, hh, col); } sBox('wood', along?0.4:len, 0.03, along?len:0.4, x, y-0.12, z); });
+    if(along) addCollider(x-0.22, x+0.22, z-len/2, z+len/2, 2); else addCollider(x-len/2, x+len/2, z-0.22, z+0.22, 2);
+  };
+  shelf(7, -7.78, 9.4, 0); shelf(11.78, -3.2, 8.2, -Math.PI/2); shelf(5.4, 1.28, 6.2, Math.PI);
+  addStatic('wood', xf(new THREE.CylinderGeometry(0.85, 0.85, 0.05, 20), 6.6, 0.62, -3.6)); addStatic('woodDark', xf(new THREE.CylinderGeometry(0.1, 0.3, 0.6, 10), 6.6, 0.3, -3.6));
+  sBox('white', 0.5, 0.02, 0.34, 6.6, 0.66, -3.6); sBox('flowerR', 0.52, 0.015, 0.36, 6.6, 0.648, -3.6); sBox('flowerY', 0.2, 0.05, 0.28, 7.1, 0.67, -3.9); sBox('locker1', 0.2, 0.05, 0.28, 7.1, 0.72, -3.9);
+  [[5.5,-3.6],[7.7,-3.6],[6.6,-4.75],[6.6,-2.45]].forEach(([x,z])=>{ addStatic('chairBlue', xf(new THREE.CylinderGeometry(0.2,0.2,0.05,12), x, 0.4, z)); addStatic('metalDark', xf(new THREE.CylinderGeometry(0.03,0.03,0.4,6), x, 0.2, z)); });
+  addCollider(5.3, 7.9, -4.9, -2.3, 1);
+  addStatic('bedding', xf(new THREE.CircleGeometry(1.3, 24), 9.6, 0.014, -0.4, -Math.PI/2, 0, 0)); [[9.1,-0.8,'cushion'],[10.1,-0.2,'sofaL'],[9.5,0.3,'flowerP']].forEach(([x,z,k])=>addStatic(k, xf(new THREE.SphereGeometry(0.3, 10, 8), x, 0.12, z, 0,0,0, 1, 0.4, 1)));
+  winFrame(11.98, 1.9, -6.6, 1.4, 0.9, -Math.PI/2);
+  interactables.push({ pos:{x:6.6, z:-1.75}, center:{x:6.6, z:-3.6}, type:'activity', data:{ kind:'book', label:'Mesa de leitura', sub:'Ler uma historinha' }, radius:1.5, markerY:1.75 });
+
+  // ---------------- SALA DE JOGOS ----------------
+  sBox('desk', 2.2, 0.05, 1.1, 7, 0.52, 5.4); [[6.05,4.95],[7.95,4.95],[6.05,5.85],[7.95,5.85]].forEach(([x,z])=>sBox('locker3', 0.07, 0.5, 0.07, x, 0.25, z));
+  'BELA'.split('').forEach((c,i)=>{ const blk = new THREE.Mesh(boxG(0.2,0.2,0.2), new THREE.MeshStandardMaterial({ roughness:0.5, map: ctex(96,96,(g,w,h)=>{ g.fillStyle = ['#e5484d','#2f7cf6','#ffc93c','#2fa765'][i]; g.fillRect(0,0,w,h); g.strokeStyle='rgba(255,255,255,.6)'; g.lineWidth=6; g.strokeRect(5,5,w-10,h-10); textC(g, c, w/2, h/2+4, 70, 72, '#fff', 800); }) })); blk.position.set(6.45+i*0.36, 0.65, 5.4 + (i%2)*0.1); blk.rotation.y = (i-1.5)*0.2; blk.castShadow = true; Z.add(blk); });
+  addCollider(5.85, 8.15, 4.8, 6.0, 0.8);
+  sBox('woodDark', 0.4, 1.4, 4.0, 11.76, 0.7, 4.9); [0.3, 0.75, 1.2].forEach(y=>{ for(let i=0;i<8;i++){ const z = 3.2 + i*0.48; if(i%3===0) addStatic(['flowerR','flowerY','locker1'][i%3], xf(new THREE.SphereGeometry(0.15, 10, 8), 11.6, y+0.1, z)); else sBox(['locker2','locker3','flowerP','brand'][i%4], 0.26, 0.26, 0.26, 11.62, y+0.08, z); } }); addCollider(11.5, 12, 2.85, 6.95, 1.4);
+  [[3.6,7.0],[9.8,7.2]].forEach(([x,z])=>{ addStatic('plasticRed', xf(new THREE.SphereGeometry(0.4, 14, 10), x, 0.4, z)); addCollider(x-0.4, x+0.4, z-0.4, z+0.4, 0.8); });
+  winFrame(7, 1.8, 7.98, 2.4, 1.2, Math.PI);
+  interactables.push({ pos:{x:7, z:4.15}, center:{x:7, z:5.4}, type:'activity', data:{ kind:'letters', label:'Jogo das letras', sub:'Monte a palavra' }, radius:1.45, markerY:1.6 });
+
+  // ---------------- PESSOAS ----------------
+  const kid = (x, z, yaw, skin, hair, style, color, costume, extra)=>Object.assign({ role:'player', kid:true, scale:1, cfg:{ skin, hairColor:hair, hairStyle:style, outfitColor:color, costume }, pos:[x,z], yaw }, extra||{});
+  spawnNPCs([
+    { role:'shopper', cfg:{ skin:0xd9a07a, hairColor:0x3b2517, hairStyle:'coque', outfitColor:0xe5484d, costume:'casual' }, pos:[-10.9, -5.4], yaw:Math.PI/2, scale:1.26 },
+    kid(-8.53, -6.2, -Math.PI/2, 0x7a4a2e, 0x1a1311, 'cacheado', 0xffc93c, 'casual', {sit:true}),
+    kid(-6.53, -4.2, -Math.PI/2, 0xf3c9a4, 0xd9b26f, 'preso', 0x2fa765, 'sport', {sit:true}),
+    kid(-8.53, -2.2, -Math.PI/2, 0xb07650, 0x3b2517, 'curto', 0x2f7cf6, 'sport', {sit:true}),
+    kid(-4.53, -0.2, -Math.PI/2, 0xd9a07a, 0x6b3f22, 'liso', 0x8e44d8, 'casual', {sit:true}),
+    kid(-4.53, -6.2, -Math.PI/2, 0xf3c9a4, 0xb5531c, 'curto', 0xe5484d, 'casual', {sit:true}),
+    kid(-0.9, 5.5, 0, 0xb07650, 0x1a1311, 'coque', 0xff8a1f, 'casual', { pos:undefined, path:[[-0.9,6.2],[-0.9,-0.4]], speed:1.0 }),
+    kid(0.9, -6.6, 0, 0xf3c9a4, 0x3b2517, 'curto', 0x2fa765, 'sport', { pos:undefined, path:[[0.95,-6.6],[0.95,-1.0]], speed:0.9 }),
+  ]);
+}
+
+/* ====================== 43. ATIVIDADES EM SEQUÊNCIA (AULAS) ===================== */
+let run = null;     // atividade em andamento: várias perguntas seguidas
+function startRun(o){ run = Object.assign({ i:0, right:0 }, o); openChallengeModal(); }
+function onChallengeDone(firstTry){
+  if(!run) return;
+  if(firstTry) run.right++;
+  run.i++;
+  if(run.i < run.n){ setTimeout(()=>{ if(run) openChallengeModal(); }, 300); return; }
+  const r = run; run = null; finishRun(r);
+}
+function finishRun(r){
+  GameState._school[r.task] = (GameState._school[r.task]||0) + 1;
+  GameState.schoolTotals[r.task] = (GameState.schoolTotals[r.task]||0) + 1;
+  const stars = r.right >= r.n ? 3 : r.right >= Math.ceil(r.n*0.6) ? 2 : 1;
+  GameState.points += stars*5;
+  updateHUD(); saveState();
+  if(avatarRig) avatarRig.state.celebrate = 1.0;
+  Audio1.complete();
+  showHomeModal(r.doneTitle, `<div class="run-stars">${'★'.repeat(stars)}<span>${'★'.repeat(3-stars)}</span></div><p class="hm-say">Você acertou <b>${r.right} de ${r.n}</b> de primeira!<br>+${stars*5} pontos</p>`, 'Legal!', ()=>checkMissionProgress());
+  updateMissionHUD();
+}
+/* amarelinha: sequências de somar e tirar */
+function seqQuestion(){
+  const lvl = GameState.difficultyLevel;
+  const steps = lvl <= 1 ? [1, 2] : lvl <= 3 ? [2, 5, 10, -1] : [2, 3, 5, 10, -2, -5];
+  const step = pick(steps); const start = step > 0 ? randInt(1, lvl <= 2 ? 10 : 30) : randInt(20, 50);
+  const seq = [0,1,2,3].map(i=>start + i*step); const correct = start + 4*step;
+  const wrong = [correct + (step > 0 ? 1 : -1), correct - step, correct + step, correct + 2].filter((v,i,a)=>v !== correct && v >= 0 && a.indexOf(v) === i).slice(0,3);
+  while(wrong.length < 3){ const v = correct + randInt(-6, 6); if(v !== correct && v >= 0 && !wrong.includes(v)) wrong.push(v); }
+  const options = shuffle([correct].concat(wrong));
+  return { subject:'math', level:lvl, text:`${seq.join(', ')}, __`, correct, options, correctIndex: options.indexOf(correct),
+    hint: step > 0 ? `Os números aumentam de ${step} em ${step}. Faça ${seq[3]} + ${step}.` : `Os números diminuem de ${-step} em ${-step}. Faça ${seq[3]} − ${-step}.` };
+}
+/* biblioteca: historinhas curtas com perguntas sobre o texto */
+const STORIES = [
+  { title:'O gato Mimi', text:'Mimi é um gato branco. Ele mora na casa da Ana. Mimi gosta de beber leite e de dormir no sofá.',
+    qs:[ ['Qual é a cor do Mimi?','Branco',['Preto','Amarelo','Cinza'],'Mimi é um gato branco.'], ['Onde o Mimi mora?','Na casa da Ana',['Na escola','No mercado','Na praça'],'Ele mora na casa da Ana.'], ['O que o Mimi gosta de beber?','Leite',['Suco','Água','Café'],'Mimi gosta de beber leite.'] ] },
+  { title:'A horta da vovó', text:'A vovó Rosa tem uma horta no quintal. Lá ela planta alface, tomate e cenoura. Todo dia de manhã ela rega as plantas.',
+    qs:[ ['Quem tem uma horta?','A vovó Rosa',['A tia Ana','O papai','A professora'],'A vovó Rosa tem uma horta no quintal.'], ['O que a vovó NÃO planta?','Banana',['Alface','Tomate','Cenoura'],'Ela planta alface, tomate e cenoura.'], ['Quando ela rega as plantas?','De manhã',['De noite','À tarde','No domingo'],'Todo dia de manhã ela rega as plantas.'] ] },
+  { title:'O piquenique', text:'No sábado, Pedro e Lucas foram à praça. Eles levaram pão, suco e três maçãs. Depois de comer, jogaram bola.',
+    qs:[ ['Aonde Pedro e Lucas foram?','À praça',['À escola','Ao mercado','À praia'],'Pedro e Lucas foram à praça.'], ['Quantas maçãs eles levaram?','3',['2','4','5'],'Eles levaram pão, suco e três maçãs.'], ['O que fizeram depois de comer?','Jogaram bola',['Dormiram','Foram embora','Leram um livro'],'Depois de comer, jogaram bola.'] ] },
+  { title:'Dia de chuva', text:'Hoje choveu muito na cidade. Júlia calçou as botas e pegou o guarda-chuva azul. Ela foi para a escola pulando as poças.',
+    qs:[ ['De que cor é o guarda-chuva?','Azul',['Vermelho','Verde','Amarelo'],'Júlia pegou o guarda-chuva azul.'], ['O que a Júlia calçou?','As botas',['O chinelo','O tênis','A sandália'],'Júlia calçou as botas.'], ['Para onde ela foi?','Para a escola',['Para a praça','Para o clube','Para o mercado'],'Ela foi para a escola pulando as poças.'] ] },
+  { title:'O aniversário', text:'Sofia fez sete anos. A mamãe fez um bolo de chocolate. Cinco amigos vieram para a festa.',
+    qs:[ ['Quantos anos a Sofia fez?','7',['5','6','8'],'Sofia fez sete anos.'], ['De que era o bolo?','De chocolate',['De morango','De cenoura','De laranja'],'A mamãe fez um bolo de chocolate.'], ['Quantos amigos vieram?','5',['3','7','4'],'Cinco amigos vieram para a festa.'] ] },
+  { title:'O cachorro Bob', text:'Bob é o cachorro do Davi. Ele é grande e marrom. Bob corre no quintal e late quando o carteiro chega.',
+    qs:[ ['De quem é o Bob?','Do Davi',['Do Lucas','Da Ana','Do Pedro'],'Bob é o cachorro do Davi.'], ['Qual é a cor do Bob?','Marrom',['Branco','Preto','Amarelo'],'Ele é grande e marrom.'], ['Quando o Bob late?','Quando o carteiro chega',['Quando chove','Quando come','Quando dorme'],'Bob late quando o carteiro chega.'] ] },
+  { title:'A feira', text:'Domingo é dia de feira. O papai comprou laranja, banana e uva. A banana estava bem amarela.',
+    qs:[ ['Qual é o dia da feira?','Domingo',['Sábado','Segunda','Sexta'],'Domingo é dia de feira.'], ['Quem fez as compras?','O papai',['A mamãe','A vovó','O tio'],'O papai comprou laranja, banana e uva.'], ['Como estava a banana?','Bem amarela',['Bem verde','Bem pequena','Bem cara'],'A banana estava bem amarela.'] ] },
+  { title:'O ônibus da escola', text:'O ônibus da escola é amarelo. Ele passa às sete horas. Miguel senta sempre perto da janela.',
+    qs:[ ['De que cor é o ônibus?','Amarelo',['Azul','Vermelho','Branco'],'O ônibus da escola é amarelo.'], ['A que horas ele passa?','Às sete horas',['Às nove horas','Ao meio-dia','Às cinco horas'],'Ele passa às sete horas.'], ['Onde o Miguel senta?','Perto da janela',['No fundo','Na frente','No corredor'],'Miguel senta sempre perto da janela.'] ] },
+];
+let _lastStory = -1;
+function startReading(){
+  let i; do{ i = randInt(0, STORIES.length-1); }while(i === _lastStory); _lastStory = i;
+  const s = STORIES[i];
+  const qs = s.qs.map(([text, correct, wrong, where])=>{ const options = shuffle([correct].concat(wrong)); return { subject:'pt', level:GameState.difficultyLevel, text, correct, options, correctIndex: options.indexOf(correct), hint:`Volte ao texto: "${where}"` }; });
+  showHomeModal(s.title, `<p class="hm-story">${s.text}</p><p class="hm-tip">Leia com calma. Depois vêm ${qs.length} perguntas sobre a história.</p>`, 'Já li! Vamos às perguntas', ()=>startRun({ task:'book', n:qs.length, badge:'LEITURA', color:'#2f7cf6', gen:()=>qs[run.i], doneTitle:'Livro lido!', story:s }));
+}
+/* jogo das letras: tocar as letras na ordem certa para montar a palavra */
+const LETTER_WORDS = ['maca','banana','uva','pao','suco','leite','arroz','ovos','cafe','alface','batata','tomate','cebola','laranja','morango'];
+let lettersState = null;
+function startLetters(){
+  lettersState = { words: pickN(LETTER_WORDS, 3), i:0, right:0 };
+  showLettersWord(); openModal('letters-modal');
+}
+function showLettersWord(){
+  const S = lettersState; const id = S.words[S.i]; const word = PRODUCT_BY_ID[id].name.toUpperCase();
+  S.word = word; S.pos = 0; S.missed = false;
+  $('lt-badge').textContent = `JOGO DAS LETRAS • ${S.i+1} de ${S.words.length}`;
+  $('lt-img').src = THUMBS[id] || '';
+  $('lt-feedback').textContent = 'Toque nas letras na ordem certa.';
+  const slots = $('lt-slots'); slots.innerHTML = word.split('').map(()=>'<span></span>').join('');
+  let letters = word.split(''); let guard = 0; do{ letters = shuffle(letters.slice()); }while(letters.join('') === word && guard++ < 10);
+  const tiles = $('lt-tiles'); tiles.innerHTML = '';
+  letters.forEach(ch=>{
+    const b = document.createElement('button'); b.className = 'lt-tile'; b.textContent = ch;
+    b.addEventListener('click', ()=>{
+      if(b.disabled || !lettersState) return;
+      if(ch === S.word[S.pos]){
+        slots.children[S.pos].textContent = ch; slots.children[S.pos].classList.add('ok'); b.disabled = true; b.classList.add('used'); S.pos++; Audio1.pick();
+        if(S.pos >= S.word.length) lettersWordDone();
+      } else { S.missed = true; b.classList.add('bad'); setTimeout(()=>b.classList.remove('bad'), 400); Audio1.wrong(); $('lt-feedback').textContent = `A palavra é ${PRODUCT_BY_ID[id].name}. Qual letra vem agora?`; }
+    });
+    tiles.appendChild(b);
+  });
+}
+function lettersWordDone(){
+  const S = lettersState;
+  if(!S.missed){ S.right++; rewardCorrect(); $('lt-feedback').textContent = 'Perfeito! Sem errar nenhuma letra!'; }
+  else { $('lt-feedback').textContent = 'Palavra montada! Tente a próxima sem errar para ganhar dinheiro.'; Audio1.click(); }
+  setTimeout(()=>{
+    if(!lettersState) return;
+    S.i++;
+    if(S.i < S.words.length){ showLettersWord(); return; }
+    lettersState = null; closeModal('letters-modal');
+    finishRun({ task:'letters', n:S.words.length, right:S.right, doneTitle:'Palavras montadas!' });
+  }, 1300);
+}
+/* recompensa de um acerto de primeira (mesma dos totens) */
+function rewardCorrect(){
+  const reward = REWARD_BY_LEVEL[GameState.difficultyLevel-1] || 5;
+  GameState.correctCount++; GameState.currentMissionStats.correct++; GameState.currentMissionStats.answered++;
+  GameState.streak++; GameState.bestStreak = Math.max(GameState.bestStreak, GameState.streak);
+  GameState.wallet += reward; GameState.moneyEarnedTotal += reward; GameState.currentMissionStats.earned += reward; GameState.points += 10;
+  showToast(`+ R$ ${reward}`, 'money'); Audio1.correct(); setTimeout(()=>Audio1.coin(), 200);
+  updateHUD(); saveState();
+}
+function startActivity(kind){
+  Audio1.click();
+  if(kind === 'lesson') startRun({ task:'lesson', n:5, badge:'AULA NA LOUSA', color:'#1f4d3a', board:true, gen:nextQuestion, doneTitle:'Aula terminada!' });
+  else if(kind === 'seq') startRun({ task:'seq', n:4, badge:'AMARELINHA', color:'#8e44d8', gen:seqQuestion, doneTitle:'Amarelinha completa!' });
+  else if(kind === 'book') startReading();
+  else if(kind === 'letters') startLetters();
+}
+defineZone('school', { name:'Escola', build: buildSchool, camDist:3.4, ceil:3.4, pitch:0.5,
+  bounds:{ minX:-12, maxX:12, minZ:-8, maxZ:8 },
+  light:{ hemi:0.68, sun:0.42, dir:[1.5,16,2], fog:[30,90] },
+  spawns:{ gate:[0, 6.3, Math.PI] } });
 </script>
 
 <script>
@@ -3545,6 +3860,7 @@ function interactionLabel(it){
   if(it.type === 'door') return { verb: it.data.locked ? 'Olhar' : 'Entrar', title: it.data.label, sub: it.data.sub, icon:'door' };
   if(it.type === 'fridge') return { verb:'Abrir', title:'Geladeira', sub: stageStep(currentMission()) === 'home' ? 'Guardar as compras' : 'Ver o que falta em casa', icon:'list' };
   if(it.type === 'talk') return { verb:'Falar', title: guardian().label, sub:'O que eu faço agora?', icon:'talk' };
+  if(it.type === 'activity') return { verb:'Começar', title: it.data.label, sub: it.data.sub, icon:'star' };
   if(it.type === 'checkout') return { verb:'Pagar', title:`Caixa ${it.data.lane}`, sub: GameState.cart.length ? `${GameState.cart.length} ${GameState.cart.length>1?'itens':'item'} • total R$ ${cartTotal()}` : 'Carrinho vazio', icon:'R$' };
   return null;
 }
@@ -3579,7 +3895,7 @@ function updateInteractPrompt(){
   const key = lab.verb + lab.title + lab.sub;
   if(key !== _lastPromptKey){
     _lastPromptKey = key;
-    const ICO = { door:['→','#2fa765'], list:['≡','#1f9bd1'], talk:['…','#ff8a1f'] };
+    const ICO = { door:['→','#2fa765'], list:['≡','#1f9bd1'], talk:['…','#ff8a1f'], star:['★','#8e44d8'] };
     const thumb = lab.thumb ? `<img src="${lab.thumb}" alt="">` : ICO[lab.icon] ? `<b style="color:${ICO[lab.icon][1]}">${ICO[lab.icon][0]}</b>` : (lab.icon === 'cart' ? `<svg class="ic" style="font-size:26px;color:#ff8a1f"><use href="#i-cart"/></svg>` : `<b style="color:${lab.icon==='?'?'#2f7cf6':'#1f7a4d'}">${lab.icon}</b>`);
     el.innerHTML = `<div class="thumb">${thumb}</div><div class="txt">${lab.title}<small>${lab.sub}</small></div>${lab.price!==undefined?`<span class="tag">R$ ${lab.price}</span>`:''}${IS_MOBILE?'':`<span class="key">E</span>`}`;
     $('interact-btn-label').textContent = lab.verb.toUpperCase();
@@ -3596,6 +3912,7 @@ function tryInteract(){
   else if(it.type === 'door') useDoor(it);
   else if(it.type === 'fridge') onFridge();
   else if(it.type === 'talk') onTalk();
+  else if(it.type === 'activity') startActivity(it.data.kind);
 }
 function pickUpCart(it){
   if(Player.cartMesh) return;
@@ -3760,8 +4077,10 @@ function finalizePurchase(total){
 let currentChallenge = null, challengeAnswered = false, challengeMissed = false;
 function openChallengeModal(){
   homeQuiz = null; $('challenge-reward').style.display = ''; $('challenge-hint-btn').style.display = '';
-  currentChallenge = nextQuestion();
+  currentChallenge = (run && run.gen) ? run.gen() : nextQuestion();
+  if(!currentChallenge.level) currentChallenge.level = GameState.difficultyLevel;
   currentChallenge.reward = REWARD_BY_LEVEL[currentChallenge.level-1] || 5;
+  $('challenge-modal').querySelector('.modal-card').classList.toggle('board', !!(run && run.board));
   challengeAnswered = false; challengeMissed = false;
   const qEl = $('challenge-question');
   qEl.textContent = currentChallenge.text;
@@ -3771,6 +4090,7 @@ function openChallengeModal(){
   const badge = $('challenge-level-badge');
   badge.textContent = (currentChallenge.subject === 'pt' ? 'PORTUGUÊS' : 'MATEMÁTICA') + ` • NÍVEL ${currentChallenge.level}`;
   badge.style.background = currentChallenge.subject === 'pt' ? '#8e44d8' : '';
+  if(run){ badge.textContent = `${run.badge} • ${run.i+1} de ${run.n}`; badge.style.background = run.color || ''; }
   $('challenge-feedback').textContent = '';
   const hint = $('challenge-hint-text'); hint.style.display = 'none'; hint.textContent = currentChallenge.hint || '';
   const opts = $('challenge-options'); opts.innerHTML = '';
@@ -3794,7 +4114,7 @@ function answerChallenge(idx){
     buttons[idx].classList.add('correct');
     fb.textContent = 'Agora sim! Para ganhar dinheiro, acerte de primeira no próximo.';
     Audio1.click();
-    setTimeout(()=>{ closeModal('challenge-modal'); updateMissionHUD(); }, 1700);
+    setTimeout(()=>{ closeModal('challenge-modal'); updateMissionHUD(); onChallengeDone(false); }, 1700);
   } else if(correct){
     buttons[idx].classList.add('correct');
     GameState.correctCount++; GameState.currentMissionStats.correct++;
@@ -3809,7 +4129,7 @@ function answerChallenge(idx){
     if(avatarRig) avatarRig.state.celebrate = 1.0;
     adaptDifficulty(true);
     updateHUD(); saveState();
-    setTimeout(()=>{ closeModal('challenge-modal'); checkMissionProgress(); }, 1100);
+    setTimeout(()=>{ closeModal('challenge-modal'); checkMissionProgress(); onChallengeDone(true); }, 1100);
   } else {
     buttons[idx].classList.add('wrong');
     if(!challengeMissed){ GameState.wrongCount++; GameState.currentMissionStats.wrong++; GameState.streak = 0; adaptDifficulty(false); }
@@ -3850,6 +4170,10 @@ function updateMissionHUD(){
   if(GameState.missionDone) desc = 'Concluída! Toque aqui para ir para a próxima etapa.';
   else if(m.type === 'list' && stageStep(m) === 'shop' && zone && zone.id === 'market' && !GameState.hasCart) desc = 'Pegue um carrinho perto da entrada, acerte os desafios e compre a lista.';
   $('mission-desc').textContent = desc;
+  if(m.type === 'school' && !GameState.missionDone){
+    list.classList.remove('two');
+    Object.keys(m.tasks).forEach(k=>{ const done = schoolTaskDone(m,k) >= m.tasks[k]; const li = document.createElement('div'); li.className = 'li goal' + (done?' done':''); li.innerHTML = `<b class="q" style="background:#8e44d8">★</b><span>${SCHOOL_TASKS[k].label}</span><span class="ck">${done?'✓':''}</span>`; list.appendChild(li); });
+  }
   if(m.type === 'list' && !GameState.missionDone && GameState._listSeen){
     const counts = cartCounts();
     list.classList.toggle('two', m.list.length > 4);
@@ -3894,6 +4218,7 @@ function drawMinimap(){
     else if(it.type==='door'){ col = it.data.locked ? '#9aa1a8' : '#34c77b'; r = it.data.locked ? 4 : 7; }
     else if(it.type==='fridge'){ col = '#3fc1ff'; r = 6; }
     else if(it.type==='talk'){ col = '#ff8a1f'; r = 5; }
+    else if(it.type==='activity'){ col = '#c58bff'; r = 7; }
     else if(it.type==='product'){ if(listIds.includes(it.data.id)){ col = '#ffc93c'; r = 5.5; } else { col = 'rgba(255,255,255,.75)'; r = 2.6; } }
     ctx.fillStyle = col; ctx.beginPath(); ctx.arc(X(c.x), Zf(c.z), r, 0, 7); ctx.fill();
   });
@@ -3938,7 +4263,7 @@ function closeTopOverlay(){
   if(open.length){ const top = open[open.length-1]; if(top.id !== 'mission-complete-modal') closeModal(top.id); return; }
   if($('cart-panel').classList.contains('show')) closeCartPanel();
 }
-document.querySelectorAll('[data-close]').forEach(btn=>btn.addEventListener('click', ()=>closeModal(btn.dataset.close)));
+document.querySelectorAll('[data-close]').forEach(btn=>btn.addEventListener('click', ()=>{ closeModal(btn.dataset.close); if(btn.dataset.close === 'challenge-modal'){ run = null; homeQuiz = null; } if(btn.dataset.close === 'letters-modal') lettersState = null; }));
 document.querySelectorAll('.modal-overlay').forEach(ov=>ov.addEventListener('click', e=>{ if(e.target === ov && ov.id !== 'mission-complete-modal' && ov.id !== 'checkout-modal') closeModal(ov.id); }));
 function showToast(text, kind, img){
   const container = $('toast-container');
@@ -3975,7 +4300,7 @@ function advanceMission(){
   GameState.missionIndex++;
   GameState.missionDone = false;
   GameState.randomList = null;
-  GameState._listComplete = false; GameState._listSeen = false; GameState._putAway = false;
+  GameState._listComplete = false; GameState._listSeen = false; GameState._putAway = false; GameState._school = {};
   resetMissionStats(); updateBags();
   const m = currentMission();
   saveState();
@@ -4004,8 +4329,12 @@ function renderAchievements(){
     { done: GameState.unlocked.area || GameState.wallet>=60, label:'Juntar R$ 60' },
     { done: GameState.unlocked.special || GameState.wallet>=100, label:'Juntar R$ 100' },
     { done: GameState.missionIndex>=1, label:'Concluir a Etapa 1' },
-    { done: GameState.missionIndex>=3, label:'Completar 2 listas de compras' },
-    { done: GameState.missionIndex>=MISSIONS.length, label:'Completar todas as listas fixas' },
+    { done: GameState.missionIndex>=4, label:'Completar 2 listas de compras' },
+    { done: (GameState.schoolTotals.lesson||0)>=1, label:'Assistir à primeira aula' },
+    { done: (GameState.schoolTotals.book||0)>=3, label:'Ler 3 livros na biblioteca' },
+    { done: (GameState.schoolTotals.letters||0)>=1 && (GameState.schoolTotals.seq||0)>=1, label:'Jogar letras e amarelinha' },
+    { done: (GameState.safeCrossings||0)>=10, label:'Atravessar a rua certinho 10 vezes' },
+    { done: GameState.missionIndex>=MISSIONS.length, label:'Completar todas as etapas fixas' },
     { done: GameState.missionIndex>=MISSIONS.length+3, label:'Completar 3 listas surpresa' },
     { done: GameState.bestStreak>=3, label:'3 acertos seguidos' },
     { done: GameState.bestStreak>=10, label:'10 acertos seguidos' },
@@ -4175,7 +4504,7 @@ async function boot(){
     try{ await Promise.race([ Promise.all([document.fonts.load('800 40px "Baloo 2"'), document.fonts.load('800 20px Nunito')]), new Promise(r=>setTimeout(r, 2500)) ]); }catch(e){}
     initScene();
     await step(20, 'Misturando as tintas…');
-    initMaterials(); initWorldMaterials(); initHomeMaterials();
+    initMaterials(); initWorldMaterials(); initHomeMaterials(); initSchoolMaterials();
     await step(30, 'Etiquetando os preços…');
     renderThumbnails();
     await step(45, 'Asfaltando as ruas da cidade…');
