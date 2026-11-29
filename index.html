@@ -4167,7 +4167,7 @@ const RIDE_POOL_QS = [
   ['O que o bonequinho verde do semáforo quer dizer?', 'O pedestre pode atravessar', ['O carro pode correr','É hora de parar','O sinal quebrou'], 'Bonequinho verde: pode atravessar na faixa.'],
 ];
 function rideQ(a){ return txtQ(a[0], a[1], a[2], a[3]); }
-function askOne(q, done){ startRun({ task:null, silent:true, n:1, badge:'TRÂNSITO', color:'#8e44d8', gen:()=>q, onDone:done }); }
+function askOne(q, done){ Ride.pending = { q, done, t:0 }; startRun({ task:null, silent:true, n:1, badge:'TRÂNSITO', color:'#8e44d8', gen:()=>q, onDone:(r)=>{ Ride.pending = null; done(r); } }); }
 function buildFamilyCar(){
   // carro na garagem + acompanhante que espera no destino
   const home = makeCar('hatch', 0x1f9bd1); home.position.set(-25.5, 0, 10.9); home.rotation.y = Math.PI/2; Z.add(home); Ride.homeCar = home;
@@ -4229,6 +4229,10 @@ function updateRide(dt){
   const c = Ride.car; Ride.t += dt;
   Player.x = c.p; Player.z = c.lane.c + c.lane.dir*6;      // mantém luz/sombra e minimapa junto do carro
   updateRideCamera(dt);
+  // quem vem atrás na mesma pista ficaria na frente da câmera: some enquanto estiver ali
+  Traffic.cars.forEach(o=>{ if(o === c || !o.mesh) return; const back = (c.p - o.p)*c.lane.dir; o.mesh.visible = !(o.lane === c.lane && back > 1 && back < 16); });
+  // pergunta fechada sem responder: pergunta de novo, senão o passeio ficaria parado
+  if(Ride.pending && !run && !$('challenge-modal').classList.contains('show')){ Ride.pending.t += dt; if(Ride.pending.t > 0.8){ const P = Ride.pending; askOne(P.q, P.done); } return; }
   if(isAnyModalOpen()) return;
   const dS = (c.stopAt - c.p)*c.lane.dir;
   if(Ride.phase === 'go'){
@@ -4240,7 +4244,8 @@ function updateRide(dt){
         : txtQ('O sinal está verde para os carros. O que o carro faz?', 'Segue com atenção', ['Para no meio da rua','Dá ré','Sobe na calçada'], 'Verde quer dizer: pode seguir, com cuidado.', 'pt');
       askOne(q, ()=>{}); return;
     }
-    if(c.v < 0.05 && dS < 0.7){ Ride.phase = 'arrive'; return; }
+    Ride.stuck = c.v < 0.05 ? (Ride.stuck||0) + dt : 0;
+    if((c.v < 0.05 && dS < 0.7) || Ride.stuck > 25){ Ride.stuck = 0; Ride.phase = 'arrive'; return; }   // parado tempo demais: considera que chegou
   } else if(Ride.phase === 'arrive'){
     Ride.phase = 'wait';
     if(Ride.dest === 'tour' && Ride.leg === 1){
@@ -4259,7 +4264,7 @@ function finishRide(){
   setTimeout(()=>{
     const goingHome = Ride.back || Ride.dest === 'tour';
     const A = goingHome ? DESTS.home.arrive : DESTS[Ride.dest].arrive;
-    Traffic.cars.splice(Traffic.cars.indexOf(Ride.car), 1); Ride.mesh.visible = false;
+    Traffic.cars.splice(Traffic.cars.indexOf(Ride.car), 1); Ride.mesh.visible = false; Traffic.cars.forEach(o=>{ if(o.mesh) o.mesh.visible = true; }); Ride.pending = null;
     const counted = !Ride.back;                                   // a volta para casa não conta como outro passeio
     Ride.active = false; Ride.phase = ''; GameState.carAt = goingHome ? 'home' : Ride.dest;
     Player.x = A[0]; Player.z = A[1]; Player.yaw = A[2]; Player.vx = Player.vz = 0; CameraCtl.yaw = A[2]; CameraCtl.curDist = 1;
