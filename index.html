@@ -357,6 +357,10 @@ body.workout #mission-card, body.workout #minimap, body.workout .hud-buttons, bo
 body.workout #challenge-modal{background:none; backdrop-filter:none; -webkit-backdrop-filter:none; justify-content:flex-end; padding:0; pointer-events:none;}
 body.workout #challenge-modal .modal-card{pointer-events:auto; width:min(380px,46%); max-width:none; height:100%; max-height:none; border-radius:0; display:flex; flex-direction:column; justify-content:center; overflow:auto; box-shadow:-8px 0 30px rgba(0,0,0,.25); animation:none;}
 body.workout #challenge-question{font-size:26px; line-height:1.2;}
+body.lesson #challenge-modal{opacity:0; pointer-events:none; background:none; backdrop-filter:none; -webkit-backdrop-filter:none;}
+body.lesson #mission-card, body.lesson #minimap, body.lesson .hud-buttons, body.lesson #interact-prompt, body.lesson #hud-bottom-hint, body.lesson #zone-banner{display:none !important;}
+#lesson-exit{position:fixed; top:12px; right:12px; z-index:90; display:none; background:rgba(20,30,25,.8); color:#fff; font-family:var(--font-display); font-weight:800; font-size:15px; padding:9px 14px; border-radius:14px;}
+body.lesson #lesson-exit{display:block;}
 #confetti-canvas{position:fixed; inset:0; z-index:90; pointer-events:none; display:none;}
 .achv .k{min-width:40px;}
 
@@ -669,6 +673,7 @@ body.workout #challenge-question{font-size:26px; line-height:1.2;}
   </div>
 </div>
 
+<button id="lesson-exit">✕ Sair da aula</button>
 <!-- ACADEMIA: treino -->
 <div id="wk-count"><span id="wk-count-big"></span><span id="wk-count-small"></span></div>
 <div id="wk-panel">
@@ -3660,7 +3665,7 @@ function buildSchool(){
   // ---------------- SALA DE AULA ----------------
   sBox('woodDark', 0.07, 1.5, 4.5, -11.95, 1.7, -2.8); sBox('boardGreen', 0.04, 1.3, 4.3, -11.9, 1.7, -2.8); sBox('wood', 0.12, 0.04, 4.3, -11.84, 1.02, -2.8);
   const chalk = makeSign(4.2, 1.2, 1050, 300, (g,w,h)=>{ g.clearRect(0,0,w,h); g.fillStyle='rgba(255,255,255,.92)'; g.textAlign='left'; g.textBaseline='middle'; g.font = `700 54px ${FONT}`; g.fillText('2º ANO B', 40, 50); g.font = `600 40px ${FONT_B}`; g.fillText('Hoje: Matemática e Português', 40, 120); g.font = `700 64px ${FONT}`; g.fillStyle='#ffe98a'; g.fillText('8 + 7 = 15', 60, 215); g.fillStyle='#9fe0ff'; g.fillText('BA - NA - NA', 520, 215); g.strokeStyle='rgba(255,255,255,.5)'; g.lineWidth=4; g.strokeRect(500, 165, 440, 100); }, {transparent:true});
-  chalk.position.set(-11.87, 1.72, -2.8); chalk.rotation.y = Math.PI/2; Z.add(chalk);
+  chalk.position.set(-11.87, 1.72, -2.8); chalk.rotation.y = Math.PI/2; Z.add(chalk); buildLessonBoard(chalk);
   const abc = makeSign(7.4, 0.5, 1850, 125, (g,w,h)=>{ g.fillStyle='#fff'; g.fillRect(0,0,w,h); 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach((c,i)=>{ g.fillStyle = ['#e5484d','#ff8a1f','#2fa765','#2f7cf6','#8e44d8'][i%5]; rr(g, 8+i*70.8, 10, 62, h-20, 12); g.fill(); textC(g, c, 39+i*70.8, h/2+4, 54, 76, '#fff', 800); }); });
   abc.position.set(-7, 2.85, -7.98); Z.add(abc);
   winFrame(-9.3, 1.75, -7.98, 2.4, 1.3, 0); winFrame(-4.6, 1.75, -7.98, 2.4, 1.3, 0);
@@ -4509,6 +4514,115 @@ startActivity = function(kind){
 </script>
 
 <script>
+/* ========================= 50. AULA NA LOUSA DE VERDADE =========================
+   A pergunta é escrita a giz na lousa da sala e a criança responde tocando na
+   própria lousa. A lógica (dinheiro, dica, acerto de primeira) é a mesma das
+   outras perguntas; aqui só muda onde ela aparece. */
+const Lesson = { active:false, plane:null, idle:null, cv:null, g:null, boxes:[], hintBox:null, sig:'', saved:null };
+const BOARD = { x:-11.86, y:1.72, z:-2.8, w:4.2, h:1.24, pw:1344, ph:400 };
+function buildLessonBoard(idleMesh){
+  Lesson.idle = idleMesh;
+  const m = makeSign(BOARD.w, BOARD.h, BOARD.pw, BOARD.ph, (g,w,h)=>{ g.clearRect(0,0,w,h); }, { transparent:true, glow:0.35 });
+  m.position.set(BOARD.x, BOARD.y, BOARD.z); m.rotation.y = Math.PI/2; m.visible = false; Z.add(m);
+  Lesson.plane = m; Lesson.cv = m.material.map.image; Lesson.g = Lesson.cv.getContext('2d');
+}
+function chalkWrap(g, text, maxW, size, weight){
+  // quebra em até 2 linhas, diminuindo a letra se precisar
+  for(let s = size; s >= 26; s -= 4){
+    g.font = `${weight} ${s}px ${FONT}`;
+    if(g.measureText(text).width <= maxW) return { size:s, lines:[text] };
+    const words = text.split(' '); let best = null;
+    for(let i = 1; i < words.length; i++){ const a = words.slice(0,i).join(' '), b = words.slice(i).join(' '); const wd = Math.max(g.measureText(a).width, g.measureText(b).width); if(wd <= maxW && (!best || wd < best.wd)) best = { wd, lines:[a,b] }; }
+    if(best && s <= size*0.72) return { size:s, lines:best.lines };
+  }
+  g.font = `${weight} 26px ${FONT}`; return { size:26, lines:[text] };
+}
+function drawLessonBoard(){
+  const g = Lesson.g, W = BOARD.pw, H = BOARD.ph, q = currentChallenge; if(!q) return;
+  const btns = [...document.querySelectorAll('#challenge-options .opt-btn')];
+  const fb = $('challenge-feedback').textContent, hintOn = $('challenge-hint-text').style.display === 'block';
+  g.clearRect(0,0,W,H); g.textBaseline = 'middle';
+  // cabeçalho
+  g.textAlign = 'left'; g.font = `700 30px ${FONT}`; g.fillStyle = 'rgba(255,255,255,.75)';
+  g.fillText(run ? `Pergunta ${run.i+1} de ${run.n}` : 'Pergunta', 26, 30);
+  if(run){ g.textAlign = 'right'; g.fillStyle = '#ffe98a'; g.fillText('★'.repeat(run.right) + '☆'.repeat(Math.max(0, run.n - run.right)), W - 26, 30); }
+  // pergunta
+  const isText = q.options.some(o=>String(o).length > 3);
+  const wr = chalkWrap(g, q.text, W - 120, isText ? 46 : 76, 800);
+  g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = `800 ${wr.size}px ${FONT}`;
+  const qy = isText ? 82 : 100;
+  wr.lines.forEach((ln, i)=>g.fillText(ln, W/2, qy + (i - (wr.lines.length-1)/2)*(wr.size*1.08)));
+  // respostas: caixas desenhadas a giz
+  Lesson.boxes = [];
+  const n = q.options.length;
+  q.options.forEach((opt, i)=>{
+    let x, y, w, h;
+    if(isText){ w = 620; h = 82; x = W/2 + (i%2 ? 14 : -14 - w); y = 134 + Math.floor(i/2)*96; }
+    else { w = 250; h = 120; const gap = 44; x = (W - (n*w + (n-1)*gap))/2 + i*(w + gap); y = 156; h = 116; }
+    const b = btns[i]; const ok = b && b.classList.contains('correct'), bad = b && b.classList.contains('wrong'), off = b && b.disabled;
+    g.lineWidth = 5; g.strokeStyle = ok ? '#7dffa8' : bad ? '#ff8a8a' : `rgba(255,255,255,${off ? 0.25 : 0.9})`;
+    g.fillStyle = ok ? 'rgba(60,200,110,.45)' : bad ? 'rgba(230,70,70,.45)' : 'rgba(255,255,255,.06)';
+    rr(g, x, y, w, h, 18); g.fill(); g.stroke();
+    textC(g, String(opt), x + w/2, y + h/2 + 3, w - 30, isText ? 36 : 70, off && !ok ? 'rgba(255,255,255,.3)' : '#fff', 800);
+    Lesson.boxes.push({ x, y, w, h, i });
+  });
+  // rodapé: recado da professora, dica e botão de dica
+  const fy = isText ? 362 : 356;
+  g.textAlign = 'center';
+  if(hintOn && q.hint){ textC(g, 'Dica: ' + q.hint, W/2, fy, W - 80, 34, '#ffe98a', 700); Lesson.hintBox = null; }
+  else if(fb){ textC(g, fb, W/2, fy, W - 80, 34, '#9fe0ff', 700); Lesson.hintBox = null; }
+  else { const w = 300, h = 54, x = W/2 - w/2, y = fy - h/2; g.lineWidth = 3; g.strokeStyle = 'rgba(159,224,255,.7)'; g.setLineDash([10,8]); rr(g, x, y, w, h, 16); g.stroke(); g.setLineDash([]); textC(g, 'Preciso de uma dica', W/2, fy + 2, w - 30, 30, '#9fe0ff', 700); Lesson.hintBox = { x, y, w, h }; }
+  if(fb && hintOn){ textC(g, fb, W/2, isText ? 326 : 304, W - 80, 26, '#9fe0ff', 700); }
+  Lesson.plane.material.map.needsUpdate = true;
+}
+function enterLesson(){
+  if(Lesson.active || !Lesson.plane) return false;
+  Lesson.active = true; Lesson.sig = ''; Lesson.saved = [camera.position.x, camera.position.y, camera.position.z];
+  Lesson.idle.visible = false; Lesson.plane.visible = true; avatar.visible = false; if(Player.cartMesh) Player.cartMesh.visible = false;
+  interactables.forEach(it=>{ if(it.marker) it.marker.visible = false; });
+  document.body.classList.add('lesson'); showMobileControls(false); closeCartPanel();
+  return true;
+}
+function exitLesson(){
+  if(!Lesson.active) return;
+  Lesson.active = false; Lesson.idle.visible = true; Lesson.plane.visible = false; avatar.visible = true; if(Player.cartMesh) Player.cartMesh.visible = true;
+  document.body.classList.remove('lesson'); showMobileControls(true); CameraCtl.curDist = 1;
+}
+function updateLesson(dt){
+  const open = $('challenge-modal').classList.contains('show');
+  if(!open && !run){ exitLesson(); return; }
+  // câmera de frente para a lousa, na distância em que ela cabe inteira na tela
+  const vf = camera.fov*Math.PI/360, hf = Math.atan(Math.tan(vf)*camera.aspect);
+  const d = Math.max((BOARD.w/2 + 0.2)/Math.tan(hf), (BOARD.h/2 + 0.16)/Math.tan(vf));
+  const k = Math.min(1, dt*5);
+  camera.position.x = lerp(camera.position.x, -11.9 + d, k); camera.position.y = lerp(camera.position.y, BOARD.y, k); camera.position.z = lerp(camera.position.z, BOARD.z, k);
+  camera.lookAt(-11.9, BOARD.y, BOARD.z);
+  if(!open || !currentChallenge) return;
+  const sig = [currentChallenge.text, run ? run.i : 0, $('challenge-feedback').textContent, $('challenge-hint-text').style.display, [...document.querySelectorAll('#challenge-options .opt-btn')].map(b=>b.className + (b.disabled ? 'd' : '')).join('|')].join('~');
+  if(sig !== Lesson.sig){ Lesson.sig = sig; drawLessonBoard(); }
+}
+const _lessonRay = new THREE.Raycaster();
+function lessonTap(clientX, clientY){
+  if(!Lesson.active || !$('challenge-modal').classList.contains('show')) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  _lessonRay.setFromCamera({ x:((clientX - r.left)/r.width)*2 - 1, y:-((clientY - r.top)/r.height)*2 + 1 }, camera);
+  const hit = _lessonRay.intersectObject(Lesson.plane, false)[0]; if(!hit || !hit.uv) return;
+  const px = hit.uv.x*BOARD.pw, py = (1 - hit.uv.y)*BOARD.ph;
+  const inside = (b, pad)=>px >= b.x - pad && px <= b.x + b.w + pad && py >= b.y - pad && py <= b.y + b.h + pad;
+  const box = Lesson.boxes.find(b=>inside(b, 8));
+  if(box){ const btn = document.querySelectorAll('#challenge-options .opt-btn')[box.i]; if(btn && !btn.disabled) answerChallenge(box.i); return; }
+  if(Lesson.hintBox && inside(Lesson.hintBox, 14)){ Audio1.click(); $('challenge-hint-text').style.display = 'block'; }
+}
+window.addEventListener('pointerdown', e=>{ if(Lesson.active && e.target === renderer.domElement) lessonTap(e.clientX, e.clientY); }, true);
+$('lesson-exit').addEventListener('click', ()=>{ Audio1.click(); run = null; closeModal('challenge-modal'); exitLesson(); });
+const _startActivityLesson = startActivity;
+startActivity = function(kind){
+  if(kind === 'lesson' && Lesson.plane && !Lesson.active){ Audio1.click(); enterLesson(); startRun({ task:'lesson', n:5, badge:'AULA NA LOUSA', color:'#1f4d3a', board:true, gen:nextQuestion, doneTitle:'Aula terminada!' }); return; }
+  _startActivityLesson(kind);
+};
+</script>
+
+<script>
 /* ============================== 22. CÂMERA ================================= */
 const CameraCtl = { yaw: Math.PI, pitch: 0.34, distance: IS_MOBILE ? 4.6 : 4.2, curDist: 4.2, minPitch: 0.06, maxPitch: 0.95 };
 function cameraBlocked(x, y, z){
@@ -5293,7 +5407,9 @@ function animate(){
     animateCharacter(avatarRig, dt, 0, {});
     updateTitleCamera(dt);
   } else {
-    if(Workout.active){
+    if(Lesson.active){
+      updateLesson(dt); updateSun();
+    } else if(Workout.active){
       updateWorkout(dt); updateSun();
     } else if(Ride.active){
       updateRide(dt); updateSun();
