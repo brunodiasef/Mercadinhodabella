@@ -348,6 +348,9 @@ button{font-family:var(--font-display); cursor:pointer; border:none; color:inher
 #wk-text{font-family:var(--font-display); font-weight:800; font-size:22px; line-height:1.25; color:var(--brand-dark); min-height:56px;} #wk-text b{color:#e5484d;}
 #wk-btn{width:100%; font-family:var(--font-display); font-weight:800; font-size:28px; letter-spacing:.5px; color:#fff; background:linear-gradient(#ff9a3d,#f07d12); border-radius:22px; padding:26px 10px; box-shadow:0 7px 0 #b45a08; transition:transform .05s;}
 #wk-tread{width:100%; font-family:var(--font-display); font-weight:800; font-size:28px; color:#fff; background:linear-gradient(#35b0e6,#1f8fc4); border-radius:22px; padding:26px 10px; box-shadow:0 7px 0 #166a93;} #wk-tread.rest{background:linear-gradient(#b9bfc6,#8d949c); box-shadow:0 7px 0 #666c73;} #wk-tread:active{transform:translateY(5px);} #wk-tread:disabled{opacity:.5;}
+#wk-tread.sun{background:linear-gradient(#ffc24a,#f59e0b); box-shadow:0 7px 0 #b46d04;}
+#wk-aim{display:none; width:100%; flex-direction:column; gap:10px;} #wk-aim button{font-family:var(--font-display); font-weight:800; font-size:22px; color:#fff; border-radius:18px; padding:16px 8px; box-shadow:0 5px 0 rgba(0,0,0,.25);} #wk-aim button:active{transform:translateY(4px);} #wk-aim button:disabled{opacity:.5;}
+#wk-dots i.bad{background:#e5484d;}
 #wk-btn:active{transform:translateY(5px); box-shadow:0 2px 0 #b45a08;} #wk-btn:disabled{opacity:.5;}
 #wk-tiles{display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%;} #wk-tiles.showing .mv-tile{pointer-events:none;} #wk-tiles .mv-tile:active{transform:scale(.95);}
 #wk-dots{display:flex; gap:8px;} #wk-dots i{width:14px; height:14px; border-radius:50%; background:#e3dccb;} #wk-dots i.ok{background:#2fa765;} #wk-dots i.now{background:#ffb000; box-shadow:0 0 0 3px rgba(255,176,0,.3);}
@@ -402,7 +405,7 @@ body.lesson #lesson-exit{display:block;}
   .hm-story{font-size:17px; padding:12px; line-height:1.4;} #lt-img{width:60px; height:60px;} .lt-tile{width:44px; height:46px; font-size:24px;} #lt-slots span{width:38px; height:42px; font-size:24px;}
   #home-modal .modal-card{max-width:620px;}
   #challenge-modal .modal-card{max-width:600px; padding:12px 16px 10px;} #challenge-question{margin:4px 0 8px;} #challenge-question.long{font-size:18px; line-height:1.2;} .opts{gap:8px;} .opt-btn.text{font-size:16px; padding:9px 8px;} #challenge-hint-text{font-size:14px; padding:6px 10px; margin-bottom:8px;} #challenge-feedback{font-size:14px;} #challenge-hint-btn{margin-top:4px;}
-  #wk-panel{gap:8px; padding:10px 12px;} #wk-text{font-size:17px; min-height:44px;} #wk-btn, #wk-tread{font-size:22px; padding:16px 8px;} #wk-tiles{gap:7px;} #wk-tiles .mv-tile{padding:8px 6px;} #wk-tiles .mv-tile b{font-size:26px;} #wk-count-big{font-size:64px;} #wk-count-small{font-size:17px;} body.workout #challenge-question{font-size:20px; margin:4px 0 8px;} body.workout .opt-btn{padding:8px 6px; font-size:21px;}
+  #wk-panel{gap:8px; padding:10px 12px;} #wk-text{font-size:17px; min-height:44px;} #wk-btn, #wk-tread{font-size:22px; padding:16px 8px;} #wk-aim{flex-direction:row; gap:6px;} #wk-aim button{flex:1; font-size:14px; padding:14px 2px;} #wk-tiles{gap:7px;} #wk-tiles .mv-tile{padding:8px 6px;} #wk-tiles .mv-tile b{font-size:26px;} #wk-count-big{font-size:64px;} #wk-count-small{font-size:17px;} body.workout #challenge-question{font-size:20px; margin:4px 0 8px;} body.workout .opt-btn{padding:8px 6px; font-size:21px;}
   #activity-modal .modal-card{max-width:760px; padding-top:16px;} #activity-modal h2{font-size:21px; margin-bottom:10px;} #am-grid{grid-template-columns:repeat(3,1fr); gap:8px;} .am-card{padding:8px;} .am-ico{width:40px; height:40px; font-size:20px;} .am-ico b{font-size:14px;} .am-txt b{font-size:15px;} .am-txt small{font-size:11.5px;}
   .dest-grid{grid-template-columns:repeat(4,1fr);} .dest-btn{font-size:15px; padding:12px 6px;}
   #moves-modal .modal-card{max-width:640px;} #mv-tiles{grid-template-columns:repeat(4,1fr);} .mv-tile{padding:10px 6px;} .mv-tile b{font-size:30px;}
@@ -684,6 +687,7 @@ body.lesson #lesson-exit{display:block;}
   <div id="wk-text"></div>
   <button id="wk-btn">PULAR!</button>
   <button id="wk-tread">CAMINHAR!</button>
+  <div id="wk-aim"><button style="background:#ffb000">← ESQUERDA</button><button style="background:#2f7cf6">MEIO</button><button style="background:#2fa765">DIREITA →</button></div>
   <div id="wk-tiles"></div>
 </div>
 
@@ -1105,9 +1109,9 @@ const TRACKS = {
     { title:'Primeiro dia de aula', reward:10, tasks:{ lesson:1 } },
     { title:'Hora da leitura',      reward:10, tasks:{ book:1, letters:1 } },
     { title:'Dia de desafios na escola', reward:15, tasks:{ lesson:1, book:1, seq:1 } } ] },
-  club:{ label:'Ir ao clube', short:'Clube', color:'#1f9bd1', glyph:'~', hint:'O clube fica na calçada da sua casa, depois da praça.', pool:['court','snack','pool','signs'], dayName:'Dia de clube', stages:[
-    { title:'Tarde no clube',         reward:10, tasks:{ court:1, snack:1 } },
-    { title:'Fim de semana no clube', reward:15, tasks:{ pool:1, signs:1, court:1 } } ] },
+  club:{ label:'Ir ao clube', short:'Clube', color:'#1f9bd1', glyph:'~', hint:'O clube fica na calçada da sua casa, depois da praça.', pool:['court','pool','sun','snack','signs'], dayName:'Dia de clube', stages:[
+    { title:'Tarde no clube',         reward:10, tasks:{ pool:1, court:1 } },
+    { title:'Fim de semana no clube', reward:15, tasks:{ sun:1, snack:1, signs:1, pool:1 } } ] },
   gym:{ label:'Ir à academia', short:'Academia', color:'#e5484d', glyph:'kg', hint:'A academia fica do outro lado da avenida, ao lado da padaria.', pool:['circuit','treadmill','weights','moves'], dayName:'Treino', stages:[
     { title:'Dia de academia',    reward:10, tasks:{ circuit:1, treadmill:1 } },
     { title:'Campeã da academia', reward:15, tasks:{ weights:1, moves:1, treadmill:1 } } ] },
@@ -2443,6 +2447,7 @@ function costumeSpec(cfg, role){
   if(role === 'shopper'){ return Object.assign(S, { top:cfg.outfitColor, sleeve:'short', bottom:'pants', bottomColor:0x3a5a8a, legs:'pants', shoe:0x5a3a2a, shoeAccent:0x5a3a2a, extras:[] }); }
   if(cfg.costume === 'hero') return Object.assign(S, { top:o, sleeve:'long', bottom:'skirt', bottomColor:0x6d28d9, legs:'skin', shoe:o, shoeAccent:0xffc93c, boot:true, extras:['cape','tiara','chestStar','belt'] });
   if(cfg.costume === 'princess') return Object.assign(S, { top:o, sleeve:'puff', bottom:'gown', bottomColor:shade(o, 0.18), legs:'skin', shoe:0xffd56a, shoeAccent:0xffd56a, extras:['crown','belt'] });
+  if(cfg.costume === 'swim') return Object.assign(S, { top:o, sleeve:'none', bottom:'shorts', bottomColor:o, legs:'skin', sock:cfg.skin, shoe:cfg.skin, shoeAccent:cfg.skin, barefoot:true, extras:[] });
   if(cfg.costume === 'sport') return Object.assign(S, { top:o, sleeve:'short', bottom:'shorts', bottomColor:0x1d2b4a, legs:'skin', sock:0xffffff, shoe:0xffffff, shoeAccent:o, highSocks:true, extras:['cap','number'] });
   return Object.assign(S, { top:o, sleeve:'short', bottom:'skirtDenim', bottomColor:0x4a6fa5, legs:'skin', shoe:0xffffff, shoeAccent:o, extras:['bow','tshirtHeart'] });
 }
@@ -2459,7 +2464,7 @@ function buildCharacter(cfg, role){
   const botMat = new THREE.MeshStandardMaterial({ color: spec.bottomColor, roughness: 0.65 });
   const gold = new THREE.MeshStandardMaterial({ color:0xffc93c, roughness:0.28, metalness:0.75 });
   const shoeMat = new THREE.MeshStandardMaterial({ color: spec.shoe, roughness: spec.boot ? 0.35 : 0.5 });
-  const soleMat = new THREE.MeshStandardMaterial({ color: spec.boot ? shade(spec.shoe,-0.2) : 0xf2f2f2, roughness:0.6 });
+  const soleMat = new THREE.MeshStandardMaterial({ color: spec.boot ? shade(spec.shoe,-0.2) : spec.barefoot ? spec.shoe : 0xf2f2f2, roughness:0.6 });
   const accentMat = new THREE.MeshStandardMaterial({ color: spec.shoeAccent, roughness:0.5 });
   const legMat = spec.legs === 'pants' ? botMat : skin;
   const add = (parent, geo, material, x,y,z, cast)=>{ const m = new THREE.Mesh(geo, material); m.position.set(x||0,y||0,z||0); m.castShadow = cast!==false; parent.add(m); return m; };
@@ -2741,9 +2746,10 @@ function makeHeartMesh(size, material, depth){ return new THREE.Mesh(new THREE.E
 /* ======================= 21. JOGADORA + FIGURANTES ======================= */
 let avatar = null, avatarRig = null;
 const Player = { x: 2.5, z: 13.2, yaw: Math.PI, speed: 3.6, vx:0, vz:0, cartMesh:null, moving:false };
+const AvatarOverride = {};   // troca temporária de roupa (ex.: roupa de banho no clube)
 function buildAvatar(){
   if(avatar){ scene.remove(avatar); }
-  avatarRig = buildCharacter(GameState.avatarCfg, 'player');
+  avatarRig = buildCharacter(Object.assign({}, GameState.avatarCfg, AvatarOverride), 'player');
   avatar = avatarRig.root;
   avatar.position.set(Player.x, 0, Player.z);
   avatar.rotation.y = Player.yaw;
@@ -3914,18 +3920,21 @@ function buildClub(){
   [[-2.4, 'NÃO CORRA', '#e5484d'], [-1.6, 'DUCHA ANTES', '#2f7cf6']].forEach(([x,t,c])=>{ addStatic('alu', xf(new THREE.CylinderGeometry(0.03,0.03,1.9,6), x, 0.95, -6.6)); const s = twoSided(()=>makeSign(0.72, 0.5, 290, 200, (g,w,h)=>{ g.fillStyle='#fff'; rr(g,0,0,w,h,20); g.fill(); g.fillStyle=c; rr(g,10,10,w-20,h-20,14); g.fill(); const p = t.split(' '); textC(g, p[0], w/2, h*0.36, w-40, 64, '#fff', 800); textC(g, p.slice(1).join(' '), w/2, h*0.7, w-40, 54, '#fff', 800); })); s.position.set(x, 1.7, -6.6); Z.add(s); });
   addCollider(-2.7, -1.3, -6.8, -6.4, 2);
   activity(-2.0, -5.3, -2.0, -6.6, 'signs', 'Placas do clube', 'Leia e responda', 2.5);
-  activity(-2.3, 1.5, -3.4, 1.5, 'pool', 'Desafio da piscina', 'Metros, voltas e horas', 1.5);
+  activity(-2.3, 1.5, -3.4, 1.5, 'pool', 'Nadar na piscina', 'Ida e volta de roupa de banho', 1.5);
+  activity(-13, 7.9, -13, 9.6, 'sun', 'Banho de sol', 'Deitar e contar o tempo', 1.6);
+  activity(-14.5, -9.9, -14.5, -10.8, 'changing', 'Vestiário', 'Trocar de roupa', 2.9);
 
   // ---------------- QUADRA ----------------
   const court = new THREE.Mesh(new THREE.PlaneGeometry(15, 12), M.court); court.rotation.x = -Math.PI/2; court.position.set(10.5, 0.015, 0); court.receiveShadow = true; Z.add(court);
   [3.4, 17.6].forEach((x,i)=>{ const s = i ? -1 : 1; [[-1.5],[1.5]].forEach(([z])=>addStatic('white', xf(new THREE.CylinderGeometry(0.05,0.05,2,6), x, 1, z))); addStatic('white', xf(new THREE.CylinderGeometry(0.05,0.05,3,6), x, 2, 0, Math.PI/2, 0, 0)); addStatic('wire', xf(uvScale(new THREE.PlaneGeometry(3, 2), 8, 5), x - s*0.5, 1, 0, 0, Math.PI/2, 0.25*s)); addCollider(x-0.15, x+0.15, -1.6, 1.6, 2); });
   const ball = new THREE.Mesh(new THREE.SphereGeometry(0.17, 14, 10), new THREE.MeshStandardMaterial({ roughness:0.5, map: ctex(128,64,(g,w,h)=>{ g.fillStyle='#fff'; g.fillRect(0,0,w,h); g.fillStyle='#1d2b24'; for(let i=0;i<6;i++){ g.beginPath(); g.arc(12+i*21, 20+(i%2)*24, 8, 0, 7); g.fill(); } }) })); ball.position.set(10.5, 0.17, 0.6); ball.castShadow = true; Z.add(ball);
-  animated.push({ update(dt,t){ ball.position.x = 10.5 + Math.sin(t*0.9)*3.2; ball.position.z = 0.6 + Math.sin(t*1.7)*1.8; ball.rotation.z -= dt*4; ball.position.y = 0.17 + Math.abs(Math.sin(t*3.1))*0.12; } });
+  Club.ball = ball;
+  animated.push({ update(dt,t){ if(Club.busy) return; ball.position.x = 10.5 + Math.sin(t*0.9)*3.2; ball.position.z = 0.6 + Math.sin(t*1.7)*1.8; ball.rotation.z -= dt*4; ball.position.y = 0.17 + Math.abs(Math.sin(t*3.1))*0.12; } });
   addStatic('metalDark', xf(new THREE.CylinderGeometry(0.07,0.07,3.4,8), 9.0, 1.7, -7.3)); addStatic('metalDark', xf(new THREE.CylinderGeometry(0.07,0.07,3.4,8), 12.0, 1.7, -7.3));
   const sb = makeSign(4.4, 1.5, 880, 300, (g,w,h)=>{ g.fillStyle='#14181c'; rr(g,0,0,w,h,24); g.fill(); textC(g,'PLACAR', w/2, 44, 300, 40, '#fff', 800); g.fillStyle='#2f7cf6'; rr(g,40,86,330,180,18); g.fill(); g.fillStyle='#e5484d'; rr(g,w-370,86,330,180,18); g.fill(); textC(g,'AZUL', 205, 122, 280, 40, '#fff', 800); textC(g,'VERMELHO', w-205, 122, 280, 40, '#fff', 800); textC(g,'12', 205, 204, 200, 110, '#ffd23f', 800); textC(g,'8', w-205, 204, 200, 110, '#ffd23f', 800); textC(g,'×', w/2, 190, 60, 70, '#fff', 800); }, {glow:0.35});
   sb.position.set(10.5, 2.75, -7.25); Z.add(sb); addCollider(8.8, 12.2, -7.5, -7.1, 3.5);
   bench(6, -7.2, 0); bench(15, -7.2, 0);
-  activity(10.5, -6.0, 10.5, -7.2, 'court', 'Placar da quadra', 'Contas com os pontos', 4.0);
+  activity(10.5, -6.0, 10.5, -7.2, 'court', 'Cobrar pênaltis', 'Chutar, defender e contar os gols', 4.0);
 
   // ---------------- LANCHONETE ----------------
   sBox('woodDark', 6.4, 2.7, 0.2, 12.5, 1.35, 13.3); sBox('woodDark', 0.2, 2.7, 2.4, 9.4, 1.35, 12.2); sBox('woodDark', 0.2, 2.7, 2.4, 15.6, 1.35, 12.2);
@@ -4330,6 +4339,13 @@ function exercisePose(P, kind, u, dir){
     [AL, AR].forEach(A=>{ A.sh.rotation.x = -0.12*a; A.sh.rotation.z = A.s*0.1; A.el.rotation.x = -0.25 - 2.0*a; });
   } else if(kind === 'drink'){
     AR.sh.rotation.x = -1.25*a; AR.sh.rotation.z = 0.25*a; AR.el.rotation.x = -0.2 - 1.75*a; P.head.rotation.x = -0.28*a;
+  } else if(kind === 'dive'){
+    P.body.position.x = dir*0.85*a; P.body.position.y = 0.1*a; P.upper.rotation.z = -dir*1.0*a;
+    [AL, AR].forEach(A=>{ A.sh.rotation.x = 0; A.sh.rotation.z = A.s*(0.07 + 2.6*a); A.el.rotation.x = -0.1; });
+    (dir < 0 ? L : R).hip.rotation.z = dir*0.5*a;
+  } else if(kind === 'kick'){
+    const k = u < 0.35 ? 0.7*(u/0.35) : u < 0.6 ? 0.7 - 2.0*((u - 0.35)/0.25) : -1.3*(1 - (u - 0.6)/0.4);
+    R.hip.rotation.x = k; R.knee.rotation.x = u < 0.45 ? 0.9*a : 0.1; AL.sh.rotation.x = k*0.6; AR.sh.rotation.x = -k*0.4;
   } else if(kind === 'press'){
     [AL, AR].forEach(A=>{ A.sh.rotation.x = 0; A.sh.rotation.z = A.s*(0.6 + 2.2*a); A.el.rotation.x = -1.6*(1 - a); });
   }
@@ -4350,7 +4366,7 @@ function wkSay(html){ $('wk-text').innerHTML = html; }
 function enterWorkout(kind, o){
   if(Workout.active) return;
   Object.assign(Workout, { active:true, kind, state:'', t:0, saved:[Player.x, Player.z, Player.yaw], cam:o.cam, look:o.look, actors:[] });
-  Workout.yaw = o.yaw || 0; Workout.y = o.y || 0; Workout.walk = 0;
+  Workout.yaw = o.yaw || 0; Workout.y = o.y || 0; Workout.walk = 0; Workout.pose = null; Workout.tick = null; Workout.onExit = null;
   Player.x = o.at[0]; Player.z = o.at[1]; Player.yaw = Workout.yaw; Player.vx = Player.vz = 0;
   avatar.position.set(Player.x, Workout.y, Player.z); avatar.rotation.y = Workout.yaw; avatarRig.state.celebrate = 0;
   Workout.me = wkActor(avatarRig, avatar); Workout.actors.push(Workout.me);
@@ -4359,7 +4375,7 @@ function enterWorkout(kind, o){
   document.body.classList.add('workout'); showMobileControls(false); closeCartPanel();
   interactables.forEach(it=>{ if(it.marker) it.marker.visible = false; });
   $('wk-badge').textContent = o.badge; $('wk-badge').style.background = o.color;
-  $('wk-btn').style.display = 'none'; $('wk-tread').style.display = 'none'; $('wk-tiles').style.display = 'none'; $('wk-dots').innerHTML = ''; wkSay(''); wkCount('', '');
+  $('wk-btn').style.display = 'none'; $('wk-tread').style.display = 'none'; $('wk-aim').style.display = 'none'; $('wk-tiles').style.display = 'none'; $('wk-dots').innerHTML = ''; wkSay(''); wkCount('', '');
   $('wk-panel').classList.add('show');
   camera.position.set(o.cam[0], o.cam[1], o.cam[2]);
 }
@@ -4367,6 +4383,8 @@ function exitWorkout(){
   if(!Workout.active) return;
   Workout.actors.forEach(A=>{ exercisePose(A.rig, null, 0, 0); if(A.npc){ A.root.position.set(A.home[0], 0, A.home[1]); A.root.rotation.y = A.home[2]; } });
   if(Workout.bells) Workout.bells.forEach(b=>b.parent && b.parent.remove(b)); Workout.bells = null;
+  Workout.pose = null; Workout.tick = null; avatar.rotation.order = 'XYZ'; avatar.rotation.set(0, 0, 0); avatar.position.y = 0;
+  if(Workout.onExit){ const f = Workout.onExit; Workout.onExit = null; f(); }
   const s = Workout.saved; Player.x = s[0]; Player.z = s[1]; Player.yaw = s[2]; avatar.position.set(s[0], 0, s[1]); avatar.rotation.y = s[2];
   CameraCtl.yaw = s[2]; CameraCtl.curDist = 1;
   Workout.active = false; Workout.state = ''; Workout.actors = [];
@@ -4379,6 +4397,7 @@ function updateWorkout(dt){
   const W = Workout; W.t += dt;
   avatar.position.set(Player.x, W.y, Player.z); avatar.rotation.y = lerpAngle(avatar.rotation.y, W.yaw, Math.min(1, dt*10));
   animateCharacter(avatarRig, dt, W.walk, {});
+  if(W.pose) W.pose(dt);
   W.actors.forEach(A=>{
     if(!A.cur && A.queue.length){ A.cur = A.queue.shift(); if(A.queue.length) A.cur.dur *= 1/(1 + A.queue.length*0.45); }   // muitos toques seguidos: acelera
     if(!A.cur && A.loop){ A.cur = { kind:A.loop.kind, dur:A.loop.dur, dir:0, t:0 }; }
@@ -4712,6 +4731,220 @@ const _startActivityLesson = startActivity;
 startActivity = function(kind){
   if(kind === 'lesson' && Lesson.plane && !Lesson.active){ Audio1.click(); enterLesson(); startRun({ task:'lesson', n:5, badge:'AULA NA LOUSA', color:'#1f4d3a', board:true, gen:nextQuestion, doneTitle:'Aula terminada!' }); return; }
   _startActivityLesson(kind);
+};
+</script>
+
+<script>
+/* ======================== 51. CLUBE: BRINCADEIRAS DE VERDADE ========================
+   Nadar na piscina (de roupa de banho), cobrar e defender pênaltis na quadra e
+   tomar banho de sol. As contas saem do que a Bella acabou de fazer. */
+const Club = { swim:false, ball:null, busy:false };
+SCHOOL_TASKS.court.label = 'Cobrar pênaltis'; SCHOOL_TASKS.court.where = 'quadra';
+SCHOOL_TASKS.pool.label = 'Nadar na piscina'; SCHOOL_TASKS.pool.where = 'piscina';
+SCHOOL_TASKS.sun = { label:'Banho de sol', where:'espreguiçadeiras' };
+function setSwimsuit(on){
+  Club.swim = on; if(on) AvatarOverride.costume = 'swim'; else delete AvatarOverride.costume;
+  buildAvatar(); updateBags();
+}
+function changeClothes(){
+  if(traveling) return; traveling = true; Audio1.door();
+  $('fade-text').textContent = Club.swim ? 'Trocando de roupa…' : 'Vestindo a roupa de banho…'; $('fade').classList.add('on');
+  setTimeout(()=>{ setSwimsuit(!Club.swim); setTimeout(()=>{ $('fade').classList.remove('on'); traveling = false; showToast(Club.swim ? 'Roupa de banho vestida! Pode ir para a piscina.' : 'Roupa trocada!', 'points'); }, 250); }, 420);
+}
+function needSwimsuit(){ showHomeModal('Falta a roupa de banho!', '<p class="hm-say">Para entrar na piscina ou tomar sol, vista a roupa de banho.<br>O <b>vestiário</b> fica ao lado do portão do clube.</p>', 'Vou me trocar!'); }
+const _activateZoneClub = activateZone;
+activateZone = function(id, spawn){ if(id !== 'club' && Club.swim) setSwimsuit(false); return _activateZoneClub(id, spawn); };
+function lie(faceUp, x, y, z){ avatar.rotation.order = 'YXZ'; avatar.rotation.set(faceUp ? -Math.PI/2 : Math.PI/2, faceUp ? Math.PI : 0, 0); avatar.position.set(x, y, z); }
+
+/* ------------------------------- NATAÇÃO ------------------------------- */
+function swimRound(type){
+  if(type === 'two') return { L:25, laps:2, intro:'A piscina tem <b>25 metros</b>.<br>Nade ida e volta!', q:()=>numQ('A piscina tem 25 metros. Você nadou ida e volta. Quantos metros você nadou?', 50, 'Ida e volta: 25 + 25.', 10), end:'25 + 25 = 50 metros!' };
+  if(type === 'many'){ const L = pick([10, 15, 20]), n = L === 10 ? pick([3, 4]) : 3; return { L, laps:n, intro:`Agora a raia tem <b>${L} metros</b>.<br>Atravesse ${n} vezes!`, q:()=>numQ(`A raia tem ${L} metros. Você atravessou ${n} vezes. Quantos metros você nadou?`, L*n, `Some ${Array(n).fill(L).join(' + ')}.`, 10), end:`${Array(n).fill(L).join(' + ')} = ${L*n} metros!` }; }
+  const L = pick([10, 20, 25]), T = L === 25 ? 2 : pick([2, 3]);
+  return { L, laps:1, goal:L*T, more:T - 1, intro:`O treino de hoje é de <b>${L*T} metros</b>.<br>A raia tem ${L} metros. Comece!`, q:()=>numQ(`O treino é de ${L*T} metros. Você já nadou ${L}. Quantos metros faltam?`, L*T - L, `Faça ${L*T} − ${L}.`, 10), end:`${L*T} metros. Treino completo!` };
+}
+function startSwim(){
+  if(!Club.swim){ needSwimsuit(); return; }
+  const ZL = 0.1, XA = -5.2, XB = -15.8;
+  enterWorkout('swim', { at:[XA, ZL], cam:[XA + 0.4, 2.1, ZL + 3.7], look:[XA, 0.15, ZL], badge:'NATAÇÃO', color:'#1f9bd1' });
+  const S = Workout.swim = { x:XA, dir:-1, moving:false, ph:0, rounds:['two', 'many', 'left'].map(swimRound), i:0, right:0, lap:0, auto:0 };
+  $('wk-dots').innerHTML = S.rounds.map(()=>'<i></i>').join('');
+  Workout.pose = (dt)=>{
+    const rig = avatarRig;
+    if(S.moving){
+      S.x += S.dir*2.8*dt; S.ph += dt*7.5;
+      avatar.rotation.order = 'YXZ'; avatar.rotation.set(Math.PI/2, S.dir*Math.PI/2, 0);
+      avatar.position.set(S.x - S.dir*0.55, 0.06 + Math.sin(S.ph*2)*0.015, ZL);
+      rig.arms.forEach((A, i)=>{ A.sh.rotation.x = S.ph + (i ? Math.PI : 0); A.sh.rotation.z = A.s*0.12; A.el.rotation.x = -0.12; });
+      rig.legs.forEach((G, i)=>{ G.hip.rotation.x = Math.sin(S.ph*2.2 + (i ? Math.PI : 0))*0.28; G.knee.rotation.x = 0.15; });
+      rig.head.rotation.x = -0.95; rig.body.position.y = 0;
+      const end = S.dir < 0 ? XB : XA;
+      if((end - S.x)*S.dir <= 0){ S.x = end; S.moving = false; S.dir = -S.dir; swimLapDone(); }
+    } else {
+      avatar.rotation.order = 'XYZ'; avatar.rotation.set(0, 0, 0); avatar.position.set(S.x, -0.5 + Math.sin(Workout.t*2)*0.015, ZL);
+      rig.arms.forEach(A=>{ A.sh.rotation.z = A.s*(0.9 + Math.sin(Workout.t*3)*0.12); });
+    }
+    Workout.cam = [S.x + 0.4, 2.1, ZL + 3.7]; Workout.look = [S.x, 0.15, ZL];
+  };
+  swimBegin();
+}
+function swimBegin(){
+  const S = Workout.swim, R = S.rounds[S.i]; S.lap = 0;
+  [...$('wk-dots').children].forEach((d, i)=>{ d.className = i < S.i ? 'ok' : i === S.i ? 'now' : ''; });
+  $('wk-badge').textContent = `NATAÇÃO • ${S.i + 1} de ${S.rounds.length}`;
+  wkSay(R.intro); wkCount('0', `travessias de ${R.L} m`); swimButton();
+}
+function swimButton(){ const S = Workout.swim; const b = $('wk-tread'); b.textContent = S.lap % 2 ? 'VOLTAR!' : 'NADAR!'; b.className = ''; b.style.display = ''; b.disabled = false; Workout.state = 'tap'; }
+$('wk-tread').addEventListener('click', ()=>{
+  if(!Workout.active || Workout.kind !== 'swim' || Workout.state !== 'tap') return;
+  Audio1.pick(); $('wk-tread').disabled = true; Workout.state = 'swim'; Workout.swim.moving = true;
+});
+function swimLapDone(){
+  const S = Workout.swim, R = S.rounds[S.i]; S.lap++; Audio1.beep();
+  if(S.auto > 0){ S.auto--; wkCount(String(S.lap), `travessias de ${R.L} m`); if(S.auto > 0){ S.moving = true; return; } swimRoundEnd(); return; }
+  wkCount(String(S.lap), `travessias de ${R.L} m`);
+  if(S.lap < R.laps){ swimButton(); return; }
+  Workout.state = 'wait';
+  setTimeout(()=>{ if(!Workout.active || Workout.swim !== S) return; $('wk-tread').style.display = 'none'; wkSay('Agora pense na conta!'); wkAsk(`NATAÇÃO • ${S.i + 1} de ${S.rounds.length}`, '#1f9bd1', R.q, (r)=>{ S.right += r.right; Workout.state = 'payoff'; wkSay(R.end); if(R.more){ S.auto = R.more; S.moving = true; } else swimRoundEnd(); }); }, 600);
+}
+function swimRoundEnd(){
+  const S = Workout.swim; avatarRig.state.celebrate = 0.9;
+  setTimeout(()=>{ if(!Workout.active || Workout.swim !== S) return; S.i++; if(S.i < S.rounds.length){ swimBegin(); return; } exitWorkout(); finishRun({ task:'pool', n:S.rounds.length, right:S.right, doneTitle:'Natação completa!' }); }, 1500);
+}
+
+/* ------------------------------- PÊNALTIS ------------------------------- */
+const AIM = [['ESQUERDA', -1.05], ['MEIO', 0], ['DIREITA', 1.05]];
+function startPenalty(){
+  if(Club.swim){ showHomeModal('Troque de roupa!', '<p class="hm-say">Para jogar bola, tire a roupa de banho no <b>vestiário</b>.</p>', 'Tá bom!'); return; }
+  const kid = Zones.club.npcs.find(n=>n.def.kid && n.def.path);
+  enterWorkout('penalty', { at:[13.4, 0], yaw:Math.PI/2, others: kid ? [[kid, 17.15, 0]] : [], cam:[9.6, 2.5, -1.5], look:[17, 0.9, 0.25], badge:'PÊNALTIS', color:'#2f7cf6' });
+  const P = Workout.pen = { half:1, n:0, mine:0, his:0, saved:0, right:0, kid, shot:null, marks:[] };
+  if(kid){ kid.wait = 1e9; Workout.buddy.root.rotation.y = -Math.PI/2; }
+  Club.busy = true; Club.ball.position.set(13.85, 0.17, 0);
+  const others = Zones.club.npcs.filter(n=>n !== kid && n.def.path); others.forEach(n=>{ n.root.visible = false; });   // quem passeia pela quadra sai da frente
+  Workout.onExit = ()=>{ Club.busy = false; if(kid) kid.wait = 0; others.forEach(n=>{ n.root.visible = true; }); };
+  $('wk-aim').style.display = 'flex';
+  penNext();
+  Workout.tick = penTick;
+}
+function penPlace(){
+  const P = Workout.pen, B = Workout.buddy; const kick = [13.4, 0, Math.PI/2], goal = [17.15, 0, -Math.PI/2];
+  const me = P.half === 1 ? kick : goal, he = P.half === 1 ? goal : kick;
+  Player.x = me[0]; Player.z = me[1]; Workout.yaw = me[2]; avatar.rotation.y = me[2];
+  if(B){ B.root.position.set(he[0], 0, he[1]); B.root.rotation.y = he[2]; }
+}
+function penNext(){
+  const P = Workout.pen;
+  if(P.n >= 5){ if(P.half === 1){ P.half = 2; P.n = 0; P.marks = []; } else { penQuestions(); return; } }
+  penPlace(); Club.ball.position.set(13.85, 0.17, 0);
+  $('wk-badge').textContent = P.half === 1 ? `VOCÊ CHUTA • ${P.n + 1} de 5` : `VOCÊ DEFENDE • ${P.n + 1} de 5`;
+  $('wk-dots').innerHTML = [0,1,2,3,4].map(i=>`<i class="${P.marks[i] || (i === P.n ? 'now' : '')}"></i>`).join('');
+  wkSay(P.half === 1 ? 'Sua vez de chutar!<br>Escolha <b>onde chutar</b>.' : 'Agora você é a goleira!<br>Escolha <b>para onde pular</b>.');
+  wkCount(`${P.mine} x ${P.his}`, 'Você x Computador');
+  [...$('wk-aim').children].forEach(b=>b.disabled = false); Workout.state = 'aim';
+}
+[...document.querySelectorAll('#wk-aim button')].forEach((b, i)=>b.addEventListener('click', ()=>{
+  if(!Workout.active || Workout.kind !== 'penalty' || Workout.state !== 'aim') return;
+  const P = Workout.pen; Audio1.pick(); [...$('wk-aim').children].forEach(x=>x.disabled = true);
+  let other = randInt(0, 2); if(P.half === 1 && other === i && Math.random() < 0.3) other = (i + 1 + randInt(0, 1)) % 3;   // o goleiro erra um pouco mais
+  P.shot = { t:0, ball: P.half === 1 ? i : other, dive: P.half === 1 ? other : i, done:false };
+  Workout.state = 'shot';
+  const kicker = P.half === 1 ? Workout.me : Workout.buddy, keeper = P.half === 1 ? Workout.buddy : Workout.me;
+  if(kicker) wkMove(kicker, 'kick', 0.55, 0);
+  P.shot.keeper = keeper;
+}));
+function penTick(dt){
+  const P = Workout.pen; if(!P || Workout.kind !== 'penalty') return;
+  if(Workout.state !== 'shot'){ return; }
+  const s = P.shot; s.t += dt; const ball = Club.ball; const tz = AIM[s.ball][1], saved = s.ball === s.dive;
+  if(s.t > 0.3 && !s.dived){ s.dived = true; const d = AIM[s.dive][1]; if(s.keeper){ if(d === 0) wkMove(s.keeper, 'jump', 0.75, 0); else wkMove(s.keeper, 'dive', 0.95, Math.sign(d)); } }
+  const u = clamp((s.t - 0.27)/0.45, 0, 1);
+  if(u > 0 && !s.done){
+    const endX = saved ? 16.95 : 17.95;
+    ball.position.set(lerp(13.85, endX, u), 0.17 + Math.sin(u*Math.PI*0.6)*(s.ball === 1 ? 1.0 : 0.85), lerp(0, tz, u)); ball.rotation.z -= dt*14;
+    if(u >= 1){
+      s.done = true; const half = P.half; let good;
+      if(half === 1){ if(!saved) P.mine++; good = !saved; wkSay(saved ? 'O goleiro defendeu!' : '<b>GOOOL!</b>'); }
+      else { if(saved) P.saved++; else P.his++; good = saved; wkSay(saved ? '<b>DEFENDEU!</b> Que goleira!' : 'Gol do computador.'); }
+      P.marks[P.n] = good ? 'ok' : 'bad'; $('wk-dots').children[P.n].className = P.marks[P.n];
+      if(good){ Audio1.correct(); avatarRig.state.celebrate = 0.8; } else Audio1.wrong();
+      wkCount(`${P.mine} x ${P.his}`, 'Você x Computador');
+    }
+  }
+  if(s.done){ ball.position.y = Math.max(0.17, ball.position.y - dt*2.2); if(saved) ball.position.x = Math.max(16.2, ball.position.x - dt*1.2); }
+  if(s.t > 2.0){ P.n++; P.shot = null; Workout.state = 'next'; penNext(); }
+}
+function penQuestions(){
+  const P = Workout.pen; $('wk-aim').style.display = 'none'; Workout.tick = null; Workout.state = 'wait';
+  $('wk-badge').textContent = 'PÊNALTIS • PLACAR FINAL'; $('wk-dots').innerHTML = '';
+  wkSay(`Placar final: você <b>${P.mine}</b>, computador <b>${P.his}</b>.<br>Agora as contas!`);
+  const qs = [
+    ()=>numQ(`Você fez ${P.mine} ${P.mine === 1 ? 'gol' : 'gols'} e o computador fez ${P.his}. Quantos gols foram feitos ao todo?`, P.mine + P.his, `Some: ${P.mine} + ${P.his}.`, 3),
+    ()=>numQ(`Você chutou 5 pênaltis e fez ${P.mine} ${P.mine === 1 ? 'gol' : 'gols'}. Quantos pênaltis você perdeu?`, 5 - P.mine, `Faça 5 − ${P.mine}.`, 3),
+    ()=>numQ(`O computador chutou 5 pênaltis e você defendeu ${P.saved}. Quantos gols ele fez?`, 5 - P.saved, `Faça 5 − ${P.saved}.`, 3),
+  ];
+  let k = 0; const ask = ()=>{ wkAsk(`PÊNALTIS • conta ${k + 1} de 3`, '#2f7cf6', qs[k], (r)=>{ P.right += r.right; k++; if(k < qs.length){ Workout.state = 'wait'; setTimeout(()=>{ if(Workout.active && Workout.pen === P) ask(); }, 400); return; } exitWorkout(); finishRun({ task:'court', n:3, right:P.right, doneTitle: P.mine > P.his ? 'Você ganhou nos pênaltis!' : P.mine === P.his ? 'Empate nos pênaltis!' : 'Pênaltis cobrados!' }); }); };
+  setTimeout(()=>{ if(Workout.active && Workout.pen === P) ask(); }, 1600);
+}
+
+/* ----------------------------- BANHO DE SOL ----------------------------- */
+function sunRound(type){
+  if(type === 'total'){ const a = randInt(3, 8), b = randInt(2, 7); return { phases:[[true, a], [false, b]], q:()=>numQ(`Você tomou sol ${a} minutos de frente e ${b} minutos de costas. Quanto tempo ficou no sol?`, a + b, `Some: ${a} + ${b}.`, 3), end:`${a} + ${b} = ${a + b} minutos de sol.` }; }
+  if(type === 'diff'){ const b = randInt(2, 5), a = b + randInt(1, 4); return { phases:[[true, a], [false, b]], q:()=>numQ(`Você ficou ${a} minutos de frente e ${b} de costas. Quantos minutos a mais de frente?`, a - b, `Faça ${a} − ${b}.`, 3), end:`${a} − ${b} = ${a - b} ${a - b === 1 ? 'minuto' : 'minutos'} a mais de frente.` }; }
+  const tot = randInt(10, 15), done = randInt(4, 8);
+  return { phases:[[true, done]], goal:tot, finish:[done, tot], q:()=>numQ(`Hoje o tempo de sol é de ${tot} minutos. Você já ficou ${done}. Quantos minutos faltam?`, tot - done, `Faça ${tot} − ${done}.`, 3), end:`${tot} minutos. Chega de sol por hoje!` };
+}
+function startSun(){
+  if(!Club.swim){ needSwimsuit(); return; }
+  const X = -13, Z = 8.9;
+  enterWorkout('sun', { at:[X, Z - 1.2], cam:[X + 0.9, 2.5, 6.5], look:[X, 0.5, 9.5], badge:'BANHO DE SOL', color:'#ffb000' });
+  const S = Workout.sun = { rounds:['total', 'diff', 'left'].map(sunRound), i:0, right:0, lying:false, up:true };
+  Workout.pose = ()=>{ if(S.lying) lie(S.up, X, S.up ? 0.47 : 0.45, Z); };
+  $('wk-dots').innerHTML = S.rounds.map(()=>'<i></i>').join('');
+  wkSay('Antes do sol, <b>protetor solar</b>!'); wkCount('', '');
+  const b = $('wk-tread'); b.textContent = 'PASSAR PROTETOR'; b.className = 'sun'; b.style.display = ''; b.disabled = false; Workout.state = 'cream';
+}
+function sunBegin(){
+  const S = Workout.sun, R = S.rounds[S.i]; R.p = 0;
+  [...$('wk-dots').children].forEach((d, i)=>{ d.className = i < S.i ? 'ok' : i === S.i ? 'now' : ''; });
+  $('wk-badge').textContent = `BANHO DE SOL • ${S.i + 1} de ${S.rounds.length}`;
+  wkCount('0', 'minutos'); sunPhase();
+}
+function sunPhase(){
+  const S = Workout.sun, R = S.rounds[S.i], ph = R.phases[R.p];
+  wkSay(R.goal ? `Hoje o tempo de sol é de <b>${R.goal} minutos</b>.<br>Deite e comece!` : ph[0] ? `Fique <b>${ph[1]} minutos de frente</b>.` : `Agora vire e fique <b>${ph[1]} minutos de costas</b>.`);
+  const b = $('wk-tread'); b.textContent = ph[0] ? 'DEITAR DE FRENTE' : 'VIRAR DE COSTAS'; b.className = 'sun'; b.style.display = ''; b.disabled = false; Workout.state = 'tap';
+}
+$('wk-tread').addEventListener('click', ()=>{
+  if(!Workout.active || Workout.kind !== 'sun') return;
+  const S = Workout.sun;
+  if(Workout.state === 'cream'){ Audio1.pick(); $('wk-tread').disabled = true; avatarRig.state.celebrate = 0.7; wkSay('Protetor passado. Muito bem!'); Workout.state = 'wait'; setTimeout(()=>{ if(Workout.active && Workout.sun === S) sunBegin(); }, 1100); return; }
+  if(Workout.state !== 'tap') return;
+  const R = S.rounds[S.i], ph = R.phases[R.p]; const lbl = ph[0] ? 'minutos de frente' : 'minutos de costas';
+  Audio1.pick(); $('wk-tread').disabled = true; Workout.state = 'count'; S.lying = true; S.up = ph[0];
+  let m = 0, t = 0; wkCount('0', lbl); wkSay(ph[0] ? 'Tomando sol de frente…' : 'Tomando sol de costas…');
+  Workout.tick = (dt)=>{
+    t += dt; if(t < 0.6) return; t = 0; m++; Audio1.beep(); wkCount(String(m), lbl);
+    if(m < ph[1]) return;
+    Workout.tick = null; R.p++;
+    if(R.p < R.phases.length){ setTimeout(()=>{ if(Workout.active && Workout.sun === S) sunPhase(); }, 500); return; }
+    setTimeout(()=>{ if(!Workout.active || Workout.sun !== S) return; $('wk-tread').style.display = 'none'; wkSay('Agora pense na conta!'); wkAsk(`BANHO DE SOL • ${S.i + 1} de ${S.rounds.length}`, '#ffb000', R.q, (r)=>{ S.right += r.right; sunPayoff(); }); }, 500);
+  };
+});
+function sunPayoff(){
+  const S = Workout.sun, R = S.rounds[S.i]; Workout.state = 'payoff'; wkSay(R.end);
+  const done = ()=>{ setTimeout(()=>{ if(!Workout.active || Workout.sun !== S) return; S.i++; if(S.i < S.rounds.length){ sunBegin(); return; } exitWorkout(); finishRun({ task:'sun', n:S.rounds.length, right:S.right, doneTitle:'Banho de sol completo!' }); }, 1400); };
+  if(R.finish){ let m = R.finish[0], t = 0; Workout.tick = (dt)=>{ t += dt; if(t < 0.3) return; t = 0; m++; Audio1.beep(); wkCount(String(m), 'minutos de frente'); if(m >= R.finish[1]){ Workout.tick = null; done(); } }; }
+  else done();
+}
+const _startActivityClub = startActivity;
+startActivity = function(kind){
+  if(Workout.active) return;
+  if(kind === 'changing'){ changeClothes(); return; }
+  if(kind === 'pool'){ Audio1.click(); startSwim(); return; }
+  if(kind === 'court'){ Audio1.click(); startPenalty(); return; }
+  if(kind === 'sun'){ Audio1.click(); startSun(); return; }
+  _startActivityClub(kind);
 };
 </script>
 
@@ -5351,7 +5584,7 @@ function renderAchievements(){
     { done: GameState.tracks.shop.i>=TRACKS.shop.stages.length, label:'Completar todas as listas fixas' },
     { done: (GameState.schoolTotals.lesson||0)>=1, label:'Assistir à primeira aula' },
     { done: (GameState.schoolTotals.book||0)>=3, label:'Ler 3 livros na biblioteca' },
-    { done: ['court','snack','pool','signs'].every(k=>(GameState.schoolTotals[k]||0)>=1), label:'Fazer tudo no clube' },
+    { done: ['court','snack','pool','signs','sun'].every(k=>(GameState.schoolTotals[k]||0)>=1), label:'Fazer tudo no clube' },
     { done: ['circuit','weights','moves','treadmill'].every(k=>(GameState.schoolTotals[k]||0)>=1), label:'Fazer tudo na academia' },
     { done: (GameState.schoolTotals.ride||0)>=3, label:'Fazer 3 passeios de carro' },
     { done: (GameState.safeCrossings||0)>=10, label:'Atravessar a rua certinho 10 vezes' },
