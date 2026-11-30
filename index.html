@@ -347,6 +347,7 @@ button{font-family:var(--font-display); cursor:pointer; border:none; color:inher
 #wk-close{position:absolute; top:10px; right:10px;}
 #wk-text{font-family:var(--font-display); font-weight:800; font-size:22px; line-height:1.25; color:var(--brand-dark); min-height:56px;} #wk-text b{color:#e5484d;}
 #wk-btn{width:100%; font-family:var(--font-display); font-weight:800; font-size:28px; letter-spacing:.5px; color:#fff; background:linear-gradient(#ff9a3d,#f07d12); border-radius:22px; padding:26px 10px; box-shadow:0 7px 0 #b45a08; transition:transform .05s;}
+#wk-tread{width:100%; font-family:var(--font-display); font-weight:800; font-size:28px; color:#fff; background:linear-gradient(#35b0e6,#1f8fc4); border-radius:22px; padding:26px 10px; box-shadow:0 7px 0 #166a93;} #wk-tread.rest{background:linear-gradient(#b9bfc6,#8d949c); box-shadow:0 7px 0 #666c73;} #wk-tread:active{transform:translateY(5px);} #wk-tread:disabled{opacity:.5;}
 #wk-btn:active{transform:translateY(5px); box-shadow:0 2px 0 #b45a08;} #wk-btn:disabled{opacity:.5;}
 #wk-tiles{display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%;} #wk-tiles.showing .mv-tile{pointer-events:none;} #wk-tiles .mv-tile:active{transform:scale(.95);}
 #wk-dots{display:flex; gap:8px;} #wk-dots i{width:14px; height:14px; border-radius:50%; background:#e3dccb;} #wk-dots i.ok{background:#2fa765;} #wk-dots i.now{background:#ffb000; box-shadow:0 0 0 3px rgba(255,176,0,.3);}
@@ -401,7 +402,7 @@ body.lesson #lesson-exit{display:block;}
   .hm-story{font-size:17px; padding:12px; line-height:1.4;} #lt-img{width:60px; height:60px;} .lt-tile{width:44px; height:46px; font-size:24px;} #lt-slots span{width:38px; height:42px; font-size:24px;}
   #home-modal .modal-card{max-width:620px;}
   #challenge-modal .modal-card{max-width:600px; padding:12px 16px 10px;} #challenge-question{margin:4px 0 8px;} #challenge-question.long{font-size:18px; line-height:1.2;} .opts{gap:8px;} .opt-btn.text{font-size:16px; padding:9px 8px;} #challenge-hint-text{font-size:14px; padding:6px 10px; margin-bottom:8px;} #challenge-feedback{font-size:14px;} #challenge-hint-btn{margin-top:4px;}
-  #wk-panel{gap:8px; padding:10px 12px;} #wk-text{font-size:17px; min-height:44px;} #wk-btn{font-size:22px; padding:16px 8px;} #wk-tiles{gap:7px;} #wk-tiles .mv-tile{padding:8px 6px;} #wk-tiles .mv-tile b{font-size:26px;} #wk-count-big{font-size:64px;} #wk-count-small{font-size:17px;} body.workout #challenge-question{font-size:20px; margin:4px 0 8px;} body.workout .opt-btn{padding:8px 6px; font-size:21px;}
+  #wk-panel{gap:8px; padding:10px 12px;} #wk-text{font-size:17px; min-height:44px;} #wk-btn, #wk-tread{font-size:22px; padding:16px 8px;} #wk-tiles{gap:7px;} #wk-tiles .mv-tile{padding:8px 6px;} #wk-tiles .mv-tile b{font-size:26px;} #wk-count-big{font-size:64px;} #wk-count-small{font-size:17px;} body.workout #challenge-question{font-size:20px; margin:4px 0 8px;} body.workout .opt-btn{padding:8px 6px; font-size:21px;}
   #activity-modal .modal-card{max-width:760px; padding-top:16px;} #activity-modal h2{font-size:21px; margin-bottom:10px;} #am-grid{grid-template-columns:repeat(3,1fr); gap:8px;} .am-card{padding:8px;} .am-ico{width:40px; height:40px; font-size:20px;} .am-ico b{font-size:14px;} .am-txt b{font-size:15px;} .am-txt small{font-size:11.5px;}
   .dest-grid{grid-template-columns:repeat(4,1fr);} .dest-btn{font-size:15px; padding:12px 6px;}
   #moves-modal .modal-card{max-width:640px;} #mv-tiles{grid-template-columns:repeat(4,1fr);} .mv-tile{padding:10px 6px;} .mv-tile b{font-size:30px;}
@@ -682,6 +683,7 @@ body.lesson #lesson-exit{display:block;}
   <div id="wk-dots"></div>
   <div id="wk-text"></div>
   <button id="wk-btn">PULAR!</button>
+  <button id="wk-tread">CAMINHAR!</button>
   <div id="wk-tiles"></div>
 </div>
 
@@ -1106,9 +1108,9 @@ const TRACKS = {
   club:{ label:'Ir ao clube', short:'Clube', color:'#1f9bd1', glyph:'~', hint:'O clube fica na calçada da sua casa, depois da praça.', pool:['court','snack','pool','signs'], dayName:'Dia de clube', stages:[
     { title:'Tarde no clube',         reward:10, tasks:{ court:1, snack:1 } },
     { title:'Fim de semana no clube', reward:15, tasks:{ pool:1, signs:1, court:1 } } ] },
-  gym:{ label:'Ir à academia', short:'Academia', color:'#e5484d', glyph:'kg', hint:'A academia fica do outro lado da avenida, ao lado da padaria.', pool:['circuit','weights','moves'], dayName:'Treino', stages:[
-    { title:'Dia de academia',    reward:10, tasks:{ circuit:1, weights:1 } },
-    { title:'Campeã da academia', reward:15, tasks:{ circuit:1, weights:1, moves:1 } } ] },
+  gym:{ label:'Ir à academia', short:'Academia', color:'#e5484d', glyph:'kg', hint:'A academia fica do outro lado da avenida, ao lado da padaria.', pool:['circuit','treadmill','weights','moves'], dayName:'Treino', stages:[
+    { title:'Dia de academia',    reward:10, tasks:{ circuit:1, treadmill:1 } },
+    { title:'Campeã da academia', reward:15, tasks:{ weights:1, moves:1, treadmill:1 } } ] },
   car:{ label:'Passear de carro', short:'Carro', color:'#8e44d8', glyph:'car', hint:'O carro fica na garagem, na frente de casa.', pool:['ride'], dayName:'Passeio', stages:[
     { title:'Primeiro passeio de carro', reward:10, tasks:{ ride:1 } },
     { title:'Passeio pela cidade',       reward:10, tasks:{ ride:2 } } ] },
@@ -3984,6 +3986,9 @@ function buildGym(){
   [['matR',1.6,4.2],['matY',2.5,4.8],['matB',3.4,4.2]].forEach(([k,x,z])=>addStatic(k, xf(new THREE.TorusGeometry(0.38, 0.03, 6, 18), x, 0.04, z, Math.PI/2, 0, 0)));
   sBox('wood', 2.4, 0.12, 0.16, 2.6, 0.12, 2.0); sBox('woodDark', 0.2, 0.1, 0.4, 1.6, 0.05, 2.0); sBox('woodDark', 0.2, 0.1, 0.4, 3.6, 0.05, 2.0);
   sBox('matB', 0.7, 0.25, 0.5, 4.6, 0.125, 3.0); sBox('matR', 0.7, 0.45, 0.5, 5.3, 0.225, 3.0);
+  activity(-7.0, -4.6, -8.5, -4.6, 'treadmill', 'Esteira', 'Caminhar e contar o tempo', 2.3);
+  activity(-8.7, 5.7, -9.6, 6.4, 'water', 'Bebedouro', 'Beber água depois do exercício', 2.1);
+  roomSign('ÁGUA', '#1f9bd1', -8.6, 2.5, 6.97, Math.PI);
   activity(-2.2, 0.8, -2.2, 2.2, 'circuit', 'Circuito de exercícios', 'Contar os exercícios', 1.6);
   activity(0, -3.2, 0, -5.4, 'moves', 'Siga os movimentos', 'Olhe e repita na ordem', 3.3);
   spawnNPCs([
@@ -4323,6 +4328,8 @@ function exercisePose(P, kind, u, dir){
     [AL, AR].forEach(A=>{ A.sh.rotation.x = 0; A.sh.rotation.z = A.s*(0.07 + (A.s === dir ? 1.5 : 0.25)*a); A.el.rotation.x = -0.1; });
   } else if(kind === 'curl'){
     [AL, AR].forEach(A=>{ A.sh.rotation.x = -0.12*a; A.sh.rotation.z = A.s*0.1; A.el.rotation.x = -0.25 - 2.0*a; });
+  } else if(kind === 'drink'){
+    AR.sh.rotation.x = -1.25*a; AR.sh.rotation.z = 0.25*a; AR.el.rotation.x = -0.2 - 1.75*a; P.head.rotation.x = -0.28*a;
   } else if(kind === 'press'){
     [AL, AR].forEach(A=>{ A.sh.rotation.x = 0; A.sh.rotation.z = A.s*(0.6 + 2.2*a); A.el.rotation.x = -1.6*(1 - a); });
   }
@@ -4343,15 +4350,16 @@ function wkSay(html){ $('wk-text').innerHTML = html; }
 function enterWorkout(kind, o){
   if(Workout.active) return;
   Object.assign(Workout, { active:true, kind, state:'', t:0, saved:[Player.x, Player.z, Player.yaw], cam:o.cam, look:o.look, actors:[] });
-  Player.x = o.at[0]; Player.z = o.at[1]; Player.yaw = 0; Player.vx = Player.vz = 0;
-  avatar.position.set(Player.x, 0, Player.z); avatar.rotation.y = 0; avatarRig.state.celebrate = 0;
+  Workout.yaw = o.yaw || 0; Workout.y = o.y || 0; Workout.walk = 0;
+  Player.x = o.at[0]; Player.z = o.at[1]; Player.yaw = Workout.yaw; Player.vx = Player.vz = 0;
+  avatar.position.set(Player.x, Workout.y, Player.z); avatar.rotation.y = Workout.yaw; avatarRig.state.celebrate = 0;
   Workout.me = wkActor(avatarRig, avatar); Workout.actors.push(Workout.me);
   (o.others||[]).forEach(([n, x, z])=>{ const A = wkActor(n.rig, n.root); A.npc = n; n.root.position.set(x, 0, z); n.root.rotation.y = 0; Workout.actors.push(A); });
   Workout.buddy = Workout.actors[1] || null;
   document.body.classList.add('workout'); showMobileControls(false); closeCartPanel();
   interactables.forEach(it=>{ if(it.marker) it.marker.visible = false; });
   $('wk-badge').textContent = o.badge; $('wk-badge').style.background = o.color;
-  $('wk-btn').style.display = 'none'; $('wk-tiles').style.display = 'none'; $('wk-dots').innerHTML = ''; wkSay(''); wkCount('', '');
+  $('wk-btn').style.display = 'none'; $('wk-tread').style.display = 'none'; $('wk-tiles').style.display = 'none'; $('wk-dots').innerHTML = ''; wkSay(''); wkCount('', '');
   $('wk-panel').classList.add('show');
   camera.position.set(o.cam[0], o.cam[1], o.cam[2]);
 }
@@ -4365,12 +4373,12 @@ function exitWorkout(){
   document.body.classList.remove('workout'); $('wk-panel').classList.remove('show'); camera.clearViewOffset();
   showMobileControls(true);
 }
-function abortWorkout(){ run = null; movesState = null; closeModal('challenge-modal'); exitWorkout(); }
+function abortWorkout(){ run = null; Workout.tick = null; movesState = null; closeModal('challenge-modal'); exitWorkout(); }
 $('wk-close').addEventListener('click', ()=>{ Audio1.click(); abortWorkout(); });
 function updateWorkout(dt){
   const W = Workout; W.t += dt;
-  avatar.position.set(Player.x, 0, Player.z); avatar.rotation.y = lerpAngle(avatar.rotation.y, 0, Math.min(1, dt*10));
-  animateCharacter(avatarRig, dt, 0, {});
+  avatar.position.set(Player.x, W.y, Player.z); avatar.rotation.y = lerpAngle(avatar.rotation.y, W.yaw, Math.min(1, dt*10));
+  animateCharacter(avatarRig, dt, W.walk, {});
   W.actors.forEach(A=>{
     if(!A.cur && A.queue.length){ A.cur = A.queue.shift(); if(A.queue.length) A.cur.dur *= 1/(1 + A.queue.length*0.45); }   // muitos toques seguidos: acelera
     if(!A.cur && A.loop){ A.cur = { kind:A.loop.kind, dur:A.loop.dur, dir:0, t:0 }; }
@@ -4504,9 +4512,94 @@ function tapMove(i){
     wkSay('Ops! Não era esse. Veja a professora de novo.'); S.showing = true; setTimeout(()=>{ if(movesState === S) playMoves(); }, 1200);
   }
 }
+/* ------------------------------- ESTEIRA ------------------------------- */
+SCHOOL_TASKS.treadmill = { label:'Caminhada na esteira', where:'esteiras' };
+function treadRound(type){
+  const a = randInt(3, 8), b = randInt(2, 7), r = randInt(1, 4);
+  if(type === 'total') return { phases:[['walk',a],['rest',r],['walk',b]], q:()=>numQ(`Você caminhou ${a} minutos, descansou ${r} e caminhou mais ${b}. Quanto tempo ficou na esteira?`, a + r + b, `Some tudo: ${a} + ${r} + ${b}.`, 3), end:`${a} + ${r} + ${b} = ${a + r + b} minutos na esteira.` };
+  if(type === 'walked') return { phases:[['walk',a],['rest',r],['walk',b]], q:()=>{ const q = numQ(`Você caminhou ${a} minutos, descansou ${r} e caminhou mais ${b}. Quantos minutos você CAMINHOU?`, a + b, `O descanso não conta: ${a} + ${b}.`, 3); if(!q.options.includes(a + r + b)){ const k = q.options.findIndex((o, i)=>i !== q.correctIndex); q.options[k] = a + r + b; } return q; }, end:`${a} + ${b} = ${a + b} minutos caminhando.` };
+  if(type === 'sum') return { phases:[['walk',a],['walk',b]], q:()=>numQ(`Você caminhou ${a} minutos e depois mais ${b}. Quantos minutos ao todo?`, a + b, `Some: ${a} + ${b}.`, 3), end:`${a} + ${b} = ${a + b} minutos.` };
+  const tot = randInt(10, 18), done = randInt(3, Math.min(9, tot - 2));
+  return { phases:[['walk',done]], goal:tot, q:()=>numQ(`A caminhada é de ${tot} minutos. Você já caminhou ${done}. Quantos minutos faltam?`, tot - done, `Faça ${tot} − ${done}.`), finish:[done, tot], end:`${tot} minutos. Caminhada completa!` };
+}
+function startTreadmill(){
+  enterWorkout('treadmill', { at:[-8.45, -4.6], yaw:Math.PI/2, y:0.19, cam:[-6.9, 1.7, -6.75], look:[-8.4, 0.9, -4.6], badge:'ESTEIRA', color:'#1f9bd1' });
+  const T = Workout.tread = { rounds: shuffle(['total', 'walked', 'sum', 'left']).map(treadRound), i:0, right:0 };
+  $('wk-dots').innerHTML = T.rounds.map(()=>'<i></i>').join('');
+  treadBegin();
+}
+function treadBegin(){
+  const T = Workout.tread, R = T.rounds[T.i]; R.p = 0;
+  [...$('wk-dots').children].forEach((d, i)=>{ d.className = i < T.i ? 'ok' : i === T.i ? 'now' : ''; });
+  $('wk-badge').textContent = `ESTEIRA • ${T.i + 1} de ${T.rounds.length}`;
+  wkCount('0', 'minutos'); treadPhase();
+}
+function treadPhase(){
+  const R = Workout.tread.rounds[Workout.tread.i], ph = R.phases[R.p]; const walk = ph[0] === 'walk';
+  wkSay(R.goal && R.p === 0 ? `A caminhada de hoje é de <b>${R.goal} minutos</b>.<br>Toque para começar!` : walk ? `${R.p ? 'Agora caminhe <b>mais ' : 'Caminhe <b>'}${ph[1]} minutos</b>.` : `Hora de descansar <b>${ph[1]} minutos</b>.`);
+  const b = $('wk-tread'); b.textContent = walk ? 'CAMINHAR!' : 'DESCANSAR'; b.className = walk ? '' : 'rest'; b.style.display = ''; b.disabled = false;
+  Workout.state = 'tap';
+}
+$('wk-tread').addEventListener('click', ()=>{
+  if(!Workout.active || Workout.kind !== 'treadmill' || Workout.state !== 'tap') return;
+  const T = Workout.tread, R = T.rounds[T.i], ph = R.phases[R.p]; const walk = ph[0] === 'walk';
+  Audio1.pick(); $('wk-tread').disabled = true; Workout.state = 'count'; Workout.walk = walk ? 2.3 : 0;
+  let m = 0, t = 0; wkCount('0', walk ? 'minutos caminhando' : 'minutos descansando');
+  wkSay(walk ? `Caminhando… até <b>${ph[1]} minutos</b>.` : `Descansando… até <b>${ph[1]} minutos</b>.`);
+  Workout.tick = (dt)=>{
+    t += dt; if(t < 0.6) return; t = 0; m++; Audio1.beep(); wkCount(String(m), walk ? 'minutos caminhando' : 'minutos descansando');
+    if(m < ph[1]) return;
+    Workout.tick = null; Workout.walk = 0; R.p++;
+    if(R.p < R.phases.length){ setTimeout(()=>{ if(Workout.active && Workout.tread === T) treadPhase(); }, 500); return; }
+    setTimeout(()=>{ if(!Workout.active || Workout.tread !== T) return; $('wk-tread').style.display = 'none'; wkSay('Agora pense na conta!'); wkAsk(`ESTEIRA • ${T.i + 1} de ${T.rounds.length}`, '#1f9bd1', R.q, (r)=>{ T.right += r.right; treadPayoff(); }); }, 500);
+  };
+});
+function treadPayoff(){
+  const T = Workout.tread, R = T.rounds[T.i]; Workout.state = 'payoff'; wkSay(R.end);
+  const done = ()=>{ Workout.walk = 0; avatarRig.state.celebrate = 0.9; setTimeout(()=>{ if(!Workout.active || Workout.tread !== T) return; T.i++; if(T.i < T.rounds.length){ treadBegin(); return; } exitWorkout(); finishRun({ task:'treadmill', n:T.rounds.length, right:T.right, doneTitle:'Caminhada completa!' }); }, 1500); };
+  if(R.finish){ let m = R.finish[0], t = 0; Workout.walk = 2.3; Workout.tick = (dt)=>{ t += dt; if(t < 0.3) return; t = 0; m++; Audio1.beep(); wkCount(String(m), 'minutos caminhando'); if(m >= R.finish[1]){ Workout.tick = null; done(); } }; }
+  else done();
+}
+/* pergunta dentro de um treino; se for fechada sem resposta, o treino termina */
+function wkAsk(badge, color, gen, onDone){
+  Workout.state = 'question'; Workout.qT = 0;
+  startRun({ task:null, silent:true, n:1, badge, color, gen, onDone:(r)=>{ Workout.tick = null; onDone(r); } });
+  Workout.tick = (dt)=>{ if(Workout.state !== 'question') return; Workout.qT = $('challenge-modal').classList.contains('show') ? 0 : Workout.qT + dt; if(Workout.qT > 0.8 && !run){ Workout.tick = null; exitWorkout(); } };
+}
+
+/* ----------------------------- BEBER ÁGUA ----------------------------- */
+const GYM_TASKS = ['circuit', 'weights', 'moves', 'treadmill'];
+const Gym = { thirsty:false };
+function startWater(){
+  if(!Gym.thirsty){ showToast('Você já bebeu água. Pode treinar!', 'info'); return; }
+  enterWorkout('water', { at:[-7.2, 5.9], yaw:Math.PI, cam:[-6.7, 1.2, 3.1], look:[-7.2, 0.82, 5.9], badge:'HORA DA ÁGUA', color:'#1f9bd1' });
+  const bottle = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.13, 12), M.poolTile); body.position.y = 0.065; bottle.add(body);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.02, 0.035, 10), M.matB); cap.position.y = 0.147; bottle.add(cap);
+  bottle.position.set(0, -0.05, 0.02); bottle.rotation.x = Math.PI; avatarRig.arms[1].hand.add(bottle); Workout.bells = [bottle];
+  let n = 0; const need = 3;
+  wkSay('Depois do exercício o corpo pede água.<br>Beba <b>3 goles</b>!'); wkCount('0', 'de 3 goles');
+  const b = $('wk-tread'); b.textContent = 'BEBER!'; b.className = 'water'; b.style.display = ''; b.disabled = false; Workout.state = 'drink';
+  Workout.onDrink = ()=>{
+    if(Workout.state !== 'drink' || Workout.me.cur || n >= need) return;
+    n++; Audio1.pick(); wkMove(Workout.me, 'drink', 1.1); wkCount(String(n), 'de 3 goles');
+    if(n < need) return;
+    b.disabled = true; Workout.state = 'wait';
+    wkAfter(0.2, ()=>{ Gym.thirsty = false; avatarRig.state.celebrate = 0.9; wkSay('Pronto! Agora você pode continuar o treino.'); GameState.points += 5; updateHUD(); setTimeout(()=>{ if(Workout.active && Workout.kind === 'water'){ exitWorkout(); showToast('Água bebida! +5 pontos', 'points'); } }, 1400); });
+  };
+}
+$('wk-tread').addEventListener('click', ()=>{ if(Workout.active && Workout.kind === 'water' && Workout.onDrink) Workout.onDrink(); });
+const _finishRunGym = finishRun;
+finishRun = function(r){
+  if(GYM_TASKS.includes(r.task)){ Gym.thirsty = true; setTimeout(()=>showToast('Hora de beber água! Vá ao bebedouro.', 'info'), 900); }
+  _finishRunGym(r);
+};
 const _startActivityGym = startActivity;
 startActivity = function(kind){
   if(Workout.active) return;
+  if(kind === 'water'){ Audio1.click(); startWater(); return; }
+  if(GYM_TASKS.includes(kind) && Gym.thirsty){ Audio1.click(); showHomeModal('Hora de beber água!', '<p class="hm-say">Depois de cada exercício o corpo precisa de água.<br>Vá até o <b>bebedouro</b>, ao lado da porta, antes de continuar.</p>', 'Vou beber!'); return; }
+  if(kind === 'treadmill'){ Audio1.click(); startTreadmill(); return; }
   if(kind === 'circuit'){ Audio1.click(); startCircuit(); return; }
   if(kind === 'weights'){ Audio1.click(); startWeights(); return; }
   _startActivityGym(kind);
@@ -5259,7 +5352,7 @@ function renderAchievements(){
     { done: (GameState.schoolTotals.lesson||0)>=1, label:'Assistir à primeira aula' },
     { done: (GameState.schoolTotals.book||0)>=3, label:'Ler 3 livros na biblioteca' },
     { done: ['court','snack','pool','signs'].every(k=>(GameState.schoolTotals[k]||0)>=1), label:'Fazer tudo no clube' },
-    { done: ['circuit','weights','moves'].every(k=>(GameState.schoolTotals[k]||0)>=1), label:'Fazer tudo na academia' },
+    { done: ['circuit','weights','moves','treadmill'].every(k=>(GameState.schoolTotals[k]||0)>=1), label:'Fazer tudo na academia' },
     { done: (GameState.schoolTotals.ride||0)>=3, label:'Fazer 3 passeios de carro' },
     { done: (GameState.safeCrossings||0)>=10, label:'Atravessar a rua certinho 10 vezes' },
     { done: GameState.bestStreak>=3, label:'3 acertos seguidos' },
