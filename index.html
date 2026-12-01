@@ -65,8 +65,10 @@ button{font-family:var(--font-display); cursor:pointer; border:none; color:inher
 
 /* ---------- LOADING ---------- */
 #loading-screen{position:fixed; inset:0; z-index:100; background:radial-gradient(900px 500px at 50% 30%, #1d5a3e, var(--brand-deep)); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; font-family:var(--font-display); gap:6px;}
-.load-logo{width:84px; height:84px; border-radius:24px; background:linear-gradient(160deg,#ffb04f,var(--orange-dark)); display:flex; align-items:center; justify-content:center; box-shadow:0 12px 30px rgba(0,0,0,.35), inset 0 2px 0 rgba(255,255,255,.35); margin-bottom:14px;}
-.load-logo svg{width:50px; height:50px; color:#fff;}
+.load-logo{width:104px; height:104px; border-radius:26px; box-shadow:0 12px 30px rgba(0,0,0,.35), 0 0 0 4px rgba(255,255,255,.9); margin-bottom:14px; animation:logoBob 2.4s ease-in-out infinite;}
+.load-logo svg{width:100%; height:100%; display:block;}
+@keyframes logoBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.load-title{font-size:26px; font-weight:800; letter-spacing:.3px; margin-bottom:4px;} .load-title span{color:#ffd23f;}
 #loading-text{font-size:19px; font-weight:700; opacity:.92;}
 #loading-screen .bar-wrap{width:min(300px,70vw); height:10px; background:rgba(255,255,255,.14); border-radius:10px; overflow:hidden; margin-top:12px;}
 #loading-bar{height:100%; width:0%; background:linear-gradient(90deg, var(--orange), var(--yellow)); transition:width .2s ease; border-radius:10px;}
@@ -449,8 +451,35 @@ body.lesson #lesson-exit{display:block;}
 
 <!-- LOADING -->
 <div id="loading-screen">
-  <div class="load-logo"><svg class="ic"><use href="#i-cart"/></svg></div>
-  <div id="loading-text">Arrumando as prateleiras…</div>
+  <div class="load-logo"><svg class="city-logo" viewBox="0 0 100 100" aria-label="A Cidade de Bella">
+    <defs>
+      <linearGradient id="lg-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec8ff"/><stop offset="1" stop-color="#bfe9ff"/></linearGradient>
+      <clipPath id="lg-clip"><rect width="100" height="100" rx="24"/></clipPath>
+    </defs>
+    <g clip-path="url(#lg-clip)">
+      <rect width="100" height="100" fill="url(#lg-sky)"/>
+      <circle cx="54" cy="18" r="9" fill="#ffd23f"/><circle cx="54" cy="18" r="13" fill="#ffd23f" opacity=".25"/>
+      <path d="M14 22c0-4 4-6 7-4 1-4 8-5 10 0 4-1 6 3 4 5H15c-1 0-1-1-1-1z" fill="#fff" opacity=".9"/>
+      <rect x="9" y="34" width="20" height="40" rx="2" fill="#f2d7a6"/>
+      <g fill="#7fb7e0"><rect x="12" y="38" width="5" height="5"/><rect x="21" y="38" width="5" height="5"/><rect x="12" y="47" width="5" height="5"/><rect x="21" y="47" width="5" height="5"/><rect x="12" y="56" width="5" height="5"/><rect x="21" y="56" width="5" height="5"/></g>
+      <rect x="62" y="40" width="30" height="34" rx="2" fill="#ffffff"/>
+      <rect x="62" y="40" width="30" height="7" fill="#2f7cf6"/>
+      <rect x="75" y="28" width="1.6" height="13" fill="#5b6b75"/><path d="M76.6 28h9l-2.5 3 2.5 3h-9z" fill="#e5484d"/>
+      <g fill="#7fb7e0"><rect x="65" y="51" width="6" height="6"/><rect x="83" y="51" width="6" height="6"/></g>
+      <rect x="73" y="58" width="8" height="16" rx="1" fill="#2f7cf6"/>
+      <path d="M27 54 46 38 65 54z" fill="#ff2e88"/>
+      <rect x="31" y="53" width="30" height="21" fill="#fff4e0"/>
+      <rect x="42" y="61" width="8" height="13" rx="1" fill="#d6336c"/>
+      <path d="M46 46.5c-1.6-2.4-5-1-4.2 1.6.6 1.8 4.2 4 4.2 4s3.6-2.2 4.2-4c.8-2.6-2.6-4-4.2-1.6z" fill="#fff"/>
+      <rect x="34" y="57" width="6" height="6" fill="#7fb7e0"/><rect x="52" y="57" width="6" height="6" fill="#7fb7e0"/>
+      <rect y="73" width="100" height="7" fill="#5cc46a"/>
+      <rect y="80" width="100" height="20" fill="#4a4f55"/>
+      <g fill="#fff"><rect x="38" y="82" width="4" height="16"/><rect x="45" y="82" width="4" height="16"/><rect x="52" y="82" width="4" height="16"/><rect x="59" y="82" width="4" height="16"/></g>
+      <rect x="8" y="89" width="12" height="2" fill="#ffd23f"/><rect x="78" y="89" width="12" height="2" fill="#ffd23f"/>
+    </g>
+  </svg></div>
+  <div class="load-title">A Cidade de <span>Bella</span></div>
+  <div id="loading-text">Construindo a cidade…</div>
   <div class="bar-wrap"><div id="loading-bar"></div></div>
 </div>
 
