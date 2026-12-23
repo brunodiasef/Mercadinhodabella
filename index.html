@@ -1133,7 +1133,7 @@ const GameState = {
   track: 'shop',                                       // atividade escolhida no menu
   tracks: { shop:{i:0,done:false}, school:{i:0,done:false}, club:{i:0,done:false}, gym:{i:0,done:false}, car:{i:0,done:false} },
   shopCorrect: 0,                                      // acertos de primeira que contam para a lista atual
-  guardian: 'papai', _school: {}, schoolTotals: {}, carAt: 'home',
+  guardian: 'papai', petWalk: false, _school: {}, schoolTotals: {}, carAt: 'home',
   listOpen: !IS_MOBILE,   // no celular a lista começa fechada para não tampar a tela
   hasCart: false, cart: [],
   unlocked: { cart2:false, outfit:false, area:false, special:false },
@@ -1149,7 +1149,7 @@ function saveState(){
   try{ localStorage.setItem(SAVE_KEY, JSON.stringify({
     v:SAVE_VERSION, wallet:GameState.wallet, points:GameState.points, track:GameState.track, tracks:GameState.tracks,
     school:GameState._school, schoolTotals:GameState.schoolTotals, carAt:GameState.carAt,
-    randomList:GameState.randomList, listPaid:!!GameState._listComplete, listSeen:!!GameState._listSeen, putAway:!!GameState._putAway, guardian:GameState.guardian, guardianV:2,
+    randomList:GameState.randomList, listPaid:!!GameState._listComplete, listSeen:!!GameState._listSeen, putAway:!!GameState._putAway, guardian:GameState.guardian, guardianV:2, petWalk:!!GameState.petWalk,
     stageCorrect:GameState.shopCorrect, bestStreak:GameState.bestStreak, safeCrossings:GameState.safeCrossings||0,
     difficultyLevel:GameState.difficultyLevel, unlocked:GameState.unlocked, soundOn:GameState.soundOn, musicOn:GameState.musicOn,
     quality:GameState.quality, avatarCfg:GameState.avatarCfg, listOpen:GameState.listOpen,
@@ -1186,7 +1186,7 @@ function loadState(){
       wallet: d.wallet === undefined ? GameState.wallet : d.wallet, points:d.points||0, tracks: tr.tracks, track: tr.track,
       randomList: list, bestStreak:d.bestStreak||0, safeCrossings:d.safeCrossings||0,
       _school: Object.assign({}, d.school||{}), schoolTotals: Object.assign({}, d.schoolTotals||{}), carAt: 'home',
-      _listComplete: known && !!d.listPaid, _listSeen: known && (!!d.listSeen || !!d.listPaid), _putAway: known && !!d.putAway, guardian: (d.guardianV >= 2 && d.guardian) || 'papai',
+      _listComplete: known && !!d.listPaid, _listSeen: known && (!!d.listSeen || !!d.listPaid), _putAway: known && !!d.putAway, guardian: (d.guardianV >= 2 && d.guardian) || 'papai', petWalk: !!d.petWalk,
       shopCorrect: known ? (d.stageCorrect||0) : 0,
       difficultyLevel: clamp(d.difficultyLevel||1, 1, 6), unlocked:Object.assign({}, GameState.unlocked, d.unlocked||{}),
       listOpen: d.listOpen!==undefined ? !!d.listOpen : GameState.listOpen,
@@ -5174,7 +5174,12 @@ function loadIzabellaModel(){
     inner.rotation.y = -Math.PI/2;              // o modelo vem olhando para +X; no jogo a frente é +Z
     Iza.holder = new THREE.Group(); Iza.holder.add(inner);
     Iza.mixer = new THREE.AnimationMixer(model);
-    gltf.animations.forEach(c=>{ izaRemoveDrift(c); Iza.actions[c.name] = Iza.mixer.clipAction(c); });
+    const byName = {};
+    gltf.animations.forEach(c=>{ izaRemoveDrift(c); byName[c.name] = c; Iza.actions[c.name] = Iza.mixer.clipAction(c); });
+    // empurrando o carrinho: pernas e tronco de 'walk' ou 'idle', braços da pose 'push'
+    const armBone = /^(L|R)_(Clavicle|Upperarm|Forearm|Hand|Pinky|Ring|Mid|Index|Thumb|Elbow)/;
+    if(byName.push) ['walk', 'idle'].forEach(b=>{ if(!byName[b]) return; const c = new THREE.AnimationClip(b + '_push', byName[b].duration, byName[b].tracks.filter(t=>!armBone.test(t.name)).concat(byName.push.tracks.filter(t=>armBone.test(t.name)))); Iza.actions[c.name] = Iza.mixer.clipAction(c); });
+    Iza.hands = [model.getObjectByName('L_Hand'), model.getObjectByName('R_Hand')];
     Iza.ready = true; Iza.loading = false;
     if(GameState.avatarCfg.model === 'izabella' && avatar){ const yaw = avatar.rotation.y; buildAvatar(); avatar.rotation.y = yaw; updateBags(); }
   }, undefined, err=>{ Iza.loading = false; Iza.failed = true; console.warn('Modelo da Izabella não carregou:', err && err.message); });
@@ -5195,20 +5200,31 @@ function izaPlay(name, fade){
   if(prev && prev !== next) prev.crossFadeTo(next, fade, false);
   Iza.cur = name;
 }
+/* cada exercício do jogo tem a sua animação, feita no Blender (personagem-izabella/blender/cria_movimentos.py) */
+const IZA_EX = { jack:'jack', squat:'squat', curl:'curl', press:'press', drink:'drink', kick:'kick' };
+function izaExerciseClip(ex){
+  if(ex.kind === 'jump') return 'jump';
+  if(ex.kind === 'side') return ex.dir > 0 ? 'sideL' : 'sideR';
+  if(ex.kind === 'dive') return ex.dir > 0 ? 'diveL' : 'diveR';
+  return IZA_EX[ex.kind] || null;
+}
 function updateAvatarModel(dt){
   if(!avatarRig || avatarRig.model !== Iza || !Iza.holder || Iza.holder.parent !== avatar) return;
   const S = avatarRig.state, H = Iza.holder, W = Workout;
   const swimming = W.active && W.kind === 'swim' && W.swim && W.swim.moving;
   const ex = W.active && W.me && W.me.cur;
-  let name = 'idle', rate = 1, hop = null;
+  const exClip = ex && !(S.celebrate > 0) ? izaExerciseClip(ex) : null;
+  const pushing = !W.active && !!Player.cartMesh;
+  let name = 'idle', rate = 1, sync = null;
   if(swimming){ name = 'swim'; rate = 1.5; }
   else if(S.celebrate > 0){ name = 'jump'; rate = 1.15; }
-  else if(ex && (ex.kind === 'jump' || ex.kind === 'jack')){ name = 'jump'; hop = clamp(ex.t/ex.dur, 0, 1); }
-  else if(S.speedSmooth > 0.15){ name = 'walk'; rate = clamp(S.speedSmooth/1.8, 0.7, 2.2); }
-  izaPlay(name, 0.18);
+  else if(exClip && Iza.actions[exClip]){ name = exClip; sync = clamp(ex.t/ex.dur, 0, 1); }      // o movimento acompanha o toque da criança no botão
+  else if(S.speedSmooth > 0.15){ name = (pushing && Iza.actions.walk_push) ? 'walk_push' : 'walk'; rate = clamp(S.speedSmooth/1.8, 0.7, 2.2); }
+  else if(pushing && Iza.actions.idle_push){ name = 'idle_push'; }
+  izaPlay(name, sync !== null ? 0.08 : 0.18);
   const A = Iza.actions[name];
   if(A){
-    if(hop !== null){ A.paused = true; A.time = IZA_HOP[0] + hop*IZA_HOP[1]; }   // o pulo acompanha o toque da criança no botão
+    if(sync !== null){ A.paused = true; A.time = (name === 'jump') ? IZA_HOP[0] + sync*IZA_HOP[1] : sync*A.getClip().duration*0.999; }
     else { A.paused = false; A.setEffectiveTimeScale(rate); }
   }
   Iza.mixer.update(dt);
@@ -5221,8 +5237,17 @@ function updateAvatarModel(dt){
     H.position.copy(_izaV);
   } else {
     H.quaternion.identity();
-    const lift = (name === 'jump') ? 0 : Math.max(0, avatarRig.body.position.y);
-    H.position.set(avatarRig.body.position.x, lift, 0);
+    const own = sync !== null || name === 'jump';       // a animação já sobe, desce e anda de lado sozinha
+    H.position.set(own ? 0 : avatarRig.body.position.x, own ? 0 : Math.max(0, avatarRig.body.position.y), 0);
+  }
+  // o que o jogo prende nas mãos (sacolas, halteres, garrafa) acompanha as mãos da Izabella
+  if(Iza.hands && Iza.hands[0] && Iza.hands[1]){
+    avatar.updateMatrixWorld(true); avatar.getWorldQuaternion(_izaQ);
+    for(let i = 0; i < 2; i++){
+      const hand = avatarRig.arms[i].hand; if(!hand || !hand.parent) continue;
+      Iza.hands[i].getWorldPosition(_izaV); hand.parent.worldToLocal(_izaV); hand.position.copy(_izaV);
+      hand.parent.getWorldQuaternion(_izaQi); hand.quaternion.copy(_izaQi.invert()).multiply(_izaQ);
+    }
   }
 }
 </script>
@@ -5291,11 +5316,17 @@ function updateNpcModel(n, dt, nearP, look){
 /* ============================== 55. CACHORRINHO ==============================
    Shiba Inu de Quaternius (licença CC0, poly.pizza/m/y4wdQpg767), em
    models/cachorro.glb, com esqueleto e animações prontas.
-   Ele mora na casa e segue a Bella na casa, na cidade e no clube. Não entra no
-   mercado, na escola nem na academia, e some durante aula, treino e passeio de carro. */
+   Ele mora na casa e tem uma caminha. Na caminha a criança escolhe:
+   "Passear" (ele vai na guia, presa na mão dela, pela casa, cidade e clube) ou
+   "Deixar" (ele fica descansando em casa). Não entra no mercado, na escola nem na
+   academia, e some durante aula, treino e passeio de carro. */
 const PET_ZONES = ['home', 'city', 'club'];
 const PET_HEIGHT = 0.5;                         // altura do esqueleto, das patas à cabeça
-const Pet = { ready:false, loading:false, failed:false, root:null, mixer:null, actions:{}, cur:null, x:0, z:0, yaw:0, zone:null, moving:false, still:0 };
+const PET_BED = [1.5, -0.3];                    // lugar da caminha, na sala
+const LEASH_LEN = 1.55, LEASH_PARTS = 8;
+const Pet = { ready:false, loading:false, failed:false, root:null, mixer:null, actions:{}, cur:null, x:0, z:0, yaw:0, zone:null, moving:false, still:0, stuck:0,
+              neck:null, neck2:null, bed:null, collar:null, leash:null, parts:[], it:null };
+const _petA = new THREE.Vector3(), _petB = new THREE.Vector3(), _petC = new THREE.Vector3(), _petD = new THREE.Vector3(), _petY = new THREE.Vector3(0, 1, 0), _petZ = new THREE.Vector3(0, 0, 1);
 function loadPet(){
   if(Pet.ready || Pet.loading || !THREE.GLTFLoader) return;
   Pet.loading = true;
@@ -5311,10 +5342,35 @@ function loadPet(){
     const inner = new THREE.Group(); inner.add(model); inner.scale.setScalar(k);
     Pet.root = new THREE.Group(); Pet.root.add(inner); Pet.root.visible = false;
     scene.add(Pet.root);
+    Pet.neck = model.getObjectByName('Neck2') || model.getObjectByName('Neck1'); Pet.neck2 = model.getObjectByName('Neck3') || model.getObjectByName('Head');
     Pet.mixer = new THREE.AnimationMixer(model);
     gltf.animations.forEach(c=>{ if(c.name.indexOf('|') < 0) Pet.actions[c.name] = Pet.mixer.clipAction(c); });
+    buildPetExtras();
+    Pet.x = PET_BED[0]; Pet.z = PET_BED[1];
     Pet.ready = true; Pet.loading = false;
   }, undefined, err=>{ Pet.loading = false; Pet.failed = true; console.warn('Cachorrinho não carregou:', err && err.message); });
+}
+/* caminha, coleira e guia: peças simples feitas no próprio jogo */
+function buildPetExtras(){
+  const red = new THREE.MeshStandardMaterial({ color:0xd4353b, roughness:0.55 }); linearizeMaterial(red);
+  const blue = new THREE.MeshStandardMaterial({ color:0x3f6fb0, roughness:0.9 }); linearizeMaterial(blue);
+  const cream = new THREE.MeshStandardMaterial({ color:0xf4ead6, roughness:0.95 }); linearizeMaterial(cream);
+  const bed = new THREE.Group();
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.085, 10, 28), blue); rim.rotation.x = Math.PI/2; rim.position.y = 0.085; rim.castShadow = true; bed.add(rim);
+  const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.07, 28), cream); pad.position.y = 0.045; pad.receiveShadow = true; bed.add(pad);
+  bed.position.set(PET_BED[0], 0, PET_BED[1]); bed.visible = false; scene.add(bed); Pet.bed = bed;
+  Pet.collar = new THREE.Mesh(new THREE.TorusGeometry(0.058, 0.012, 8, 20), red); Pet.collar.visible = false; scene.add(Pet.collar);
+  Pet.leash = new THREE.Group(); Pet.leash.visible = false; scene.add(Pet.leash);
+  const g = new THREE.CylinderGeometry(0.009, 0.009, 1, 6);
+  for(let i = 0; i < LEASH_PARTS; i++){ const p = new THREE.Mesh(g, red); p.castShadow = false; Pet.leash.add(p); Pet.parts.push(p); }
+  // ponto de interação na caminha (só existe dentro de casa)
+  Pet.it = { pos:{ x:PET_BED[0], z:PET_BED[1] }, type:'pet', data:{}, radius:1.15 };
+  if(Zones.home && Zones.home.built) Zones.home.interactables.push(Pet.it);
+}
+function togglePetWalk(){
+  GameState.petWalk = !GameState.petWalk; saveState(); Audio1.pick(); _lastPromptKey = '';
+  showToast(GameState.petWalk ? 'O cachorrinho vai passear com você!' : 'O cachorrinho ficou descansando em casa.', 'info');
+  Pet.still = 0;
 }
 function petPlay(name, fade){
   if(Pet.cur === name) return;
@@ -5327,33 +5383,66 @@ function petPlay(name, fade){
 function petBeside(){   // um passo atrás e ao lado da Bella
   return [Player.x - Math.sin(Player.yaw)*0.95 + Math.cos(Player.yaw)*0.6, Player.z - Math.cos(Player.yaw)*0.95 - Math.sin(Player.yaw)*0.6];
 }
+function petHand(out){  // mão direita da personagem, no mundo
+  const b = (typeof useIzabella === 'function' && useIzabella() && Iza.holder) ? (Iza.hand || (Iza.hand = Iza.holder.getObjectByName('R_Hand'))) : null;
+  if(b) return b.getWorldPosition(out);
+  return avatarRig.arms[1].hand.getWorldPosition(out);
+}
+function updateLeash(show){
+  Pet.collar.visible = Pet.root.visible; Pet.leash.visible = show;
+  if(!Pet.root.visible || !Pet.neck) return;
+  Pet.neck.getWorldPosition(_petB);
+  if(Pet.neck2){ Pet.neck2.getWorldPosition(_petC); _petC.sub(_petB).normalize(); Pet.collar.quaternion.setFromUnitVectors(_petZ, _petC); }
+  Pet.collar.position.copy(_petB);
+  if(!show) return;
+  petHand(_petA);
+  // curva com barriga: quanto mais perto, mais a guia cai
+  const d = _petA.distanceTo(_petB), sag = Math.max(0.03, (LEASH_LEN - d)*0.45);
+  _petC.copy(_petA).add(_petB).multiplyScalar(0.5); _petC.y = Math.max(0.05, _petC.y - sag);
+  let px = _petA.x, py = _petA.y, pz = _petA.z;
+  for(let i = 0; i < LEASH_PARTS; i++){
+    const t = (i + 1)/LEASH_PARTS, u = 1 - t;
+    const x = u*u*_petA.x + 2*u*t*_petC.x + t*t*_petB.x, y = u*u*_petA.y + 2*u*t*_petC.y + t*t*_petB.y, z = u*u*_petA.z + 2*u*t*_petC.z + t*t*_petB.z;
+    const m = Pet.parts[i];
+    _petD.set(x - px, y - py, z - pz); const len = _petD.length() || 0.001;
+    m.position.set((x + px)/2, (y + py)/2, (z + pz)/2); m.scale.set(1, len, 1);
+    m.quaternion.setFromUnitVectors(_petY, _petD.multiplyScalar(1/len));
+    px = x; py = y; pz = z;
+  }
+}
 function updatePet(dt){
   if(!Pet.ready) return;
-  const show = GameState.gameStarted && !GameState.customizing && zone && PET_ZONES.includes(zone.id) && !Workout.active && !Lesson.active && !Ride.active;
-  if(!show){ Pet.root.visible = false; Pet.zone = null; return; }
-  const [tx, tz] = petBeside();
-  if(Pet.zone !== zone.id || Math.hypot(Player.x - Pet.x, Player.z - Pet.z) > 9){   // mudou de lugar ou ficou para trás: aparece ao lado dela
-    Pet.zone = zone.id; Pet.x = tx; Pet.z = tz; Pet.yaw = Player.yaw; Pet.moving = false; Pet.still = 0;
-    if(collides(Pet.x, Pet.z)){ Pet.x = Player.x; Pet.z = Player.z; }
+  const playing = GameState.gameStarted && !GameState.customizing && zone && !Workout.active && !Lesson.active && !Ride.active;
+  const walk = !!GameState.petWalk;
+  Pet.bed.visible = !!(GameState.gameStarted && zone && zone.id === 'home');
+  const show = playing && (walk ? PET_ZONES.includes(zone.id) : zone.id === 'home');
+  if(!show){ Pet.root.visible = false; Pet.zone = null; updateLeash(false); return; }
+  let tx, tz, stopAt, startAt;
+  if(walk){ [tx, tz] = petBeside(); stopAt = 0.2; startAt = 0.85; }
+  else { tx = PET_BED[0]; tz = PET_BED[1]; stopAt = 0.08; startAt = 0.3; }      // sem guia: vai para a caminha e fica lá
+  if(Pet.zone !== zone.id || (walk && Math.hypot(Player.x - Pet.x, Player.z - Pet.z) > 9)){   // mudou de lugar ou ficou para trás
+    Pet.zone = zone.id; Pet.moving = false; Pet.still = 0; Pet.stuck = 0;
+    if(walk){ Pet.x = tx; Pet.z = tz; Pet.yaw = Player.yaw; if(collides(Pet.x, Pet.z)){ Pet.x = Player.x; Pet.z = Player.z; } }
+    else { Pet.x = tx; Pet.z = tz; }
   }
   Pet.root.visible = !traveling;
   const dx = tx - Pet.x, dz = tz - Pet.z, dist = Math.hypot(dx, dz);
   let speed = 0;
-  if(dist > (Pet.moving ? 0.2 : 0.85)){
+  if(dist > (Pet.moving ? stopAt : startAt)){
     Pet.moving = true;
     speed = dist > 2.4 ? 5.4 : Math.min(3.5, 1.0 + dist*1.7);          // longe: corre para alcançar
     const step = Math.min(dist, speed*dt), nx = Pet.x + dx/dist*step, nz = Pet.z + dz/dist*step;
     const ox = Pet.x, oz = Pet.z;
     if(!collides(nx, Pet.z)) Pet.x = nx;
     if(!collides(Pet.x, nz)) Pet.z = nz;
-    // preso atrás de parede ou móvel: depois de meio segundo sem sair do lugar, reaparece ao lado dela
-    if(Math.hypot(Pet.x - ox, Pet.z - oz) < step*0.3){ Pet.stuck = (Pet.stuck || 0) + dt; speed = 0; } else Pet.stuck = 0;
-    if(Pet.stuck > 0.5){ Pet.stuck = 0; Pet.x = tx; Pet.z = tz; if(collides(Pet.x, Pet.z)){ Pet.x = Player.x - Math.sin(Player.yaw)*0.5; Pet.z = Player.z - Math.cos(Player.yaw)*0.5; } }
+    // preso atrás de parede ou móvel: depois de meio segundo sem sair do lugar, reaparece no destino
+    if(Math.hypot(Pet.x - ox, Pet.z - oz) < step*0.3){ Pet.stuck += dt; speed = 0; } else Pet.stuck = 0;
+    if(Pet.stuck > 0.5){ Pet.stuck = 0; Pet.x = tx; Pet.z = tz; if(walk && collides(Pet.x, Pet.z)){ Pet.x = Player.x - Math.sin(Player.yaw)*0.5; Pet.z = Player.z - Math.cos(Player.yaw)*0.5; } }
     Pet.yaw = lerpAngle(Pet.yaw, Math.atan2(dx, dz), Math.min(1, dt*10));
     Pet.still = 0;
   } else {
     Pet.moving = false; Pet.still += dt;
-    Pet.yaw = lerpAngle(Pet.yaw, Math.atan2(Player.x - Pet.x, Player.z - Pet.z), Math.min(1, dt*3));   // parado, olha para ela
+    if(walk || Math.hypot(Player.x - Pet.x, Player.z - Pet.z) < 4) Pet.yaw = lerpAngle(Pet.yaw, Math.atan2(Player.x - Pet.x, Player.z - Pet.z), Math.min(1, dt*3));   // parado, olha para ela
   }
   const happy = avatarRig && avatarRig.state.celebrate > 0;
   if(speed > 3.6){ petPlay('Gallop', 0.15); }
@@ -5362,6 +5451,8 @@ function updatePet(dt){
   else { petPlay((Pet.still % 16) > 11 ? 'Idle_2_HeadLow' : 'Idle', 0.3); }
   Pet.mixer.update(dt);
   Pet.root.position.set(Pet.x, 0, Pet.z); Pet.root.rotation.y = Pet.yaw;
+  Pet.root.updateMatrixWorld(true);
+  updateLeash(walk && !traveling);
 }
 </script>
 
@@ -5537,6 +5628,7 @@ function interactionLabel(it){
   if(it.type === 'door') return { verb: it.data.locked ? 'Olhar' : 'Entrar', title: it.data.label, sub: it.data.sub, icon:'door' };
   if(it.type === 'fridge') return { verb:'Abrir', title:'Geladeira', sub: stageStep(currentMission()) === 'home' ? 'Guardar as compras' : 'Ver o que falta em casa', icon:'list' };
   if(it.type === 'talk') return { verb:'Falar', title: guardian().label, sub:'O que eu faço agora?', icon:'talk' };
+  if(it.type === 'pet') return GameState.petWalk ? { verb:'Deixar', title:'Cachorrinho', sub:'Deixar descansando em casa', icon:'star' } : { verb:'Passear', title:'Cachorrinho', sub:'Levar para passear na guia', icon:'star' };
   if(it.type === 'activity') return { verb:'Começar', title: it.data.label, sub: it.data.sub, icon:'star' };
   if(it.type === 'car') return it.data.back ? { verb:'Voltar', title: guardian().label, sub:'Voltar para casa de carro', icon:'car' } : { verb:'Passear', title:'Carro da família', sub:`${guardian().label} dirige`, icon:'car' };
   if(it.type === 'checkout') return { verb:'Pagar', title:`Caixa ${it.data.lane}`, sub: GameState.cart.length ? `${GameState.cart.length} ${GameState.cart.length>1?'itens':'item'} • total R$ ${cartTotal()}` : 'Carrinho vazio', icon:'R$' };
@@ -5590,6 +5682,7 @@ function tryInteract(){
   else if(it.type === 'door') useDoor(it);
   else if(it.type === 'fridge') onFridge();
   else if(it.type === 'talk') onTalk();
+  else if(it.type === 'pet') togglePetWalk();
   else if(it.type === 'activity') startActivity(it.data.kind);
   else if(it.type === 'car') onCar(it);
 }
