@@ -5256,6 +5256,84 @@ function updateNpcModel(n, dt, nearP, look){
 </script>
 
 <script>
+/* ============================== 55. CACHORRINHO ==============================
+   Shiba Inu de Quaternius (licença CC0, poly.pizza/m/y4wdQpg767), em
+   models/cachorro.glb, com esqueleto e animações prontas.
+   Ele mora na casa e segue a Bella na casa, na cidade e no clube. Não entra no
+   mercado, na escola nem na academia, e some durante aula, treino e passeio de carro. */
+const PET_ZONES = ['home', 'city', 'club'];
+const PET_HEIGHT = 0.5;                         // altura do esqueleto, das patas à cabeça
+const Pet = { ready:false, loading:false, failed:false, root:null, mixer:null, actions:{}, cur:null, x:0, z:0, yaw:0, zone:null, moving:false, still:0 };
+function loadPet(){
+  if(Pet.ready || Pet.loading || !THREE.GLTFLoader) return;
+  Pet.loading = true;
+  new THREE.GLTFLoader().load('models/cachorro.glb', gltf=>{
+    const model = gltf.scene;
+    model.traverse(o=>{ if(o.isMesh){ o.castShadow = true; o.frustumCulled = false; (Array.isArray(o.material) ? o.material : [o.material]).forEach(m=>{ if(m){ m.metalness = 0; m.roughness = 0.85; } }); } });
+    // o arquivo não diz o tamanho do cachorro de forma direta: medimos pelos ossos
+    model.updateMatrixWorld(true);
+    let lo = Infinity, hi = -Infinity; const v = new THREE.Vector3();
+    model.traverse(o=>{ if(o.isBone){ o.getWorldPosition(v); lo = Math.min(lo, v.y); hi = Math.max(hi, v.y); } });
+    const k = (hi > lo) ? PET_HEIGHT/(hi - lo) : 1;
+    model.position.y = -lo;
+    const inner = new THREE.Group(); inner.add(model); inner.scale.setScalar(k);
+    Pet.root = new THREE.Group(); Pet.root.add(inner); Pet.root.visible = false;
+    scene.add(Pet.root);
+    Pet.mixer = new THREE.AnimationMixer(model);
+    gltf.animations.forEach(c=>{ if(c.name.indexOf('|') < 0) Pet.actions[c.name] = Pet.mixer.clipAction(c); });
+    Pet.ready = true; Pet.loading = false;
+  }, undefined, err=>{ Pet.loading = false; Pet.failed = true; console.warn('Cachorrinho não carregou:', err && err.message); });
+}
+function petPlay(name, fade){
+  if(Pet.cur === name) return;
+  const next = Pet.actions[name]; if(!next) return;
+  const prev = Pet.actions[Pet.cur];
+  next.reset(); next.enabled = true; next.setEffectiveWeight(1); next.play();
+  if(prev && prev !== next) prev.crossFadeTo(next, fade, false);
+  Pet.cur = name;
+}
+function petBeside(){   // um passo atrás e ao lado da Bella
+  return [Player.x - Math.sin(Player.yaw)*0.95 + Math.cos(Player.yaw)*0.6, Player.z - Math.cos(Player.yaw)*0.95 - Math.sin(Player.yaw)*0.6];
+}
+function updatePet(dt){
+  if(!Pet.ready) return;
+  const show = GameState.gameStarted && !GameState.customizing && zone && PET_ZONES.includes(zone.id) && !Workout.active && !Lesson.active && !Ride.active;
+  if(!show){ Pet.root.visible = false; Pet.zone = null; return; }
+  const [tx, tz] = petBeside();
+  if(Pet.zone !== zone.id || Math.hypot(Player.x - Pet.x, Player.z - Pet.z) > 9){   // mudou de lugar ou ficou para trás: aparece ao lado dela
+    Pet.zone = zone.id; Pet.x = tx; Pet.z = tz; Pet.yaw = Player.yaw; Pet.moving = false; Pet.still = 0;
+    if(collides(Pet.x, Pet.z)){ Pet.x = Player.x; Pet.z = Player.z; }
+  }
+  Pet.root.visible = !traveling;
+  const dx = tx - Pet.x, dz = tz - Pet.z, dist = Math.hypot(dx, dz);
+  let speed = 0;
+  if(dist > (Pet.moving ? 0.2 : 0.85)){
+    Pet.moving = true;
+    speed = dist > 2.4 ? 5.4 : Math.min(3.5, 1.0 + dist*1.7);          // longe: corre para alcançar
+    const step = Math.min(dist, speed*dt), nx = Pet.x + dx/dist*step, nz = Pet.z + dz/dist*step;
+    const ox = Pet.x, oz = Pet.z;
+    if(!collides(nx, Pet.z)) Pet.x = nx;
+    if(!collides(Pet.x, nz)) Pet.z = nz;
+    // preso atrás de parede ou móvel: depois de meio segundo sem sair do lugar, reaparece ao lado dela
+    if(Math.hypot(Pet.x - ox, Pet.z - oz) < step*0.3){ Pet.stuck = (Pet.stuck || 0) + dt; speed = 0; } else Pet.stuck = 0;
+    if(Pet.stuck > 0.5){ Pet.stuck = 0; Pet.x = tx; Pet.z = tz; if(collides(Pet.x, Pet.z)){ Pet.x = Player.x - Math.sin(Player.yaw)*0.5; Pet.z = Player.z - Math.cos(Player.yaw)*0.5; } }
+    Pet.yaw = lerpAngle(Pet.yaw, Math.atan2(dx, dz), Math.min(1, dt*10));
+    Pet.still = 0;
+  } else {
+    Pet.moving = false; Pet.still += dt;
+    Pet.yaw = lerpAngle(Pet.yaw, Math.atan2(Player.x - Pet.x, Player.z - Pet.z), Math.min(1, dt*3));   // parado, olha para ela
+  }
+  const happy = avatarRig && avatarRig.state.celebrate > 0;
+  if(speed > 3.6){ petPlay('Gallop', 0.15); }
+  else if(speed > 0){ petPlay('Walk', 0.15); Pet.actions.Walk.setEffectiveTimeScale(clamp(speed/1.5, 0.8, 2.2)); }
+  else if(happy){ petPlay('Gallop_Jump', 0.12); }
+  else { petPlay((Pet.still % 16) > 11 ? 'Idle_2_HeadLow' : 'Idle', 0.3); }
+  Pet.mixer.update(dt);
+  Pet.root.position.set(Pet.x, 0, Pet.z); Pet.root.rotation.y = Pet.yaw;
+}
+</script>
+
+<script>
 /* ============================== 22. CÂMERA ================================= */
 const CameraCtl = { yaw: Math.PI, pitch: 0.34, distance: IS_MOBILE ? 4.6 : 4.2, curDist: 4.2, minPitch: 0.06, maxPitch: 0.95 };
 function cameraBlocked(x, y, z){
@@ -6067,6 +6145,7 @@ function animate(){
     minimapT -= dt; if(minimapT <= 0){ drawMinimap(); minimapT = 1/20; }
   }
   updateAvatarModel(dt);
+  updatePet(dt);
   renderer.render(scene, camera);
 }
 
@@ -6092,6 +6171,7 @@ async function boot(){
     activateZone('city', 'home');
     buildAvatar();
     if(GameState.avatarCfg.model === 'izabella') loadIzabellaModel();
+    loadPet();
     await step(85, 'Abrindo as portas…');
     if(IS_MOBILE) setupMobileControls(); else setupDesktopControls();
     $('toggle-sound').textContent = GameState.soundOn ? 'LIGADO' : 'DESLIGADO'; $('toggle-music').textContent = GameState.musicOn ? 'LIGADA' : 'DESLIGADA';

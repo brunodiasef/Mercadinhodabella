@@ -1,6 +1,6 @@
 /* A Cidade de Bella: guarda os arquivos do jogo no aparelho para ele abrir sem internet.
    Ao publicar uma versão nova do jogo, aumente o número abaixo. */
-const VERSAO = 'cidade-de-bella-v3';
+const VERSAO = 'cidade-de-bella-v4';
 const ARQUIVOS = [
   './',
   'index.html',
@@ -10,6 +10,7 @@ const ARQUIVOS = [
   'vendor/meshopt_decoder.js',
   'models/izabella.glb',
   'models/papai.glb',
+  'models/cachorro.glb',
   'fonts/baloo2.woff2',
   'fonts/nunito.woff2',
   'icons/favicon.jpg',
