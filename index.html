@@ -3367,11 +3367,11 @@ function buildCity(){
   addTotem(13.2, 19.0, 1);
   // clube
   sBox('wall', 26, 3.4, 0.5, 54, 1.7, 9.4);
-  const cl = makeSign(26, 3.4, 1300, 170, (g,W,H)=>{ g.fillStyle='#f4efe4'; g.fillRect(0,0,W,H); g.fillStyle='#1f9bd1'; g.fillRect(0,H*0.82,W,H*0.18); for(let i=0;i<26;i++){ g.fillStyle = i%2?'#2f7cf6':'#ffffff'; g.fillRect(i*50, H*0.76, 50, H*0.07); } g.fillStyle='#1f9bd1'; rr(g, W/2-230, H*0.06, 460, H*0.42, 22); g.fill(); textC(g,'CLUBE DA CIDADE', W/2, H*0.28, 430, 56, '#fff', 800); g.fillStyle='#3a4046'; g.fillRect(W/2-80, H*0.5, 160, H*0.5); g.fillStyle='#8fc4de'; g.fillRect(W/2-72, H*0.54, 68, H*0.46); g.fillRect(W/2+4, H*0.54, 68, H*0.46); });
+  const cl = makeSign(26, 3.4, 1300, 170, (g,W,H)=>{ g.fillStyle='#f4efe4'; g.fillRect(0,0,W,H); g.fillStyle='#1f9bd1'; g.fillRect(0,H*0.82,W,H*0.18); for(let i=0;i<26;i++){ g.fillStyle = i%2?'#2f7cf6':'#ffffff'; g.fillRect(i*50, H*0.76, 50, H*0.07); } g.fillStyle='#1f9bd1'; rr(g, W/2-230, H*0.06, 460, H*0.42, 22); g.fill(); textC(g,'CLUBE CAMPESTRE', W/2, H*0.28, 430, 56, '#fff', 800); g.fillStyle='#3a4046'; g.fillRect(W/2-80, H*0.5, 160, H*0.5); g.fillStyle='#8fc4de'; g.fillRect(W/2-72, H*0.54, 68, H*0.46); g.fillRect(W/2+4, H*0.54, 68, H*0.46); });
   cl.position.set(54, 1.7, 9.13); cl.rotation.y = Math.PI; Z.add(cl);
   [44,49,59,64].forEach(x=>{ addStatic('trunk', xf(new THREE.CylinderGeometry(0.16,0.24,6.5,7), x, 3.25, 13)); for(let i=0;i<7;i++){ const a = i/7*6.28; addStatic('leaf', xf(new THREE.ConeGeometry(0.35, 2.6, 4), x+Math.cos(a)*1.0, 6.4, 13+Math.sin(a)*1.0, Math.sin(a)*1.15, 0, -Math.cos(a)*1.15)); } });
   addCollider(40.6, 67, 9.1, 40, 3.6);
-  interactables.push({ pos:{x:54, z:8.1}, type:'door', data:{ to:'club', spawn:'gate', label:'Clube da Cidade', sub:'Entrar no clube', fade:'Entrando no clube…' }, radius:2.0, markerY:2.7 });
+  interactables.push({ pos:{x:54, z:8.1}, type:'door', data:{ to:'club', spawn:'gate', label:'Clube Campestre', sub:'Entrar no clube', fade:'Entrando no clube…' }, radius:2.0, markerY:2.7 });
 
   // ---------- fundo: prédios ao longe e nuvens ----------
   const texA = facadeTex({ wall:'#d9c7b0', floors:5, cols:5 }), texB = facadeTex({ wall:'#b9c9d9', floors:6, cols:4 }), texC = facadeTex({ wall:'#e6d5a8', floors:4, cols:6 });
@@ -4031,7 +4031,7 @@ function buildClub(){
   for(let x=-18.5; x<=19; x+=1.5){ addStatic('hedge', xf(new THREE.SphereGeometry(0.7, 7, 5), x, 0.45, 13.5, 0,0,0, 1, 0.9, 0.7)); }
   // portão de saída (norte)
   sBox('brick', 0.6, 3.0, 0.6, -2.4, 1.5, -14); sBox('brick', 0.6, 3.0, 0.6, 2.4, 1.5, -14); sBox('brand', 5.6, 0.6, 0.4, 0, 3.1, -14);
-  const gs = makeSign(4.6, 0.5, 920, 100, (g,w,h)=>{ g.fillStyle='#1f9bd1'; g.fillRect(0,0,w,h); textC(g,'CLUBE DA CIDADE', w/2, h/2+4, w-40, 76, '#fff', 800); }); gs.position.set(0, 3.1, -13.78); Z.add(gs);
+  const gs = makeSign(4.6, 0.5, 920, 100, (g,w,h)=>{ g.fillStyle='#1f9bd1'; g.fillRect(0,0,w,h); textC(g,'CLUBE CAMPESTRE', w/2, h/2+4, w-40, 76, '#fff', 800); }); gs.position.set(0, 3.1, -13.78); Z.add(gs);
   interactables.push({ pos:{x:0, z:-12.8}, type:'door', data:{ to:'city', spawn:'club', label:'Portão do clube', sub:'Sair para a rua', fade:'Saindo do clube…' }, radius:1.9, markerY:2.7 });
   // vestiário
   sBox('wall', 8, 3.0, 3, -14.5, 1.5, -12.3); sBox('brand', 8.3, 0.2, 3.3, -14.5, 3.1, -12.3);
@@ -4244,7 +4244,7 @@ startActivity = function(kind){
   if(kind === 'moves'){ Audio1.click(); startMoves(); return; }
   _startActivityBase(kind);
 };
-defineZone('club', { name:'Clube', build: buildClub, camDist:5.0,
+defineZone('club', { name:'Campestre', build: buildClub, camDist:5.0,
   bounds:{ minX:-20, maxX:20, minZ:-14, maxZ:14 },
   light:{ hemi:0.85, sun:1.25, dir:[-10,22,-8], fog:[70,200] },
   spawns:{ gate:[0, -12.2, 0] } });
