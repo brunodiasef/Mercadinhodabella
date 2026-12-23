@@ -1,6 +1,6 @@
 /* A Cidade de Bella: guarda os arquivos do jogo no aparelho para ele abrir sem internet.
    Ao publicar uma versão nova do jogo, aumente o número abaixo. */
-const VERSAO = 'cidade-de-bella-v4';
+const VERSAO = 'cidade-de-bella-v12';
 const ARQUIVOS = [
   './',
   'index.html',
@@ -11,8 +11,17 @@ const ARQUIVOS = [
   'models/izabella.glb',
   'models/papai.glb',
   'models/cachorro.glb',
+  'sounds/papai/fala-geladeira.mp3',
+  'sounds/papai/fala-mercado.mp3',
   'fonts/baloo2.woff2',
   'fonts/nunito.woff2',
+  'sounds/papai/fala-guardar.mp3',
+  'sounds/papai/fala-escola.mp3',
+  'sounds/papai/fala-clube.mp3',
+  'sounds/papai/fala-academia.mp3',
+  'sounds/papai/fala-passeio.mp3',
+  'sounds/papai/fala-desafios.mp3',
+  'sounds/papai/fala-parabens.mp3',
   'icons/favicon.jpg',
   'icons/apple-touch-icon.jpg',
   'icons/icon-192.jpg',

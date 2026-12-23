@@ -3586,8 +3586,39 @@ function onFridge(){
   if(step === 'home'){ startPutAway(); return; }
   showToast('As compras já estão guardadas. Falta acertar os desafios!', 'info');
 }
+/* Falas gravadas pelo Bruno para o papai (sounds/papai/<chave>.mp3). Quando existe gravação, o texto da tela é o que foi falado.
+   Para acrescentar uma fala: ponha o arquivo na pasta e uma linha aqui com a mesma chave. */
+const PAI_FALAS = {
+  geladeira: 'Izabella, tá faltando comida em casa! Abre a geladeira e faz a lista de compras.',
+  mercado: 'A lista já está com você. Para ir no mercado, atravessa na faixa e espera o bonequinho verde.',
+  guardar: 'Que bom que você voltou! Agora, para guardar as compras, abre a geladeira.',
+  escola: 'Hoje é dia de escola! A escola fica do outro lado da avenida, depois da Rua do Sol. Atravessa na faixa e espera o bonequinho verde aparecer, tá?',
+  clube: 'Hoje é dia de ir no Campestre! O clube fica desse lado da calçada, depois da pracinha, tá? Só atravessa com o bonequinho verde.',
+  academia: 'Hoje é dia de ir para a academia! A academia fica do outro lado da rua, perto da padaria. Atravessa na faixa e espera o bonequinho verde aparecer.',
+  passeio: 'Hoje é dia de passear de carro! O carro tá aqui na frente, Izabella. Eu dirijo e você vai lá no banco de trás, tá bom?',
+  desafios: 'Ainda faltam desafios para terminar a etapa. Tem totem na calçada e na praça!',
+  parabens: 'Parabéns, Izabella! Você terminou essa etapa. Toca no botão da etapa para ver o que você vai fazer agora.',
+};
+let _paiVoice = null;
+function guidanceKey(){
+  const m = currentMission(); const step = stageStep(m);
+  if(GameState.missionDone) return 'parabens';
+  if(step === 'tasks') return m.place === 'car' ? 'passeio' : ({ school:'escola', club:'clube', gym:'academia' }[m.place] || 'desafios');
+  if(step === 'see') return 'geladeira';
+  if(step === 'shop') return 'mercado';
+  if(step === 'home') return 'guardar';
+  return 'desafios';
+}
+function stopPaiVoice(){ if(_paiVoice){ _paiVoice.pause(); _paiVoice = null; } }
+function playPaiVoice(key){
+  stopPaiVoice();
+  if(GameState.guardian !== 'papai' || !PAI_FALAS[key] || !GameState.soundOn) return;
+  const a = new Audio('sounds/papai/fala-' + key + '.mp3'); a.volume = 1; _paiVoice = a;
+  a.play().catch(()=>{});
+}
 function guidanceText(){
   const m = currentMission(); const step = stageStep(m);
+  if(GameState.guardian === 'papai' && PAI_FALAS[guidanceKey()] && guidanceKey() !== 'desafios') return PAI_FALAS[guidanceKey()];   // nos desafios o texto continua mostrando quantos faltam
   if(GameState.missionDone) return 'Parabéns, Bella! Você terminou esta etapa. Toque no cartão da etapa para escolher o que fazer agora.';
   if(step === 'tasks') return m.place === 'car' ? 'Hoje é dia de passeio! O carro está na garagem, na frente de casa. Eu dirijo e você vai no banco de trás.' : 'Hoje é dia de ' + PLACES_INFO[m.place].name + '! ' + PLACES_INFO[m.place].way + ' Atravesse só na faixa, com o bonequinho verde.';
   if(step === 'see') return 'Bella, está faltando comida em casa! Abra a geladeira para ver a lista de compras.';
@@ -3595,7 +3626,8 @@ function guidanceText(){
   if(step === 'home') return 'Que bom que você voltou! Vamos guardar as compras? É só abrir a geladeira.';
   return `Faltam ${m.answers - answersDone(m)} desafios para terminar a etapa. Tem totem na calçada e na praça!`;
 }
-function onTalk(){ Audio1.click(); showHomeModal(guardian().label, `<p class="hm-say">${guidanceText()}</p>`, 'Tá bom!'); }
+function onTalk(){ Audio1.click(); showHomeModal(guardian().label, `<p class="hm-say">${guidanceText()}</p>`, 'Tá bom!'); playPaiVoice(guidanceKey()); }
+$('hm-btn').addEventListener('click', stopPaiVoice);
 
 /* guardar as compras: cada coisa no seu lugar */
 const PLACES = {
