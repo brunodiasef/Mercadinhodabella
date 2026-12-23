@@ -1133,7 +1133,7 @@ const GameState = {
   track: 'shop',                                       // atividade escolhida no menu
   tracks: { shop:{i:0,done:false}, school:{i:0,done:false}, club:{i:0,done:false}, gym:{i:0,done:false}, car:{i:0,done:false} },
   shopCorrect: 0,                                      // acertos de primeira que contam para a lista atual
-  guardian: 'mamae', _school: {}, schoolTotals: {}, carAt: 'home',
+  guardian: 'papai', _school: {}, schoolTotals: {}, carAt: 'home',
   listOpen: !IS_MOBILE,   // no celular a lista começa fechada para não tampar a tela
   hasCart: false, cart: [],
   unlocked: { cart2:false, outfit:false, area:false, special:false },
@@ -1149,7 +1149,7 @@ function saveState(){
   try{ localStorage.setItem(SAVE_KEY, JSON.stringify({
     v:SAVE_VERSION, wallet:GameState.wallet, points:GameState.points, track:GameState.track, tracks:GameState.tracks,
     school:GameState._school, schoolTotals:GameState.schoolTotals, carAt:GameState.carAt,
-    randomList:GameState.randomList, listPaid:!!GameState._listComplete, listSeen:!!GameState._listSeen, putAway:!!GameState._putAway, guardian:GameState.guardian,
+    randomList:GameState.randomList, listPaid:!!GameState._listComplete, listSeen:!!GameState._listSeen, putAway:!!GameState._putAway, guardian:GameState.guardian, guardianV:2,
     stageCorrect:GameState.shopCorrect, bestStreak:GameState.bestStreak, safeCrossings:GameState.safeCrossings||0,
     difficultyLevel:GameState.difficultyLevel, unlocked:GameState.unlocked, soundOn:GameState.soundOn, musicOn:GameState.musicOn,
     quality:GameState.quality, avatarCfg:GameState.avatarCfg, listOpen:GameState.listOpen,
@@ -1186,7 +1186,7 @@ function loadState(){
       wallet: d.wallet === undefined ? GameState.wallet : d.wallet, points:d.points||0, tracks: tr.tracks, track: tr.track,
       randomList: list, bestStreak:d.bestStreak||0, safeCrossings:d.safeCrossings||0,
       _school: Object.assign({}, d.school||{}), schoolTotals: Object.assign({}, d.schoolTotals||{}), carAt: 'home',
-      _listComplete: known && !!d.listPaid, _listSeen: known && (!!d.listSeen || !!d.listPaid), _putAway: known && !!d.putAway, guardian: d.guardian || 'mamae',
+      _listComplete: known && !!d.listPaid, _listSeen: known && (!!d.listSeen || !!d.listPaid), _putAway: known && !!d.putAway, guardian: (d.guardianV >= 2 && d.guardian) || 'papai',
       shopCorrect: known ? (d.stageCorrect||0) : 0,
       difficultyLevel: clamp(d.difficultyLevel||1, 1, 6), unlocked:Object.assign({}, GameState.unlocked, d.unlocked||{}),
       listOpen: d.listOpen!==undefined ? !!d.listOpen : GameState.listOpen,
@@ -2888,6 +2888,7 @@ function spawnNPCs(defs){
       rig.arms[1].hand.add(b);
     }
     npcs.push({ rig, root:rig.root, def:d, target:1, wait:0 });
+    if((d.guardian || d.escort) && GameState.guardian === 'papai') attachPaiModel(npcs[npcs.length-1]);
   });
 }
 function updateNPCs(dt){
@@ -2911,6 +2912,7 @@ function updateNPCs(dt){
     const nearP = Math.hypot(Player.x - n.root.position.x, Player.z - n.root.position.z) < 4;
     let look = nearP ? Math.atan2(Math.sin(toP), Math.cos(toP)) : 0;
     animateCharacter(n.rig, dt, speed, { basket: !!d.basket, scanning: d.anim==='scanning' && !nearP, lookYaw: look, sitting: !!d.sit });
+    if(n.model) updateNpcModel(n, dt, nearP, look);
   });
 }
 </script>
@@ -5190,6 +5192,66 @@ function updateAvatarModel(dt){
     const lift = (name === 'jump') ? 0 : Math.max(0, avatarRig.body.position.y);
     H.position.set(avatarRig.body.position.x, lift, 0);
   }
+}
+</script>
+
+<script>
+/* =============================== 54. PAPAI 3D ================================
+   O papai usa o Bonequinho de barba do Bruno (models/papai.glb), exportado do
+   Blender com esqueleto e duas animações: idle (parado) e wave (acenar).
+   Como na Izabella, o boneco feito por código continua existindo, invisível, e
+   o modelo 3D entra por cima. Em casa e na cidade há um papai em cada lugar,
+   por isso cada um carrega a sua própria cópia do modelo. */
+const Pai = { buffer:null, loading:false, failed:false, waiting:[], height:2.02 };
+const PAI_FEET = -0.951, PAI_H = 1.90;          // no arquivo: altura dos pés e altura total do boneco
+function paiReady(cb){
+  if(Pai.buffer){ cb(); return; }
+  if(Pai.failed) return;
+  Pai.waiting.push(cb);
+  if(Pai.loading) return;
+  Pai.loading = true;
+  fetch('models/papai.glb').then(r=>{ if(!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+    .then(b=>{ Pai.buffer = b; Pai.loading = false; Pai.waiting.splice(0).forEach(f=>f()); })
+    .catch(e=>{ Pai.loading = false; Pai.failed = true; Pai.waiting.length = 0; console.warn('Modelo do papai não carregou:', e && e.message); });
+}
+function npcPlay(m, name, fade){
+  if(m.cur === name) return;
+  const next = m.actions[name]; if(!next) return;
+  const prev = m.actions[m.cur];
+  next.reset(); next.enabled = true; next.setEffectiveWeight(1); next.play();
+  if(prev && prev !== next && fade > 0) prev.crossFadeTo(next, fade, false); else if(prev && prev !== next) prev.stop();
+  m.cur = name;
+}
+function attachPaiModel(npc){
+  if(!THREE.GLTFLoader) return;
+  paiReady(()=>{
+    new THREE.GLTFLoader().parse(Pai.buffer.slice(0), '', gltf=>{
+      const model = gltf.scene;
+      model.traverse(o=>{ if(o.isMesh){ o.castShadow = true; o.frustumCulled = false; if(o.material){ o.material.metalness = 0; o.material.roughness = Math.max(0.6, o.material.roughness); } } });
+      const k = Pai.height / PAI_H / (npc.root.scale.x || 1);
+      const holder = new THREE.Group(); holder.add(model); holder.scale.setScalar(k); holder.position.y = -PAI_FEET*k;
+      npc.root.traverse(o=>{ if(o.isMesh) o.visible = false; });   // esconde só o boneco feito por código
+      npc.root.add(holder);
+      const mixer = new THREE.AnimationMixer(model), actions = {};
+      gltf.animations.forEach(c=>{ actions[c.name] = mixer.clipAction(c); });
+      if(actions.wave){ actions.wave.setLoop(THREE.LoopOnce, 1); actions.wave.clampWhenFinished = true; }
+      const head = model.getObjectByName('cabeca');
+      npc.model = { mixer, actions, cur:null, head, headRest: head ? head.quaternion.clone() : null, wasNear:false, waveT:0, look:0 };
+      npcPlay(npc.model, 'idle', 0);
+    }, err=>{ console.warn('Modelo do papai não abriu:', err && err.message); });
+  });
+}
+function updateNpcModel(n, dt, nearP, look){
+  const m = n.model;
+  // acena quando a criança chega perto, depois volta a ficar parado
+  if(nearP && !m.wasNear && m.actions.wave && GameState.gameStarted){ m.waveT = m.actions.wave.getClip().duration; npcPlay(m, 'wave', 0.2); }
+  m.wasNear = nearP;
+  if(m.waveT > 0){ m.waveT -= dt; if(m.waveT <= 0.3){ m.waveT = 0; npcPlay(m, 'idle', 0.3); } }
+  if(m.head) m.head.quaternion.copy(m.headRest);
+  m.mixer.update(dt);
+  // acompanha a criança com a cabeça
+  m.look = lerp(m.look, clamp(look, -0.7, 0.7), Math.min(1, dt*4));
+  if(m.head) m.head.rotateY(m.look*0.7);
 }
 </script>
 
