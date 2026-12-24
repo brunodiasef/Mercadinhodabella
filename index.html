@@ -318,6 +318,18 @@ button:focus-visible{outline:3px solid #fff; outline-offset:2px; box-shadow:0 0 
 .sg.stop b{color:#ffb0b0;}
 .chip.place{font-size:15px; padding:7px 13px;}
 #home-modal .modal-card{max-width:440px; text-align:center;}
+#guardian-modal .modal-card{max-width:400px; text-align:center; padding-top:20px;}
+#guardian-modal h2{margin-bottom:4px;}
+.gp-hint{font-size:14px; color:var(--ink-soft); font-weight:700; margin:0 0 10px;}
+.gp-stage{position:relative; height:min(330px, 42vh); border-radius:18px; overflow:hidden; background:linear-gradient(180deg,#cfe6f3 0%,#eaf3ea 62%,#d9c8a6 62%,#cbb78f 100%); border:1px solid var(--line); touch-action:none; cursor:grab;}
+.gp-stage:active{cursor:grabbing;}
+.gp-stage canvas{display:block; width:100%; height:100%;}
+.gp-name{font-family:var(--font-display); font-weight:800; font-size:24px; color:var(--brand-dark); margin:10px 0 8px; line-height:1.1;}
+#gp-row{display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; margin-bottom:16px;}
+#gp-row .cz-opt{margin:0; width:100%;}
+@media (max-height:480px){ #gp-row{gap:6px;} #gp-row .cz-opt{padding-left:4px; padding-right:4px;} }
+#guardian-modal .modal-actions{display:flex; gap:10px; justify-content:center;}
+@media (max-height:480px){ #guardian-modal .modal-card{padding:12px 18px 14px;} #guardian-modal h2{font-size:20px; margin-bottom:8px;} .gp-hint{display:none;} .gp-stage{height:30vh;} .gp-name{font-size:19px; margin:5px 0;} #gp-row{margin-bottom:8px;} }
 .hm-list{display:flex; flex-direction:column; gap:6px; text-align:left;}
 .hm-li{display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:6px 12px; font-weight:800;}
 .hm-li img{width:36px; height:36px; object-fit:contain;} .hm-li span{flex:1;} .hm-li b{font-family:var(--font-display);}
@@ -717,6 +729,18 @@ body.lesson #lesson-exit{display:block;}
     <h2 id="hm-title"></h2>
     <div id="hm-body"></div>
     <div class="modal-actions"><button class="btn" id="hm-btn">Tá bom!</button></div>
+  </div>
+</div>
+
+<!-- QUEM FICA EM CASA: prévia do personagem -->
+<div class="modal-overlay" id="guardian-modal">
+  <div class="modal-card">
+    <h2>Quem fica em casa?</h2>
+    <p class="gp-hint">Arraste o personagem para girar.</p>
+    <div class="gp-stage" id="gp-stage"><canvas id="gp-canvas" aria-hidden="true"></canvas></div>
+    <div class="gp-name" id="gp-name" aria-live="polite"></div>
+    <div class="cz-row" id="gp-row"></div>
+    <div class="modal-actions"><button class="btn secondary" id="gp-back">Voltar</button><button class="btn" id="gp-ok">Escolher</button></div>
   </div>
 </div>
 
@@ -2888,7 +2912,7 @@ function spawnNPCs(defs){
       rig.arms[1].hand.add(b);
     }
     npcs.push({ rig, root:rig.root, def:d, target:1, wait:0 });
-    if((d.guardian || d.escort) && GameState.guardian === 'papai') attachPaiModel(npcs[npcs.length-1]);
+    if((d.guardian || d.escort) && guardian().model) attachPaiModel(npcs[npcs.length-1], guardian());
   });
 }
 function updateNPCs(dt){
@@ -3381,6 +3405,7 @@ function buildCity(){
   [-1,1].forEach(s=>{ for(let z=-36; z<=36; z+=13){ if(Math.abs(z) < 8) continue; far(s*84, z, 10, 11, 11+rand()*8, rpick(['bldA','bldB','bldC'])); } });
   for(let i=0;i<14;i++){ const cx = rrange(-120,120), cz = rrange(-120,120), cy = rrange(38,52); for(let k=0;k<4;k++) addStatic('cloud', xf(new THREE.SphereGeometry(5+rand()*4, 8, 6), cx+k*5.5, cy+rrange(-1,1), cz+rrange(-2,2), 0,0,0, 1.3, 0.5, 1)); }
 
+  placeProps('city');
   // ---------- vida: trânsito e pedestres ----------
   spawnTraffic();
   animated.push({ update(dt){ updateTraffic(dt); } });
@@ -3408,10 +3433,11 @@ function cityDrawMap(ctx, X, Zf, s){
    de serviço nos fundos. A lista de compras nasce na geladeira e as compras
    voltam para cá para serem guardadas no lugar certo. */
 const GUARDIANS = [
-  { id:'mamae', label:'Mamãe', hairStyle:'liso',  gray:false, outfit:0x2fa765, scale:1.26 },
-  { id:'papai', label:'Papai', hairStyle:'curto', gray:false, outfit:0x2f5fb3, scale:1.32 },
-  { id:'vovo',  label:'Vovó',  hairStyle:'coque', gray:true,  outfit:0x8e44d8, scale:1.2 },
-  { id:'vovoh', label:'Vovô',  hairStyle:'curto', gray:true,  outfit:0x7a5a3a, scale:1.26 },
+  { id:'papai', label:'Papai', art:'o papai', hairStyle:'curto', gray:false, outfit:0x2f5fb3, scale:1.32, model:'models/papai.glb' },
+  { id:'vovo',  label:'Vovó',  art:'a vovó',  hairStyle:'coque', gray:true,  outfit:0x8e44d8, scale:1.2 },
+  { id:'vovoh', label:'Vovô',  art:'o vovô',  hairStyle:'curto', gray:true,  outfit:0x7a5a3a, scale:1.26 },
+  { id:'tio',   label:'Tio',   art:'o tio',   hairStyle:'curto', gray:true,  outfit:0x777777, scale:1.32, model:'models/tio.glb' },
+  { id:'tia',   label:'Tia',   art:'a tia',   hairStyle:'liso',  gray:false, outfit:0x2b2b2b, scale:1.24, model:'models/tia.glb', h:0.94 },
 ];
 function guardian(){ return GUARDIANS.find(g=>g.id === GameState.guardian) || GUARDIANS[0]; }
 function guardianDef(){
@@ -3560,6 +3586,7 @@ function buildHome(){
   addStatic('wood', xf(new THREE.CylinderGeometry(0.015,0.015,1.4,6), 3.25, 0.72, 1.35, 0, 0, 0.12)); sBox('flowerY', 0.3, 0.14, 0.06, 3.33, 0.08, 1.35);
   addStatic('plasticRed', xf(new THREE.CylinderGeometry(0.24,0.2,0.4,12,1,true), 3.6, 0.2, 4.3)); addCollider(3.3, 3.9, 4.0, 4.6, 0.6);
 
+  placeProps('home');
   spawnNPCs([guardianDef()]);
   interactables.push({ pos:{x:4.75, z:-0.5}, center:{x:5.25, z:-0.95}, type:'talk', data:{}, radius:1.25, markerY:2.25 });
 }
@@ -3712,6 +3739,78 @@ function returnCart(){
 function marketExitCheck(){
   if(GameState.cart.length) return 'Antes de sair, pague as compras no caixa (ou tire do carrinho).';
   returnCart(); return null;
+}
+
+/* ======================== 56. OBJETOS PRONTOS DO PACOTE ========================
+   Enfeites em 3D dos pacotes gratuitos da Kenney (kenney.nl, licença CC0), em
+   models/props/. Cada linha: [arquivo, x, y, z, giro, opções]. Nas opções, "h" é
+   a altura em metros (ou "w", a largura), "c" cria uma barreira em volta para a
+   criança não atravessar, e "far" marca o que fica longe (não entra no celular
+   fraco). Eles são carregados depois que o lugar já apareceu: se um arquivo
+   faltar, o jogo segue sem ele. */
+const HOUSES_X = [-58, -44, -30, -16];
+const PROPS = {
+  home: [
+    ['lampRoundFloor', -6.5, 0, -0.15, 0, { h:1.55, c:0.22 }],
+    ['pottedPlant', 1.75, 0, -4.6, 0, { h:1.15, c:0.3 }],
+    ['coatRackStanding', 1.05, 0, -4.72, 0, { h:1.7, c:0.2 }],
+    ['books', -2.25, 0.445, -1.25, 0.4, { w:0.2 }],
+    ['plantSmall1', -2.85, 0.5, 0.66, 0, { h:0.32 }],
+    ['kitchenCoffeeMachine', 6.66, 0.91, -2.15, -Math.PI/2, { h:0.34 }],
+    ['toaster', 6.66, 0.91, -0.62, -Math.PI/2, { h:0.2 }],
+    ['kitchenBlender', 6.7, 0.91, -0.12, -Math.PI/2, { h:0.38 }],
+    ['bear', -6.35, 0.56, 3.95, Math.PI, { h:0.36 }],
+    ['laptop', -3.68, 0.745, 4.62, Math.PI, { w:0.36 }],
+    ['plantSmall2', -0.1, 0.86, 4.78, 0, { h:0.26 }],
+  ],
+  city: [].concat(
+    // jardins das casas: arbustos embaixo das janelas e flores
+    ...HOUSES_X.map(x=>[
+      ['plant_bushDetailed', x-2.7, 0.03, 12.9, 0, { h:0.75 }], ['plant_bushDetailed', x+2.7, 0.03, 12.9, 1.6, { h:0.75 }],
+      ['flower_redA', x-3.7, 0.03, 10.2, 0, { h:0.42 }], ['flower_yellowB', x-4.9, 0.03, 11.7, 1, { h:0.42 }], ['flower_purpleA', x-2.2, 0.03, 11.3, 2, { h:0.42 }],
+    ]),
+    // praça
+    [ ['flower_redA', 21.3, 0, 12.6, 0, { h:0.45 }], ['flower_yellowB', 26.7, 0, 12.6, 1, { h:0.45 }], ['flower_purpleA', 21.3, 0, 27.4, 2, { h:0.45 }], ['flower_yellowB', 26.7, 0, 27.4, 3, { h:0.45 }],
+      ['mushroom_redGroup', 11.9, 0, 12.8, 0, { h:0.3 }], ['mushroom_redGroup', 36.2, 0, 29.2, 2, { h:0.3 }],
+      ['plant_bushLarge', 9.6, 0, 10.3, 0, { h:1.0, c:0.5 }], ['plant_bushLarge', 38.6, 0, 10.3, 1, { h:1.0, c:0.5 }] ],
+    // árvores ao longe, onde a criança não chega
+    [ ['tree_oak', -72, 0, 14, 0, { h:6.2, far:true }], ['tree_detailed', -73, 0, 26, 1, { h:6.8, far:true }], ['tree_fat', -71, 0, -17, 2, { h:5.6, far:true }], ['tree_default', -72, 0, -29, 3, { h:6.0, far:true }],
+      ['tree_detailed', 73, 0, 22, 0, { h:6.6, far:true }], ['tree_oak', 72, 0, -18, 1, { h:6.0, far:true }], ['tree_default', 73, 0, -30, 2, { h:5.8, far:true }],
+      ['tree_fat', 12, 0, 37, 0, { h:5.4, far:true }], ['tree_oak', 23, 0, 38.5, 1, { h:6.0, far:true }], ['tree_detailed', 33, 0, 37, 2, { h:6.4, far:true }],
+      ['tree_default', -51, 0, 30.5, 0, { h:6.0, far:true }], ['tree_oak', -37, 0, 31.5, 1, { h:6.4, far:true }], ['tree_fat', -23, 0, 30.5, 2, { h:5.6, far:true }] ]
+  ),
+};
+const Props = { cache:{} };
+function propLoad(name, cb){
+  const c = Props.cache[name] || (Props.cache[name] = { scene:null, waiting:[], failed:false, loading:false });
+  if(c.scene){ cb(c); return; }
+  if(c.failed) return;
+  c.waiting.push(cb);
+  if(c.loading) return;
+  c.loading = true;
+  new THREE.GLTFLoader().load('models/props/' + name + '.glb', g=>{
+    const sc = g.scene; sc.updateMatrixWorld(true);
+    const b = new THREE.Box3().setFromObject(sc);
+    c.size = b.getSize(new THREE.Vector3()); c.center = b.getCenter(new THREE.Vector3()); c.minY = b.min.y;
+    sc.traverse(o=>{ if(o.isMesh){ o.castShadow = true; (Array.isArray(o.material) ? o.material : [o.material]).forEach(linearizeMaterial); (Array.isArray(o.material) ? o.material : [o.material]).forEach(m=>{ if(m){ m.metalness = 0; m.roughness = 0.85; } }); } });   // as cores destes arquivos vêm como as da tela, por isso a conversão
+    c.scene = sc; c.loading = false; c.waiting.splice(0).forEach(fn=>fn(c));
+  }, undefined, e=>{ c.loading = false; c.failed = true; c.waiting.length = 0; console.warn('Objeto ' + name + ' não carregou:', e && e.message); });
+}
+function placeProps(zid){
+  if(!THREE.GLTFLoader || !PROPS[zid]) return;
+  const root = Z;
+  PROPS[zid].forEach(([name, x, y, z, ry, o])=>{
+    o = o || {};
+    if(o.far && GameState.quality === 'low') return;
+    if(o.c) addCollider(x-o.c, x+o.c, z-o.c, z+o.c, 1.2);
+    propLoad(name, c=>{
+      const k = o.h ? o.h / (c.size.y || 1) : o.w ? o.w / (Math.max(c.size.x, c.size.z) || 1) : 1;
+      const m = c.scene.clone(true); m.position.set(-c.center.x, -c.minY, -c.center.z);
+      const inner = new THREE.Group(); inner.add(m); inner.scale.setScalar(k);
+      const g = new THREE.Group(); g.add(inner); g.position.set(x, y, z); g.rotation.y = ry || 0;
+      root.add(g);
+    });
+  });
 }
 
 /* ============================ 41. DEFINIÇÃO DOS LUGARES ========================= */
@@ -3914,12 +4013,12 @@ const STORIES = [
     qs:[ ['Aonde Pedro e Lucas foram?','À praça',['À escola','Ao mercado','À praia'],'Pedro e Lucas foram à praça.'], ['Quantas maçãs eles levaram?','3',['2','4','5'],'Eles levaram pão, suco e três maçãs.'], ['O que fizeram depois de comer?','Jogaram bola',['Dormiram','Foram embora','Leram um livro'],'Depois de comer, jogaram bola.'] ] },
   { title:'Dia de chuva', text:'Hoje choveu muito na cidade. Júlia calçou as botas e pegou o guarda-chuva azul. Ela foi para a escola pulando as poças.',
     qs:[ ['De que cor é o guarda-chuva?','Azul',['Vermelho','Verde','Amarelo'],'Júlia pegou o guarda-chuva azul.'], ['O que a Júlia calçou?','As botas',['O chinelo','O tênis','A sandália'],'Júlia calçou as botas.'], ['Para onde ela foi?','Para a escola',['Para a praça','Para o clube','Para o mercado'],'Ela foi para a escola pulando as poças.'] ] },
-  { title:'O aniversário', text:'Sofia fez sete anos. A mamãe fez um bolo de chocolate. Cinco amigos vieram para a festa.',
-    qs:[ ['Quantos anos a Sofia fez?','7',['5','6','8'],'Sofia fez sete anos.'], ['De que era o bolo?','De chocolate',['De morango','De cenoura','De laranja'],'A mamãe fez um bolo de chocolate.'], ['Quantos amigos vieram?','5',['3','7','4'],'Cinco amigos vieram para a festa.'] ] },
+  { title:'O aniversário', text:'Sofia fez sete anos. A vovó fez um bolo de chocolate. Cinco amigos vieram para a festa.',
+    qs:[ ['Quantos anos a Sofia fez?','7',['5','6','8'],'Sofia fez sete anos.'], ['De que era o bolo?','De chocolate',['De morango','De cenoura','De laranja'],'A vovó fez um bolo de chocolate.'], ['Quantos amigos vieram?','5',['3','7','4'],'Cinco amigos vieram para a festa.'] ] },
   { title:'O cachorro Bob', text:'Bob é o cachorro do Davi. Ele é grande e marrom. Bob corre no quintal e late quando o carteiro chega.',
     qs:[ ['De quem é o Bob?','Do Davi',['Do Lucas','Da Ana','Do Pedro'],'Bob é o cachorro do Davi.'], ['Qual é a cor do Bob?','Marrom',['Branco','Preto','Amarelo'],'Ele é grande e marrom.'], ['Quando o Bob late?','Quando o carteiro chega',['Quando chove','Quando come','Quando dorme'],'Bob late quando o carteiro chega.'] ] },
   { title:'A feira', text:'Domingo é dia de feira. O papai comprou laranja, banana e uva. A banana estava bem amarela.',
-    qs:[ ['Qual é o dia da feira?','Domingo',['Sábado','Segunda','Sexta'],'Domingo é dia de feira.'], ['Quem fez as compras?','O papai',['A mamãe','A vovó','O tio'],'O papai comprou laranja, banana e uva.'], ['Como estava a banana?','Bem amarela',['Bem verde','Bem pequena','Bem cara'],'A banana estava bem amarela.'] ] },
+    qs:[ ['Qual é o dia da feira?','Domingo',['Sábado','Segunda','Sexta'],'Domingo é dia de feira.'], ['Quem fez as compras?','O papai',['A tia','A vovó','O tio'],'O papai comprou laranja, banana e uva.'], ['Como estava a banana?','Bem amarela',['Bem verde','Bem pequena','Bem cara'],'A banana estava bem amarela.'] ] },
   { title:'O ônibus da escola', text:'O ônibus da escola é amarelo. Ele passa às sete horas. Miguel senta sempre perto da janela.',
     qs:[ ['De que cor é o ônibus?','Amarelo',['Azul','Vermelho','Branco'],'O ônibus da escola é amarelo.'], ['A que horas ele passa?','Às sete horas',['Às nove horas','Ao meio-dia','Às cinco horas'],'Ele passa às sete horas.'], ['Onde o Miguel senta?','Perto da janela',['No fundo','Na frente','No corredor'],'Miguel senta sempre perto da janela.'] ] },
 ];
@@ -4139,11 +4238,17 @@ function buildGym(){
   activity(0, -3.2, 0, -5.4, 'moves', 'Siga os movimentos', 'Olhe e repita na ordem', 3.3);
   spawnNPCs([
     { role:'shopper', cfg:{ skin:0x7a4a2e, hairColor:0x1a1311, hairStyle:'curto', outfitColor:0x2f7cf6, costume:'casual' }, pos:[-8.4,-2.9], yaw:Math.PI/2, scale:1.28, anim:'run' },
-    { role:'shopper', cfg:{ skin:0xf3c9a4, hairColor:0xd9b26f, hairStyle:'preso', outfitColor:0xff2e88, costume:'casual' }, pos:[-8.4,0.5], yaw:Math.PI/2, scale:1.2, anim:'run' },
     { role:'shopper', cfg:{ skin:0xd9a07a, hairColor:0x3b2517, hairStyle:'coque', outfitColor:0xe5484d, costume:'casual' }, pos:[1.8,-5.9], yaw:0, scale:1.24 },
     { role:'cashier', cfg:{ skin:0xb07650, hairColor:0x1a1311, hairStyle:'curto', outfitColor:0x1f7a4d, costume:'casual' }, pos:[6.6,5.9], yaw:Math.PI, scale:1.26 },
     kidNPC(-3.0, 2.2, Math.PI, 0xf3c9a4, 0xb5531c, 'curto', 0x2fa765, 'sport'),
   ]);
+  // papai, tio e tia (bonecos 3D): tio e tia andam nas esteiras, o papai fica perto do circuito.
+  // No circuito o papai faz os exercícios com a Bella; em "Siga os movimentos" o tio e a tia fazem a dança.
+  [ ['tia', [-8.4, -1.2], Math.PI/2, 0.2, 'walk'], ['tio', [-8.4, 0.5], Math.PI/2, 0.2, 'walk'], ['papai', [-5.9, 0.9], Math.PI/2, 0, null] ].forEach(([id, pos, yaw, y, loop])=>{
+    const g = GUARDIANS.find(x=>x.id === id); if(!g) return;
+    spawnNPCs([{ role:'shopper', cfg:{ skin:0xd9a07a, hairColor: g.gray ? 0xd2d2d2 : 0x3b2517, hairStyle:g.hairStyle, outfitColor:g.outfit, costume:'casual' }, pos, yaw, scale:g.scale, anim:'model', gm:id, modelLoop:loop }]);
+    const n = npcs[npcs.length-1]; n.root.position.y = y; attachPaiModel(n, g);
+  });
 }
 
 /* ============================== 45. PERGUNTAS ============================== */
@@ -4257,7 +4362,7 @@ defineZone('gym', { name:'Academia', build: buildGym, camDist:3.6, ceil:3.6, pit
 <script>
 /* ====================== 46. MENU "O QUE VAMOS FAZER HOJE?" ====================== */
 SCHOOL_TASKS.ride = { label:'Passeio de carro', where:'garagem de casa' };
-function guardianArticle(){ const g = guardian().label; return (g === 'Mamãe' ? 'a mamãe' : g === 'Papai' ? 'o papai' : g === 'Vovó' ? 'a vovó' : 'o vovô'); }
+function guardianArticle(){ return guardian().art; }
 function trackIcon(id){
   const T = TRACKS[id];
   if(T.glyph === 'cart') return `<svg class="ic"><use href="#i-cart"/></svg>`;
@@ -4324,10 +4429,32 @@ const RIDE_POOL_QS = [
 ];
 function rideQ(a){ return txtQ(a[0], a[1], a[2], a[3]); }
 function askOne(q, done){ Ride.pending = { q, done, t:0 }; startRun({ task:null, silent:true, n:1, badge:'TRÂNSITO', color:'#8e44d8', gen:()=>q, onDone:(r)=>{ Ride.pending = null; done(r); } }); }
+/* O carro da família é o "Carro da Bella" (models/carro-da-bella.glb), um modelo 3D feito pelo Bruno.
+   O carro azul feito por código continua existindo por baixo: se o arquivo não carregar, é ele que aparece. */
+const BellaCar = { scene:null, waiting:[], loading:false, failed:false, SCALE:1.12 };
+function attachBellaCar(group){
+  if(!THREE.GLTFLoader || BellaCar.failed) return;
+  const put = ()=>{
+    const m = BellaCar.scene.clone(true);
+    const holder = new THREE.Group(); holder.add(m); holder.scale.setScalar(BellaCar.SCALE);
+    holder.rotation.y = Math.PI/2;             // no arquivo a frente do carro é +Z; no jogo os carros andam para +X
+    group.children.forEach(c=>{ c.visible = false; });
+    group.add(holder);
+  };
+  if(BellaCar.scene){ put(); return; }
+  BellaCar.waiting.push(put);
+  if(BellaCar.loading) return;
+  BellaCar.loading = true;
+  new THREE.GLTFLoader().load('models/carro-da-bella.glb', g=>{
+    g.scene.traverse(o=>{ if(o.isMesh){ o.castShadow = true; (Array.isArray(o.material) ? o.material : [o.material]).forEach(m=>{ if(m){ m.metalness = Math.min(m.metalness, 0.2); m.roughness = Math.max(0.45, m.roughness); } }); } });
+    BellaCar.scene = g.scene; BellaCar.loading = false; BellaCar.waiting.splice(0).forEach(fn=>fn());
+  }, undefined, e=>{ BellaCar.loading = false; BellaCar.failed = true; BellaCar.waiting.length = 0; console.warn('Carro da Bella não carregou:', e && e.message); });
+}
 function buildFamilyCar(){
   // carro na garagem + acompanhante que espera no destino
   const home = makeCar('hatch', 0x1f9bd1); home.position.set(-25.5, 0, 10.9); home.rotation.y = Math.PI/2; Z.add(home); Ride.homeCar = home;
   Ride.mesh = makeCar('hatch', 0x1f9bd1); Ride.mesh.visible = false; Z.add(Ride.mesh);
+  attachBellaCar(home); attachBellaCar(Ride.mesh);
   interactables.push(Ride.homeIt = { pos:{x:-25.5, z:7.6}, center:{x:-25.5, z:10.9}, type:'car', data:{ back:false }, radius:1.9, markerY:2.4 });
   interactables.push(Ride.backIt = { pos:{x:0, z:0}, type:'car', data:{ back:true }, radius:1.9, markerY:2.5, hidden:true });
   spawnNPCs([Object.assign(guardianDef(), { guardian:false, escort:true, pos:[0, 60], yaw:0 })]);
@@ -4495,7 +4622,7 @@ function dumbbell(matKey){
 }
 
 const Workout = { active:false, kind:null, actors:[], cam:null, look:null, saved:null, state:'', t:0 };
-function wkActor(rig, root){ return { rig, root, cur:null, queue:[], loop:null, home:[root.position.x, root.position.z, root.rotation.y] }; }
+function wkActor(rig, root){ return { rig, root, cur:null, queue:[], loop:null, home:[root.position.x, root.position.z, root.rotation.y], homeY:root.position.y }; }
 function wkMove(A, kind, dur, dir){ A.queue.push({ kind, dur, dir:dir||0, t:0 }); }
 function wkPanelW(){ const w = _fitW || window.innerWidth; return Math.min(380, w*0.46); }
 function wkCount(big, small){ $('wk-count-big').textContent = big; $('wk-count-small').textContent = small || ''; const el = $('wk-count'); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
@@ -4518,7 +4645,7 @@ function enterWorkout(kind, o){
 }
 function exitWorkout(){
   if(!Workout.active) return;
-  Workout.actors.forEach(A=>{ exercisePose(A.rig, null, 0, 0); if(A.npc){ A.root.position.set(A.home[0], 0, A.home[1]); A.root.rotation.y = A.home[2]; } });
+  Workout.actors.forEach(A=>{ exercisePose(A.rig, null, 0, 0); if(A.npc){ A.root.position.set(A.home[0], A.homeY || 0, A.home[1]); A.root.rotation.y = A.home[2]; } });
   if(Workout.bells) Workout.bells.forEach(b=>b.parent && b.parent.remove(b)); Workout.bells = null;
   Workout.pose = null; Workout.tick = null; avatar.rotation.order = 'XYZ'; avatar.rotation.set(0, 0, 0); avatar.position.y = 0;
   if(Workout.onExit){ const f = Workout.onExit; Workout.onExit = null; f(); }
@@ -4565,8 +4692,8 @@ function circuitRound(type){
   return { type, ex, taps:4, step, say:`Vamos contar de <b>${step} em ${step}</b>!<br>Cada ${E.one} vale ${step}.`, q:()=>numQ(`De ${step} em ${step}: ${[1,2,3,4].map(i=>i*step).join(', ')}, __`, 5*step, `Aumenta de ${step} em ${step}: ${4*step} + ${step}.`, step + 2), after:{ reps:1, from:4*step, step, end:`${5*step}! Você contou de ${step} em ${step}.` } };
 }
 function startCircuit(){
-  const gym = Zones.gym; const kid = gym.npcs.find(n=>n.def.kid);
-  enterWorkout('circuit', { at:[-1.4, 2.2], others: kid ? [[kid, -3.0, 2.2]] : [], cam:[-2.0, 1.2, 5.2], look:[-2.1, 0.8, 2.2], badge:'CIRCUITO', color:'#2fa765' });
+  const gym = Zones.gym; const kid = gym.npcs.find(n=>n.def.kid), pai = gym.npcs.find(n=>n.def.gm === 'papai');
+  enterWorkout('circuit', { at:[-1.4, 2.2], others: [pai && [pai, -3.0, 2.2], kid && [kid, -4.5, 2.2]].filter(Boolean), cam:[-2.3, 1.25, 5.6], look:[-2.6, 0.85, 2.2], badge:'CIRCUITO', color:'#2fa765' });
   const C = Workout.circuit = { rounds: shuffle(['left', 'sum', 'seq', pick(['left','sum'])]).map(circuitRound), i:0, right:0 };
   $('wk-dots').innerHTML = C.rounds.map(()=>'<i></i>').join('');
   circuitBegin();
@@ -4579,7 +4706,7 @@ function circuitBegin(){
   const b = $('wk-btn'); b.textContent = EXERCISES[R.ex].btn; b.style.display = ''; b.disabled = false;
   Workout.state = 'tap';
 }
-function wkRep(ex, speed){ const d = EXERCISES[ex].dur*(speed||1); wkMove(Workout.me, ex, d); if(Workout.buddy) wkMove(Workout.buddy, ex, d*1.08); }
+function wkRep(ex, speed){ const d = EXERCISES[ex].dur*(speed||1); wkMove(Workout.me, ex, d); Workout.actors.slice(1).forEach(A=>wkMove(A, ex, d*1.08)); }
 $('wk-btn').addEventListener('click', ()=>{
   if(!Workout.active || Workout.state !== 'tap') return;
   const C = Workout.circuit, R = C.rounds[C.i]; const target = R.part === 1 ? R.taps : R.taps2;
@@ -4629,8 +4756,8 @@ function startWeights(){
 /* -------------------------- SIGA OS MOVIMENTOS -------------------------- */
 const MOVE_ANIM = [ ['jump', 0.62, 0], ['squat', 0.62, 0], ['side', 0.6, -1], ['side', 0.6, 1] ];
 function startMoves(){
-  const gym = Zones.gym; const teacher = gym.npcs.find(n=>!n.def.kid && !n.def.anim && n.def.role === 'shopper');
-  enterWorkout('moves', { at:[0.9, -5.0], others: teacher ? [[teacher, -0.9, -5.5]] : [], cam:[0, 1.25, -1.9], look:[0, 0.82, -5.2], badge:'SIGA OS MOVIMENTOS', color:'#8e44d8' });
+  const gym = Zones.gym; const teacher = gym.npcs.find(n=>!n.def.kid && !n.def.anim && n.def.role === 'shopper'), tio = gym.npcs.find(n=>n.def.gm === 'tio'), tia = gym.npcs.find(n=>n.def.gm === 'tia');
+  enterWorkout('moves', { at:[0.9, -5.0], others: [teacher && [teacher, -0.6, -5.5], tio && [tio, -2.1, -5.5], tia && [tia, 2.15, -5.5]].filter(Boolean), cam:[0.05, 1.6, 2.4], look:[0.05, 0.95, -5.3], badge:'SIGA OS MOVIMENTOS', color:'#8e44d8' });
   movesState = { round:0, lens:[3,4,5], right:0 };
   const box = $('wk-tiles'); box.style.display = '';
   if(!box.children.length) MOVES.forEach((m,i)=>{ const b = document.createElement('button'); b.className = 'mv-tile'; b.style.background = m[2]; b.innerHTML = `<b>${m[1]}</b><span>${m[0]}</span>`; b.addEventListener('click', ()=>tapMove(i)); box.appendChild(b); });
@@ -4647,7 +4774,7 @@ function playMoves(){
   const S = movesState; S.showing = true; wkSay('Olhe a professora com atenção…'); wkCount('', '');
   const tiles = $('wk-tiles').children; $('wk-tiles').classList.add('showing');
   const T = Workout.buddy || Workout.me;
-  S.seq.forEach((m, i)=>{ setTimeout(()=>{ if(movesState !== S) return; const an = MOVE_ANIM[m]; T.queue.length = 0; T.cur = null; wkMove(T, an[0], an[1], an[2]); tiles[m].classList.add('lit'); Audio1.beep(); wkCount(MOVES[m][1], MOVES[m][0]); setTimeout(()=>tiles[m].classList.remove('lit'), 520); }, 700 + i*950); });
+  S.seq.forEach((m, i)=>{ setTimeout(()=>{ if(movesState !== S) return; const an = MOVE_ANIM[m]; (Workout.actors.length > 1 ? Workout.actors.slice(1) : [T]).forEach(X=>{ X.queue.length = 0; X.cur = null; wkMove(X, an[0], an[1], an[2]); }); tiles[m].classList.add('lit'); Audio1.beep(); wkCount(MOVES[m][1], MOVES[m][0]); setTimeout(()=>tiles[m].classList.remove('lit'), 520); }, 700 + i*950); });
   setTimeout(()=>{ if(movesState !== S) return; S.showing = false; S.pos = 0; $('wk-tiles').classList.remove('showing'); wkSay(`Sua vez! Repita os <b>${S.seq.length} movimentos</b> na mesma ordem.`); wkCount('', ''); }, 700 + S.seq.length*950);
 }
 function tapMove(i){
@@ -5087,9 +5214,12 @@ startActivity = function(kind){
 
 <script>
 /* ============================ 52. MÚSICA DE FUNDO ============================
-   Melodia alegre e baixinha, tocada pelo próprio navegador (sem arquivo de som).
-   Liga e desliga em Ajustes; começa no primeiro toque na tela. */
-const Music = (function(){
+   Na rua e nos outros lugares toca "Party and Gameover loop" (tema alegre), em
+   sounds/musica-fundo.mp3; dentro de casa toca "Lovely Town" (calma), em
+   sounds/musica-casa.mp3. As duas são do OpenGameArt, licença CC0, em laço e baixinho.
+   Liga e desliga em Ajustes; começa no primeiro toque na tela.
+   Se o arquivo não carregar, entra a melodia antiga, feita pelo próprio navegador. */
+const MusicSynth = (function(){
   const BPM = 104, E = 60/BPM/2;                       // duração de uma colcheia
   const A = [[76,1],[79,1],[76,1],[72,1],[74,2],[76,2], [77,1],[76,1],[74,1],[72,1],[74,2],[67,2], [76,1],[79,1],[76,1],[72,1],[74,2],[76,2], [74,1],[72,1],[71,1],[74,1],[72,4]];
   const B = [[81,2],[79,2],[77,2],[76,2], [77,1],[79,1],[81,1],[77,1],[79,4], [76,2],[74,2],[72,2],[69,2], [71,1],[72,1],[74,1],[71,1],[67,4]];
@@ -5132,6 +5262,53 @@ const Music = (function(){
     stop(){ if(!playing) return; playing = false; clearInterval(timer); try{ master.gain.setTargetAtTime(0, Audio1.ctx().currentTime, 0.08); }catch(e){} },
     set(on){ GameState.musicOn = on; if(on) this.start(); else this.stop(); },
     get playing(){ return playing; }
+  };
+})();
+const Music = (function(){
+  const VOL = 0.2;
+  const TRACKS = { home:'sounds/musica-casa.mp3' }, DEFAULT = 'sounds/musica-fundo.mp3';     // dentro de casa toca a música calma
+  const bufs = {};                                     // arquivo -> { buf, loading, failed }
+  let src = null, gain = null, playing = false, curUrl = null, watch = null;
+  const want = ()=>(typeof zone !== 'undefined' && zone && TRACKS[zone.id]) || DEFAULT;
+  function stopSrc(fade){
+    if(!src) return;
+    try{ const c = Audio1.ctx(), g = gain; g.gain.cancelScheduledValues(c.currentTime); g.gain.setTargetAtTime(0, c.currentTime, fade/3); src.stop(c.currentTime + fade + 0.1); }catch(e){}
+    src = null; gain = null;
+  }
+  function play(url){
+    const c = Audio1.ctx();
+    stopSrc(0.5);
+    gain = c.createGain(); gain.connect(c.destination);
+    gain.gain.setValueAtTime(0.0001, c.currentTime); gain.gain.linearRampToValueAtTime(VOL, c.currentTime + 0.6);
+    src = c.createBufferSource(); src.buffer = bufs[url].buf; src.loop = true; src.connect(gain); src.start();
+    curUrl = url;
+  }
+  function sync(){
+    if(!playing || !GameState.musicOn) return;
+    const url = want(), e = bufs[url] || (bufs[url] = { buf:null, loading:false, failed:false });
+    if(e.buf){ if(curUrl !== url){ MusicSynth.stop(); play(url); } return; }
+    if(e.failed){ if(!curUrl) MusicSynth.start(); return; }               // sem o arquivo: fica a música que já toca, ou a melodia antiga
+    if(e.loading) return;
+    e.loading = true;
+    fetch(url).then(r=>{ if(!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+      .then(d=>new Promise((ok, no)=>Audio1.ctx().decodeAudioData(d, ok, no)))
+      .then(d=>{ e.buf = d; e.loading = false; sync(); })
+      .catch(err=>{ e.loading = false; e.failed = true; console.warn('Música não carregou:', url, err && err.message); sync(); });
+  }
+  return {
+    start(){
+      if(playing || !GameState.musicOn) return;
+      playing = true;
+      try{ sync(); }catch(e){}
+      watch = setInterval(()=>{ try{ sync(); }catch(e){} }, 500);      // troca a música ao mudar de lugar
+    },
+    stop(){
+      if(!playing) return; playing = false;
+      clearInterval(watch); MusicSynth.stop(); stopSrc(0.25); curUrl = null;
+    },
+    set(on){ GameState.musicOn = on; if(on) this.start(); else this.stop(); },
+    get playing(){ return playing; },
+    get track(){ return curUrl; }
   };
 })();
 ['pointerdown', 'keydown', 'touchend'].forEach(ev=>window.addEventListener(ev, ()=>{ if(GameState.musicOn && !Music.playing) Music.start(); }, { passive:true }));
@@ -5258,18 +5435,24 @@ function updateAvatarModel(dt){
    Blender com esqueleto e duas animações: idle (parado) e wave (acenar).
    Como na Izabella, o boneco feito por código continua existindo, invisível, e
    o modelo 3D entra por cima. Em casa e na cidade há um papai em cada lugar,
-   por isso cada um carrega a sua própria cópia do modelo. */
-const Pai = { buffer:null, loading:false, failed:false, waiting:[], height:2.02 };
+   por isso cada um carrega a sua própria cópia do modelo.
+   O tio (models/tio.glb) é o mesmo boneco com outra roupa, boné e óculos. A tia
+   (models/tia.glb) veio de um boneco do Bruno e só mexe os braços. Os dois usam
+   o mesmo código: cada adulto com "model" na lista GUARDIANS tem o seu arquivo,
+   sempre com os pés em PAI_FEET e a altura PAI_H; "h" deixa o adulto mais baixo. */
+const Pai = { height:2.02, files:{} };
+function paiFile(g){ return Pai.files[g.id] || (Pai.files[g.id] = { url:g.model, buffer:null, loading:false, failed:false, waiting:[] }); }
 const PAI_FEET = -0.951, PAI_H = 1.90;          // no arquivo: altura dos pés e altura total do boneco
-function paiReady(cb){
-  if(Pai.buffer){ cb(); return; }
-  if(Pai.failed) return;
-  Pai.waiting.push(cb);
-  if(Pai.loading) return;
-  Pai.loading = true;
-  fetch('models/papai.glb').then(r=>{ if(!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
-    .then(b=>{ Pai.buffer = b; Pai.loading = false; Pai.waiting.splice(0).forEach(f=>f()); })
-    .catch(e=>{ Pai.loading = false; Pai.failed = true; Pai.waiting.length = 0; console.warn('Modelo do papai não carregou:', e && e.message); });
+function paiReady(g, cb, fail){
+  const F = paiFile(g);
+  if(F.buffer){ cb(F); return; }
+  if(F.failed){ if(fail) fail(); return; }
+  F.waiting.push([cb, fail]);
+  if(F.loading) return;
+  F.loading = true;
+  fetch(F.url).then(r=>{ if(!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+    .then(b=>{ F.buffer = b; F.loading = false; F.waiting.splice(0).forEach(w=>w[0](F)); })
+    .catch(e=>{ F.loading = false; F.failed = true; F.waiting.splice(0).forEach(w=>{ if(w[1]) w[1](); }); console.warn('Modelo de ' + g.label + ' não carregou:', e && e.message); });
 }
 function npcPlay(m, name, fade){
   if(m.cur === name) return;
@@ -5279,13 +5462,13 @@ function npcPlay(m, name, fade){
   if(prev && prev !== next && fade > 0) prev.crossFadeTo(next, fade, false); else if(prev && prev !== next) prev.stop();
   m.cur = name;
 }
-function attachPaiModel(npc){
+function attachPaiModel(npc, g){
   if(!THREE.GLTFLoader) return;
-  paiReady(()=>{
-    new THREE.GLTFLoader().parse(Pai.buffer.slice(0), '', gltf=>{
+  paiReady(g, F=>{
+    new THREE.GLTFLoader().parse(F.buffer.slice(0), '', gltf=>{
       const model = gltf.scene;
       model.traverse(o=>{ if(o.isMesh){ o.castShadow = true; o.frustumCulled = false; if(o.material){ o.material.metalness = 0; o.material.roughness = Math.max(0.6, o.material.roughness); } } });
-      const k = Pai.height / PAI_H / (npc.root.scale.x || 1);
+      const k = Pai.height * (g.h || 1) / PAI_H / (npc.root.scale.x || 1);
       const holder = new THREE.Group(); holder.add(model); holder.scale.setScalar(k); holder.position.y = -PAI_FEET*k;
       npc.root.traverse(o=>{ if(o.isMesh) o.visible = false; });   // esconde só o boneco feito por código
       npc.root.add(holder);
@@ -5298,8 +5481,21 @@ function attachPaiModel(npc){
     }, err=>{ console.warn('Modelo do papai não abriu:', err && err.message); });
   });
 }
+/* durante um treino, o boneco 3D mostra o mesmo exercício que o boneco de código está fazendo */
+function wkModelPose(n, A, dt){
+  const m = n.model, c = A.cur;
+  const name = c ? (c.kind === 'side' ? (c.dir > 0 ? 'sideL' : 'sideR') : c.kind) : null, act = name && m.actions[name];
+  if(act){
+    if(m.cur !== name){ Object.values(m.actions).forEach(a=>a.stop()); act.reset(); act.play(); m.cur = name; }
+    act.paused = true; act.time = clamp(c.t/c.dur, 0, 1)*act.getClip().duration; m.mixer.update(0);
+  } else { if(m.cur !== 'idle') npcPlay(m, 'idle', 0.15); m.mixer.update(dt); }
+}
 function updateNpcModel(n, dt, nearP, look){
   const m = n.model;
+  if(Workout.active){ const A = Workout.actors.find(a=>a.npc === n); if(A){ wkModelPose(n, A, dt); return; } }
+  const base = n.def.modelLoop || 'idle';
+  if(m.waveT <= 0 && m.cur !== base && m.actions[base]) npcPlay(m, base, 0.25);
+  if(n.def.modelLoop) nearP = false;                // quem está na esteira não para para acenar
   // acena quando a criança chega perto, depois volta a ficar parado
   if(nearP && !m.wasNear && m.actions.wave && GameState.gameStarted){ m.waveT = m.actions.wave.getClip().duration; npcPlay(m, 'wave', 0.2); }
   m.wasNear = nearP;
@@ -6169,7 +6365,7 @@ function renderCustomizeUI(){
   options('cz-hairstyle-row', HAIR_STYLES, cfg.hairStyle, v=>{ cfg.hairStyle = v; apply(); });
   swatches('cz-haircolor-row', HAIR_COLORS, cfg.hairColor, 'hair', v=>{ cfg.hairColor = v; apply(); refreshGuardian(); });
   swatches('cz-skin-row', SKIN_TONES, cfg.skin, 'skin', v=>{ cfg.skin = v; apply(); refreshGuardian(); });
-  options('cz-guardian-row', GUARDIANS, guardian().id, v=>{ GameState.guardian = v; saveState(); refreshGuardian(); renderCustomizeUI(); Audio1.click(); });
+  options('cz-guardian-row', GUARDIANS, guardian().id, v=>{ Audio1.click(); openGuardianPreview(v); });
 }
 function applyCustomizeViewOffset(){
   const w = _fitW || window.innerWidth, h = _fitH || window.innerHeight;
@@ -6229,6 +6425,99 @@ function renderThumbnails(){
     tr.dispose(); if(tr.forceContextLoss) tr.forceContextLoss();
   }catch(e){ console.warn('miniaturas indisponíveis', e); }
 }
+
+/* ==================== 31b. PRÉVIA DE QUEM FICA EM CASA ====================
+   Ao tocar em Papai, Vovó, Vovô, Tio ou Tia abre uma tela com o personagem em 3D.
+   Só troca de verdade quando a criança toca em "Escolher". */
+const GPrev = { r:null, scene:null, cam:null, holder:null, id:null, yaw:0.35, rig:null, mixer:null, running:false, last:0 };
+function gprevInit(){
+  if(GPrev.r) return true;
+  try{
+    const r = new THREE.WebGLRenderer({ canvas:$('gp-canvas'), antialias:true, alpha:true });
+    r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    r.outputEncoding = THREE.sRGBEncoding; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.15;
+    r.setClearColor(0x000000, 0);
+    const sc = new THREE.Scene();
+    sc.add(new THREE.HemisphereLight(0xffffff, 0x8a8070, 0.95));
+    const dl = new THREE.DirectionalLight(0xffffff, 1.15); dl.position.set(1.8, 3.2, 2.6); sc.add(dl);
+    const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.4, 28), new THREE.MeshBasicMaterial({ color:0x000000, transparent:true, opacity:0.13 }));
+    shadow.rotation.x = -Math.PI/2; shadow.position.y = 0.005; sc.add(shadow);
+    GPrev.r = r; GPrev.scene = sc; GPrev.cam = new THREE.PerspectiveCamera(30, 1, 0.05, 30);
+    return true;
+  }catch(e){ console.warn('prévia indisponível', e); return false; }
+}
+function gprevFit(){
+  const st = $('gp-stage'), w = st.clientWidth, h = st.clientHeight; if(!w || !h) return;
+  GPrev.r.setSize(w, h, false);
+  GPrev.cam.aspect = w / h; GPrev.cam.updateProjectionMatrix();
+  // enquadra o personagem inteiro, do pé à cabeça, pela altura medida
+  const hh = GPrev.h || 2, half = hh * 0.56, fovV = THREE.MathUtils.degToRad(15);
+  const dV = half / Math.tan(fovV), dH = 0.62 / (Math.tan(fovV) * GPrev.cam.aspect);
+  GPrev.cam.position.set(0, hh*0.54, Math.max(dV, dH)); GPrev.cam.lookAt(0, hh*0.5, 0);
+}
+function gprevDoll(g){
+  const a = GameState.avatarCfg;
+  const rig = buildCharacter({ skin:a.skin, hairColor: g.gray ? 0xd2d2d2 : a.hairColor, hairStyle:g.hairStyle, outfitColor:g.outfit, costume:'casual' }, 'shopper');
+  rig.root.scale.setScalar(g.scale); if(rig.head) rig.head.scale.setScalar(0.88);
+  linearizeScene(rig.root);
+  return rig;
+}
+function gprevShow(id){
+  const g = GUARDIANS.find(x=>x.id === id) || GUARDIANS[0];
+  GPrev.id = g.id; GPrev.rig = null; GPrev.mixer = null;
+  if(GPrev.holder) GPrev.scene.remove(GPrev.holder);
+  const holder = GPrev.holder = new THREE.Group(); holder.rotation.y = GPrev.yaw; GPrev.scene.add(holder);
+  const doll = ()=>{ GPrev.rig = gprevDoll(g); holder.add(GPrev.rig.root); GPrev.h = new THREE.Box3().setFromObject(GPrev.rig.root).max.y || 2; gprevFit(); };
+  if(g.model && THREE.GLTFLoader && !paiFile(g).failed){
+    GPrev.h = Pai.height * (g.h || 1); gprevFit();
+    paiReady(g, F=>{
+      if(GPrev.holder !== holder) return;
+      new THREE.GLTFLoader().parse(F.buffer.slice(0), '', gltf=>{
+        if(GPrev.holder !== holder) return;
+        const model = gltf.scene, k = Pai.height * (g.h || 1) / PAI_H;
+        model.traverse(o=>{ if(o.isMesh){ o.frustumCulled = false; if(o.material){ o.material.metalness = 0; o.material.roughness = Math.max(0.6, o.material.roughness); } } });
+        const h = new THREE.Group(); h.add(model); h.scale.setScalar(k); h.position.y = -PAI_FEET*k; holder.add(h);
+        const mixer = GPrev.mixer = new THREE.AnimationMixer(model);
+        const idle = gltf.animations.find(c=>c.name === 'idle'), wave = gltf.animations.find(c=>c.name === 'wave');
+        if(wave){ const w = mixer.clipAction(wave); w.setLoop(THREE.LoopOnce, 1); w.clampWhenFinished = true; w.play();
+          if(idle) mixer.addEventListener('finished', ()=>{ const i = mixer.clipAction(idle); i.reset().play(); w.crossFadeTo(i, 0.35, false); }); }
+        else if(idle) mixer.clipAction(idle).play();
+      }, ()=>{ if(GPrev.holder === holder) doll(); });
+    }, ()=>{ if(GPrev.holder === holder) doll(); });
+  } else doll();
+  $('gp-name').textContent = g.label;
+  $('gp-ok').textContent = 'Escolher ' + g.art;
+  const row = $('gp-row');
+  row.innerHTML = GUARDIANS.map(o=>`<button class="cz-opt ${o.id===g.id?'active':''}" data-v="${o.id}" aria-pressed="${o.id===g.id}">${o.label}</button>`).join('');
+  row.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click', ()=>{ Audio1.click(); gprevShow(b.dataset.v); }));
+}
+function gprevLoop(now){
+  if(!$('guardian-modal').classList.contains('show')){ GPrev.running = false; return; }
+  requestAnimationFrame(gprevLoop);
+  const dt = Math.min(0.05, (now - GPrev.last) / 1000 || 0); GPrev.last = now;
+  if(GPrev.holder) GPrev.holder.rotation.y = lerpAngle(GPrev.holder.rotation.y, GPrev.yaw, Math.min(1, dt*12));
+  if(GPrev.rig) animateCharacter(GPrev.rig, dt, 0, {});
+  if(GPrev.mixer) GPrev.mixer.update(dt);
+  GPrev.r.render(GPrev.scene, GPrev.cam);
+}
+function gprevPick(id){ GameState.guardian = id; saveState(); refreshGuardian(); renderCustomizeUI(); }
+function openGuardianPreview(id){
+  if(!gprevInit()){ gprevPick(id); return; }      // sem 3D para a prévia: troca direto, como antes
+  GPrev.yaw = 0.35;
+  openModal('guardian-modal');
+  gprevShow(id);
+  if(!GPrev.running){ GPrev.running = true; GPrev.last = performance.now(); requestAnimationFrame(gprevLoop); }
+  $('gp-ok').focus();
+}
+(function(){
+  const st = $('gp-stage'); let drag = null;
+  st.addEventListener('pointerdown', e=>{ drag = { x:e.clientX, yaw:GPrev.yaw }; st.setPointerCapture(e.pointerId); });
+  st.addEventListener('pointermove', e=>{ if(drag) GPrev.yaw = drag.yaw + (e.clientX - drag.x) * 0.012; });
+  ['pointerup','pointercancel'].forEach(t=>st.addEventListener(t, ()=>{ drag = null; }));
+  $('gp-back').addEventListener('click', ()=>{ Audio1.click(); closeModal('guardian-modal'); });
+  $('gp-ok').addEventListener('click', ()=>{ const id = GPrev.id; closeModal('guardian-modal'); gprevPick(id); Audio1.coin(); });
+  window.addEventListener('resize', ()=>{ if(GPrev.r && $('guardian-modal').classList.contains('show')) gprevFit(); });
+})();
 
 /* =============================== 32. LOOP ================================== */
 let elapsed = 0, minimapT = 0;
