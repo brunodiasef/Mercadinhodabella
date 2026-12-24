@@ -1593,11 +1593,48 @@ function remapFacesToCorner(geo, keepFaces){ // BoxGeometry: 6 faces x 4 vértic
 }
 function remapCylCaps(geo, sides){ const uv = geo.attributes.uv; const start = (sides.r+1)*(sides.h+1); for(let i=start;i<uv.count;i++) uv.setXY(i, CORNER_UV[0], CORNER_UV[1]); uv.needsUpdate = true; }
 
+/* Modelos 3D feitos nos artefatos (produtos, árvore e carrinho), já reduzidos para o celular */
+const Art = { prod:{}, tree:null, cart:null, mat:null };
+const ART_FRUIT = { apple:'maca', banana:'banana', orange:'laranja', grapes:'uva', strawberry:'morango', potato:'batata', carrot:'cenoura', lettuce:'alface', onion:'cebola', tomato:'tomate' };
+function artMat(){ return Art.mat || (Art.mat = new THREE.MeshStandardMaterial({ vertexColors:true, roughness:0.55 })); }
+function artGeoOf(o){
+  const g = o.geometry.clone(); o.updateWorldMatrix(true, false); g.applyMatrix4(o.matrixWorld);
+  ['uv','uv2','tangent'].forEach(a=>{ if(g.attributes[a]) g.deleteAttribute(a); });
+  const c = g.attributes.color;
+  if(c && (c.itemSize !== 3 || c.normalized || !(c.array instanceof Float32Array))){ const k = c.array instanceof Uint16Array ? 1/65535 : c.array instanceof Uint8Array ? 1/255 : 1; const a = new Float32Array(c.count*3); for(let i=0;i<c.count;i++){ a[i*3]=c.getX(i)*k; a[i*3+1]=c.getY(i)*k; a[i*3+2]=c.getZ(i)*k; } g.setAttribute('color', new THREE.BufferAttribute(a, 3)); }
+  g.computeBoundingBox(); return g;
+}
+function artLoadAll(){
+  if(!THREE.GLTFLoader) return Promise.resolve();
+  const one = (file, fn)=>new Promise(res=>{ new THREE.GLTFLoader().load('models/' + file, g=>{ try{ g.scene.traverse(o=>{ if(o.isMesh) fn(o); }); }catch(e){ console.warn('modelo', file, e); } res(); }, undefined, ()=>res()); });
+  return Promise.race([ Promise.all([
+    one('produtos.glb', o=>{ Art.prod[o.name] = artGeoOf(o); }),
+    one('arvore-da-bella.glb', o=>{ Art.tree = artGeoOf(o); }),
+    one('carrinho-mercado.glb', o=>{ Art.cart = artGeoOf(o); }),
+  ]), new Promise(r=>setTimeout(r, 15000)) ]);
+}
+function artSku(id){
+  const lo = Art.prod[id + '__lo'], hi = Art.prod[id]; if(!lo || !hi) return null;
+  const mk = (g)=>{ const c = g.clone(); c.scale(PK, PK, PK); c.computeBoundingBox(); return c; };
+  const L = mk(lo), H = mk(hi), b = H.boundingBox;
+  return { geo:L, hi:H, material:artMat(), w:b.max.x-b.min.x, h:b.max.y-b.min.y, d:b.max.z-b.min.z, id };
+}
+function artFruit(kind, old){
+  const src = Art.prod[ART_FRUIT[kind] + '__lo']; if(!src) return null;
+  const g = src.clone(); old.computeBoundingBox();
+  const so = new THREE.Vector3(), sn = new THREE.Vector3(); old.boundingBox.getSize(so); g.boundingBox.getSize(sn);
+  if(so.z > so.x*1.3 && sn.x > sn.z*1.3){ g.rotateY(Math.PI/2); g.computeBoundingBox(); g.boundingBox.getSize(sn); }
+  const k = Math.max(so.x, so.y, so.z)/Math.max(sn.x, sn.y, sn.z); g.scale(k, k, k); g.computeBoundingBox();
+  const co = new THREE.Vector3(), cn = new THREE.Vector3(); old.boundingBox.getCenter(co); g.boundingBox.getCenter(cn);
+  g.translate(co.x-cn.x, old.boundingBox.min.y-g.boundingBox.min.y, co.z-cn.z); g.computeBoundingBox();
+  return g;
+}
 const _skuCache = {};
 function getSku(id){
   if(_skuCache[id]) return _skuCache[id];
   const s = SKUS[id];
   const w = s.w*PK, h = s.h*PK, d = (s.d||s.w)*PK;
+  const art = artSku(id); if(art){ _skuCache[id] = art; return art; }
   let geo, tex, material;
   if(s.shape === 'box' || s.shape === 'bag'){
     tex = ctex(256, Math.round(256*Math.min(2, Math.max(0.5, h/w))), (g,W,H)=>drawPackLabel(g,W,H,s));
@@ -1657,7 +1694,7 @@ function getSku(id){
   return _skuCache[id];
 }
 SKUS.refrigerante = SKUS.refri_guarana;
-function skuMesh(id){ const k = getSku(id); const m = new THREE.Mesh(k.geo, k.material); m.castShadow = true; return m; }
+function skuMesh(id){ const k = getSku(id); const m = new THREE.Mesh(k.hi || k.geo, k.material); m.castShadow = true; return m; }
 </script>
 
 <script>
@@ -2008,7 +2045,7 @@ function buildGondolas(){
           const k = getSku(p.id); const grp = new THREE.Group();
           const n = Math.max(2, Math.min(4, Math.floor(0.78/(k.w+0.02))));
           for(let i=0;i<n;i++){
-            const m = new THREE.Mesh(k.geo, k.material); m.castShadow = true;
+            const m = new THREE.Mesh(k.hi || k.geo, k.material); m.castShadow = true;
             m.position.set(side*(0.6 - k.d/2), y, p.spot.z - (n-1)*(k.w+0.02)/2 + i*(k.w+0.02)); m.rotation.y = side*Math.PI/2;
             grp.add(m);
           }
@@ -2050,6 +2087,12 @@ function noiseDisplace(geo, amt, freq){
 }
 const FRUIT_GEO = {};
 function fruitGeo(kind){
+  if(FRUIT_GEO[kind]) return FRUIT_GEO[kind];
+  const old = fruitGeoBase(kind);
+  if(ART_FRUIT[kind]){ const a = artFruit(kind, old); if(a) FRUIT_GEO[kind] = a; }
+  return FRUIT_GEO[kind] || old;
+}
+function fruitGeoBase(kind){
   if(FRUIT_GEO[kind]) return FRUIT_GEO[kind];
   let g;
   if(kind === 'apple'){
@@ -2228,7 +2271,7 @@ function buildCoolers(){
     if(li===1) coolFeats.forEach(feat=>{
       const k = getSku(feat.id); const grp = new THREE.Group();
       const n = Math.max(3, Math.min(5, Math.floor(0.82/(k.w+0.03))));
-      for(let i=0;i<n;i++){ const m = new THREE.Mesh(k.geo, k.material); m.castShadow = true; m.position.set(feat.spot.x - (n-1)*(k.w+0.03)/2 + i*(k.w+0.03), y, front - k.d/2); grp.add(m); }
+      for(let i=0;i<n;i++){ const m = new THREE.Mesh(k.hi || k.geo, k.material); m.castShadow = true; m.position.set(feat.spot.x - (n-1)*(k.w+0.03)/2 + i*(k.w+0.03), y, front - k.d/2); grp.add(m); }
       Z.add(grp);
       const wb = wobbler(feat.price, feat.name); wb.position.set(feat.spot.x + 0.5, y + 0.42, front + 0.1); wb.rotation.y = Math.PI/2; Z.add(wb);
       registerProduct(feat, feat.spot.x, zf + 0.9, y + 0.3, grp);
@@ -2274,7 +2317,7 @@ function buildBakery(){
   sBox('wood', 0.62, 0.04, 1.3, rx, 0.3, rz); sBox('wood', 0.62, 0.04, 1.3, rx, 0.72, rz); sBox('wood', 0.62, 0.04, 1.3, rx, 1.14, rz);
   [[-0.29,-0.63],[0.29,-0.63],[-0.29,0.63],[0.29,0.63]].forEach(([dx,dz])=>sBox('woodDark', 0.04, 1.2, 0.04, rx+dx, 0.6, rz+dz));
   const k = getSku('pao'); const grp = new THREE.Group();
-  [0.32, 0.74, 1.16].forEach(y=>{ for(let i=0;i<4;i++){ const m = new THREE.Mesh(k.geo, k.material); m.castShadow = true; m.position.set(rx - 0.12, y, rz - 0.45 + i*0.3); m.rotation.y = -Math.PI/2; grp.add(m); } });
+  [0.32, 0.74, 1.16].forEach(y=>{ for(let i=0;i<4;i++){ const m = new THREE.Mesh(k.hi || k.geo, k.material); m.castShadow = true; m.position.set(rx - 0.12, y, rz - 0.45 + i*0.3); m.rotation.y = -Math.PI/2; grp.add(m); } });
   Z.add(grp);
   const wb = wobbler(feat.price, feat.name); wb.position.set(rx - 0.35, 1.55, rz); wb.rotation.y = Math.PI/2; Z.add(wb);
   addCollider(rx-0.34, rx+0.34, rz-0.68, rz+0.68, 1.3);
@@ -2340,6 +2383,11 @@ function buildCheckouts(){
 /* ============================ 17. CARRINHOS ============================== */
 function buildCartModel(){
   const g = new THREE.Group();
+  if(Art.cart){
+    const cm = new THREE.Mesh(Art.cart, artMat()); cm.castShadow = true; cm.position.z = -0.06; g.add(cm);
+    const its = new THREE.Group(); its.position.set(0, 0.5, -0.02); its.scale.setScalar(0.9); g.add(its); g.userData.items = its;
+    return g;
+  }
   const L = 0.92, Wt = 0.56, Wb = 0.44, yb = 0.48, yt = 0.94, zf = L/2, zr = -L/2;
   const wire = [];
   // laterais (trapézio)
@@ -3073,6 +3121,11 @@ function building(x, z, w, d, h, tex, roofColor){
 }
 function tree(x, z, s, collide){
   s = s || 1;
+  if(Art.tree){
+    addInst('arttree', Art.tree, artMat(), x, 0, z, rand()*6.28, s*(1.18 + rand()*0.2));
+    if(collide !== false) addCollider(x-0.25, x+0.25, z-0.25, z+0.25, 3);
+    return;
+  }
   addStatic('trunk', xf(new THREE.CylinderGeometry(0.13*s, 0.2*s, 2.4*s, 7), x, 1.2*s, z));
   for(let k=0;k<4;k++) addStatic('leaf', xf(new THREE.IcosahedronGeometry((1.1+rand()*0.5)*s, 1), x+rrange(-0.7,0.7)*s, (3.0+rand()*1.1)*s, z+rrange(-0.7,0.7)*s));
   if(collide !== false) addCollider(x-0.25, x+0.25, z-0.25, z+0.25, 3);
@@ -4237,14 +4290,14 @@ function buildGym(){
   activity(-2.2, 0.8, -2.2, 2.2, 'circuit', 'Circuito de exercícios', 'Contar os exercícios', 1.6);
   activity(0, -3.2, 0, -5.4, 'moves', 'Siga os movimentos', 'Olhe e repita na ordem', 3.3);
   spawnNPCs([
-    { role:'shopper', cfg:{ skin:0x7a4a2e, hairColor:0x1a1311, hairStyle:'curto', outfitColor:0x2f7cf6, costume:'casual' }, pos:[-8.4,-2.9], yaw:Math.PI/2, scale:1.28, anim:'run' },
+    { role:'shopper', cfg:{ skin:0x7a4a2e, hairColor:0x1a1311, hairStyle:'curto', outfitColor:0x2f7cf6, costume:'casual' }, pos:[-8.4,0.5], yaw:Math.PI/2, scale:1.28, anim:'run' },
     { role:'shopper', cfg:{ skin:0xd9a07a, hairColor:0x3b2517, hairStyle:'coque', outfitColor:0xe5484d, costume:'casual' }, pos:[1.8,-5.9], yaw:0, scale:1.24 },
     { role:'cashier', cfg:{ skin:0xb07650, hairColor:0x1a1311, hairStyle:'curto', outfitColor:0x1f7a4d, costume:'casual' }, pos:[6.6,5.9], yaw:Math.PI, scale:1.26 },
-    kidNPC(-3.0, 2.2, Math.PI, 0xf3c9a4, 0xb5531c, 'curto', 0x2fa765, 'sport'),
+    kidNPC(4.3, 1.3, Math.PI, 0xf3c9a4, 0xb5531c, 'curto', 0x2fa765, 'sport'),      // fica perto dos bancos; no circuito quem treina com a Bella é o papai
   ]);
-  // papai, tio e tia (bonecos 3D): tio e tia andam nas esteiras, o papai fica perto do circuito.
+  // papai, tio e tia (bonecos 3D): a tia e o tio andam nas esteiras ao lado da esteira da Bella (ordem: Bella, tia, tio); o papai fica perto do circuito.
   // No circuito o papai faz os exercícios com a Bella; em "Siga os movimentos" o tio e a tia fazem a dança.
-  [ ['tia', [-8.4, -1.2], Math.PI/2, 0.2, 'walk'], ['tio', [-8.4, 0.5], Math.PI/2, 0.2, 'walk'], ['papai', [-5.9, 0.9], Math.PI/2, 0, null] ].forEach(([id, pos, yaw, y, loop])=>{
+  [ ['tia', [-8.4, -2.9], Math.PI/2, 0.2, 'walk'], ['tio', [-8.4, -1.2], Math.PI/2, 0.2, 'walk'], ['papai', [-5.9, 0.9], Math.PI/2, 0, null] ].forEach(([id, pos, yaw, y, loop])=>{
     const g = GUARDIANS.find(x=>x.id === id); if(!g) return;
     spawnNPCs([{ role:'shopper', cfg:{ skin:0xd9a07a, hairColor: g.gray ? 0xd2d2d2 : 0x3b2517, hairStyle:g.hairStyle, outfitColor:g.outfit, costume:'casual' }, pos, yaw, scale:g.scale, anim:'model', gm:id, modelLoop:loop }]);
     const n = npcs[npcs.length-1]; n.root.position.y = y; attachPaiModel(n, g);
@@ -4693,7 +4746,7 @@ function circuitRound(type){
 }
 function startCircuit(){
   const gym = Zones.gym; const kid = gym.npcs.find(n=>n.def.kid), pai = gym.npcs.find(n=>n.def.gm === 'papai');
-  enterWorkout('circuit', { at:[-1.4, 2.2], others: [pai && [pai, -3.0, 2.2], kid && [kid, -4.5, 2.2]].filter(Boolean), cam:[-2.3, 1.25, 5.6], look:[-2.6, 0.85, 2.2], badge:'CIRCUITO', color:'#2fa765' });
+  enterWorkout('circuit', { at:[-1.4, 2.2], others: pai ? [[pai, -3.0, 2.2]] : kid ? [[kid, -3.0, 2.2]] : [], cam:[-2.0, 1.2, 5.2], look:[-2.1, 0.8, 2.2], badge:'CIRCUITO', color:'#2fa765' });
   const C = Workout.circuit = { rounds: shuffle(['left', 'sum', 'seq', pick(['left','sum'])]).map(circuitRound), i:0, right:0 };
   $('wk-dots').innerHTML = C.rounds.map(()=>'<i></i>').join('');
   circuitBegin();
@@ -5338,6 +5391,19 @@ function izaRemoveDrift(clip){
     for(let c = 0; c < 3; c++){ const d = v[(n-1)*3 + c] - v[c]; for(let i = 0; i < n; i++) v[i*3 + c] -= d*(t[i] - t[0])/span; }
   });
 }
+/* a caminhada do Tripo balança o corpo para os lados e para a frente (até uns 11 cm) e volta de repente no fim do passo:
+   na tela parece que a personagem anda na diagonal. Aqui o quadril fica preso no lugar; só o sobe e desce do passo continua. */
+function izaLockWalk(clip, hip){
+  const tr = clip.tracks.find(t=>t.name === 'Hip.position'); if(!tr || !hip || !hip.parent) return;
+  const Mw = new THREE.Matrix3().setFromMatrix4(hip.parent.matrixWorld), Mi = Mw.clone().invert();
+  const v = tr.values, n = tr.times.length, d = new THREE.Vector3();
+  const p0 = [v[0], v[1], v[2]];
+  for(let i = 0; i < n; i++){
+    d.set(v[i*3] - p0[0], v[i*3+1] - p0[1], v[i*3+2] - p0[2]).applyMatrix3(Mw);
+    d.y = 0; d.applyMatrix3(Mi);
+    v[i*3] -= d.x; v[i*3+1] -= d.y; v[i*3+2] -= d.z;
+  }
+}
 function loadIzabellaModel(){
   if(Iza.ready || Iza.loading || !THREE.GLTFLoader) return;
   Iza.loading = true; Iza.failed = false;
@@ -5353,6 +5419,8 @@ function loadIzabellaModel(){
     Iza.mixer = new THREE.AnimationMixer(model);
     const byName = {};
     gltf.animations.forEach(c=>{ izaRemoveDrift(c); byName[c.name] = c; Iza.actions[c.name] = Iza.mixer.clipAction(c); });
+    model.updateMatrixWorld(true);
+    if(byName.walk) izaLockWalk(byName.walk, model.getObjectByName('Hip'));
     // empurrando o carrinho: pernas e tronco de 'walk' ou 'idle', braços da pose 'push'
     const armBone = /^(L|R)_(Clavicle|Upperarm|Forearm|Hand|Pinky|Ring|Mid|Index|Thumb|Elbow)/;
     if(byName.push) ['walk', 'idle'].forEach(b=>{ if(!byName[b]) return; const c = new THREE.AnimationClip(b + '_push', byName[b].duration, byName[b].tracks.filter(t=>!armBone.test(t.name)).concat(byName.push.tracks.filter(t=>armBone.test(t.name)))); Iza.actions[c.name] = Iza.mixer.clipAction(c); });
@@ -6576,6 +6644,7 @@ async function boot(){
     await step(20, 'Misturando as tintas…');
     initMaterials(); initWorldMaterials(); initHomeMaterials(); initSchoolMaterials(); initClubMaterials();
     await step(30, 'Etiquetando os preços…');
+    await artLoadAll();
     renderThumbnails();
     await step(45, 'Asfaltando as ruas da cidade…');
     buildZone('city');

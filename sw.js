@@ -1,6 +1,6 @@
 /* A Cidade de Bella: guarda os arquivos do jogo no aparelho para ele abrir sem internet.
    Ao publicar uma versão nova do jogo, aumente o número abaixo. */
-const VERSAO = 'cidade-de-bella-v18';
+const VERSAO = 'cidade-de-bella-v19';
 const ARQUIVOS = [
   './',
   'index.html',
@@ -14,6 +14,9 @@ const ARQUIVOS = [
   'models/tia.glb',
   'models/cachorro.glb',
   'models/carro-da-bella.glb',
+  'models/produtos.glb',
+  'models/arvore-da-bella.glb',
+  'models/carrinho-mercado.glb',
   'models/props/bear.glb',
   'models/props/books.glb',
   'models/props/coatRackStanding.glb',
