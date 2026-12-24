@@ -123,6 +123,8 @@ button:focus-visible{outline:3px solid #fff; outline-offset:2px; box-shadow:0 0 
 .cz-opt{background:#fff; border:2px solid var(--line); border-radius:12px; min-height:44px; padding:8px 13px; font-family:var(--font-display); font-weight:700; font-size:14px; color:var(--ink); cursor:pointer; transition:all .12s;}
 .cz-opt.active{background:var(--brand); color:#fff; border-color:var(--brand);}
 .cz-spacer{flex:1;}
+/* o botão de confirmar fica preso no pé do painel; as opções rolam por trás dele */
+.cz-foot{position:sticky; bottom:calc(-18px - var(--safe-b)); flex-shrink:0; margin:0 -22px calc(-18px - var(--safe-b)); padding:16px 22px calc(18px + var(--safe-b)); background:linear-gradient(to bottom, rgba(255,253,248,0), var(--paper) 14px);}
 
 /* ---------- MODAIS ---------- */
 .modal-overlay{position:fixed; inset:0; z-index:80; background:rgba(6,18,12,.62); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); display:none; align-items:center; justify-content:center; padding:16px;}
@@ -419,6 +421,7 @@ body.lesson #lesson-exit{display:block;}
   .chip.place{font-size:14px; padding:7px 12px; order:3;}
   .icon-btn{font-size:20px;} .hud-buttons{gap:6px;}
   .cz-panel{padding:14px 16px;}
+  .cz-foot{bottom:-14px; margin:0 -16px -14px; padding:14px 16px 14px;}
   .cz-panel h2{font-size:20px;}
   .modal-card{padding:20px 18px 16px;}
   #challenge-question{font-size:34px; margin:6px 0 12px;}
@@ -568,13 +571,14 @@ body.lesson #lesson-exit{display:block;}
     <div class="hint">Gire a personagem arrastando na tela.</div>
     <div class="cz-group"><div class="cz-label">Personagem</div><div class="cz-row" id="cz-model-row"></div></div>
     <div class="cz-group"><div class="cz-label">Roupa</div><div class="cz-row" id="cz-costume-row"></div></div>
+    <div class="cz-group hidden"><div class="cz-label">Roupa</div><div class="cz-row" id="cz-izaoutfit-row"></div></div>
     <div class="cz-group"><div class="cz-label">Cor da roupa</div><div class="cz-row" id="cz-outfitcolor-row"></div></div>
     <div class="cz-group"><div class="cz-label">Penteado</div><div class="cz-row" id="cz-hairstyle-row"></div></div>
     <div class="cz-group"><div class="cz-label">Cor do cabelo</div><div class="cz-row" id="cz-haircolor-row"></div></div>
     <div class="cz-group"><div class="cz-label">Tom de pele</div><div class="cz-row" id="cz-skin-row"></div></div>
     <div class="cz-group"><div class="cz-label">Quem fica em casa com você</div><div class="cz-row" id="cz-guardian-row"></div></div>
     <div class="cz-spacer"></div>
-    <button class="btn big block" id="btn-cz-confirm"><svg class="ic"><use href="#i-play"/></svg>Vamos jogar!</button>
+    <div class="cz-foot"><button class="btn big block" id="btn-cz-confirm"><svg class="ic"><use href="#i-play"/></svg>Vamos jogar!</button></div>
   </div>
 </div>
 
@@ -1167,7 +1171,7 @@ const GameState = {
   unlocked: { cart2:false, outfit:false, area:false, special:false },
   currentMissionStats: { answered:0, correct:0, wrong:0, earned:0, spent:0 },
   gameStarted:false, customizing:false, onTitle:true,
-  avatarCfg: { model:'custom', hairStyle:'cacheado', hairColor:0x3b2517, outfitColor:0xff2e88, costume:'hero', skin:0xd9a07a },
+  avatarCfg: { model:'custom', hairStyle:'cacheado', hairColor:0x3b2517, outfitColor:0xff2e88, costume:'hero', skin:0xd9a07a, outfit:'padrao' },
 };
 // atalhos: "etapa atual" = a etapa da atividade escolhida
 Object.defineProperty(GameState, 'missionDone', { get(){ return this.tracks[this.track].done; }, set(v){ this.tracks[this.track].done = v; } });
@@ -2880,7 +2884,8 @@ function animateCharacter(P, dt, speed, opts){
     if(opts.basket){ AR.sh.rotation.x = -0.15; AR.el.rotation.x = -1.3; }
     if(opts.scanning){ AR.sh.rotation.x = -0.7 + Math.sin(S.t*3)*0.25; AR.el.rotation.x = -0.9; AR.sh.rotation.z = 0.25; }
   }
-  P.mouthOpen.visible = S.celebrate > 0; P.mouthSmile.visible = !P.mouthOpen.visible;
+  const semBoca = !!P.model && (P !== avatarRig || useIzabella());   // com o modelo 3D na frente, a boca do boneco de código fica escondida
+  P.mouthOpen.visible = !semBoca && S.celebrate > 0; P.mouthSmile.visible = !semBoca && !(S.celebrate > 0);
   // cabeça: olha para o alvo, balança de leve
   const look = opts.lookYaw || 0;
   S.lookY = lerp(S.lookY, clamp(look, -0.7, 0.7), Math.min(1, dt*4));
@@ -5454,22 +5459,92 @@ function loadIzabellaModel(){
     Iza.mixer = new THREE.AnimationMixer(model);
     const byName = {};
     gltf.animations.forEach(c=>{ izaRemoveDrift(c); byName[c.name] = c; Iza.actions[c.name] = Iza.mixer.clipAction(c); });
+    // a "parada" do Tripo dá um passo de verdade para o lado e volta (uns 18 cm no jogo): fica só o começo, em que ela não sai do lugar, tocado em vai e vem
+    if(byName.idle && THREE.AnimationUtils && THREE.AnimationUtils.subclip){
+      const quieta = THREE.AnimationUtils.subclip(byName.idle, 'idle', 0, 125, 30);      // os primeiros 4,2 segundos
+      if(quieta.duration > 1){ byName.idle = quieta; Iza.actions.idle = Iza.mixer.clipAction(quieta); Iza.actions.idle.setLoop(THREE.LoopPingPong, Infinity); }
+    }
     model.updateMatrixWorld(true);
     if(byName.walk) izaLockWalk(byName.walk, model.getObjectByName('Hip'));
     // empurrando o carrinho: pernas e tronco de 'walk' ou 'idle', braços da pose 'push'
     const armBone = /^(L|R)_(Clavicle|Upperarm|Forearm|Hand|Pinky|Ring|Mid|Index|Thumb|Elbow)/;
     if(byName.push) ['walk', 'idle'].forEach(b=>{ if(!byName[b]) return; const c = new THREE.AnimationClip(b + '_push', byName[b].duration, byName[b].tracks.filter(t=>!armBone.test(t.name)).concat(byName.push.tracks.filter(t=>armBone.test(t.name)))); Iza.actions[c.name] = Iza.mixer.clipAction(c); });
+    if(Iza.actions.idle_push) Iza.actions.idle_push.setLoop(THREE.LoopPingPong, Infinity);
     Iza.hands = [model.getObjectByName('L_Hand'), model.getObjectByName('R_Hand')];
+    model.traverse(o=>{ if(o.isSkinnedMesh) IzaWear.body = o; });
+    IzaWear.baseMap = IzaWear.body && IzaWear.body.material ? IzaWear.body.material.map : null;
     Iza.ready = true; Iza.loading = false;
     if(GameState.avatarCfg.model === 'izabella' && avatar){ const yaw = avatar.rotation.y; buildAvatar(); avatar.rotation.y = yaw; updateBags(); }
   }, undefined, err=>{ Iza.loading = false; Iza.failed = true; console.warn('Modelo da Izabella não carregou:', err && err.message); });
 }
+/* Roupas e equipamentos da Izabella.
+   Cada roupa é a textura dela repintada (models/roupas/bella-<roupa>.jpg) e, às vezes, uma peça a mais: a saia do
+   vestido, o boné. Os equipamentos dos jogos (capacetes, luvas, colete) são peças do mesmo tipo. As peças ficam em
+   models/roupas/roupas.glb e equipamentos.glb, presas ao esqueleto dela, e só são baixadas quando forem usadas.
+   Feitas no Blender: roupas-e-equipamentos/blender/faz_roupas.py e equipamentos/blender/faz_equipamentos.py. */
+const IZA_OUTFITS = [ {id:'padrao', label:'Camiseta e legging'}, {id:'vestido', label:'Vestido rosa', pieces:['saia']}, {id:'passeio', label:'Short e boné', pieces:['bone']}, {id:'natacao', label:'Natação', auto:true} ];
+const IZA_PIECE_FILE = { saia:'roupas', bone:'roupas', capacete_kart:'equipamentos', capacete_boxe:'equipamentos', luva_E:'equipamentos', luva_D:'equipamentos', colete:'equipamentos' };
+const IzaWear = { body:null, baseMap:null, tex:null, texId:'padrao', want:'padrao', loadingId:null, files:{}, pieces:{}, gear:[], mat:null };
+function izaOutfitId(){
+  if(Club.swim) return 'natacao';                 // no clube, de roupa de banho
+  const id = GameState.avatarCfg.outfit;
+  return IZA_OUTFITS.some(o=>o.id === id && !o.auto) ? id : 'padrao';
+}
+function izaLoadPieces(file, done){
+  const F = IzaWear.files[file] || (IzaWear.files[file] = { state:0, waiting:[] });
+  if(F.state === 2){ done(); return; }
+  F.waiting.push(done); if(F.state === 1) return; F.state = 1;
+  new THREE.GLTFLoader().load('models/roupas/' + file + '.glb', gltf=>{
+    const body = IzaWear.body, byName = {}; body.skeleton.bones.forEach(b=>{ byName[b.name] = b; });
+    if(!IzaWear.mat) IzaWear.mat = new THREE.MeshStandardMaterial({ vertexColors:true, skinning:true, roughness:0.8, metalness:0 });
+    const list = []; gltf.scene.traverse(o=>{ if(o.isSkinnedMesh) list.push(o); });
+    list.forEach(o=>{
+      const bones = o.skeleton.bones.map(b=>byName[b.name]); if(bones.some(b=>!b)) return;
+      o.material = IzaWear.mat; o.castShadow = true; o.frustumCulled = false; o.visible = false;
+      body.parent.add(o); o.position.copy(body.position); o.quaternion.copy(body.quaternion); o.scale.copy(body.scale);
+      o.bind(new THREE.Skeleton(bones, o.skeleton.boneInverses), o.bindMatrix);     // passa a seguir o esqueleto da Izabella
+      IzaWear.pieces[o.name] = o;
+    });
+    F.state = 2; F.waiting.splice(0).forEach(f=>f());
+  }, undefined, err=>{ F.state = 0; F.waiting.length = 0; console.warn('As peças não carregaram:', file, err && err.message); });
+}
+function izaShowPieces(){
+  const id = IzaWear.want, O = IZA_OUTFITS.find(o=>o.id === id) || IZA_OUTFITS[0];
+  const dressed = id === 'padrao' || IzaWear.texId === id;                        // a saia e o boné só aparecem junto com a roupa pintada
+  const on = (dressed ? (O.pieces || []) : []).concat(IzaWear.gear);
+  Object.keys(IzaWear.pieces).forEach(k=>{ IzaWear.pieces[k].visible = on.includes(k); });
+  on.forEach(k=>{ const f = IZA_PIECE_FILE[k]; if(f && !IzaWear.pieces[k] && !(IzaWear.files[f] && IzaWear.files[f].state === 2)) izaLoadPieces(f, izaShowPieces); });
+}
+function izaRefreshWear(){
+  if(!Iza.ready || !IzaWear.body || !IzaWear.baseMap) return;
+  const id = izaOutfitId(), mat = IzaWear.body.material, base = IzaWear.baseMap;
+  IzaWear.want = id;
+  if(id === 'padrao'){
+    if(mat.map !== base){ mat.map = base; mat.needsUpdate = true; }
+    if(IzaWear.tex){ IzaWear.tex.dispose(); IzaWear.tex = null; } IzaWear.texId = 'padrao';
+  } else if(IzaWear.texId !== id && IzaWear.loadingId !== id){
+    IzaWear.loadingId = id;
+    new THREE.TextureLoader().load('models/roupas/bella-' + id + '.jpg', tex=>{
+      IzaWear.loadingId = null;
+      tex.flipY = base.flipY; tex.encoding = base.encoding; tex.wrapS = base.wrapS; tex.wrapT = base.wrapT; tex.anisotropy = base.anisotropy;
+      if(IzaWear.want !== id){ tex.dispose(); izaRefreshWear(); return; }          // a criança já trocou de novo enquanto carregava
+      if(IzaWear.tex) IzaWear.tex.dispose();
+      IzaWear.tex = tex; IzaWear.texId = id; mat.map = tex; mat.needsUpdate = true;
+      base.dispose();                                                              // a textura de fábrica sai da placa de vídeo enquanto não é usada (volta sozinha depois)
+      izaShowPieces();
+    }, undefined, ()=>{ IzaWear.loadingId = null; showToast('Não consegui carregar essa roupa. Confira a internet.', 'info'); });
+  }
+  izaShowPieces();
+}
+/* equipamentos dos jogos: izaSetGear(['capacete_kart']), izaSetGear(['capacete_boxe','luva_E','luva_D']), izaSetGear(['colete']); izaSetGear([]) tira tudo */
+function izaSetGear(list){ IzaWear.gear = (list || []).filter(k=>IZA_PIECE_FILE[k]); if(Iza.ready && IzaWear.body) izaShowPieces(); }
 function attachAvatarModel(){
   if(!avatar || !avatarRig) return;
   if(useIzabella()){
     avatar.traverse(o=>{ if(o.isMesh) o.visible = false; });   // esconde só as peças do boneco; o que for preso depois nas mãos continua aparecendo
     Iza.holder.position.set(0, 0, 0); Iza.holder.quaternion.identity();
     avatar.add(Iza.holder); avatarRig.model = Iza;
+    izaRefreshWear();
   } else if(Iza.holder && Iza.holder.parent){ Iza.holder.parent.remove(Iza.holder); }
 }
 function izaPlay(name, fade){
@@ -5499,7 +5574,7 @@ function updateAvatarModel(dt){
   if(swimming){ name = 'swim'; rate = 1.5; }
   else if(S.celebrate > 0){ name = 'jump'; rate = 1.15; }
   else if(exClip && Iza.actions[exClip]){ name = exClip; sync = clamp(ex.t/ex.dur, 0, 1); }      // o movimento acompanha o toque da criança no botão
-  else if(S.speedSmooth > 0.15){ name = (pushing && Iza.actions.walk_push) ? 'walk_push' : 'walk'; rate = clamp(S.speedSmooth/1.8, 0.7, 2.2); }
+  else if(S.speedSmooth > 0.15){ name = (pushing && Iza.actions.walk_push) ? 'walk_push' : 'walk'; rate = clamp(S.speedSmooth/1.8, 0.45, 2.7); }
   else if(pushing && Iza.actions.idle_push){ name = 'idle_push'; }
   izaPlay(name, sync !== null ? 0.08 : 0.18);
   const A = Iza.actions[name];
@@ -5844,14 +5919,21 @@ function moveAvatar(dt){
     else { const km = readKeyboardMove(); f = km.f; r = km.r; }
   }
   const mag = Math.min(1, Math.hypot(f,r));
-  const maxSpeed = Player.cartMesh ? 3.1 : 3.6;
+  // Direcional sensível: pouco empurrão = passo lento; mais empurrão = passo rápido;
+  // segurando no fim do curso por um instante, ela corre (fora de casa e sem carrinho)
+  const canRun = !Player.cartMesh && zone && zone.id !== 'home';
+  Player.runT = clamp((Player.runT||0) + (mag > 0.9 && canRun ? dt : -dt*2.5), 0, 1.1);
+  const runF = canRun ? clamp((Player.runT - 0.35)/0.55, 0, 1) : 0; Player.runF = runF;
+  const walkMax = Player.cartMesh ? 3.1 : 3.4;
+  const maxSpeed = 0.55 + (walkMax - 0.55)*Math.pow(clamp((mag - 0.08)/0.92, 0, 1), 1.7) + runF*2.4;
   let tvx = 0, tvz = 0;
   if(mag > 0.08){
     const len = Math.hypot(f,r); f/=len; r/=len;
     const y = CameraCtl.yaw;
-    tvx = (Math.sin(y)*f + Math.cos(y)*r) * maxSpeed * mag;
-    tvz = (Math.cos(y)*f - Math.sin(y)*r) * maxSpeed * mag;
+    tvx = (Math.sin(y)*f + Math.cos(y)*r) * maxSpeed;
+    tvz = (Math.cos(y)*f - Math.sin(y)*r) * maxSpeed;
   }
+  if(avatar){ avatar.rotation.order = 'YXZ'; avatar.rotation.x = lerp(avatar.rotation.x, runF*0.17, Math.min(1, dt*8)); }
   const acc = Math.min(1, dt * (mag > 0.08 ? 9 : 12));
   Player.vx = lerp(Player.vx, tvx, acc); Player.vz = lerp(Player.vz, tvz, acc);
   const speed = Math.hypot(Player.vx, Player.vz);
@@ -5924,7 +6006,7 @@ function interactionLabel(it){
   if(it.type === 'product') return { verb:'Pegar', title: it.data.name, sub: it.data.category, price: it.data.price, thumb: THUMBS[it.data.id] };
   if(it.type === 'challenge') return { verb:'Responder', title:'Totem de desafio', sub:'Acerte de primeira e ganhe dinheiro', icon:'?' };
   if(it.type === 'cart_pickup') return Player.cartMesh ? null : { verb:'Pegar', title:'Carrinho', sub:'Para levar as compras', icon:'cart' };
-  if(it.type === 'door') return { verb: it.data.locked ? 'Olhar' : 'Entrar', title: it.data.label, sub: it.data.sub, icon:'door' };
+  if(it.type === 'door') return { verb: it.data.locked ? 'Olhar' : (it.data.to === 'city' ? 'Sair' : 'Entrar'), title: it.data.label, sub: it.data.sub, icon:'door' };
   if(it.type === 'fridge') return { verb:'Abrir', title:'Geladeira', sub: stageStep(currentMission()) === 'home' ? 'Guardar as compras' : 'Ver o que falta em casa', icon:'list' };
   if(it.type === 'talk') return { verb:'Falar', title: guardian().label, sub:'O que eu faço agora?', icon:'talk' };
   if(it.type === 'pet') return GameState.petWalk ? { verb:'Deixar', title:'Cachorrinho', sub:'Deixar descansando em casa', icon:'star' } : { verb:'Passear', title:'Cachorrinho', sub:'Levar para passear na guia', icon:'star' };
@@ -6463,6 +6545,9 @@ function renderCustomizeUI(){
   options('cz-model-row', AVATAR_MODELS, cfg.model || 'custom', v=>{ cfg.model = v; if(v === 'izabella' && Iza.failed) showToast('Não consegui carregar a Izabella. Confira a internet.', 'info'); apply(); });
   const isIza = cfg.model === 'izabella';
   ['cz-costume-row','cz-outfitcolor-row','cz-hairstyle-row','cz-haircolor-row','cz-skin-row'].forEach(id=>$(id).parentElement.classList.toggle('hidden', isIza));
+  $('cz-izaoutfit-row').parentElement.classList.toggle('hidden', !isIza);
+  const izaList = IZA_OUTFITS.filter(o=>!o.auto);                                  // a roupa de natação entra sozinha no clube
+  options('cz-izaoutfit-row', izaList, izaList.some(o=>o.id === cfg.outfit) ? cfg.outfit : 'padrao', v=>{ cfg.outfit = v; apply(); });
   options('cz-costume-row', COSTUMES, cfg.costume, v=>{ cfg.costume = v; apply(); });
   swatches('cz-outfitcolor-row', OUTFIT_COLORS, cfg.outfitColor, 'outfit', v=>{ cfg.outfitColor = v; apply(); });
   options('cz-hairstyle-row', HAIR_STYLES, cfg.hairStyle, v=>{ cfg.hairStyle = v; apply(); });
