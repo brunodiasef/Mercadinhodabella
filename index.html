@@ -394,14 +394,15 @@ button:focus-visible{outline:3px solid #fff; outline-offset:2px; box-shadow:0 0 
 #wk-tiles{display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%;} #wk-tiles.showing .mv-tile{pointer-events:none;} #wk-tiles .mv-tile:active{transform:scale(.95);}
 #wk-dots{display:flex; gap:8px;} #wk-dots i{width:14px; height:14px; border-radius:50%; background:#e3dccb;} #wk-dots i.ok{background:#2fa765;} #wk-dots i.now{background:#ffb000; box-shadow:0 0 0 3px rgba(255,176,0,.3);}
 #wk-count{position:fixed; top:9%; left:calc((100% - min(380px,46%))/2); transform:translateX(-50%); z-index:55; display:none; flex-direction:column; align-items:center; pointer-events:none; color:#fff; text-shadow:0 3px 0 rgba(0,0,0,.35), 0 0 18px rgba(0,0,0,.45); font-family:var(--font-display); font-weight:800;}
-body.workout #wk-count{display:flex;} #wk-count-big{font-size:92px; line-height:.95;} #wk-count-small{font-size:22px;}
+body.workout #wk-count{display:flex;} #wk-count{top:auto; bottom:calc(14px + var(--safe-b)); flex-direction:row; align-items:center; gap:10px; padding:6px 20px 4px; border-radius:18px; background:rgba(20,40,30,.82); text-shadow:none; white-space:nowrap;} #wk-count-big{font-size:46px; line-height:1;} #wk-count-small{font-size:21px; line-height:1.2;} #wk-count-big:empty, #wk-count-small:empty{display:none;} body.workout #wk-count:not(:has(span:not(:empty))){display:none;}
 #wk-count.pop #wk-count-big{animation:wkpop .22s ease;} @keyframes wkpop{0%{transform:scale(1.5)}100%{transform:scale(1)}}
+body.workout #minimap-wrap, body.lesson #minimap-wrap{display:none !important;}
 body.workout #mission-card, body.workout #minimap, body.workout .hud-buttons, body.workout #interact-prompt, body.workout #hud-bottom-hint, body.workout #zone-banner{display:none !important;}
 body.workout #challenge-modal{background:none; backdrop-filter:none; -webkit-backdrop-filter:none; justify-content:flex-end; padding:0; pointer-events:none;}
 body.workout #challenge-modal .modal-card{pointer-events:auto; width:min(380px,46%); max-width:none; height:100%; max-height:none; border-radius:0; display:flex; flex-direction:column; justify-content:center; overflow:auto; box-shadow:-8px 0 30px rgba(0,0,0,.25); animation:none;}
 body.workout #challenge-question{font-size:26px; line-height:1.2;}
 body.lesson #challenge-modal, body.lesson #challenge-modal .modal-card{visibility:hidden !important; opacity:0 !important; animation:none !important; pointer-events:none; background:none; backdrop-filter:none; -webkit-backdrop-filter:none;}
-body.lesson #chip-zone, body.lesson #mission-card, body.lesson #minimap, body.lesson .hud-buttons, body.lesson #interact-prompt, body.lesson #hud-bottom-hint, body.lesson #zone-banner{display:none !important;}
+body.lesson #chip-zone, body.workout #chip-zone, body.lesson #mission-card, body.lesson #minimap, body.lesson .hud-buttons, body.lesson #interact-prompt, body.lesson #hud-bottom-hint, body.lesson #zone-banner{display:none !important;}
 #btn-home{position:fixed; top:62px; left:calc(12px + var(--safe-l)); z-index:85; display:flex; align-items:center; gap:7px; background:#e8590c; color:#fff; font-family:var(--font-display); font-weight:800; font-size:16px; line-height:1; padding:9px 14px 9px 11px; border-radius:14px; border:2px solid rgba(255,255,255,.85); box-shadow:0 4px 0 rgba(0,0,0,.22); cursor:pointer;}
 #btn-home .ic{width:20px; height:20px;} #btn-home:active{transform:translateY(2px); box-shadow:0 2px 0 rgba(0,0,0,.22);} #btn-home.hidden{display:none;} #btn-home.atras{z-index:20;}
 /* corrida de kart */
@@ -411,6 +412,14 @@ body.kart #kart-hud{display:flex;}
 #kart-hud .chip.moedas{padding-left:8px;}
 #kart-exit{position:fixed; right:calc(16px + var(--safe-r)); bottom:calc(16px + var(--safe-b)); z-index:31; display:none;}
 body.kart #kart-exit{display:inline-flex;}
+#kart-touch{display:none;} body.kart.kt-on #kart-touch{display:block;}
+#kt-dir, #kt-ped{position:fixed; bottom:calc(16px + var(--safe-b)); z-index:30; display:flex; align-items:flex-end; gap:12px; touch-action:none;} #kt-ped{left:calc(16px + var(--safe-l));} #kt-dir{right:calc(18px + var(--safe-r)); width:140px; height:140px; border-radius:50%; background:rgba(20,30,25,.5); border:3px solid rgba(255,255,255,.6); align-items:center; justify-content:space-between; gap:0; padding:0 3px; box-sizing:border-box; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent;} .kt-seta{width:32px; height:32px; fill:none; stroke:#fff; stroke-width:7; stroke-linecap:round; stroke-linejoin:round; pointer-events:none;} #kt-bola{position:absolute; left:50%; top:50%; width:62px; height:62px; margin:-31px 0 0 -31px; border-radius:50%; background:linear-gradient(#ffffff,#e9e3d4); box-shadow:0 5px 12px rgba(0,0,0,.35); pointer-events:none;} #kt-dir.on{border-color:#fff;}
+.kt-b{display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; font-family:var(--font-display); font-weight:800; line-height:1; touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent;} .kt-b *{pointer-events:none;}
+.kt-b svg{width:46px; height:46px; fill:none; stroke:currentColor; stroke-width:7; stroke-linecap:round; stroke-linejoin:round;}
+#kt-gas{width:116px; height:116px; border-radius:50%; background:linear-gradient(#2fae66,#17713f); border:3px solid #fff; box-shadow:0 7px 0 #0d4a29; font-size:15px;} #kt-gas svg{width:42px; height:42px; margin-bottom:2px;}
+#kt-freio{width:74px; height:74px; border-radius:50%; background:linear-gradient(#d9484d,#a92a30); border:3px solid #fff; box-shadow:0 5px 0 #6d161b; font-size:14px;}
+.kt-b.on{transform:translateY(4px); box-shadow:0 1px 0 rgba(0,0,0,.35) !important; filter:brightness(1.25);}
+body.kart.kt-on #kart-exit{top:calc(12px + var(--safe-t, 0px)); bottom:auto;}
 #kart-count{position:fixed; inset:0; z-index:27; display:none; align-items:center; justify-content:center; pointer-events:none; font-family:var(--font-display); font-weight:800; font-size:min(38vh, 200px); color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.28), 0 0 44px rgba(0,0,0,.35);}
 #kart-count.show{display:flex; animation:kartPop .45s ease-out;}
 @keyframes kartPop{ from{transform:scale(1.6); opacity:0;} to{transform:scale(1); opacity:1;} }
@@ -486,7 +495,7 @@ body.lesson #lesson-exit{display:block;}
   .hm-story{font-size:17px; padding:12px; line-height:1.4;} #lt-img{width:60px; height:60px;} .lt-tile{width:44px; height:46px; font-size:24px;} #lt-slots span{width:38px; height:42px; font-size:24px;}
   #home-modal .modal-card{max-width:620px;}
   #challenge-modal .modal-card{max-width:600px; padding:12px 16px 10px;} #challenge-question{margin:4px 0 8px;} #challenge-question.long{font-size:18px; line-height:1.2;} .opts{gap:8px;} .opt-btn.text{font-size:16px; padding:9px 8px;} #challenge-hint-text{font-size:14px; padding:6px 10px; margin-bottom:8px;} #challenge-feedback{font-size:14px;} #challenge-hint-btn{margin-top:4px;}
-  #wk-panel{gap:8px; padding:10px 12px;} #wk-text{font-size:17px; min-height:44px;} #wk-btn, #wk-tread{font-size:22px; padding:16px 8px;} #wk-aim{flex-direction:row; gap:6px;} #wk-aim button{flex:1; font-size:14px; padding:14px 2px;} #wk-tiles{gap:7px;} #wk-tiles .mv-tile{padding:8px 6px;} #wk-tiles .mv-tile b{font-size:26px;} #wk-count-big{font-size:64px;} #wk-count-small{font-size:17px;} body.workout #challenge-question{font-size:20px; margin:4px 0 8px;} body.workout .opt-btn{padding:8px 6px; font-size:21px;}
+  #wk-panel{gap:8px; padding:10px 12px;} #wk-text{font-size:17px; min-height:44px;} #wk-btn, #wk-tread{font-size:22px; padding:16px 8px;} #wk-aim{flex-direction:row; gap:6px;} #wk-aim button{flex:1; font-size:14px; padding:14px 2px;} #wk-tiles{gap:7px;} #wk-tiles .mv-tile{padding:8px 6px;} #wk-tiles .mv-tile b{font-size:26px;} #wk-count-big{font-size:38px;} #wk-count-small{font-size:18px;} body.workout #challenge-question{font-size:20px; margin:4px 0 8px;} body.workout .opt-btn{padding:8px 6px; font-size:21px;}
   #activity-modal .modal-card{max-width:760px; padding-top:16px;} #activity-modal h2{font-size:21px; margin-bottom:10px;} #am-grid{grid-template-columns:repeat(3,1fr); gap:8px;} .am-card{padding:8px;} .am-ico{width:40px; height:40px; font-size:20px;} .am-ico b{font-size:14px;} .am-txt b{font-size:15px;} .am-txt small{font-size:11.5px;}
   .dest-grid{grid-template-columns:repeat(4,1fr);} .dest-btn{font-size:15px; padding:12px 6px; white-space:nowrap;}
   #moves-modal .modal-card{max-width:640px;} #mv-tiles{grid-template-columns:repeat(4,1fr);} .mv-tile{padding:10px 6px;} .mv-tile b{font-size:30px;}
@@ -822,6 +831,10 @@ body.lesson #lesson-exit{display:block;}
 <!-- CORRIDA DE KART -->
 <div id="kart-hud"><div class="chip" id="kh-lap">Volta 1 de 3</div><div class="chip" id="kh-pos">4º lugar</div><div class="chip moedas"><span class="coin"></span><span id="kh-coins-n">0</span></div></div>
 <button class="btn small secondary" id="kart-exit">Sair da corrida</button>
+<div id="kart-touch" aria-label="Controles do kart">
+  <div id="kt-ped"><div class="kt-b" id="kt-gas" role="button"><svg viewBox="0 0 48 48"><path d="M12 27 24 15l12 12M12 38l12-12 12 12"/></svg><span>ACELERAR</span></div><div class="kt-b" id="kt-freio" role="button"><span>FREAR</span></div></div>
+  <div id="kt-dir" role="slider" aria-label="Direcional: arraste para os lados para virar"><svg class="kt-seta" viewBox="0 0 48 48"><path d="M29 14 19 24l10 10"/></svg><svg class="kt-seta" viewBox="0 0 48 48"><path d="M19 14l10 10-10 10"/></svg><div id="kt-bola"></div></div>
+</div>
 <div id="kart-count"></div>
 <div id="kart-msg"></div>
 <div class="modal-overlay" id="kart-pista-modal">
@@ -1797,8 +1810,16 @@ function initScene(){
 function applyQuality(){
   if(!renderer) return;
   const hi = GameState.quality === 'high';
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, hi ? 2 : 1.25));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, hi ? 2 : Nitidez.max));
   _fitW = 0; fitRenderer();
+}
+/* no modo LEVE (celular) a imagem começa nítida; se o aparelho não der conta, a nitidez baixa um degrau de cada vez */
+const Nitidez = { max:2, t:0, n:0, ruim:0 };
+function nitidezMede(bruto){
+  if(GameState.quality === 'high' || Nitidez.max <= 1.25 || bruto > 0.4 || document.hidden) return;
+  Nitidez.t += bruto; Nitidez.n++; if(Nitidez.t < 1.5) return;
+  const fps = Nitidez.n/Nitidez.t; Nitidez.t = Nitidez.n = 0; Nitidez.ruim = fps < 36 ? Nitidez.ruim + 1 : 0;
+  if(Nitidez.ruim >= 2){ Nitidez.ruim = 0; Nitidez.max = Math.max(1.25, Nitidez.max - 0.25); applyQuality(); }
 }
 function applyShadowQuality(){
   if(!sunLight) return;
@@ -3969,8 +3990,18 @@ function schoolDesk(x, z){
   [[0.34,-0.16],[0.34,0.16],[0.66,-0.16],[0.66,0.16]].forEach(([a,c])=>sBox('metalDark', 0.025, 0.38, 0.025, x+a, 0.19, z+c));
   addCollider(x-0.34, x+0.72, z-0.29, z+0.29, 1);
 }
+/* bebedouro de galão: gabinete, torneiras, bandeja, galão com água e copos; a frente olha para o lado -z */
+function bebedouro(x, z){
+  initDoorMaterials(); if(!M.ptglassAgua) M.ptglassAgua = new THREE.MeshStandardMaterial({ color:0x58b8ea, roughness:0.08, metalness:0.05, transparent:true, opacity:0.62 });
+  const b = (k, w, h, d, px, y, pz)=>sBox(k, w, h, d, x + px, y, z + pz), c = (k, r0, r1, h, y, px, pz)=>addStatic(k, xf(new THREE.CylinderGeometry(r0, r1, h, 20), x + (px||0), y, z + (pz||0)));
+  b('ptBranco', 0.42, 0.98, 0.4, 0, 0.5, 0); b('ptGrafite', 0.44, 0.05, 0.42, 0, 0.025, 0); b('ptAzul', 0.34, 0.26, 0.02, 0, 0.8, -0.205); b('ptGrafite', 0.3, 0.02, 0.12, 0, 0.6, -0.25); b('ptBranco', 0.34, 0.03, 0.14, 0, 0.585, -0.25);
+  [[-0.08,'ptAzul'],[0.08,'ptVerm']].forEach(([px, k])=>{ b(k, 0.045, 0.045, 0.07, px, 0.8, -0.24); c('ptBranco', 0.012, 0.012, 0.05, 0.765, px, -0.262); });
+  b('ptAzul', 0.3, 0.3, 0.01, 0, 0.3, -0.203); c('ptBranco', 0.14, 0.17, 0.05, 1.01);
+  c('ptglassAgua', 0.055, 0.055, 0.08, 1.06); c('ptglassAgua', 0.15, 0.06, 0.07, 1.13); c('ptglassAgua', 0.15, 0.15, 0.3, 1.315); [1.22, 1.31, 1.4].forEach(y=>c('ptAzul', 0.153, 0.153, 0.012, y)); c('ptAzul', 0.1, 0.15, 0.04, 1.485);
+  c('ptBranco', 0.035, 0.028, 0.32, 0.86, 0.26, -0.08);      // copos
+}
 function roomSign(text, color, x, y, z, ry){
-  const s = makeSign(1.8, 0.4, 540, 120, (g,w,h)=>{ g.fillStyle = color; rr(g,0,0,w,h,24); g.fill(); textC(g, text, w/2, h/2+4, w-40, 70, '#fff', 800); });
+  const s = makeSign(1.8, 0.4, 540, 120, (g,w,h)=>{ g.fillStyle = color; rr(g,0,0,w,h,24); g.fill(); textC(g, text, w/2, h/2+4, w-40, 70, '#fff', 800); }, { transparent:true });
   s.position.set(x, y, z); s.rotation.y = ry; Z.add(s);
 }
 function buildSchool(){
@@ -4324,7 +4355,7 @@ function buildGym(){
   sBox('white', 3.2, 1.05, 0.6, 6.6, 0.525, 5.0); sBox('red', 3.2, 0.2, 0.02, 6.6, 0.75, 4.69); sBox('stone', 3.3, 0.05, 0.7, 6.6, 1.08, 5.0); addCollider(4.9, 8.3, 4.6, 5.4, 1.1);
   roomSign('RECEPÇÃO', '#e5484d', 6.6, 2.5, 6.97, Math.PI);
   [2.2, 2.8, 3.4].forEach((z,i)=>sBox(['locker1','locker2','locker3'][i], 0.45, 1.8, 0.56, 9.72, 0.9, z)); addCollider(9.45, 10, 1.85, 3.75, 1.8);
-  sBox('alu', 0.36, 1.0, 0.36, -9.6, 0.5, 6.4); addStatic('poolTile', xf(new THREE.CylinderGeometry(0.15,0.15,0.4,10), -9.6, 1.2, 6.4)); addCollider(-9.85, -9.35, 6.15, 6.65, 1.4);
+  bebedouro(-9.45, 6.72); addCollider(-9.75, -9.15, 6.3, 7, 1.6);
   // esteiras e bicicletas
   [-4.6, -2.9, -1.2, 0.5].forEach(z=>{ sBox('metalDark', 1.8, 0.16, 0.72, -8.5, 0.1, z); sBox('black', 1.5, 0.02, 0.5, -8.45, 0.19, z); [-0.3,0.3].forEach(o=>sBox('alu', 0.05, 1.15, 0.05, -7.8, 0.72, z+o)); sBox('metalDark', 0.1, 0.34, 0.66, -7.82, 1.36, z); sBox('lightEmit', 0.02, 0.2, 0.36, -7.88, 1.38, z); [-0.3,0.3].forEach(o=>sBox('alu', 0.7, 0.04, 0.04, -8.15, 1.1, z+o)); addCollider(-9.45, -7.6, z-0.4, z+0.4, 1.4); });
   [2.6, 4.2].forEach(z=>{ addStatic('metalDark', xf(new THREE.TorusGeometry(0.3, 0.04, 6, 16), -8.2, 0.34, z)); sBox('red', 0.9, 0.08, 0.1, -8.6, 0.55, z); sBox('metalDark', 0.06, 0.6, 0.06, -8.9, 0.8, z); sBox('black', 0.26, 0.06, 0.2, -8.95, 1.1, z); sBox('metalDark', 0.06, 0.75, 0.06, -8.2, 0.9, z); sBox('alu', 0.05, 0.05, 0.46, -8.15, 1.28, z); addCollider(-9.2, -7.8, z-0.35, z+0.35, 1.3); });
@@ -4722,6 +4753,11 @@ function exercisePose(P, kind, u, dir){
   } else if(kind === 'kick'){
     const k = u < 0.35 ? 0.7*(u/0.35) : u < 0.6 ? 0.7 - 2.0*((u - 0.35)/0.25) : -1.3*(1 - (u - 0.6)/0.4);
     R.hip.rotation.x = k; R.knee.rotation.x = u < 0.45 ? 0.9*a : 0.1; AL.sh.rotation.x = k*0.6; AR.sh.rotation.x = -k*0.4;
+  } else if(kind === 'lateral'){
+    [AL, AR].forEach(A=>{ A.sh.rotation.x = 0; A.sh.rotation.z = A.s*(0.12 + 1.4*a); A.el.rotation.x = -0.12; });
+  } else if(kind === 'wsquat'){
+    const h = 1.2*a, s = 0.9*a; [L, R].forEach(G=>{ G.hip.rotation.x = -h; G.knee.rotation.x = h + s; G.ankle.rotation.x = -s; });
+    P.body.position.y = -(0.3*(1 - Math.cos(h)) + 0.3*(1 - Math.cos(s))); P.upper.rotation.x = 0.25*a; [AL, AR].forEach(A=>{ A.sh.rotation.x = -0.25*a; A.sh.rotation.z = A.s*0.16; A.el.rotation.x = -0.05; });
   } else if(kind === 'press'){
     [AL, AR].forEach(A=>{ A.sh.rotation.x = 0; A.sh.rotation.z = A.s*(0.6 + 2.2*a); A.el.rotation.x = -1.6*(1 - a); });
   }
@@ -4730,7 +4766,7 @@ function dumbbell(matKey){
   const g = new THREE.Group();
   const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.15, 8), M.chrome); bar.rotation.z = Math.PI/2; g.add(bar);
   [-0.07, 0.07].forEach(x=>{ const w = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.045, 12), M[matKey]); w.rotation.z = Math.PI/2; w.position.x = x; w.castShadow = true; g.add(w); });
-  g.position.set(0, -0.045, 0.01); return g;
+  g.position.set(0, -0.045, 0.01); if(typeof useIzabella === 'function' && useIzabella()) g.position.set(0, 0, 0); return g;      // na Izabella, a barra fica na palma
 }
 
 const Workout = { active:false, kind:null, actors:[], cam:null, look:null, saved:null, state:'', t:0 };
@@ -4748,7 +4784,7 @@ function enterWorkout(kind, o){
   Workout.me = wkActor(avatarRig, avatar); Workout.actors.push(Workout.me);
   (o.others||[]).forEach(([n, x, z])=>{ const A = wkActor(n.rig, n.root); A.npc = n; n.root.position.set(x, 0, z); n.root.rotation.y = 0; Workout.actors.push(A); });
   Workout.buddy = Workout.actors[1] || null;
-  document.body.classList.add('workout'); showMobileControls(false); closeCartPanel();
+  document.body.classList.add('workout'); showMobileControls(false); closeCartPanel(); placeHomeBtn();
   interactables.forEach(it=>{ if(it.marker) it.marker.visible = false; });
   $('wk-badge').textContent = o.badge; $('wk-badge').style.background = o.color;
   $('wk-btn').style.display = 'none'; $('wk-tread').style.display = 'none'; $('wk-aim').style.display = 'none'; $('wk-tiles').style.display = 'none'; $('wk-dots').innerHTML = ''; wkSay(''); wkCount('', '');
@@ -4795,11 +4831,14 @@ function goHome(){
 function placeHomeBtn(){
   const b = $('btn-home'), tl = document.querySelector('.hud-tl'); if(!b || !tl) return;
   b.classList.toggle('hidden', $('hud').classList.contains('hidden') || !GameState.gameStarted || !!GameState.customizing);
-  if(document.body.classList.contains('lesson')){ b.classList.remove('atras');      // na aula: na fileira de cima, ao lado das estrelas, fora da lousa
+  if(document.body.classList.contains('lesson') || document.body.classList.contains('workout')){ b.classList.remove('atras');      // na aula e nos treinos: na fileira de cima, ao lado das estrelas, fora da lousa
     const p = $('chip-points').getBoundingClientRect(); if(p.height){ b.style.top = Math.round(p.top + (p.height - b.offsetHeight)/2) + 'px'; b.style.left = Math.round(p.right + 10) + 'px'; } return;
   }
   b.style.left = '';
   const r = tl.getBoundingClientRect(); if(r.height) b.style.top = Math.round(r.bottom + 8) + 'px';
+  // no celular o mapa fica logo abaixo: aí o botão vai para o lado da etiqueta do lugar, fora do mapa
+  const mp = $('minimap').getBoundingClientRect(), zc = $('chip-zone').getBoundingClientRect(), L = b.getBoundingClientRect().left, T = Math.round(r.bottom + 8);
+  if(r.height && mp.height && zc.height && L < mp.right + 6 && L + b.offsetWidth > mp.left - 6 && T < mp.bottom && T + b.offsetHeight > mp.top){ b.style.left = Math.round(Math.max(zc.right, mp.right) + 8) + 'px'; b.style.top = Math.round(zc.top + (zc.height - b.offsetHeight)/2) + 'px'; }
   // se for tapar a janela aberta (celular), fica atrás dela; toda janela tem o seu botão de fechar
   const h = b.getBoundingClientRect();
   b.classList.toggle('atras', [...document.querySelectorAll('.modal-overlay.show .modal-card')].some(c=>{ const k = c.getBoundingClientRect(); return k.left < h.right && k.right > h.left && k.top < h.bottom && k.bottom > h.top; }));
@@ -4890,14 +4929,14 @@ function circuitPayoff(){
 
 /* ------------------------------- PESOS ------------------------------- */
 function startWeights(){
-  enterWorkout('weights', { at:[7.6, -1.9], cam:[7.3, 1.2, 1.3], look:[7.5, 0.82, -1.9], badge:'PESOS', color:'#3a3d42' });
-  Workout.bells = avatarRig.arms.map((A, i)=>{ const d = dumbbell(i ? 'matR' : 'matB'); A.hand.add(d); return d; });
-  Workout.me.loop = { kind:'curl', dur:1.5 };
-  wkSay('A Bella levanta os pesos enquanto você faz as contas.'); wkCount('', '');
-  let wasOpen = false, t = 0, n = 0;
+  enterWorkout('weights', { at:[7.6, -1.9], cam:[7.25, 1.15, 0.65], look:[7.56, 0.78, -1.9], badge:'PESOS', color:'#3a3d42' });
+  Workout.bells = avatarRig.arms.map((A, i)=>{ const d = dumbbell('matR'); A.hand.add(d); return d; });
+  const troca = k=>{ const E = WK_PESOS[k % WK_PESOS.length]; Workout.me.loop = { kind:E.kind, dur:E.dur }; wkCount('', E.nome); };      // um exercício diferente em cada pergunta
+  troca(0); wkSay('A Bella levanta os pesos enquanto você faz as contas.');
+  let wasOpen = false, t = 0, n = 0, qual = 0;
   Workout.tick = (dt)=>{
     const open = $('challenge-modal').classList.contains('show');
-    if(wasOpen && !open && challengeAnswered && !challengeMissed){ n++; Workout.me.queue.push({ kind:'press', dur:0.9, dir:0, t:0 }); }   // acertou: levanta acima da cabeça
+    if(run && run.i !== qual){ qual = run.i; troca(qual); }
     wasOpen = open; t = open || run ? 0 : t + dt;
     if(t > 0.05){ Workout.tick = null; exitWorkout(); }
   };
@@ -5007,17 +5046,19 @@ const GYM_TASKS = ['circuit', 'weights', 'moves', 'treadmill'];
 const Gym = { thirsty:false };
 function startWater(){
   if(!Gym.thirsty){ showToast('Você já bebeu água. Pode treinar!', 'info'); return; }
-  enterWorkout('water', { at:[-7.2, 5.9], yaw:Math.PI, cam:[-6.7, 1.2, 3.1], look:[-7.2, 0.82, 5.9], badge:'HORA DA ÁGUA', color:'#1f9bd1' });
-  const bottle = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.13, 12), M.poolTile); body.position.y = 0.065; bottle.add(body);
-  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.02, 0.035, 10), M.matB); cap.position.y = 0.147; bottle.add(cap);
-  bottle.position.set(0, -0.05, 0.02); bottle.rotation.x = Math.PI; avatarRig.arms[1].hand.add(bottle); Workout.bells = [bottle];
+  enterWorkout('water', { at:[-7.2, 5.9], yaw:Math.PI, cam:[-6.8, 1.15, 3.45], look:[-7.3, 0.8, 5.9], badge:'HORA DA ÁGUA', color:'#1f9bd1' });
+  const bottle = new THREE.Group(), garrafa = new THREE.Group(); bottle.add(garrafa); initDoorMaterials();
+  const parte = (g, m, y)=>{ const p = new THREE.Mesh(g, m); p.position.y = y; p.castShadow = true; garrafa.add(p); };      // o meio da garrafa fica na palma
+  parte(new THREE.CylinderGeometry(0.034, 0.032, 0.13, 18), M.ptAzul, -0.005); parte(new THREE.CylinderGeometry(0.0348, 0.0348, 0.022, 18), M.ptBranco, -0.045); parte(new THREE.CylinderGeometry(0.02, 0.034, 0.022, 18), M.ptAzul, 0.071);
+  parte(new THREE.CylinderGeometry(0.021, 0.021, 0.02, 14), M.ptRosa, 0.092); parte(new THREE.CylinderGeometry(0.009, 0.012, 0.028, 10), M.ptBranco, 0.115); Pega.bico = 0.128; Pega.gole = 0;
+  if(useIzabella()) garrafa.rotation.z = -Math.PI/2; else { bottle.position.set(0, -0.05, 0.02); bottle.rotation.x = Math.PI; }
+  avatarRig.arms[1].hand.add(bottle); Workout.bells = [bottle];
   let n = 0; const need = 3;
   wkSay('Depois do exercício o corpo pede água.<br>Beba <b>3 goles</b>!'); wkCount('0', 'de 3 goles');
   const b = $('wk-tread'); b.textContent = 'BEBER!'; b.className = 'water'; b.style.display = ''; b.disabled = false; Workout.state = 'drink';
   Workout.onDrink = ()=>{
     if(Workout.state !== 'drink' || Workout.me.cur || n >= need) return;
-    n++; Audio1.pick(); wkMove(Workout.me, 'drink', 1.1); wkCount(String(n), 'de 3 goles');
+    n++; Audio1.pick(); wkMove(Workout.me, 'drink', 1.5); wkCount(String(n), 'de 3 goles');
     if(n < need) return;
     b.disabled = true; Workout.state = 'wait';
     wkAfter(0.2, ()=>{ Gym.thirsty = false; avatarRig.state.celebrate = 0.9; wkSay('Pronto! Agora você pode continuar o treino.'); GameState.points += 5; updateHUD(); setTimeout(()=>{ if(Workout.active && Workout.kind === 'water'){ exitWorkout(); showToast('Água bebida! +5 pontos', 'points'); } }, 1400); });
@@ -5884,6 +5925,30 @@ function startKart(n){
     setTimeout(()=>{ activateZone(cfg.zona, 'grid'); KT = cfg; kartBegin(); setTimeout(()=>{ $('fade').classList.remove('on'); traveling = false; }, 220); }, 320);
   })();
 }
+/* celular: pedais na esquerda (acelerar e frear) e direcional redondo na direita (só vira), um dedo em cada lado.
+   No direcional a curva acompanha o dedo: empurrar pouco vira pouco. */
+const KTouch = { dedos:{}, volante:null, dir:0, gas:false, freio:false, ajuda:1.9, volta:0.3 };   // ajuda: o quanto o kart se endireita sozinho
+function ktouchAtualiza(){
+  const v = Object.values(KTouch.dedos); KTouch.gas = v.includes('kt-gas'); KTouch.freio = v.includes('kt-freio');
+  ['kt-gas','kt-freio'].forEach(id=>$(id).classList.toggle('on', v.includes(id)));
+}
+function ktouchVolante(x){                       // x: -1 (esquerda) a 1 (direita)
+  const m = Math.abs(x); KTouch.dir = m < 0.12 ? 0 : -Math.sign(x)*Math.pow((m - 0.12)/0.88, 1.25);
+  $('kt-bola').style.transform = `translateX(${(x*36).toFixed(1)}px)`; $('kt-dir').classList.toggle('on', KTouch.volante !== null);
+}
+function ktouchSolta(){ KTouch.dedos = {}; KTouch.volante = null; ktouchAtualiza(); ktouchVolante(0); }
+{ const g = $('kt-ped'), ids = ['kt-gas','kt-freio'];
+  const qual = e=>{ let m = ids[0], md = 1e9; ids.forEach(id=>{ const r = $(id).getBoundingClientRect(), d = Math.max(0, Math.abs(e.clientX - (r.left + r.right)/2) - r.width/2); if(d < md){ md = d; m = id; } }); return m; };
+  g.addEventListener('pointerdown', e=>{ e.preventDefault(); try{ g.setPointerCapture(e.pointerId); }catch(x){} KTouch.dedos[e.pointerId] = qual(e); ktouchAtualiza(); });
+  g.addEventListener('pointermove', e=>{ if(!(e.pointerId in KTouch.dedos)) return; const q = qual(e); if(KTouch.dedos[e.pointerId] !== q){ KTouch.dedos[e.pointerId] = q; ktouchAtualiza(); } });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>g.addEventListener(t, e=>{ if(e.pointerId in KTouch.dedos){ delete KTouch.dedos[e.pointerId]; ktouchAtualiza(); } }));
+  const v = $('kt-dir'), lado = e=>{ const r = v.getBoundingClientRect(); ktouchVolante(clamp((e.clientX - (r.left + r.right)/2)/46, -1, 1)); };
+  v.addEventListener('pointerdown', e=>{ e.preventDefault(); try{ v.setPointerCapture(e.pointerId); }catch(x){} KTouch.volante = e.pointerId; lado(e); });
+  v.addEventListener('pointermove', e=>{ if(e.pointerId === KTouch.volante) lado(e); });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>v.addEventListener(t, e=>{ if(e.pointerId === KTouch.volante){ KTouch.volante = null; ktouchVolante(0); } }));
+  [g, v].forEach(q=>q.addEventListener('contextmenu', e=>e.preventDefault()));
+}
+window.addEventListener('blur', ktouchSolta); document.addEventListener('visibilitychange', ()=>{ if(document.hidden) ktouchSolta(); });
 function kartBegin(){
   const K = Kart, root = Zones[KT.zona].root;
   if(!K.me){
@@ -5893,10 +5958,11 @@ function kartBegin(){
   root.add(K.me.k.root); K.rivals.forEach((a, n)=>{ root.add(a.k.root); a.top = KART_VMAX*KT.tops[n]; kartFarois(a.k); }); kartFarois(K.me.k);
   K.active = true; kartReset();
   document.body.classList.add('kart'); closeCartPanel(); $('interact-prompt').classList.remove('show');
-  if(IS_MOBILE){ $('joystick-zone').style.display = 'block'; $('camera-touch-zone').style.display = 'none'; $('interact-btn-mobile').style.display = 'none'; }
+  document.body.classList.toggle('kt-on', !!IS_MOBILE); ktouchSolta();
+  if(IS_MOBILE){ $('joystick-zone').style.display = 'none'; $('camera-touch-zone').style.display = 'none'; $('interact-btn-mobile').style.display = 'none'; }
   avatarRig.state.celebrate = 0; avatar.rotation.order = 'XYZ'; avatar.rotation.set(0, 0, 0);
   if(typeof izaSetGear === 'function') izaSetGear(['capacete_kart']);
-  K.tip = IS_MOBILE ? 'Empurre o direcional para acelerar e virar. Puxe para trás para frear.' : 'Setas ou W A S D: para a frente acelera, para os lados vira, para trás freia.';
+  K.tip = IS_MOBILE ? 'Segure ACELERAR e vire com o direcional.' : 'Setas ou W A S D: para a frente acelera, para os lados vira, para trás freia.';
   if(KT.clima === 'noite') K.tip = 'Corrida noturna! Siga os postes e procure o túnel.';
   if(KT.clima === 'chuva') K.tip = 'Pista molhada! Vire com calma e desvie das poças.';
   kartSom(true); chuvaSom(KT.clima === 'chuva'); kartHud(true);
@@ -5904,7 +5970,7 @@ function kartBegin(){
 function kartEnd(){                              // desfaz o modo corrida (sem sair do lugar)
   const K = Kart; if(!K.active) return;
   K.active = false; K.state = '';
-  document.body.classList.remove('kart'); $('kart-count').classList.remove('show'); $('kart-msg').classList.remove('show'); closeModal('kart-modal');
+  document.body.classList.remove('kart', 'kt-on'); ktouchSolta(); $('kart-count').classList.remove('show'); $('kart-msg').classList.remove('show'); closeModal('kart-modal');
   if(typeof izaSetGear === 'function') izaSetGear([]);
   if(typeof Iza !== 'undefined' && Iza.actions){ ['drive','driveL','driveR'].forEach(n=>{ if(Iza.actions[n]) Iza.actions[n].stop(); }); if(Iza.cur === 'drive') Iza.cur = null; if(Iza.holder){ Iza.holder.position.set(0, 0, 0); Iza.holder.quaternion.identity(); } }
   avatar.rotation.order = 'XYZ'; avatar.rotation.set(0, 0, 0); avatar.position.y = 0; Player.vx = Player.vz = 0;
@@ -5955,9 +6021,9 @@ function updateKart(dt){
   if(K.msgT > 0){ K.msgT -= dt; if(K.msgT <= 0) kartMsg(null); }
   // ---- comando
   let f = 0, r = 0;
-  if(K.state === 'race' && !isAnyModalOpen()){ if(IS_MOBILE){ f = -Joystick.vecY; r = -Joystick.vecX; } else { const km = readKeyboardMove(); f = km.f; r = km.r; } }
+  if(K.state === 'race' && !isAnyModalOpen()){ if(IS_MOBILE){ f = KTouch.freio ? -1 : KTouch.gas ? 1 : 0; r = KTouch.dir; } else { const km = readKeyboardMove(); f = km.f; r = km.r; } }
   let acel = 0, freio = 0;
-  if(IS_MOBILE){ const mag = Math.min(1, Math.hypot(f, r)); if(f < -0.5 && Math.abs(r) < 0.6) freio = 1; else acel = clamp((mag - 0.12)/0.5, 0, 1); }
+  if(IS_MOBILE){ acel = f > 0 ? 1 : 0; freio = f < 0 ? 1 : 0; }
   else { acel = f > 0 ? 1 : (r !== 0 && f === 0 ? 0.55 : 0); freio = f < 0 ? 1 : 0; }
   // ---- o kart da Bella
   let i = kartNearest(me.x, me.z, me.idx), p = P[i];
@@ -5970,7 +6036,10 @@ function updateKart(dt){
     else if(acel > 0){ const alvo = vmax*acel; me.v += (alvo - me.v)*Math.min(1, dt*(me.v < alvo ? 1.25 : 2.6)); if(me.v < 0) me.v += dt*8; }
     else me.v -= me.v*Math.min(1, dt*0.85);
   } else me.v -= me.v*Math.min(1, dt*(K.state === 'finish' ? 1.6 : 8));
-  me.steer = lerp(me.steer, clamp(r, -1, 1), Math.min(1, dt*9));
+  if(IS_MOBILE){                                 // direcional: a curva acompanha o dedo e, quando solta, o kart se alinha com a pista (e volta para o asfalto)
+    me.steer = lerp(me.steer, r*0.92, Math.min(1, dt*9));
+    if(r === 0 && me.v > 2 && K.state === 'race'){ const fora = clamp((Math.abs(lat) - KT.halfW + 0.9)/1.2, 0, 1)*KTouch.volta*Math.sign(lat); let dd = Math.atan2(p.tx, p.tz) - fora - me.yaw; dd = Math.atan2(Math.sin(dd), Math.cos(dd)); if(Math.abs(dd) < 1.3) me.yaw += dd*Math.min(1, dt*KTouch.ajuda); }
+  } else me.steer = lerp(me.steer, clamp(r, -1, 1), Math.min(1, dt*9));
   const frac = clamp(Math.abs(me.v)/KART_VMAX, 0, 1.4);
   me.yaw += me.steer*2.15*clamp(Math.abs(me.v)/2.5, 0, 1)*(1 - 0.3*Math.min(1, frac))*(me.v >= 0 ? 1 : -1)*dt;
   if(KT.clima === 'chuva'){
@@ -6291,7 +6360,8 @@ function loadIzabellaModel(){
 const IZA_OUTFITS = [ {id:'padrao', label:'Camiseta e legging'}, {id:'vestido', label:'Vestido rosa', pieces:['saia']}, {id:'passeio', label:'Short e boné', pieces:['bone']}, {id:'natacao', label:'Natação', auto:true} ];
 const IZA_PIECE_FILE = { saia:'roupas', bone:'roupas', capacete_kart:'equipamentos', capacete_boxe:'equipamentos', luva_E:'equipamentos', luva_D:'equipamentos', colete:'equipamentos' };
 const IzaWear = { body:null, baseMap:null, tex:null, texId:'padrao', want:'padrao', loadingId:null, files:{}, pieces:{}, gear:[], mat:null };
-function izaOutfitId(){
+function izaOutfitId(){ if(zone && zone.id === 'gym' && GameState.avatarCfg.outfit === 'vestido' && !GameState.customizing) return 'padrao';      // treina de legging
+ 
   if(Club.swim) return 'natacao';                 // no clube, de roupa de banho
   const id = GameState.avatarCfg.outfit;
   return IZA_OUTFITS.some(o=>o.id === id && !o.auto) ? id : 'padrao';
@@ -6321,6 +6391,8 @@ function izaShowPieces(){
   Object.keys(IzaWear.pieces).forEach(k=>{ IzaWear.pieces[k].visible = on.includes(k); });
   on.forEach(k=>{ const f = IZA_PIECE_FILE[k]; if(f && !IzaWear.pieces[k] && !(IzaWear.files[f] && IzaWear.files[f].state === 2)) izaLoadPieces(f, izaShowPieces); });
 }
+const _activateZoneWear = activateZone;
+activateZone = function(id, spawn){ const r = _activateZoneWear(id, spawn); izaRefreshWear(); return r; };      // o vestido vira legging na academia e volta na saída
 function izaRefreshWear(){
   if(!Iza.ready || !IzaWear.body || !IzaWear.baseMap) return;
   const id = izaOutfitId(), mat = IzaWear.body.material, base = IzaWear.baseMap;
@@ -6369,13 +6441,89 @@ function izaExerciseClip(ex){
   if(ex.kind === 'dive') return ex.dir > 0 ? 'diveL' : 'diveR';
   return IZA_EX[ex.kind] || null;
 }
+/* ---------- segurar de verdade: dedos fechados, objeto na palma e braços no movimento certo ----------
+   Os braços são postos osso a osso depois da animação. As direções usam os eixos da própria Bella:
+   x = lado esquerdo dela, y = para cima, z = para a frente. Cada braço (l = 1 esquerdo, -1 direito) recebe
+   b = direção do braço, a = direção do antebraço, i = para onde aponta o lado do polegar. */
+const _izaQm = new THREE.Quaternion();
+const WK_PESOS = [
+  { kind:'curl',    nome:'Rosca bíceps',      dur:2.4 },
+  { kind:'lateral', nome:'Elevação lateral',  dur:2.6 },
+  { kind:'wsquat',  nome:'Agachamento',       dur:2.8 },
+  { kind:'press',   nome:'Desenvolvimento',   dur:2.6 }
+];
+const Pega = { f:[0,0], w:[0,0], de:null, ate:null, mix:1, kind:null, descanso:null, dedos:null };
+const _pv = Array.from({ length:12 }, ()=>new THREE.Vector3()), _pq = Array.from({ length:6 }, ()=>new THREE.Quaternion()), _pm = new THREE.Matrix4();
+function pegaPose(kind, a, l){                   // a: 0 = começo da repetição, 1 = fim
+  const g = Math.PI/180, V = (x, y, z)=>new THREE.Vector3(x, y, z).normalize();
+  if(kind === 'curl'){ const t = (14 + 122*a)*g; return { b:V(l*0.09, -1, -0.02 + 0.1*a), a:V(l*0.1, -Math.cos(t), Math.sin(t)), i:V(l, 0, 0) }; }          // cotovelo parado ao lado do corpo, palma para cima
+  if(kind === 'lateral'){ const t = (13 + 73*a)*g; return { b:V(l*Math.sin(t), -Math.cos(t), 0.1), a:V(l*Math.sin(t - 0.06), -Math.cos(t - 0.06), 0.24), i:V(0, 0, 1) }; }   // braço quase esticado até a altura do ombro
+  if(kind === 'press'){ return { b:V(l*(0.98 - 0.42*a), -0.32 + 1.2*a, 0.12), a:V(l*(0.1 + 0.1*a), 1, 0.05), i:V(-l, 0, 0) }; }                              // da altura das orelhas até em cima
+  return { b:V(l*0.24, -1, 0.02), a:V(l*0.17, -1, 0.06), i:V(0, 0, 1) };                                                                                // agachamento: braços esticados ao lado do corpo
+}
+function pegaMistura(p, q, t){ return { b:p.b.clone().lerp(q.b, t).normalize(), a:p.a.clone().lerp(q.a, t).normalize(), i:p.i.clone().lerp(q.i, t).normalize() }; }
+function ossoGira(b, q){ b.parent.getWorldQuaternion(_pq[5]); b.quaternion.copy(_pq[5].invert()).multiply(q); b.updateMatrixWorld(true); }
+function ossoAponta(b, dir){ b.getWorldQuaternion(_pq[0]); _pv[0].set(0, 1, 0).applyQuaternion(_pq[0]); _pq[1].setFromUnitVectors(_pv[0], dir); ossoGira(b, _pq[1].multiply(_pq[0])); }
+function pegaPrepara(){
+  if(Pega.dedos) return; const N = n=>Iza.holder.getObjectByName(n);
+  Pega.dedos = ['L','R'].map(L=>({ up:N(L + '_Upperarm'), fo:N(L + '_Forearm'), ha:N(L + '_Hand'), lado: L === 'L' ? 1 : -1, dd:['Index','Mid','Ring','Pinky'].map(d=>[1,2,3].map(k=>N(L + '_' + d + k))), po:[1,2,3].map(k=>N(L + '_Thumb' + k)) }));
+  Pega.cabeca = N('Head');
+  Pega.dedos.forEach(D=>{ D.rest = D.dd.flat().concat(D.po).map(b=>[b, b.quaternion.clone()]); });
+}
+function pegaAtualiza(dt){
+  const W = Workout, peso = W.active && W.kind === 'weights' && W.bells, agua = W.active && W.kind === 'water' && W.bells;
+  Pega.on = [false, false]; if(!peso && !agua && Pega.w[0] < 0.01 && Pega.w[1] < 0.01){ Pega.kind = null; return; }
+  pegaPrepara(); const festa = avatarRig.state.celebrate > 0;
+  avatar.updateMatrixWorld(true); const Q = avatar.getWorldQuaternion(new THREE.Quaternion()), mundo = v=>v.clone().applyQuaternion(Q), cur = W.me && W.me.cur;
+  if(agua && Pega.cabeca){                       // cabeça um pouquinho para trás no gole
+    const u = cur && cur.kind === 'drink' ? clamp(cur.t/cur.dur, 0, 1) : 0; Pega.gole = lerp(Pega.gole || 0, u > 0 && u < 0.72 ? 1 : 0, Math.min(1, dt*9));
+    Pega.cabeca.getWorldQuaternion(_pq[2]); _pq[3].setFromAxisAngle(mundo(new THREE.Vector3(1, 0, 0)), -0.2*Pega.gole); ossoGira(Pega.cabeca, _pq[3].clone().multiply(_pq[2])); _pq[4].copy(_pq[3]);
+  }
+  if(peso && cur && cur.kind !== Pega.kind){ Pega.de = Pega.agora || null; Pega.mix = Pega.de ? 0 : 1; Pega.kind = cur.kind; }
+  Pega.mix = Math.min(1, Pega.mix + dt*2.2);
+  Pega.dedos.forEach((D, k)=>{
+    const quer = (peso || (agua && k === 1)) && !festa ? 1 : 0, l = D.lado;
+    Pega.w[k] += clamp(quer - Pega.w[k], -dt*5, dt*5); const w = Pega.w[k]; const segura = !!(peso || (agua && k === 1));
+    if(segura) Pega.on[k] = true;
+    // dedos
+    const f = segura ? 1 : w; D.rest.forEach(([b, q])=>b.quaternion.copy(q));
+    if(f > 0.01){ const forte = agua ? [0.72, 0.72, 0.5] : [1.15, 1.7, 1.1]; D.dd.forEach(o=>o.forEach((b, j)=>{ b.quaternion.multiply(_pq[0].setFromAxisAngle(_pv[0].set(1, 0, 0), -l*forte[j]*f)); }));
+      D.po.forEach((b, j)=>{ b.quaternion.multiply(_pq[0].setFromAxisAngle(_pv[0].set(0, 0, 1), [agua ? 0.25 : 0.5, 0.45, 0.4][j]*f)).multiply(_pq[1].setFromAxisAngle(_pv[1].set(1, 0, 0), -l*[0.5, 0.35, 0.3][j]*f)); }); }
+    if(w < 0.01){ D.ha.updateMatrixWorld(true); return; }
+    // braços
+    const antes = [D.up, D.fo, D.ha].map(b=>b.quaternion.clone()); let i, a, Y;
+    if(peso){
+      const u = cur ? clamp(cur.t/cur.dur, 0, 1) : 0, A = 0.5 - 0.5*Math.cos(2*Math.PI*u); let p = pegaPose(cur ? cur.kind : (Pega.kind || 'curl'), A, l);
+      if(Pega.mix < 1 && Pega.de){ const t = Pega.mix*Pega.mix*(3 - 2*Pega.mix); p = pegaMistura(Pega.de[k], p, t); } (Pega.novo = Pega.novo || [])[k] = p;
+      ossoAponta(D.up, mundo(p.b)); a = mundo(p.a); i = mundo(p.i); Y = a;
+    } else {
+      const g = Pega.gole, sg = g*g*(3 - 2*g), bo = _pv[6].set(0, -0.058, 0.156).applyQuaternion(Q).applyQuaternion(_pq[4]).add(Pega.cabeca.getWorldPosition(_pv[7])).clone(), S = D.up.getWorldPosition(new THREE.Vector3());
+      const eixo = mundo(new THREE.Vector3(0.02, 1, 0.12).lerp(new THREE.Vector3(0.12, -0.3, -1), sg)).normalize();     // da base para o bico da garrafa
+      const g0 = S.clone().add(mundo(new THREE.Vector3(0.05, -0.15, 0.2))), g1 = bo.sub(eixo.clone().multiplyScalar(Pega.bico || 0.13)), G = g0.lerp(g1, sg);
+      Y = mundo(new THREE.Vector3(0.55, 0.15, 0.8).lerp(new THREE.Vector3(0.45, 0.85, 0.2), sg)); Y.addScaledVector(eixo, -Y.dot(eixo)).normalize(); i = eixo;
+      const pal = new THREE.Vector3().crossVectors(i, Y).multiplyScalar(-l), pul = G.clone().addScaledVector(Y, -0.08).addScaledVector(pal, -0.052);      // onde fica o pulso
+      const E0 = D.fo.getWorldPosition(new THREE.Vector3()), H0 = D.ha.getWorldPosition(new THREE.Vector3()), l1 = S.distanceTo(E0), l2 = E0.distanceTo(H0);
+      const d = pul.clone().sub(S), dist = clamp(d.length(), 0.05, (l1 + l2)*0.995); d.normalize(); const x = (l1*l1 - l2*l2 + dist*dist)/(2*dist), hh = Math.sqrt(Math.max(0, l1*l1 - x*x));
+      const polo = mundo(new THREE.Vector3(l*0.55, -0.8, -0.1)); polo.addScaledVector(d, -polo.dot(d)).normalize(); const E = S.clone().addScaledVector(d, x).addScaledVector(polo, hh), P = S.clone().addScaledVector(d, dist);
+      ossoAponta(D.up, E.clone().sub(S).normalize()); a = P.sub(E).normalize();
+    }
+    ossoAponta(D.fo, a);
+    i = i.clone().addScaledVector(Y, -i.dot(Y)).normalize(); const Zm = new THREE.Vector3().crossVectors(i, Y); _pm.makeBasis(i, Y, Zm); const qm = new THREE.Quaternion().setFromRotationMatrix(_pm);
+    const ia = i.clone().addScaledVector(a, -i.dot(a)).normalize(); _pm.makeBasis(ia, a, new THREE.Vector3().crossVectors(ia, a)); D.fo.getWorldQuaternion(_pq[2]); ossoGira(D.fo, _pq[2].clone().slerp(new THREE.Quaternion().setFromRotationMatrix(_pm), 0.6));   // o antebraço acompanha metade do giro da mão
+    ossoGira(D.ha, qm);
+    if(w < 1){ [D.up, D.fo, D.ha].forEach((b, j)=>{ b.quaternion.copy(antes[j].slerp(b.quaternion, w)); }); } D.up.updateMatrixWorld(true);
+  });
+  if(peso && Pega.novo) Pega.agora = Pega.novo.slice();
+}
 function updateAvatarModel(dt){
   if(!avatarRig || avatarRig.model !== Iza || !Iza.holder || Iza.holder.parent !== avatar) return;
   if(Kart.active && kartDriveAnim(dt)) return;      // no kart, a animação é a de dirigir
   const S = avatarRig.state, H = Iza.holder, W = Workout;
   const swimming = W.active && W.kind === 'swim' && W.swim && W.swim.moving;
   const ex = W.active && W.me && W.me.cur;
-  const exClip = ex && !(S.celebrate > 0) ? izaExerciseClip(ex) : null;
+  let exClip = ex && !(S.celebrate > 0) ? izaExerciseClip(ex) : null;
+  if(W.active && W.kind === 'weights') exClip = ex && !(S.celebrate > 0) && ex.kind === 'wsquat' ? 'squat' : null;      // com halteres, as pernas vêm da animação e os braços da pegada
+  if(W.active && W.kind === 'water') exClip = null;
   const pushing = !W.active && !!Player.cartMesh;
   let name = 'idle', rate = 1, sync = null;
   if(swimming){ name = 'swim'; rate = 1.5; }
@@ -6402,6 +6550,7 @@ function updateAvatarModel(dt){
     const own = sync !== null || name === 'jump';       // a animação já sobe, desce e anda de lado sozinha
     H.position.set(own ? 0 : avatarRig.body.position.x, own ? 0 : Math.max(0, avatarRig.body.position.y), 0);
   }
+  pegaAtualiza(dt);
   // o que o jogo prende nas mãos (sacolas, halteres, garrafa) acompanha as mãos da Izabella
   if(Iza.hands && Iza.hands[0] && Iza.hands[1]){
     avatar.updateMatrixWorld(true); avatar.getWorldQuaternion(_izaQ);
@@ -6409,6 +6558,11 @@ function updateAvatarModel(dt){
       const hand = avatarRig.arms[i].hand; if(!hand || !hand.parent) continue;
       Iza.hands[i].getWorldPosition(_izaV); hand.parent.worldToLocal(_izaV); hand.position.copy(_izaV);
       hand.parent.getWorldQuaternion(_izaQi); hand.quaternion.copy(_izaQi.invert()).multiply(_izaQ);
+      if(Pega.on && Pega.on[i]){                       // objeto na palma, girando junto com a mão
+        const l = Pega.dedos[i].lado, ag = W.kind === 'water';
+        _izaV.set(0.0, ag ? 0.055 : 0.066, -l*(ag ? 0.036 : 0.013)); Iza.hands[i].localToWorld(_izaV); hand.parent.worldToLocal(_izaV); hand.position.copy(_izaV);
+        Iza.hands[i].getWorldQuaternion(_izaQm); hand.parent.getWorldQuaternion(_izaQi); hand.quaternion.copy(_izaQi.invert()).multiply(_izaQm);
+      }
     }
   }
 }
@@ -6836,6 +6990,8 @@ function updateInteractables(dt, t){
       if(it.type === 'cart_pickup'){ visible = !Player.cartMesh; }
       if(it.type === 'door' && it.data.locked){ visible = dm < 16; }
       if(nearest === it) s *= 1.18;
+      // colado na câmera ele taparia a tela: some até ficar a uma distância boa
+      if(visible && camera.position.distanceToSquared(it.marker.position) < 9) visible = false;
       it.marker.visible = visible && GameState.gameStarted;
       it.marker.position.y = it.markerY0 + Math.sin(t*2.4 + it.pos.x)*0.05;
       it.marker.scale.x = lerp(it.marker.scale.x, s, Math.min(1, dt*8)); it.marker.scale.y = it.marker.scale.x;
@@ -7519,7 +7675,7 @@ let elapsed = 0, minimapT = 0;
 function animate(){
   requestAnimationFrame(animate);
   fitRenderer();
-  const dt = Math.min(0.05, clock.getDelta());
+  const bruto = clock.getDelta(), dt = Math.min(0.05, bruto); nitidezMede(bruto);
   elapsed += dt;
   animated.forEach(a=>a.update(dt, elapsed));
   updateNPCs(dt);
