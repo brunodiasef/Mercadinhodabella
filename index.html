@@ -432,6 +432,8 @@ body.kart.kt-on #kart-exit{top:calc(12px + var(--safe-t, 0px)); bottom:auto;}
 #kart-pista-modal .modal-card, #luta-rival-modal .modal-card{max-width:760px; text-align:center;}
 #kp-grid, #lr-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px;}
 #lr-visao{display:flex; align-items:center; justify-content:center; gap:8px; margin-top:10px; font-weight:800; color:var(--ink-soft);} #lr-visao button{display:flex; align-items:center; gap:8px; min-height:48px; padding:4px 16px; background:#fff; border:2px solid var(--line); border-radius:14px; font-family:var(--font-display); font-weight:800; font-size:17px; color:var(--ink);} #lr-visao svg{width:46px; height:27px; fill:none; stroke:currentColor; stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round;} #lr-visao button.on{background:var(--brand-dark); border-color:var(--brand-dark); color:#fff;}
+#ride-corte{position:fixed; inset:0; z-index:19; background:#0c2a1d; opacity:0; pointer-events:none;}
+#ride-cam{position:fixed; right:calc(16px + var(--safe-r)); bottom:16px; z-index:24; display:none; align-items:center; gap:8px; min-height:52px; padding:6px 18px; background:#fff; color:var(--ink); border:2px solid var(--line); border-radius:16px; box-shadow:0 4px 0 rgba(0,0,0,.22); font-family:var(--font-display); font-weight:800; font-size:17px; cursor:pointer;} #ride-cam svg{width:40px; height:27px; fill:none; stroke:currentColor; stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round;} #ride-cam:active{transform:translateY(2px); box-shadow:0 2px 0 rgba(0,0,0,.22);} body.ride #ride-cam{display:flex;} body.passeio #mission-card{display:none !important;}
 @media (max-height:430px){ #luta-rival-modal h2{margin:0;} #lr-visao{margin-top:6px;} #lr-visao button{min-height:44px;} #lr-grid{margin-top:8px;} #lr-grid .kp-card{padding:8px 8px 9px;} #lr-grid .kp-map svg{height:min(96px, 25vh);} }
 .kp-card{display:flex; flex-direction:column; align-items:center; gap:4px; padding:10px 10px 14px; background:#fff; border:2px solid var(--line); border-radius:16px; box-shadow:0 4px 0 #e2d9c6; color:var(--ink); transition:transform .06s;}
 .kp-card:active{transform:translateY(3px); box-shadow:0 1px 0 #e2d9c6;}
@@ -724,6 +726,8 @@ body.lesson #lesson-exit{display:block;}
 <div class="hud-bottom-hint hidden" id="hud-bottom-hint"><span><kbd>WASD</kbd>andar</span><span><kbd>Mouse</kbd>olhar</span><span><kbd>E</kbd>interagir</span><span><kbd>C</kbd>carrinho</span></div>
 
 <div id="zone-banner"></div>
+<div id="ride-corte" aria-hidden="true"></div>
+<button id="ride-cam" type="button"></button>
 <div id="fade"><div id="fade-text"></div></div>
 
 <div id="interact-prompt"></div>
@@ -1333,7 +1337,7 @@ function loadState(){
       wallet: d.wallet === undefined ? GameState.wallet : d.wallet, points:d.points||0, tracks: tr.tracks, track: tr.track,
       randomList: list, bestStreak:d.bestStreak||0, safeCrossings:d.safeCrossings||0,
       _school: Object.assign({}, d.school||{}), schoolTotals: Object.assign({}, d.schoolTotals||{}), carAt: 'home',
-      _listComplete: known && !!d.listPaid, _listSeen: known && (!!d.listSeen || !!d.listPaid), _putAway: known && !!d.putAway, guardian: (d.guardianV >= 2 && d.guardian) || 'papai', petWalk: !!d.petWalk,
+      _listComplete: known && !!d.listPaid, _listSeen: known && (!!d.listSeen || !!d.listPaid), _putAway: known && !!d.putAway, guardian: (d.guardianV >= 2 && d.guardian !== 'vovoh' && d.guardian) || 'papai', petWalk: !!d.petWalk,
       shopCorrect: known ? (d.stageCorrect||0) : 0,
       difficultyLevel: clamp(d.difficultyLevel||1, 1, 6), unlocked:Object.assign({}, GameState.unlocked, d.unlocked||{}),
       listOpen: d.listOpen!==undefined ? !!d.listOpen : GameState.listOpen,
@@ -1364,7 +1368,7 @@ const TRACKS = {
   gym:{ label:'Ir à academia', short:'Academia', color:'#e5484d', glyph:'dumbbell', hint:'A academia fica do outro lado da avenida, ao lado da padaria.', pool:['circuit','treadmill','weights','moves'], dayName:'Treino', stages:[
     { title:'Dia de academia',    reward:10, tasks:{ circuit:1, treadmill:1 } },
     { title:'Campeã da academia', reward:15, tasks:{ weights:1, moves:1, treadmill:1 } } ] },
-  car:{ label:'Passear de carro', short:'Carro', color:'#8e44d8', glyph:'car', hint:'O carro fica na garagem, na frente de casa.', pool:['ride'], dayName:'Passeio', stages:[
+  car:{ label:'Passear de carro', short:'Carro', color:'#8e44d8', glyph:'car', hint:'Chame o vovô no sofá da sala: ele dirige.', pool:['ride'], dayName:'Passeio', stages:[
     { title:'Primeiro passeio de carro', reward:10, tasks:{ ride:1 } },
     { title:'Passeio pela cidade',       reward:10, tasks:{ ride:2 } } ] },
 };
@@ -1372,7 +1376,7 @@ const PLACES_INFO = {
   school:{ name:'escola', inside:'Faça as atividades da lista. Cada sala tem uma!', way:'A escola fica do outro lado da avenida, depois da Rua do Sol.' },
   club:{ name:'clube', inside:'Faça as atividades da lista: procure as estrelas roxas.', way:'O clube fica na calçada da sua casa, depois da praça (atravesse a Rua do Sol).' },
   gym:{ name:'academia', inside:'Faça as atividades da lista: procure as estrelas roxas.', way:'A academia fica do outro lado da avenida, ao lado da padaria.' },
-  car:{ name:'passeio', inside:'', way:'Vá até o carro na garagem, na frente de casa, e escolha aonde ir.' },
+  car:{ name:'passeio', inside:'', way:'Chame o vovô no sofá da sala e escolha aonde ir.' },
 };
 // listas surpresa: continuam crescendo (8, 9, 10 itens) e pedindo mais acertos
 function makeRandomList(k){
@@ -3092,7 +3096,8 @@ function spawnNPCs(defs){
       rig.arms[1].hand.add(b);
     }
     npcs.push({ rig, root:rig.root, def:d, target:1, wait:0 });
-    if((d.guardian || d.escort) && guardian().model) attachPaiModel(npcs[npcs.length-1], guardian());
+    const quem = d.motorista ? VOVOH : (d.guardian || d.escort) ? guardian() : null;
+    if(quem && quem.model) attachPaiModel(npcs[npcs.length-1], quem);
   });
 }
 function updateNPCs(dt){
@@ -3618,24 +3623,26 @@ function cityDrawMap(ctx, X, Zf, s){
 const GUARDIANS = [
   { id:'papai', label:'Papai', art:'o papai', hairStyle:'curto', gray:false, outfit:0x2f5fb3, scale:1.32, model:'models/papai.glb' },
   { id:'vovo',  label:'Vovó',  art:'a vovó',  hairStyle:'coque', gray:true,  outfit:0x8e44d8, scale:1.2, model:'models/vovo.glb', h:0.87 },
-  { id:'vovoh', label:'Vovô',  art:'o vovô',  hairStyle:'curto', gray:true,  outfit:0x7a5a3a, scale:1.26 },
   { id:'tio',   label:'Tio',   art:'o tio',   hairStyle:'curto', gray:true,  outfit:0x777777, scale:1.32, model:'models/tio.glb' },
   { id:'tia',   label:'Tia',   art:'a tia',   hairStyle:'liso',  gray:false, outfit:0x2b2b2b, scale:1.24, model:'models/tia.glb', h:0.94 },
 ];
+/* O vovô (models/vovoh.glb) não entra na escolha: ele mora no sofá da sala e é sempre o motorista. */
+const VOVOH = { id:'vovoh', label:'Vovô', art:'o vovô', model:'models/vovoh.glb', h:0.93 };
+function vovoDef(extra){ return Object.assign({ role:'shopper', motorista:true, cfg:{ skin:0xc98a62, hairColor:0x6b6b6b, hairStyle:'curto', outfitColor:0xf2f2f2, costume:'casual' }, scale:1.26 }, extra); }
 function guardian(){ return GUARDIANS.find(g=>g.id === GameState.guardian) || GUARDIANS[0]; }
+const VOVO_SOFA = [-1.38, -2.72];               // lugar dele no sofá
 function guardianDef(){
   const g = guardian(), a = GameState.avatarCfg;
   return { role:'shopper', guardian:true, cfg:{ skin:a.skin, hairColor: g.gray ? 0xd2d2d2 : a.hairColor, hairStyle:g.hairStyle, outfitColor:g.outfit, costume:'casual' }, pos:[5.25,-0.95], yaw:-Math.PI/2, scale:g.scale };
 }
 function refreshGuardian(){
-  // troca o adulto em casa e o acompanhante que espera na cidade
-  [['home', n=>n.def.guardian, ()=>guardianDef()], ['city', n=>n.def.escort, ()=>Object.assign(guardianDef(), { guardian:false, escort:true, pos:[0,60], yaw:0 })]].forEach(([zid, find, def])=>{
+  // troca o adulto que fica em casa (quem dirige e espera na cidade é sempre o vovô)
+  [['home', n=>n.def.guardian, ()=>guardianDef()]].forEach(([zid, find, def])=>{
     const z = Zones[zid]; if(!z || !z.built) return;
     const old = z.npcs.findIndex(find);
     const saveZ = Z, saveN = npcs; Z = z.root; npcs = [];
     spawnNPCs([def()]); linearizeScene(npcs[0].root);
     if(old >= 0){ z.root.remove(z.npcs[old].root); z.npcs[old] = npcs[0]; } else z.npcs.push(npcs[0]);
-    if(zid === 'city'){ Ride.escort = npcs[0]; }
     Z = saveZ; npcs = (zone === z) ? z.npcs : saveN;
   });
   if(Zones.city.built) syncCarState();
@@ -3771,6 +3778,9 @@ function buildHome(){
 
   placeProps('home');
   spawnNPCs([guardianDef()]);
+  spawnNPCs([vovoDef({ pos:VOVO_SOFA, yaw:0, sit:true, modelLoop:'sofa', aceno:'sofaOi' })]); Ride.vovoCasa = npcs[npcs.length-1];
+  addCollider(VOVO_SOFA[0]-0.3, VOVO_SOFA[0]+0.3, -2.5, -2.02, 0.6);
+  interactables.push({ pos:{x:VOVO_SOFA[0]+0.55, z:-1.85}, center:{x:VOVO_SOFA[0], z:VOVO_SOFA[1]}, type:'talk', data:{ vovo:true }, radius:1.35, markerY:2.0 });
   interactables.push({ pos:{x:4.75, z:-0.5}, center:{x:5.25, z:-0.95}, type:'talk', data:{}, radius:1.25, markerY:2.25 });
 }
 
@@ -3822,21 +3832,21 @@ function guidanceKey(){
 function stopPaiVoice(){ if(_paiVoice){ _paiVoice.pause(); _paiVoice = null; } }
 function playPaiVoice(key){
   stopPaiVoice();
-  if(GameState.guardian !== 'papai' || !PAI_FALAS[key] || !GameState.soundOn) return;
+  if(GameState.guardian !== 'papai' || !PAI_FALAS[key] || !GameState.soundOn || key === 'passeio') return;      // na gravação do passeio o papai diz que ele dirige; agora quem dirige é o vovô
   const a = new Audio('sounds/papai/fala-' + key + '.mp3'); a.volume = 1; _paiVoice = a;
   a.play().catch(()=>{});
 }
 function guidanceText(){
   const m = currentMission(); const step = stageStep(m);
-  if(GameState.guardian === 'papai' && PAI_FALAS[guidanceKey()] && guidanceKey() !== 'desafios') return PAI_FALAS[guidanceKey()];   // nos desafios o texto continua mostrando quantos faltam
+  if(GameState.guardian === 'papai' && PAI_FALAS[guidanceKey()] && guidanceKey() !== 'desafios' && guidanceKey() !== 'passeio') return PAI_FALAS[guidanceKey()];   // nos desafios o texto continua mostrando quantos faltam
   if(GameState.missionDone) return 'Parabéns, Bella! Você terminou esta etapa. Toque no cartão da etapa para escolher o que fazer agora.';
-  if(step === 'tasks') return m.place === 'car' ? 'Hoje é dia de passeio! O carro está na garagem, na frente de casa. Eu dirijo e você vai no banco de trás.' : 'Hoje é dia de ' + PLACES_INFO[m.place].name + '! ' + PLACES_INFO[m.place].way + ' Atravesse só na faixa, com o bonequinho verde.';
+  if(step === 'tasks') return m.place === 'car' ? 'Hoje é dia de passeio! O vovô está no sofá da sala. Chame ele para levar você de carro.' : 'Hoje é dia de ' + PLACES_INFO[m.place].name + '! ' + PLACES_INFO[m.place].way + ' Atravesse só na faixa, com o bonequinho verde.';
   if(step === 'see') return 'Bella, está faltando comida em casa! Abra a geladeira para ver a lista de compras.';
   if(step === 'shop') return 'A lista já está com você. Para ir ao mercado, atravesse a avenida só na faixa e espere o bonequinho verde.';
   if(step === 'home') return 'Que bom que você voltou! Vamos guardar as compras? É só abrir a geladeira.';
   return `Faltam ${m.answers - answersDone(m)} desafios para terminar a etapa. Tem totem na calçada e na praça!`;
 }
-function onTalk(){ Audio1.click(); showHomeModal(guardian().label, `<p class="hm-say">${guidanceText()}</p>`, 'Tá bom!'); playPaiVoice(guidanceKey()); }
+function onTalk(it){ if(it && it.data.vovo){ onVovo(); return; } Audio1.click(); showHomeModal(guardian().label, `<p class="hm-say">${guidanceText()}</p>`, 'Tá bom!'); playPaiVoice(guidanceKey()); }
 $('hm-btn').addEventListener('click', stopPaiVoice);
 
 /* guardar as compras: cada coisa no seu lugar */
@@ -4006,7 +4016,7 @@ defineZone('city', { name:'Cidade', build: buildCity, camDist:5.0,
 defineZone('home', { name:'Casa', build: buildHome, camDist:2.9, ceil:2.9, pitch:0.58,
   bounds:{ minX:-7, maxX:7, minZ:-5, maxZ:5 },
   light:{ hemi:0.66, sun:0.42, dir:[1.5,16,2], fog:[30,90] },
-  spawns:{ door:[0, -3.6, 0], start:[0.6, -1.9, Math.PI] },
+  spawns:{ door:[0, -3.6, 0], start:[0.6, -1.9, Math.PI], sofa:[-0.72, -1.72, -2.55] },
   onEnter(){ GameState.carAt = 'home'; } });
 defineZone('market', { name:'Mercado', build: buildStore, camDist:4.2, ceil:STORE.ceil,
   bounds:{ minX:-STORE.halfW, maxX:STORE.halfW, minZ:-STORE.halfD, maxZ:STORE.halfD },
@@ -4553,7 +4563,7 @@ defineZone('gym', { name:'Academia', build: buildGym, camDist:3.6, ceil:3.6, pit
 
 <script>
 /* ====================== 46. MENU "O QUE VAMOS FAZER HOJE?" ====================== */
-SCHOOL_TASKS.ride = { label:'Passeio de carro', where:'garagem de casa' };
+SCHOOL_TASKS.ride = { label:'Passeio de carro', where:'com o vovô, no sofá da sala' };
 function guardianArticle(){ return guardian().art; }
 function trackIcon(id){
   const T = TRACKS[id];
@@ -4650,51 +4660,215 @@ function buildFamilyCar(){
   attachBellaCar(home); attachBellaCar(Ride.mesh);
   interactables.push(Ride.homeIt = { pos:{x:-25.5, z:7.6}, center:{x:-25.5, z:10.9}, type:'car', data:{ back:false }, radius:1.9, markerY:2.4 });
   interactables.push(Ride.backIt = { pos:{x:0, z:0}, type:'car', data:{ back:true }, radius:1.9, markerY:2.5, hidden:true });
-  spawnNPCs([Object.assign(guardianDef(), { guardian:false, escort:true, pos:[0, 60], yaw:0 })]);
+  spawnNPCs([vovoDef({ escort:true, pos:[0, 60], yaw:0 })]);
   Ride.escort = npcs[npcs.length-1]; Ride.escort.root.visible = false;
 }
 function syncCarState(){
   // onde o carro (e o acompanhante) estão agora
   if(!Zones.city.built) return;
   const away = GameState.carAt !== 'home' && DESTS[GameState.carAt] && DESTS[GameState.carAt].escort;
-  Ride.homeCar.visible = !away && !Ride.active; Ride.homeIt.hidden = !!away || Ride.active;
+  Ride.homeCar.visible = !away && (!Ride.active || Ride.phase === 'entra'); Ride.homeIt.hidden = !!away || Ride.active;
   Ride.backIt.hidden = !away || Ride.active;
   Ride.escort.root.visible = !!away && !Ride.active;
   if(away){ const e = DESTS[GameState.carAt].escort; Ride.escort.root.position.set(e[0], 0, e[1]); Ride.escort.root.rotation.y = e[1] < 0 ? 0 : Math.PI; Ride.backIt.pos.x = e[0] - 1.2; Ride.backIt.pos.z = e[1]; if(Ride.backIt.marker){ Ride.backIt.marker.position.x = e[0]; Ride.backIt.marker.position.z = e[1]; } }
   else if(Ride.escort) Ride.escort.root.position.set(0, 0, 60);
 }
-function onCar(it){
-  Audio1.click();
-  if(it.data.back){ startRide('home', true); return; }
-  const who = guardian().label;
-  showHomeModal('Aonde vamos de carro?', `<p class="hm-tip" style="margin-bottom:10px">${who} dirige e você vai no banco de trás.</p><div class="dest-grid">` + ['school','club','gym','games','tour'].map(k=>`<button class="btn secondary dest-btn" data-dest="${k}">${DESTS[k].label}</button>`).join('') + '</div>', 'Agora não');
-  document.querySelectorAll('.dest-btn').forEach(b=>b.addEventListener('click', ()=>{ closeModal('home-modal'); startRide(b.dataset.dest, false); }));
+/* Conversa com o vovô e escolha do passeio. A câmera do carro tem dois jeitos: de frente (no para-brisa, olhando
+   para o vovô e a Bella) e por trás do carro. Ela alterna sozinha (rideAlterna) e o botão troca na hora. */
+const RIDE_SVG = {
+  frente:'<svg viewBox="0 0 56 32" aria-hidden="true"><path d="M8 28l5-20c.6-2.400 2-4 5-4h20c3 0 4.400 1.600 5 4l5 20z"/><circle cx="21" cy="15" r="4"/><path d="M13 27c0-5 3-7 8-7s8 2 8 7"/><circle cx="36" cy="17" r="3"/><path d="M31 27c0-4 2-6 5-6s5 2 5 6"/></svg>',
+  tras:'<svg viewBox="0 0 56 32" aria-hidden="true"><path d="M10 16l5-9c1-2 2-3 5-3h16c3 0 4 1 5 3l5 9v9H10zM10 16h36M15 25v4M41 25v4M15 20.500h4M37 20.500h4"/></svg>'
+};
+const VOVO_FALAS = ['Levo sim, Bella! Para onde vamos?', 'Claro, minha neta! Aonde você quer ir?', 'Vamos sim! Escolha o lugar que eu levo você.', 'Levo com todo o carinho! Para onde vai ser?'];
+function rideVisaoBotao(){ const outro = Ride.visao === 'frente' ? 'tras' : 'frente'; $('ride-cam').innerHTML = RIDE_SVG[outro] + (outro === 'frente' ? 'Ver de frente' : 'Ver por trás'); }
+/* A câmera alterna sozinha pela distância percorrida: 1º quarto por trás, 2º e 3º dentro do carro, último por trás.
+   Caminho curto (sala de games): metade por trás, metade dentro. Se a criança tocar no botão, vale a escolha dela até chegar. */
+function rideFeito(){ const c = Ride.car, ida = Math.abs(c.p - Ride.de); return Ride.dest === 'tour' ? (Ride.leg === 2 ? 100 + Math.abs(70 - c.p) : ida)/200 : ida/Math.max(1, Math.abs(c.stopAt - Ride.de)); }
+function rideAlterna(dt){
+  const K = Ride.corte;
+  if(K){                                          // passagem rápida: escurece, troca e clareia
+    K.t += dt; if(K.t >= 0.16 && !K.trocou){ K.trocou = true; Ride.visao = K.v; rideVisaoBotao(); rideFovVolta(); rideCabine(0); updateRideCamera(1, true); }
+    $('ride-corte').style.opacity = K.t < 0.16 ? K.t/0.16 : Math.max(0, 1 - (K.t - 0.16)/0.28); if(K.t >= 0.44) Ride.corte = null;
+    return;
+  }
+  if(Ride.manual || Ride.phase !== 'go' || Ride.pending || run || isAnyModalOpen()) return;      // nunca troca no meio de uma pergunta
+  const u = rideFeito(), curto = Ride.dest !== 'tour' && Math.abs(Ride.car.stopAt - Ride.de) < 20, v = curto ? (u >= 0.5 ? 'frente' : 'tras') : (u >= 0.25 && u < 0.75 ? 'frente' : 'tras');
+  if(v !== Ride.visao) rideTroca(v);
 }
+function rideTroca(v){ if(!Ride.corte) Ride.corte = { t:0, v }; }
+function rideEscolhe(titulo, fala, escolhe){
+  showHomeModal(titulo, `<p class="hm-tip" style="margin-bottom:10px">${fala}</p><div class="dest-grid">` + ['school','club','gym','games','tour'].map(k=>`<button class="btn secondary dest-btn" data-dest="${k}">${DESTS[k].label}</button>`).join('') + `</div>`, 'Agora não');
+  document.querySelectorAll('.dest-btn').forEach(b=>b.addEventListener('click', ()=>{ closeModal('home-modal'); escolhe(b.dataset.dest); }));
+}
+/* A Bella chama com a voz gravada (sounds/bella/fala-carro.mp3) e só depois o vovô responde, por texto. */
+let _bellaVoz = null, _chamando = false;
+function bellaChama(depois, ondeResponde){
+  if(_chamando) return; _chamando = true; Player.vx = Player.vz = 0; stopPaiVoice();
+  const lugar = ondeResponde || zone.id; let feito = false;
+  const fim = ()=>{ if(feito) return; feito = true; const espera = ()=>{ if(traveling){ setTimeout(espera, 120); return; } _chamando = false; if(zone.id === lugar && !Ride.active && !isAnyModalOpen()) depois(); }; setTimeout(espera, 150); };
+  showToast('Bella: “Vovô, me leva de carro?”', 'info');
+  if(!GameState.soundOn){ setTimeout(fim, 1500); return; }
+  if(!_bellaVoz) _bellaVoz = new Audio('sounds/bella/fala-carro.mp3');
+  const a = _bellaVoz; a.currentTime = 0; a.volume = 1; a.onended = fim; setTimeout(fim, 4500);
+  a.play().catch(()=>setTimeout(fim, 1500));
+}
+function onVovo(){ bellaChama(vovoResponde); }
+function vovoResponde(){ rideEscolhe('Vovô', `<b>${pick(VOVO_FALAS)}</b> Você vai no banco de trás, de cinto.`, vovoLeva); }
+/* em casa: ele levanta do sofá e os dois saem para o carro */
+function vovoLeva(dest){
+  if(traveling || Ride.active) return;
+  const n = Ride.vovoCasa, m = n && n.model; Audio1.click();
+  if(!m){ startRide(dest, false); return; }
+  traveling = true; Player.vx = Player.vz = 0; n.def.modelLoop = 'levanta'; n.def.aceno = null; m.waveT = 0; npcPlay(m, 'levanta', 0.25);
+  showToast('Vovô: “Então vamos, Bella!”', 'points');
+  setTimeout(()=>{ traveling = false; startRide(dest, false); setTimeout(()=>{ n.def.modelLoop = 'sofa'; n.def.aceno = 'sofaOi'; npcPlay(m, 'sofa', 0); }, 500); }, 1450);
+}
+function onCar(it){
+  if(_chamando || traveling) return;
+  if(it.data.back){ bellaChama(()=>{ showToast('Vovô: “Vamos para casa, Bella!”', 'points'); startRide('home', true); }); return; }
+  // em casa, o passeio sempre começa no sofá: ela vai até o vovô chamando por ele
+  bellaChama(vovoResponde, 'home'); traveling = true; $('fade-text').textContent = 'Indo chamar o vovô…'; $('fade').classList.add('on');
+  setTimeout(()=>{ activateZone('home', 'sofa'); avatar.position.set(Player.x, 0, Player.z); avatar.rotation.y = Player.yaw; updateBags(); updateMissionHUD(); saveState(); setTimeout(()=>{ $('fade').classList.remove('on'); traveling = false; }, 220); }, 420);
+}
+/* 1ª parte: os dois andam até o carro. 2ª parte (rideEmbarca): o carro já está na avenida e o passeio começa. */
 function startRide(dest, back){
   if(Ride.active || traveling) return;
+  traveling = true; $('fade-text').textContent = back ? 'Chamando o vovô…' : 'Indo para o carro…'; $('fade').classList.add('on'); Audio1.door();
+  setTimeout(()=>{
+    const D = back ? DESTS[GameState.carAt] : null;
+    if(!zone || zone.id !== 'city'){ activateZone('city', 'home'); updateBags(); updateMissionHUD(); }
+    Object.assign(Ride, { active:true, phase:'entra', dest, back, t:0, asked:{}, leg:1, car:null, cena:null });
+    if(Player.cartMesh) Player.cartMesh.visible = false;
+    document.body.classList.add('passeio'); $('hud-bottom-hint').classList.add('hidden'); showMobileControls(false); $('interact-prompt').classList.remove('show'); $('zone-banner').classList.remove('show');
+    syncCarState();
+    const E = Ride.escort, V = (x, y, z)=>new THREE.Vector3(x, y, z); E.root.visible = true; avatar.visible = true;
+    if(!back) Ride.cena = { T:2.7, vovo:[[-29.3, 9.7], [-28.0, 9.6], [-26.95, 10.1]], bella:[[-29.6, 11.0], [-28.4, 10.9], [-26.95, 11.4]], cam:V(-31.5, 2.1, 8.7), olha:V(-27.3, 0.95, 10.6) };
+    else {
+      // o carro fica parado na faixa que está do lado da calçada; o vovô dá a volta pela frente e a Bella entra pelo lado da calçada
+      const s = Math.sign(D.escort[1]), lane = LANES[s < 0 ? 1 : 0], x = D.escort[0];
+      Ride.car = { mesh:Ride.mesh, lane, p:x, v:0, len:Ride.mesh.userData.len, vmax:7.5, ride:true, hold:true, stopAt:x };
+      Traffic.cars.forEach(c=>{ if(c.lane === lane && Math.abs(c.p - x) < 11) c.p += lane.dir*20; }); Traffic.cars.push(Ride.car);
+      Ride.mesh.rotation.y = lane.dir > 0 ? 0 : Math.PI; Ride.mesh.position.set(x, 0, lane.c); Ride.mesh.visible = true;
+      Ride.cena = { T:2.4, vovo:[[x + lane.dir*0.4, s*6.4], [x + lane.dir*1.6, s*4.6], [x + lane.dir*2.35, s*3.1]], bella:[[x - lane.dir*1.3, s*6.7], [x - lane.dir*0.8, s*3.75]], cam:V(x + lane.dir*(GameState.carAt === 'school' ? 5.2 : -5.6), 2.2, s*5.7), olha:V(x + lane.dir*0.3, 0.95, s*4.3) };
+    }
+    rideEntra(0);
+    setTimeout(()=>{ $('fade').classList.remove('on'); }, 250);
+  }, 420);
+}
+const rideCaminho = (P, u)=>{                    // ponto e direção num caminho de linha quebrada
+  const L = []; let tot = 0; for(let i=1;i<P.length;i++){ const d = Math.hypot(P[i][0]-P[i-1][0], P[i][1]-P[i-1][1]); L.push(d); tot += d; }
+  let d = clamp(u, 0, 1)*tot; for(let i=0;i<L.length;i++){ if(d <= L[i] || i === L.length - 1){ const k = L[i] ? clamp(d/L[i], 0, 1) : 0, A = P[i], B = P[i+1]; return { x:lerp(A[0], B[0], k), z:lerp(A[1], B[1], k), yaw:Math.atan2(B[0]-A[0], B[1]-A[1]), tot }; } d -= L[i]; }
+};
+function rideEntra(dt){
+  const C = Ride.cena, E = Ride.escort; if(!C) return; Ride.t += dt;
+  const u = Ride.t/C.T, v = rideCaminho(C.vovo, u), b = rideCaminho(C.bella, u), k = dt ? Math.min(1, dt*7) : 1;
+  E.def.modelLoop = 'anda'; E.root.position.set(v.x, 0, v.z); E.root.rotation.y = lerpAngle(E.root.rotation.y, v.yaw, k);
+  if(E.model && E.model.actions.anda) E.model.actions.anda.setEffectiveTimeScale(clamp(v.tot/C.T/1.15, 0.7, 1.6));
+  avatar.position.set(b.x, 0, b.z); avatar.rotation.y = lerpAngle(avatar.rotation.y, b.yaw, k); Player.x = b.x; Player.z = b.z; Player.yaw = avatar.rotation.y;
+  animateCharacter(avatarRig, dt, b.tot/C.T, {});
+  camera.position.copy(C.cam); camera.lookAt(C.olha);
+  if(u >= 1 && !C.fim){ C.fim = true; rideEmbarca(); }
+}
+function rideEmbarca(){
   traveling = true; $('fade-text').textContent = 'Entrando no carro…'; $('fade').classList.add('on'); Audio1.door();
   setTimeout(()=>{
-    const lane = back ? LANES[1] : LANES[0];
-    const from = back ? DESTS[GameState.carAt].x : -30;
-    Object.assign(Ride, { active:true, phase:'belt', dest, back, t:0, asked:{}, leg: 1 });
+    const back = Ride.back, dest = Ride.dest, lane = back ? LANES[1] : LANES[0], from = back ? DESTS[GameState.carAt].x : -30;
+    const i = Traffic.cars.indexOf(Ride.car); if(i >= 0) Traffic.cars.splice(i, 1);
+    Object.assign(Ride, { phase:'belt', t:0, cena:null, de:from, visao:'tras', manual:false, corte:null });
     Ride.car = { mesh:Ride.mesh, lane, p:from, v:0, len:Ride.mesh.userData.len, vmax:7.5, ride:true, hold:true, stopAt: back ? -30 : DESTS[dest].x };
     Traffic.cars.forEach(c=>{ if(c.lane === lane && Math.abs(c.p - from) < 9) c.p += lane.dir*16; });   // abre espaço na pista
     Ride.mesh.rotation.y = lane.dir > 0 ? 0 : Math.PI; Ride.mesh.position.set(from, 0, lane.c); Ride.mesh.visible = true;
     Traffic.cars.push(Ride.car);
-    avatar.visible = false; if(Player.cartMesh) Player.cartMesh.visible = false;
-    $('hud-bottom-hint').classList.add('hidden'); showMobileControls(false); $('interact-prompt').classList.remove('show');
-    syncCarState(); rideBanner(); updateRideCamera(1, true);
-    setTimeout(()=>{ $('fade').classList.remove('on'); traveling = false; setTimeout(()=>askOne(rideQ(pick(RIDE_START_QS)), ()=>{ Ride.phase = 'go'; Ride.car.hold = false; showToast('Cinto colocado. Vamos lá!', 'points'); }), 700); }, 250);
+    syncCarState(); document.body.classList.add('ride'); rideVisaoBotao(); rideBanner(); rideCabine(0); updateRideCamera(1, true);
+    setTimeout(()=>{ $('fade').classList.remove('on'); traveling = false; setTimeout(()=>{ if(Ride.active && Ride.phase === 'belt') askOne(rideQ(pick(RIDE_START_QS)), ()=>{ Ride.phase = 'go'; Ride.car.hold = false; showToast('Cinto colocado. Vamos lá!', 'points'); }); }, 900); }, 250);
   }, 420);
 }
+/* ---------------------- dentro do carro (câmera no para-brisa) ----------------------
+   A cabine é um cenário à parte, um pouco maior que o carro de fora para caber o vovô. Frente = +Z. */
+const CAB = { piso:0.15, vovo:[0.43, 0], bella:[-0.09, -0.93], cam:[-0.03, 1.5, 1.2], olha:[0.03, 1.14, -0.5] };
+function rideFrente(){ return Ride.active && Ride.phase !== 'entra' && Ride.visao === 'frente'; }
+function rideMontaCabine(){
+  const g = new THREE.Group(), rosa = mat(0xe879a8, 0.75), creme = mat(0xf6ead6, 0.9), teto = mat(0xfbf4e8, 0.95), escuro = mat(0x5a4652, 0.7), preto = mat(0x2b2630, 0.55), ouro = mat(0xdda63a, 0.5), cinto = mat(0x3c4a5c, 0.8), assento = mat(0x4bb5c9, 0.8);
+  const box = (m, w, h, d, x, y, z, rx, pai)=>{ const r = Math.min(w, h, d)*0.32, sh = new THREE.Shape(), a = w/2 - r, b = h/2 - r; sh.moveTo(-a, -h/2); sh.lineTo(a, -h/2); sh.absarc(a, -b, r, -Math.PI/2, 0); sh.lineTo(w/2, b); sh.absarc(a, b, r, 0, Math.PI/2); sh.lineTo(-a, h/2); sh.absarc(-a, b, r, Math.PI/2, Math.PI); sh.lineTo(-w/2, -b); sh.absarc(-a, -b, r, Math.PI, Math.PI*1.5);
+    const q = r*0.55, geo = new THREE.ExtrudeGeometry(sh, { depth:Math.max(0.002, d - 2*q), bevelEnabled:true, bevelThickness:q, bevelSize:q, bevelOffset:-q, bevelSegments:3, curveSegments:5 }); geo.translate(0, 0, -(d - 2*q)/2);
+    const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); if(rx) o.rotation.x = rx; o.receiveShadow = false; (pai || g).add(o); return o; };
+  const P = CAB.piso;
+  box(escuro, 1.96, 0.06, 2.6, 0, P - 0.03, -0.3); box(teto, 1.9, 0.07, 2.35, 0, 1.92, -0.45);
+  [-1, 1].forEach(s=>{
+    box(creme, 0.09, 0.82, 2.6, s*0.95, P + 0.4, -0.3); box(rosa, 0.13, 0.09, 2.6, s*0.94, P + 0.84, -0.3);          // porta e o beiral da janela
+    box(rosa, 0.05, 0.3, 0.62, s*0.9, P + 0.5, 0.1); box(rosa, 0.05, 0.3, 0.62, s*0.9, P + 0.5, -0.86); box(ouro, 0.04, 0.035, 0.2, s*0.87, P + 0.7, 0.12); box(ouro, 0.04, 0.035, 0.2, s*0.87, P + 0.7, -0.84);
+    box(rosa, 0.09, 1.0, 0.12, s*0.93, 1.44, -0.42); box(rosa, 0.12, 1.0, 0.16, s*0.9, 1.44, -1.5); box(rosa, 0.1, 0.1, 2.3, s*0.92, 1.86, -0.4);
+  });
+  box(creme, 1.9, 0.95, 0.09, 0, P + 0.46, -1.56); box(rosa, 1.86, 0.09, 0.16, 0, P + 0.96, -1.52); box(rosa, 1.86, 0.12, 0.1, 0, 1.84, -1.54);      // atrás: embaixo do vidro, beiral e em cima
+  const banco = (x, z)=>{ box(creme, 0.5, 0.16, 0.5, x, P + 0.42, z + 0.05); box(rosa, 0.42, 0.3, 0.42, x, P + 0.17, z + 0.03); box(creme, 0.5, 0.68, 0.14, x, P + 0.8, z - 0.27, -0.16); box(rosa, 0.3, 0.44, 0.03, x, P + 0.82, z - 0.195, -0.16); };
+  banco(CAB.vovo[0], CAB.vovo[1]); banco(-0.58, 0); [[CAB.vovo[0], 0.31], [-0.58, 0.24]].forEach(([x, w])=>box(creme, w, 0.17, 0.1, x, P + (x > 0 ? 1.3 : 1.24), -0.36, -0.16));
+  box(creme, 1.76, 0.2, 0.52, 0, P + 0.32, -1.08); box(creme, 1.76, 0.66, 0.14, 0, P + 0.68, -1.4, -0.14); [-0.58, 0, 0.58].forEach(x=>box(rosa, 0.5, 0.5, 0.03, x, P + 0.68, -1.315, -0.14));
+  box(assento, 0.44, 0.12, 0.42, CAB.bella[0], P + 0.47, CAB.bella[1] - 0.12); [-1, 1].forEach(s=>box(assento, 0.06, 0.13, 0.3, CAB.bella[0] + s*0.22, P + 0.55, CAB.bella[1] - 0.14));      // assento de elevação
+  box(preto, 0.16, 0.2, 0.7, -0.03, P + 0.16, 0.1);
+  // volante: a altura e a distância vêm da animação "dirige"
+  const k = Pai.height*VOVOH.h/PAI_H, vol = new THREE.Group(), gira = new THREE.Group(); vol.position.set(CAB.vovo[0], P + 0.919*k, CAB.vovo[1] + 0.402*k + 0.01); vol.rotation.x = Math.atan2(0.42, 0.91); vol.add(gira); g.add(vol);
+  const aro = new THREE.Mesh(new THREE.TorusGeometry(0.17*k, 0.017, 10, 36), preto); gira.add(aro); [0, 2.094, 4.189].forEach(a=>{ const r = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.17*k, 0.016), preto); r.position.set(Math.sin(a)*0.085*k, -Math.cos(a)*0.085*k, 0); r.rotation.z = a; gira.add(r); });
+  const miolo = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.03, 18), rosa); miolo.rotation.x = Math.PI/2; gira.add(miolo); const haste = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.03, 0.2, 10), preto); haste.rotation.x = Math.PI/2; haste.position.z = 0.1; vol.add(haste);
+  // cintos: fitas que passam pela frente do corpo
+  const fita = (pts, larg, dx)=>{ const c = new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p))), N = 26, pos = [], idx = []; for(let i=0;i<=N;i++){ const p = c.getPoint(i/N), t = c.getTangent(i/N), l = new THREE.Vector3().crossVectors(t, new THREE.Vector3(dx || 0, 0.25, 1).normalize()).normalize().multiplyScalar(larg/2); pos.push(p.x-l.x, p.y-l.y, p.z-l.z, p.x+l.x, p.y+l.y, p.z+l.z); if(i < N){ const a = i*2; idx.push(a, a+1, a+2, a+1, a+3, a+2); } }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals(); const m = new THREE.Mesh(geo, cinto); m.material.side = THREE.DoubleSide; return m; };
+  const cintos = new THREE.Group(); g.add(cintos); Ride.fita = fita;
+  g.traverse(o=>{ if(o.isMesh) o.castShadow = false; }); linearizeScene(g);
+  g.visible = false; Zones.city.root.add(g); Ride.cab = g; Ride.volante = gira; Ride.cintos = cintos; rideCintos();
+}
+function rideCintos(){
+  const C = Ride.cintos, f = Ride.fita;
+  // pontos medidos na frente do corpo de cada um, com uma folguinha
+  C.add(f([[0.63, 1.49, -0.3], [0.585, 1.4, -0.1], [0.542, 1.317, 0.0], [0.493, 1.24, 0.11], [0.444, 1.163, 0.152], [0.396, 1.087, 0.19], [0.347, 1.01, 0.188], [0.298, 0.933, 0.15], [0.249, 0.857, 0.13], [0.2, 0.78, 0.11], [0.165, 0.72, 0.0]], 0.05));
+  C.add(f([[-0.29, 1.17, -1.14], [-0.245, 1.12, -0.95], [-0.203, 1.066, -0.85], [-0.166, 1.011, -0.815], [-0.129, 0.957, -0.788], [-0.091, 0.903, -0.782], [-0.054, 0.849, -0.775], [-0.017, 0.794, -0.765], [0.02, 0.75, -0.78], [0.08, 0.7, -0.88]], 0.038));
+}
+/* a cada quadro: cabine junto do carro, vovô no volante e Bella no banco de trás */
+const _cabV = new THREE.Vector3();
+function rideCabine(dt){
+  if(!Ride.cab) rideMontaCabine();
+  const f = rideFrente(), G = Ride.cab, E = Ride.escort, M = Ride.mesh; G.visible = f; M.visible = !f; E.root.visible = f; avatar.visible = f;
+  G.position.copy(M.position); G.rotation.y = M.rotation.y + Math.PI/2; Ride.cintos.visible = Ride.phase !== 'belt';
+  E.def.modelLoop = 'dirige';
+  if(!f) return;
+  G.updateMatrixWorld(true);
+  _cabV.set(CAB.vovo[0], CAB.piso, CAB.vovo[1]); G.localToWorld(_cabV); E.root.position.copy(_cabV); E.root.rotation.y = G.rotation.y;
+  _cabV.set(CAB.bella[0], CAB.piso, CAB.bella[1]); G.localToWorld(_cabV); avatar.position.copy(_cabV); avatar.rotation.set(0, G.rotation.y, 0);
+  const A = E.model && E.model.actions.dirige; if(A){ A.setEffectiveTimeScale(Ride.car.v > 0.3 ? 1 : 0.25); Ride.volante.rotation.z = THREE.MathUtils.degToRad(10)*Math.sin(2*Math.PI*A.time/A.getClip().duration); }
+  if(!avatarRig.model) animateCharacter(avatarRig, dt, 0, { sitting:true });
+}
+function rideCamFrente(dt){
+  const G = Ride.cab; if(!G) return; const as = camera.aspect, fov = clamp(2*Math.atan(Math.tan(0.62)/as)*180/Math.PI, 56, 82), bal = Math.sin(elapsed*9)*0.0025*clamp(Ride.car.v/5, 0, 1);
+  if(Math.abs(camera.fov - fov) > 0.1){ if(!Ride.fov) Ride.fov = camera.fov; camera.fov = fov; camera.updateProjectionMatrix(); }
+  G.updateMatrixWorld(true); camera.position.copy(G.localToWorld(_cabV.set(CAB.cam[0], CAB.cam[1] + bal, CAB.cam[2]))); camera.lookAt(G.localToWorld(_cabV.set(...CAB.olha)));
+}
+function rideFovVolta(){ if(Ride.fov){ camera.fov = Ride.fov; Ride.fov = 0; camera.updateProjectionMatrix(); } }
+/* a Izabella sentada: pernas da animação de dirigir, mãos no colo */
+function rideAnim(dt){
+  if(Ride.phase === 'entra' || !rideFrente()) return false;
+  const A = Iza.actions, H = Iza.holder; pegaPrepara(); H.position.set(0, 0, 0); H.quaternion.identity();
+  if(A.drive){ if(Iza.cur !== 'drive'){ Object.keys(A).forEach(n=>{ if(n !== 'drive') A[n].stop(); }); Iza.cur = 'drive'; } if(!A.drive.isRunning()){ A.drive.reset(); A.drive.play(); } A.drive.enabled = true; A.drive.paused = false; A.drive.setEffectiveTimeScale(0.6); A.drive.setEffectiveWeight(1); }
+  Iza.mixer.update(dt); Pega.dedos.forEach(D=>D.rest.forEach(([b, q])=>b.quaternion.copy(q))); avatar.updateMatrixWorld(true);
+  const Q = avatar.getWorldQuaternion(new THREE.Quaternion()), W = (x, y, z)=>new THREE.Vector3(x, y, z).applyQuaternion(Q), qd = avatar.getWorldPosition(new THREE.Vector3());
+  Pega.dedos.forEach(D=>{ const l = D.lado, h = H.getObjectByName((l > 0 ? 'L' : 'R') + '_Thigh') || null, base = h ? h.getWorldPosition(new THREE.Vector3()) : qd.clone().add(W(l*0.1, 0.5, 0)); bracoIK(D, base.add(W(l*0.02, 0.1, 0.2)), W(l*0.8, -0.6, -0.2), W(-l, 0, 0), W(-l*0.25, -0.12, 1)); });
+  if(Pega.cabeca){ Pega.cabeca.getWorldQuaternion(_pq[2]); _pq[3].setFromAxisAngle(W(0, 1, 0), Math.sin(elapsed*0.7)*0.22); ossoGira(Pega.cabeca, _pq[3].clone().multiply(_pq[2])); }      // olha pela janela
+  return true;
+}
+function rideSai(){                              // desfaz tudo o que é do passeio
+  document.body.classList.remove('ride', 'passeio'); rideFovVolta(); if(Ride.cab) Ride.cab.visible = false; Ride.cena = null; Ride.corte = null; Ride.visao = 'tras'; $('ride-corte').style.opacity = 0;
+  if(Ride.escort){ Ride.escort.def.modelLoop = null; Ride.escort.root.position.y = 0; }
+  if(Iza.actions && Iza.actions.drive){ Iza.actions.drive.stop(); if(Iza.cur === 'drive') Iza.cur = null; }
+  avatar.position.y = 0;
+}
+$('ride-cam').addEventListener('click', ()=>{ if(!Ride.active || Ride.phase === 'entra' || Ride.corte) return; Audio1.click(); Ride.manual = true; rideTroca(Ride.visao === 'frente' ? 'tras' : 'frente'); });
 function rideBanner(){
   const el = $('zone-banner');
   const goingHome = Ride.back || (Ride.dest === 'tour' && Ride.leg === 2);
   const where = goingHome ? 'voltando para casa' : Ride.dest === 'tour' ? 'passeando pela avenida' : 'indo ' + DESTS[Ride.dest].to;
-  const html = `<span class="sg go"><i></i>De carro com ${guardianArticle()}: <b>${where}</b></span>`;
+  const html = `<span class="sg go"><i></i>De carro com o vovô: <b>${where}</b></span>`;
   el.innerHTML = html; el._h = html; el.classList.add('show');
 }
 function updateRideCamera(dt, snap){
+  if(rideFrente()){ rideCamFrente(dt); return; }
   const c = Ride.car; const d = c.lane.dir;
   const tx = c.p - d*7.2, tz = c.lane.c + d*1.2;
   const k = snap ? 1 : Math.min(1, dt*4);
@@ -4702,11 +4876,13 @@ function updateRideCamera(dt, snap){
   camera.lookAt(c.p + d*5, 1.2, c.lane.c);
 }
 function updateRide(dt){
+  if(Ride.phase === 'entra'){ rideEntra(dt); return; }
   const c = Ride.car; Ride.t += dt;
+  rideAlterna(dt); rideCabine(dt);
   Player.x = c.p; Player.z = c.lane.c + c.lane.dir*6;      // mantém luz/sombra e minimapa junto do carro
   updateRideCamera(dt);
   // quem vem atrás na mesma pista ficaria na frente da câmera: some enquanto estiver ali
-  Traffic.cars.forEach(o=>{ if(o === c || !o.mesh) return; const back = (c.p - o.p)*c.lane.dir; o.mesh.visible = !(o.lane === c.lane && back > 1 && back < 16); });
+  Traffic.cars.forEach(o=>{ if(o === c || !o.mesh) return; const back = (c.p - o.p)*c.lane.dir; o.mesh.visible = !(o.lane === c.lane && back > 1 && back < (rideFrente() ? 6 : 16)); });
   // pergunta fechada sem responder: pergunta de novo, senão o passeio ficaria parado
   if(Ride.pending && !run && !$('challenge-modal').classList.contains('show')){ Ride.pending.t += dt; if(Ride.pending.t > 0.8){ const P = Ride.pending; askOne(P.q, P.done); } return; }
   if(isAnyModalOpen()) return;
@@ -4723,6 +4899,8 @@ function updateRide(dt){
     Ride.stuck = c.v < 0.05 ? (Ride.stuck||0) + dt : 0;
     if((c.v < 0.05 && dS < 0.7) || Ride.stuck > 25){ Ride.stuck = 0; Ride.phase = 'arrive'; return; }   // parado tempo demais: considera que chegou
   } else if(Ride.phase === 'arrive'){
+    // a pergunta "de qual lado ficou?" é sempre vista por trás: de dentro, olhando para trás, esquerda e direita se invertem
+    if(Ride.corte) return; if(!Ride.back && Ride.dest !== 'tour' && Ride.visao === 'frente'){ rideTroca('tras'); return; }
     Ride.phase = 'wait';
     if(Ride.dest === 'tour' && Ride.leg === 1){
       askOne(rideQ(pick(RIDE_POOL_QS)), ()=>{ // fim da avenida: volta para casa pela outra pista
@@ -4742,7 +4920,7 @@ function finishRide(){
     const A = goingHome ? DESTS.home.arrive : DESTS[Ride.dest].arrive;
     Traffic.cars.splice(Traffic.cars.indexOf(Ride.car), 1); Ride.mesh.visible = false; Traffic.cars.forEach(o=>{ if(o.mesh) o.mesh.visible = true; }); Ride.pending = null;
     const counted = !Ride.back;                                   // a volta para casa não conta como outro passeio
-    Ride.active = false; Ride.phase = ''; GameState.carAt = goingHome ? 'home' : Ride.dest;
+    Ride.active = false; Ride.phase = ''; GameState.carAt = goingHome ? 'home' : Ride.dest; rideSai();
     Player.x = A[0]; Player.z = A[1]; Player.yaw = A[2]; Player.vx = Player.vz = 0; CameraCtl.yaw = A[2]; CameraCtl.curDist = 1;
     Traffic.lastSafe.x = A[0]; Traffic.lastSafe.z = A[1]; Traffic.token = null;
     avatar.visible = true; avatar.position.set(A[0], 0, A[1]); avatar.rotation.y = A[2];
@@ -4750,7 +4928,7 @@ function finishRide(){
     syncCarState();
     if(counted){ GameState._school.ride = (GameState._school.ride||0) + 1; GameState.schoolTotals.ride = (GameState.schoolTotals.ride||0) + 1; GameState.points += 10; }
     updateHUD(); updateMissionHUD(); saveState();
-    setTimeout(()=>{ $('fade').classList.remove('on'); traveling = false; showToast(goingHome ? 'Chegamos em casa!' : `Chegamos! ${guardian().label} fica esperando aqui na porta.`, 'points'); checkMissionProgress(); }, 250);
+    setTimeout(()=>{ $('fade').classList.remove('on'); traveling = false; showToast(goingHome ? 'Chegamos em casa!' : 'Chegamos! O vovô fica esperando aqui na porta.', 'points'); checkMissionProgress(); }, 250);
   }, 420);
 }
 </script>
@@ -4857,7 +5035,7 @@ function exitWorkout(){
 function rideAbort(){
   const i = Traffic.cars.indexOf(Ride.car); if(i >= 0) Traffic.cars.splice(i, 1);
   Ride.mesh.visible = false; Traffic.cars.forEach(o=>{ if(o.mesh) o.mesh.visible = true; }); Ride.pending = null;
-  Ride.active = false; Ride.phase = ''; GameState.carAt = 'home'; Traffic.token = null;
+  Ride.active = false; Ride.phase = ''; GameState.carAt = 'home'; Traffic.token = null; rideSai();
   avatar.visible = true; $('zone-banner').classList.remove('show'); if(!IS_MOBILE) $('hud-bottom-hint').classList.remove('hidden'); showMobileControls(true);
   syncCarState();
 }
@@ -6895,6 +7073,7 @@ function pegaAtualiza(dt){
 function updateAvatarModel(dt){
   if(!avatarRig || avatarRig.model !== Iza || !Iza.holder || Iza.holder.parent !== avatar) return;
   if(Kart.active && kartDriveAnim(dt)) return;      // no kart, a animação é a de dirigir
+  if(Ride.active && rideAnim(dt)) return;           // no carro, sentada no banco de trás
   if(Luta.active && lutaAnim(dt)) return;           // no ringue, guarda, socos e defesa
   const S = avatarRig.state, H = Iza.holder, W = Workout;
   const swimming = W.active && W.kind === 'swim' && W.swim && W.swim.moving;
@@ -6987,14 +7166,14 @@ function attachPaiModel(npc, g){
       model.traverse(o=>{ if(o.isMesh){ o.castShadow = true; o.frustumCulled = false; if(o.material){ o.material.metalness = 0; o.material.roughness = Math.max(0.6, o.material.roughness); } } });
       const k = Pai.height * (g.h || 1) / PAI_H / (npc.root.scale.x || 1);
       const holder = new THREE.Group(); holder.add(model); holder.scale.setScalar(k); holder.position.y = -PAI_FEET*k;
-      npc.root.traverse(o=>{ if(o.isMesh) o.visible = false; });   // esconde só o boneco feito por código
+      npc.root.traverse(o=>{ if(o.isMesh){ o.visible = false; if(o.material) { o.material = o.material.clone(); o.material.visible = false; } } });   // esconde só o boneco feito por código (a boca dele acende sozinha, por isso o material também some)
       npc.root.add(holder);
       const mixer = new THREE.AnimationMixer(model), actions = {};
       gltf.animations.forEach(c=>{ actions[c.name] = mixer.clipAction(c); });
-      if(actions.wave){ actions.wave.setLoop(THREE.LoopOnce, 1); actions.wave.clampWhenFinished = true; }
+      ['wave','sofaOi','levanta'].forEach(k=>{ if(actions[k]){ actions[k].setLoop(THREE.LoopOnce, 1); actions[k].clampWhenFinished = true; } });
       const head = model.getObjectByName('cabeca');
       npc.model = { mixer, actions, cur:null, head, headRest: head ? head.quaternion.clone() : null, wasNear:false, waveT:0, look:0 };
-      npcPlay(npc.model, 'idle', 0);
+      npcPlay(npc.model, npc.def && npc.def.modelLoop && actions[npc.def.modelLoop] ? npc.def.modelLoop : 'idle', 0);
     }, err=>{ console.warn('Modelo do papai não abriu:', err && err.message); });
   });
 }
@@ -7012,11 +7191,12 @@ function updateNpcModel(n, dt, nearP, look){
   if(Workout.active){ const A = Workout.actors.find(a=>a.npc === n); if(A){ wkModelPose(n, A, dt); return; } }
   const base = n.def.modelLoop || 'idle';
   if(m.waveT <= 0 && m.cur !== base && m.actions[base]) npcPlay(m, base, 0.25);
-  if(n.def.modelLoop) nearP = false;                // quem está na esteira não para para acenar
+  const aceno = n.def.aceno || 'wave';
+  if(n.def.modelLoop && !n.def.aceno) nearP = false;                // quem está na esteira não para para acenar
   // acena quando a criança chega perto, depois volta a ficar parado
-  if(nearP && !m.wasNear && m.actions.wave && GameState.gameStarted){ m.waveT = m.actions.wave.getClip().duration; npcPlay(m, 'wave', 0.2); }
+  if(nearP && !m.wasNear && m.actions[aceno] && GameState.gameStarted){ m.waveT = m.actions[aceno].getClip().duration; npcPlay(m, aceno, 0.2); }
   m.wasNear = nearP;
-  if(m.waveT > 0){ m.waveT -= dt; if(m.waveT <= 0.3){ m.waveT = 0; npcPlay(m, 'idle', 0.3); } }
+  if(m.waveT > 0){ m.waveT -= dt; if(m.waveT <= 0.3){ m.waveT = 0; npcPlay(m, base, 0.3); } }
   if(m.head) m.head.quaternion.copy(m.headRest);
   m.mixer.update(dt);
   // acompanha a criança com a cabeça
@@ -7347,10 +7527,11 @@ function interactionLabel(it){
   if(it.type === 'cart_pickup') return Player.cartMesh ? null : { verb:'Pegar', title:'Carrinho', sub:'Para levar as compras', icon:'cart' };
   if(it.type === 'door') return { verb: it.data.locked ? 'Olhar' : (it.data.to === 'city' ? 'Sair' : 'Entrar'), title: it.data.label, sub: it.data.sub, icon:'door' };
   if(it.type === 'fridge') return { verb:'Abrir', title:'Geladeira', sub: stageStep(currentMission()) === 'home' ? 'Guardar as compras' : 'Ver o que falta em casa', icon:'list' };
+  if(it.type === 'talk' && it.data.vovo) return { verb:'Falar', title:'Vovô', sub:'Vovô, me leva de carro?', icon:'talk' };
   if(it.type === 'talk') return { verb:'Falar', title: guardian().label, sub:'O que eu faço agora?', icon:'talk' };
   if(it.type === 'pet') return GameState.petWalk ? { verb:'Deixar', title:'Cachorrinho', sub:'Deixar descansando em casa', icon:'star' } : { verb:'Passear', title:'Cachorrinho', sub:'Levar para passear na guia', icon:'star' };
   if(it.type === 'activity') return { verb:'Começar', title: it.data.label, sub: it.data.sub, icon:'star' };
-  if(it.type === 'car') return it.data.back ? { verb:'Voltar', title: guardian().label, sub:'Voltar para casa de carro', icon:'car' } : { verb:'Passear', title:'Carro da família', sub:`${guardian().label} dirige`, icon:'car' };
+  if(it.type === 'car') return it.data.back ? { verb:'Voltar', title:'Vovô', sub:'Voltar para casa de carro', icon:'car' } : { verb:'Passear', title:'Carro da família', sub:'Chamar o vovô para dirigir', icon:'car' };
   if(it.type === 'checkout') return { verb:'Pagar', title:`Caixa ${it.data.lane}`, sub: GameState.cart.length ? `${GameState.cart.length} ${GameState.cart.length>1?'itens':'item'} • total R$ ${cartTotal()}` : 'Carrinho vazio', icon:'R$' };
   return null;
 }
@@ -7403,7 +7584,7 @@ function tryInteract(){
   else if(it.type === 'checkout') openCheckoutModal();
   else if(it.type === 'door') useDoor(it);
   else if(it.type === 'fridge') onFridge();
-  else if(it.type === 'talk') onTalk();
+  else if(it.type === 'talk') onTalk(it);
   else if(it.type === 'pet') togglePetWalk();
   else if(it.type === 'activity') startActivity(it.data.kind);
   else if(it.type === 'car') onCar(it);
