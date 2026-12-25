@@ -428,18 +428,33 @@ body.kart.kt-on #kart-exit{top:calc(12px + var(--safe-t, 0px)); bottom:auto;}
 @keyframes kartPop{ from{transform:scale(1.6); opacity:0;} to{transform:scale(1); opacity:1;} }
 #kart-msg{position:fixed; left:50%; top:64px; transform:translateX(-50%); z-index:27; display:none; max-width:min(520px, 80vw); text-align:center; padding:10px 18px; border-radius:16px; background:rgba(20,30,25,.82); color:#fff; font-family:var(--font-display); font-weight:700; font-size:18px; line-height:1.25; pointer-events:none;}
 #kart-msg.show{display:block;}
-#kart-modal .modal-card{max-width:500px; text-align:center;} #kart-modal .modal-actions .btn{padding-left:8px; padding-right:8px;}
-#kart-pista-modal .modal-card{max-width:760px; text-align:center;}
-#kp-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px;}
+#kart-modal .modal-card, #luta-modal .modal-card{max-width:500px; text-align:center;} #kart-modal .modal-actions .btn, #luta-modal .modal-actions .btn{padding-left:8px; padding-right:8px;}
+#kart-pista-modal .modal-card, #luta-rival-modal .modal-card{max-width:760px; text-align:center;}
+#kp-grid, #lr-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px;}
 .kp-card{display:flex; flex-direction:column; align-items:center; gap:4px; padding:10px 10px 14px; background:#fff; border:2px solid var(--line); border-radius:16px; box-shadow:0 4px 0 #e2d9c6; color:var(--ink); transition:transform .06s;}
 .kp-card:active{transform:translateY(3px); box-shadow:0 1px 0 #e2d9c6;}
 .kp-map{width:100%; border-radius:10px; background:#cfe8b4; margin-bottom:-14px;} .kp-map svg{display:block; width:100%; height:auto; border-radius:10px;}
 .kp-nivel{color:#fff; font-family:var(--font-display); font-weight:800; font-size:15px; line-height:1; padding:7px 14px 5px; border-radius:99px; border:2px solid #fff;}
 .kp-card b{font-family:var(--font-display); font-size:18px; line-height:1.15;} .kp-card small{font-weight:800; font-size:13px; line-height:1.25; color:var(--ink-soft);}
-#km-body .stats{grid-template-columns:1fr 1fr 1fr;}
+#km-body .stats, #lm-body .stats{grid-template-columns:1fr 1fr 1fr;}
 .km-say{margin:10px 0 0; font-weight:700; color:var(--ink-soft);}
 @media (max-height:480px){ #kart-modal .modal-card{max-width:520px; padding:12px 18px 14px;} #kart-modal .medal{width:46px; height:46px; margin:0 auto 6px; box-shadow:0 4px 0 #b07a00, 0 8px 16px rgba(0,0,0,.2);} #kart-modal .medal svg{width:25px; height:25px;} #kart-modal .stat{padding:7px 8px;} #kart-modal .km-say{margin-top:6px; font-size:15px; line-height:1.3;} }
+@media (max-height:480px){ #luta-modal .modal-card{max-width:520px; padding:12px 18px 14px;} #luta-modal .medal{width:46px; height:46px; margin:0 auto 6px; box-shadow:0 4px 0 #b07a00, 0 8px 16px rgba(0,0,0,.2);} #luta-modal .medal svg{width:25px; height:25px;} #luta-modal .stat{padding:7px 8px;} #luta-modal .km-say{margin-top:6px; font-size:15px; line-height:1.3;} }
 body.kart #mission-card, body.kart .hud-buttons, body.kart #interact-prompt, body.kart #hud-bottom-hint, body.kart #zone-banner, body.kart #chip-wallet, body.kart #chip-points{display:none !important;}
+/* boxe */
+#luta-hud, #luta-touch, #luta-exit{display:none;} body.luta #luta-hud{display:flex;} body.luta #luta-exit{display:inline-flex;} body.luta.lt-on #luta-touch{display:block;}
+body.luta #mission-card, body.luta .hud-buttons, body.luta #interact-prompt, body.luta #hud-bottom-hint, body.luta #zone-banner, body.luta #chip-wallet, body.luta #chip-points, body.luta #chip-zone, body.luta #minimap-wrap, body.luta .hud-tl{display:none !important;}
+#luta-hud{position:fixed; top:calc(10px + var(--safe-t, 0px)); left:50%; transform:translateX(-50%); z-index:26; width:min(620px, calc(100vw - 270px - var(--safe-l) - var(--safe-r))); align-items:flex-start; gap:12px; pointer-events:none; font-family:var(--font-display); font-weight:800; color:#fff;}
+.lh-lado{flex:1; min-width:0; font-size:16px; line-height:1.1; text-shadow:0 2px 3px rgba(0,0,0,.6);} .lh-dir{text-align:right;} .lh-lado b{display:block; white-space:nowrap;}
+.lh-bar{height:15px; margin-top:4px; border-radius:9px; background:rgba(10,12,26,.75); border:2px solid #fff; overflow:hidden;} .lh-bar i{display:block; height:100%; width:100%; background:linear-gradient(#5be08a,#1f9d55); transition:width .18s;} .lh-riv i{margin-left:auto; background:linear-gradient(#ff8a7a,#d6303a);} .lh-fol{height:9px; border-width:1.5px; width:70%;} .lh-fol i{background:linear-gradient(#8fe3ff,#2f9ad6); transition:none;}
+.lh-meio{flex:none; min-width:92px; text-align:center; background:rgba(20,16,46,.88); border-radius:14px; padding:5px 12px 3px; line-height:1;} .lh-meio span{display:block; font-size:13px; white-space:nowrap;} .lh-meio b{font-size:28px;}
+#luta-exit{position:fixed; right:calc(12px + var(--safe-r)); top:calc(12px + var(--safe-t, 0px)); z-index:31;}
+#luta-conta{position:fixed; inset:0; z-index:27; display:none; align-items:center; justify-content:center; pointer-events:none; font-family:var(--font-display); font-weight:800; font-size:min(34vh,170px); color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.3), 0 0 44px rgba(0,0,0,.4);} #luta-conta.show{display:flex; animation:kartPop .35s ease-out;}
+#luta-msg{position:fixed; left:50%; top:calc(66px + var(--safe-t, 0px)); transform:translateX(-50%); z-index:27; display:none; max-width:min(460px,70vw); text-align:center; padding:5px 16px 3px; border-radius:14px; background:rgba(20,16,46,.88); color:#fff; font-family:var(--font-display); font-weight:800; font-size:17px; line-height:1.2; pointer-events:none;} #luta-msg.show{display:block;} #luta-msg[data-cor=ok]{background:#17713f;} #luta-msg[data-cor=mal]{background:#a92a30;}
+#lt-esqd, #lt-socos{position:fixed; bottom:calc(14px + var(--safe-b)); z-index:30; display:flex; align-items:flex-end; gap:10px; touch-action:none;} #lt-esqd{left:calc(14px + var(--safe-l));} #lt-socos{right:calc(14px + var(--safe-r));}
+.lt-seta{width:76px; height:76px; border-radius:24px; background:rgba(20,16,46,.82); border:2px solid rgba(255,255,255,.65); box-shadow:0 5px 0 rgba(0,0,0,.35);} #lt-def{width:84px; height:84px; border-radius:50%; background:linear-gradient(#3f8ef0,#1d5cb8); border:3px solid #fff; box-shadow:0 5px 0 #123b7a; font-size:12px;} #lt-def svg{width:34px; height:34px; stroke-width:5;}
+.lt-soco{width:98px; height:98px; border-radius:50%; background:linear-gradient(#ef5350,#b3262d); border:3px solid #fff; box-shadow:0 6px 0 #6d161b; font-size:15px;} .lt-soco svg{width:46px; height:46px; stroke-width:4;} #lt-se{margin-bottom:0;} #lt-sd{margin-bottom:26px;}
+.kt-b.dica{animation:ltDica .42s ease-in-out infinite alternate; border-color:#ffe14a;} @keyframes ltDica{ from{box-shadow:0 0 0 0 rgba(255,225,74,.9);} to{box-shadow:0 0 0 12px rgba(255,225,74,.35); filter:brightness(1.3);} }
 #lesson-exit{position:fixed; top:12px; right:12px; z-index:90; display:none; background:rgba(20,30,25,.8); color:#fff; font-family:var(--font-display); font-weight:800; font-size:15px; padding:9px 14px; border-radius:14px;}
 body.lesson #lesson-exit{display:block;}
 #confetti-canvas{position:fixed; inset:0; z-index:90; pointer-events:none; display:none;}
@@ -846,6 +861,26 @@ body.lesson #lesson-exit{display:block;}
     <button class="close-x" data-close="kart-pista-modal" aria-label="Fechar">✕</button>
     <h2>Escolha a pista</h2>
     <div id="kp-grid"></div>
+  </div>
+</div>
+<!-- BOXE -->
+<div id="luta-hud"><div class="lh-lado"><b>Bella</b><div class="lh-bar"><i id="lh-vida"></i></div><div class="lh-bar lh-fol" title="Fôlego"><i id="lh-folego"></i></div></div><div class="lh-meio"><span id="lh-round"></span><b id="lh-tempo"></b></div><div class="lh-lado lh-dir"><b id="lh-rival"></b><div class="lh-bar lh-riv"><i id="lh-rvida"></i></div></div></div>
+<div id="luta-conta"></div><div id="luta-msg" aria-live="polite"></div>
+<button class="btn small secondary" id="luta-exit">Sair da luta</button>
+<div id="luta-touch"><div id="lt-esqd"><div class="kt-b lt-seta" id="lt-esq" role="button" aria-label="Desviar para a esquerda"><svg viewBox="0 0 48 48"><path d="M30 10 16 24l14 14"/></svg></div><div class="kt-b" id="lt-def" role="button"><svg viewBox="0 0 48 48"><path d="M24 7l14 5v11c0 9-6 15-14 18-8-3-14-9-14-18V12z"/></svg><span>DEFENDER</span></div><div class="kt-b lt-seta" id="lt-dta" role="button" aria-label="Desviar para a direita"><svg viewBox="0 0 48 48"><path d="M18 10l14 14-14 14"/></svg></div></div><div id="lt-socos"><div class="kt-b lt-soco" id="lt-se" role="button" aria-label="Soco com a esquerda"><svg viewBox="0 0 48 48"><path d="M12 30V18c0-6 5-10 12-10s13 4 13 11v7c0 4-3 7-7 7H15"/><path d="M15 33v7h16v-7M12 24h10"/></svg><span>SOCO</span></div><div class="kt-b lt-soco" id="lt-sd" role="button" aria-label="Soco com a direita"><svg viewBox="0 0 48 48" style="transform:scaleX(-1)"><path d="M12 30V18c0-6 5-10 12-10s13 4 13 11v7c0 4-3 7-7 7H15"/><path d="M15 33v7h16v-7M12 24h10"/></svg><span>SOCO</span></div></div></div>
+<div class="modal-overlay" id="luta-rival-modal">
+  <div class="modal-card">
+    <button class="close-x" data-close="luta-rival-modal" aria-label="Fechar">✕</button>
+    <h2>Quem vai lutar com a Bella?</h2>
+    <div id="lr-grid"></div>
+  </div>
+</div>
+<div class="modal-overlay" id="luta-modal">
+  <div class="modal-card">
+    <div class="medal"><svg class="ic"><use href="#i-trophy"/></svg></div>
+    <h2 id="lm-title"></h2>
+    <div id="lm-body"></div>
+    <div class="modal-actions"><button class="btn secondary" id="lm-exit">Sair</button><button class="btn secondary" id="lm-outro">Outro robô</button><button class="btn" id="lm-again">Lutar de novo</button></div>
   </div>
 </div>
 <div class="modal-overlay" id="kart-modal">
@@ -3579,7 +3614,7 @@ function cityDrawMap(ctx, X, Zf, s){
    voltam para cá para serem guardadas no lugar certo. */
 const GUARDIANS = [
   { id:'papai', label:'Papai', art:'o papai', hairStyle:'curto', gray:false, outfit:0x2f5fb3, scale:1.32, model:'models/papai.glb' },
-  { id:'vovo',  label:'Vovó',  art:'a vovó',  hairStyle:'coque', gray:true,  outfit:0x8e44d8, scale:1.2 },
+  { id:'vovo',  label:'Vovó',  art:'a vovó',  hairStyle:'coque', gray:true,  outfit:0x8e44d8, scale:1.2, model:'models/vovo.glb', h:0.87 },
   { id:'vovoh', label:'Vovô',  art:'o vovô',  hairStyle:'curto', gray:true,  outfit:0x7a5a3a, scale:1.26 },
   { id:'tio',   label:'Tio',   art:'o tio',   hairStyle:'curto', gray:true,  outfit:0x777777, scale:1.32, model:'models/tio.glb' },
   { id:'tia',   label:'Tia',   art:'a tia',   hairStyle:'liso',  gray:false, outfit:0x2b2b2b, scale:1.24, model:'models/tia.glb', h:0.94 },
@@ -4397,8 +4432,8 @@ function buildGym(){
     kidNPC(4.3, 1.3, Math.PI, 0xf3c9a4, 0xb5531c, 'curto', 0x2fa765, 'sport'),      // fica perto dos bancos; no circuito quem treina com a Bella é o papai
   ]);
   // papai, tio e tia (bonecos 3D): a tia e o tio andam nas esteiras ao lado da esteira da Bella (ordem: Bella, tia, tio); o papai fica perto do circuito.
-  // No circuito o papai faz os exercícios com a Bella; em "Siga os movimentos" o tio e a tia fazem a dança.
-  [ ['tia', [-8.4, -2.9], Math.PI/2, 0.2, 'walk'], ['tio', [-8.4, -1.2], Math.PI/2, 0.2, 'walk'], ['papai', [-5.9, 0.9], Math.PI/2, 0, null] ].forEach(([id, pos, yaw, y, loop])=>{
+  // No circuito o papai faz os exercícios com a Bella; em "Siga os movimentos" quem dança com ela é a vovó.
+  [ ['tia', [-8.4, -2.9], Math.PI/2, 0.2, 'walk'], ['tio', [-8.4, -1.2], Math.PI/2, 0.2, 'walk'], ['papai', [-5.9, 0.9], Math.PI/2, 0, null], ['vovo', [1.7, -5.7], 0, 0, null] ].forEach(([id, pos, yaw, y, loop])=>{
     const g = GUARDIANS.find(x=>x.id === id); if(!g) return;
     spawnNPCs([{ role:'shopper', cfg:{ skin:0xd9a07a, hairColor: g.gray ? 0xd2d2d2 : 0x3b2517, hairStyle:g.hairStyle, outfitColor:g.outfit, costume:'casual' }, pos, yaw, scale:g.scale, anim:'model', gm:id, modelLoop:loop }]);
     const n = npcs[npcs.length-1]; n.root.position.y = y; attachPaiModel(n, g);
@@ -4832,6 +4867,7 @@ function goHome(){
   if(Lesson.active) exitLesson();
   if(Ride.active) rideAbort();
   if(Kart.active) kartEnd();
+  if(Luta.active) lutaEnd();
   const hadItems = GameState.cart.length > 0;
   if(hadItems){ GameState.cart = []; rebuildCartVisual(); renderCartPanel(); }
   if(Player.cartMesh) returnCart();
@@ -4980,9 +5016,8 @@ function startWeights(){
 /* -------------------------- SIGA OS MOVIMENTOS -------------------------- */
 const MOVE_ANIM = [ ['jump', 0.62, 0], ['squat', 0.62, 0], ['side', 0.6, -1], ['side', 0.6, 1] ];
 function startMoves(){
-  const gym = Zones.gym; const teacher = gym.npcs.find(n=>!n.def.kid && !n.def.anim && n.def.role === 'shopper'), tio = gym.npcs.find(n=>n.def.gm === 'tio'), tia = gym.npcs.find(n=>n.def.gm === 'tia');
-  enterWorkout('moves', { at:[0.9, -5.0], others: (tio || tia) ? [tio && [tio, -0.9, -5.5], tia && [tia, 2.15, -5.5]].filter(Boolean) : [teacher && [teacher, -0.6, -5.5]].filter(Boolean), cam:[0.05, 1.6, 2.4], look:[0.05, 0.95, -5.3], badge:'SIGA OS MOVIMENTOS', color:'#8e44d8' });
-  Workout.noTeacher = !!(tio || tia);
+  const vovo = Zones.gym.npcs.find(n=>n.def.gm === 'vovo');
+  enterWorkout('moves', { at:[0.72, -5.0], others: vovo ? [[vovo, -0.62, -5.25]] : [], cam:[0.05, 1.42, -1.35], look:[0.05, 0.92, -5.2], badge:'SIGA OS MOVIMENTOS', color:'#8e44d8' });
   movesState = { round:0, lens:[3,4,5], right:0 };
   const box = $('wk-tiles'); box.style.display = '';
   if(!box.children.length) MOVES.forEach((m,i)=>{ const b = document.createElement('button'); b.className = 'mv-tile'; b.style.background = m[2]; b.innerHTML = `<b>${m[1]}</b><span>${m[0]}</span>`; b.addEventListener('click', ()=>tapMove(i)); box.appendChild(b); });
@@ -4996,7 +5031,7 @@ function newMovesRound(){
   playMoves();
 }
 function playMoves(){
-  const S = movesState; S.showing = true; wkSay(Workout.noTeacher ? 'Olhe o tio e a tia com atenção…' : 'Olhe a professora com atenção…'); wkCount('', '');
+  const S = movesState; S.showing = true; wkSay('Olhe a vovó com atenção…'); wkCount('', '');
   const tiles = $('wk-tiles').children; $('wk-tiles').classList.add('showing');
   const T = Workout.buddy || Workout.me;
   S.seq.forEach((m, i)=>{ setTimeout(()=>{ if(movesState !== S) return; const an = MOVE_ANIM[m]; (Workout.actors.length > 1 ? Workout.actors.slice(1) : [T]).forEach(X=>{ X.queue.length = 0; X.cur = null; wkMove(X, an[0], an[1], an[2]); }); tiles[m].classList.add('lit'); Audio1.beep(); wkCount(MOVES[m][1], MOVES[m][0]); setTimeout(()=>tiles[m].classList.remove('lit'), 520); }, 700 + i*950); });
@@ -5017,7 +5052,7 @@ function tapMove(i){
     }
   } else {
     S.missed = true; tiles[i].classList.add('bad'); setTimeout(()=>tiles[i].classList.remove('bad'), 400); Audio1.wrong();
-    wkSay('Ops! Não era esse. Veja a professora de novo.'); S.showing = true; setTimeout(()=>{ if(movesState === S) playMoves(); }, 1200);
+    wkSay('Ops! Não era esse. Veja a vovó de novo.'); S.showing = true; setTimeout(()=>{ if(movesState === S) playMoves(); }, 1200);
   }
 }
 /* ------------------------------- ESTEIRA ------------------------------- */
@@ -5656,12 +5691,11 @@ function buildGamesHall(){
 
   // 2) ringue de boxe (em breve)
   letreiro('RINGUE DE BOXE', '#e5484d', '#ffffff', 0, 2.78, 4.2, 0.8);
-  letreiro('EM BREVE', '#ffd23f', '#1d2b24', 0, 2.16, 1.7, 0.36);
   sBox('gmBlue', 3.6, 0.35, 3.6, 0, 0.175, -3.9); sBox('gmRing', 3.4, 0.04, 3.4, 0, 0.37, -3.9);
   [[-1.6,-5.5],[1.6,-5.5],[-1.6,-2.3],[1.6,-2.3]].forEach(([x,z],i)=>addStatic(i%2 ? 'gmRed' : 'gmBlue', xf(new THREE.CylinderGeometry(0.07,0.07,1.25,8), x, 0.98, z)));
   [0.78, 1.08, 1.38].forEach(y=>{ sBox('gmRope', 3.2, 0.035, 0.035, 0, y, -5.5); sBox('gmRope', 3.2, 0.035, 0.035, 0, y, -2.3); sBox('gmRope', 0.035, 0.035, 3.2, -1.6, y, -3.9); sBox('gmRope', 0.035, 0.035, 3.2, 1.6, y, -3.9); });
   addCollider(-1.9, 1.9, -5.8, -2.0, 1.4);
-  activity(0, -1.4, 0, -3.9, 'boxe', 'Ringue de boxe', 'Em breve', 1.7);
+  activity(0, -1.4, 0, -3.9, 'boxe', 'Ringue de boxe', '3 rounds contra um robô', 1.7);
 
   // 3) tiro ao alvo (em breve)
   letreiro('TIRO AO ALVO', '#2f7cf6', '#ffffff', 6, 2.78, 3.8, 0.8);
@@ -5682,7 +5716,7 @@ function buildGamesHall(){
 defineZone('games', { name:'Sala de Games', build: buildGamesHall, camDist:3.8, ceil:3.8, pitch:0.5,
   bounds:{ minX:-9, maxX:9, minZ:-6, maxZ:6 },
   light:{ hemi:0.78, sun:0.42, dir:[1.5,16,2], fog:[30,90] },
-  spawns:{ door:[0, 4.3, Math.PI], kart:[-6, -1.2, Math.PI] },
+  spawns:{ door:[0, 4.3, Math.PI], kart:[-6, -1.2, Math.PI], boxe:[0, -0.6, Math.PI] },
   onEnter(){ kartLoad(()=>{ if(GamesHall.kartShown || !GamesHall.root) return; GamesHall.kartShown = true; const k = kartPrep(Kart.models['kart-bella'].clone(true)); k.root.position.set(-6, 0.12, -4.0); k.root.rotation.y = 0.6; GamesHall.root.add(k.root); }, true); } });
 
 /* ------------------------------ a pista ------------------------------ */
@@ -6193,14 +6227,14 @@ $('km-outra').addEventListener('click', ()=>{ if(!Kart.active || traveling) retu
 const _startActivityGames = startActivity;
 startActivity = function(kind){
   if(kind === 'kart'){ kartEscolher(); return; }
-  if(kind === 'boxe' || kind === 'alvos'){ Audio1.click(); showToast(kind === 'boxe' ? 'O ringue de boxe ainda está sendo montado. Volte em breve!' : 'O tiro ao alvo ainda está sendo montado. Volte em breve!', 'info'); return; }
+  if(kind === 'alvos'){ Audio1.click(); showToast('O tiro ao alvo ainda está sendo montado. Volte em breve!', 'info'); return; }
   _startActivityGames(kind);
 };
 const _openActivityMenuGames = openActivityMenu;
 openActivityMenu = function(){
   _openActivityMenuGames();
   const b = document.createElement('button'); b.className = 'am-card';
-  b.innerHTML = `<span class="am-ico" style="background:#8e44d8"><svg class="ic"><use href="#i-trophy"/></svg></span><span class="am-txt"><b>Sala de games</b><small>Corrida de kart</small></span>`;
+  b.innerHTML = `<span class="am-ico" style="background:#8e44d8"><svg class="ic"><use href="#i-trophy"/></svg></span><span class="am-txt"><b>Sala de games</b><small>Kart e boxe</small></span>`;
   b.addEventListener('click', ()=>{
     Audio1.click(); closeModal('activity-modal');
     if(zone && zone.id === 'games') return;
@@ -6212,6 +6246,288 @@ openActivityMenu = function(){
 $('kart-exit').addEventListener('click', kartExit);
 $('km-exit').addEventListener('click', ()=>{ closeModal('kart-modal'); kartExit(); });
 $('km-again').addEventListener('click', ()=>{ Audio1.click(); closeModal('kart-modal'); kartReset(); kartHud(true); });
+</script>
+
+<script>
+/* ==================== 51B. RINGUE DE BOXE ====================
+   A Bella, de luva e capacete, contra três robôs treinadores. O robô avisa o golpe (a luva acende);
+   ela desvia ou defende, ele fica tonto, e aí é a hora de socar. Três rounds curtos. Entre os rounds,
+   e quando ela cai, aparece uma conta: acertar devolve energia. */
+const LUTA_RIVAIS = [
+  { nome:'Robô Latinha', nivel:'Fácil',   cor:'#1f8f55', dica:'Avisa bem antes de socar', pele:0x3fbf8a, luva:0xffbe1a, peito:0xe9f7ef, topo:'antena',
+    vida:105, aviso:1.25, espera:[1.3,2.1], dano:9,  tonto:2.1, combo:0,    ajuda:2, levanta:0, premio:15 },
+  { nome:'Robô Molinha', nivel:'Médio',   cor:'#2468d6', dica:'Às vezes dá dois golpes seguidos', pele:0x3d86e8, luva:0xff8a1f, peito:0xe8f1ff, topo:'mola',
+    vida:150, aviso:0.95, espera:[1.0,1.7], dano:12, tonto:1.7, combo:0.3,  ajuda:1, levanta:0, premio:20 },
+  { nome:'Robô Trovão',  nivel:'Difícil', cor:'#c9343a', dica:'Rápido, forte e levanta uma vez', pele:0xd6404a, luva:0x2b2d33, peito:0xffe9a8, topo:'raio',
+    vida:165, aviso:0.7, espera:[0.7,1.3], dano:13, tonto:1.45, combo:0.4, ajuda:0, levanta:1, premio:26 }
+];
+const LUTA_TEMPO = 45, LUTA_ROUNDS = 3;
+const Luta = { active:false, estado:'', n:0, robos:[], torcida:[], tremor:0 };
+
+/* ------------------------------ a arena ------------------------------ */
+function buildRingue(){
+  initGamesMaterials(); initDoorMaterials();
+  M.lnPiso = M.lnPiso || mat(0x1a1738, 0.9); M.lnSaia = M.lnSaia || mat(0x2f4fb8, 0.8);
+  M.lnluz = M.lnluz || new THREE.MeshBasicMaterial({ color:0xfff3c8, transparent:true, opacity:0.07, blending:THREE.AdditiveBlending, depthWrite:false, side:THREE.DoubleSide, fog:false });
+  hplane('lnPiso', 46, 46, 0, -0.9, 0, 4);
+  // ringue: tablado, lona, cantos e cordas
+  sBox('lnSaia', 7.0, 0.88, 7.0, 0, -0.46, 0); sBox('ptBranco', 7.05, 0.1, 7.05, 0, -0.06, 0);
+  const lona = makeSign(6.9, 6.9, 768, 768, (g,W,H)=>{ g.fillStyle = '#a9a7c4'; g.fillRect(0,0,W,H); g.strokeStyle = '#ff3fa4'; g.lineWidth = 14; g.beginPath(); g.arc(W/2,H/2,W*0.27,0,7); g.stroke(); g.fillStyle = 'rgba(255,63,164,.14)'; g.beginPath(); g.arc(W/2,H/2,W*0.255,0,7); g.fill(); textC(g, 'BELLA', W/2, H*0.47, W*0.42, 120, 'rgba(58,47,122,.85)', 800); textC(g, 'BOXE', W/2, H*0.58, W*0.3, 80, 'rgba(255,63,164,.9)', 800); });
+  lona.rotation.x = -Math.PI/2; lona.position.y = -0.005; lona.receiveShadow = true; Z.add(lona);
+  const m = 3.15; [[-m,-m,'ptAzul'],[m,-m,'ptVerm'],[-m,m,'ptVerm'],[m,m,'ptAzul']].forEach(([x,z,k])=>{ addStatic('metalDark', xf(new THREE.CylinderGeometry(0.06,0.06,1.5,10), x, 0.72, z)); sBox(k, 0.26, 0.95, 0.26, x*0.965, 0.78, z*0.965); });
+  [[0.42,'ptVerm'],[0.75,'ptBranco'],[1.08,'ptAzul']].forEach(([y,k])=>{ [-m,m].forEach(q=>{ if(q < 0) addStatic(k, xf(new THREE.CylinderGeometry(0.022,0.022,2*m,6), 0, y, q, 0, 0, Math.PI/2)); addStatic(k, xf(new THREE.CylinderGeometry(0.022,0.022,2*m,6), q, y, 0, Math.PI/2)); }); });
+  // arquibancada com a torcida (dois grupos, que pulam alternados)
+  const cores = [0xff3fa4,0x3fe0ff,0xffd23f,0x2fa765,0x8e5bd6,0xff8a1f,0xf6f3ec], peles = [0xf3c9a4,0xb07650,0x7a4a2e,0xd9a07a], partes = [[],[]];
+  for(let f=0; f<4; f++){ const z = -6.2 - f*1.25, y = -0.9 + f*0.62; sBox('gmWall', 22, 0.62*(f + 1), 1.25, 0, -0.9 + 0.31*(f + 1), z); [-1,1].forEach(l=>sBox('gmWall', 1.25, 0.62*(f + 1), 12, l*(7.2 + f*1.25), -0.9 + 0.31*(f + 1), 0));
+    const gente = (x, zz, yy)=>{ const g = partes[(Math.random()*2)|0], c = pick(cores), e = 0.85 + Math.random()*0.25; g.push(tint(xf(boxG(0.42, 0.55*e, 0.3), x, yy + 0.3*e, zz), c), tint(xf(new THREE.SphereGeometry(0.17, 7, 6), x, yy + 0.75*e, zz), pick(peles)), tint(xf(new THREE.SphereGeometry(0.178, 7, 4, 0, 6.3, 0, 1.4), x, yy + 0.775*e, zz), pick([0x1a1311,0x5a3a22,0xd9b26f,0x3b2517]))); if(Math.random() < 0.35) g.push(tint(xf(boxG(0.1, 0.36, 0.1), x + 0.24, yy + 0.8*e, zz, 0, 0, -0.35), c)); };
+    for(let x=-10; x<=10; x+=0.92) if(Math.random() < 0.88) gente(x + Math.random()*0.2, z, y + 0.62); [-1,1].forEach(l=>{ for(let q=-5; q<=3; q+=0.95) if(Math.random() < 0.85) gente(l*(7.2 + f*1.25), q, y + 0.62); }); }
+  const mt = new THREE.MeshStandardMaterial({ vertexColors:true, roughness:0.85 }); Luta.torcida = partes.map(p=>{ const q = new THREE.Mesh(mergeGeos(p, true), mt); Z.add(q); return q; });
+  // luzes e letreiro
+  sBox('gmDark', 8.4, 0.18, 0.18, 0, 4.6, -3.4); [-3.2,-1.1,1.1,3.2].forEach((x,i)=>{ addStatic('metalDark', xf(new THREE.CylinderGeometry(0.13,0.2,0.34,12), x, 4.4, -3.4, 0.5)); addStatic(['gmNeonP','gmNeonC','gmNeonY','gmNeonP'][i], xf(new THREE.CylinderGeometry(0.18,0.18,0.03,14), x, 4.24, -3.31, 0.5)); const c = new THREE.Mesh(new THREE.ConeGeometry(1.15, 4.5, 20, 1, true), M.lnluz); c.position.set(x*0.7, 2.15, -1.9); c.rotation.x = -0.42; c.rotation.z = x*0.05; Z.add(c); });
+  const plc = makeSign(6.4, 1.1, 1280, 220, (g,W,H)=>{ g.fillStyle = '#241c50'; rr(g,0,0,W,H,50); g.fill(); g.strokeStyle = '#ffd23f'; g.lineWidth = 12; rr(g,10,10,W-20,H-20,42); g.stroke(); textC(g, 'RINGUE DA BELLA', W/2, H/2+8, W-140, 130, '#ffd23f', 800); }, { transparent:true, glow:0.4 }); plc.position.set(-3.2, 2.9, -10.6); Z.add(plc);
+  Luta.robos = LUTA_RIVAIS.map(c=>{ const r = roboMonta(c); r.g.visible = false; Z.add(r.g); return r; });
+  // estrelinhas de tonto e de impacto
+  const est = ctex(64,64,(g,w,h)=>{ g.clearRect(0,0,w,h); g.fillStyle = '#ffd23f'; g.strokeStyle = '#b46d04'; g.lineWidth = 3; g.beginPath(); for(let i=0;i<10;i++){ const a = i*Math.PI/5 - Math.PI/2, r = i%2 ? 13 : 29; g[i?'lineTo':'moveTo'](w/2 + Math.cos(a)*r, h/2 + Math.sin(a)*r); } g.closePath(); g.fill(); g.stroke(); });
+  const spr = n=>Array.from({ length:n }, ()=>{ const q = new THREE.Sprite(new THREE.SpriteMaterial({ map:est, transparent:true, depthWrite:false })); q.scale.setScalar(0.16); q.visible = false; Z.add(q); return q; });
+  Luta.giro = spr(5); Luta.faisca = spr(8).map(q=>({ q, t:9, v:new THREE.Vector3() }));
+}
+/* robô treinador: corpo de lata, braços de sanfona e rosto na tela */
+function roboMonta(c){
+  const g = new THREE.Group(), mk = (geo, m, x, y, z, pai)=>{ const q = new THREE.Mesh(geo, m); q.position.set(x, y, z); q.castShadow = true; (pai || g).add(q); return q; }; g.scale.setScalar(1.1);
+  const mp = mat(c.pele, 0.42, { metalness:0.15 }), ml = mat(c.luva, 0.45), mb = mat(c.peito, 0.55), me = mat(0x3b4046, 0.5, { metalness:0.3 }), corpo = new THREE.Group(); g.add(corpo);
+  [-1,1].forEach(l=>{ mk(new THREE.CylinderGeometry(0.06, 0.06, 0.34, 10), me, l*0.13, 0.27, 0); mk(boxG(0.17, 0.11, 0.27), mp, l*0.13, 0.055, 0.03); });
+  mk(new THREE.CylinderGeometry(0.25, 0.2, 0.5, 20), mp, 0, 0.7, 0, corpo); mk(new THREE.CylinderGeometry(0.255, 0.255, 0.05, 20), me, 0, 0.47, 0, corpo); mk(boxG(0.27, 0.25, 0.03), mb, 0, 0.74, 0.225, corpo); [-0.07,0,0.07].forEach((x,i)=>mk(new THREE.CylinderGeometry(0.022, 0.022, 0.03, 10), mat([0xe5484d,0xffbe1a,0x2fa765][i], 0.5), x, 0.68, 0.24, corpo).rotation.x = Math.PI/2);
+  mk(new THREE.CylinderGeometry(0.07, 0.07, 0.1, 12), me, 0, 0.99, 0, corpo);
+  const cab = new THREE.Group(); cab.position.y = 1.03; corpo.add(cab);
+  if(c.topo === 'antena') mk(new THREE.CylinderGeometry(0.2, 0.22, 0.36, 20), mp, 0, 0.18, 0, cab); else mk(boxG(0.44, 0.36, 0.36), mp, 0, 0.18, 0, cab);
+  if(c.topo === 'antena'){ mk(new THREE.CylinderGeometry(0.01, 0.01, 0.14, 6), me, 0, 0.42, 0, cab); mk(new THREE.SphereGeometry(0.045, 12, 8), ml, 0, 0.51, 0, cab); }
+  if(c.topo === 'mola'){ [0.38,0.42,0.46].forEach(y=>{ const t = mk(new THREE.TorusGeometry(0.05, 0.014, 6, 14), me, 0, y, 0, cab); t.rotation.x = Math.PI/2; }); mk(new THREE.SphereGeometry(0.06, 12, 8), ml, 0, 0.53, 0, cab); }
+  if(c.topo === 'raio') [-1,1].forEach(l=>{ const t = mk(new THREE.ConeGeometry(0.06, 0.22, 4), mat(0xffd23f, 0.4), l*0.2, 0.42, 0, cab); t.rotation.z = -l*0.35; });
+  [-1,1].forEach(l=>{ const o = mk(new THREE.CylinderGeometry(0.06, 0.06, 0.05, 14), me, l*0.235, 0.18, 0, cab); o.rotation.z = Math.PI/2; });
+  const cv = makeCanvas(160, 120), tx = texFrom(cv), tela = mk(new THREE.PlaneGeometry(0.33, 0.25), new THREE.MeshBasicMaterial({ map:tx }), 0, 0.18, c.topo === 'antena' ? 0.222 : 0.184, cab); tela.castShadow = false; if(c.topo === 'antena') mk(boxG(0.35, 0.27, 0.06), me, 0, 0.18, 0.188, cab);
+  const R = { g, corpo, cab, cfg:c, cara:'', luvas:[], base:[] };
+  R.rosto = q=>{ if(R.cara === q) return; R.cara = q; const k = cv.getContext('2d'); k.fillStyle = '#10202c'; k.fillRect(0,0,160,120); k.strokeStyle = k.fillStyle = q === 'bravo' ? '#ff6b5a' : q === 'tonto' ? '#ffd23f' : '#6df0d0'; k.lineWidth = 9; k.lineCap = 'round';
+    const L = (...p)=>{ k.beginPath(); k.moveTo(p[0], p[1]); for(let i=2;i<p.length;i+=2) k.lineTo(p[i], p[i+1]); k.stroke(); };
+    [46,114].forEach((x,i)=>{ if(q === 'tonto'){ L(x-13,34,x+13,60); L(x+13,34,x-13,60); } else if(q === 'feliz'){ k.beginPath(); k.arc(x, 54, 14, Math.PI, 0); k.stroke(); } else { k.beginPath(); k.arc(x, 48, 13, 0, 7); k.fill(); if(q === 'bravo') L(x-18, i ? 34 : 22, x+18, i ? 22 : 34); } });
+    k.beginPath(); if(q === 'tonto'){ k.moveTo(48,92); k.quadraticCurveTo(62,78,80,92); k.quadraticCurveTo(98,106,112,92); } else if(q === 'bravo') k.arc(80, 106, 22, Math.PI*1.15, Math.PI*1.85); else k.arc(80, 76, 24, 0.35, Math.PI-0.35); k.stroke(); tx.needsUpdate = true; };
+  R.rosto('normal');
+  // braços: l = -1 é a luva que aparece à esquerda da tela (lado direito do robô)
+  [-1,1].forEach(l=>{ const u = mk(new THREE.SphereGeometry(0.14, 18, 14), new THREE.MeshStandardMaterial({ color:c.luva, roughness:0.4, emissive:0x000000 }), 0, 0, 0); mk(new THREE.SphereGeometry(0.06, 12, 8), u.material, -l*0.09, 0.05, 0.02, u); mk(new THREE.CylinderGeometry(0.095, 0.1, 0.07, 14), mb, 0, 0, -0.13, u).rotation.x = Math.PI/2;
+    const gomos = Array.from({ length:7 }, ()=>mk(new THREE.TorusGeometry(0.05, 0.02, 6, 14), me, 0, 0, 0)); mk(new THREE.SphereGeometry(0.08, 12, 10), mp, l*0.27, 0.88, 0, corpo);
+    R.luvas.push({ l, cor:c.luva, m:u, gomos, p:new THREE.Vector3(l*0.17, 0.98, 0.3), alvo:new THREE.Vector3(), esc:1 }); });
+  return R;
+}
+const _lo = new THREE.Vector3(), _lp = new THREE.Vector3();
+function roboBracos(R, dt, vel){
+  R.g.updateMatrixWorld(true);
+  R.luvas.forEach(u=>{ u.p.lerp(u.alvo, Math.min(1, dt*vel)); u.m.position.copy(u.p); u.m.scale.setScalar(lerp(u.m.scale.x, u.esc, Math.min(1, dt*12)));
+    _lo.set(u.l*0.27, 0.88, 0).applyMatrix4(R.corpo.matrix); u.gomos.forEach((t, i)=>{ const k = (i + 0.6)/7.4; _lp.lerpVectors(_lo, u.p, k); _lp.y -= Math.sin(k*Math.PI)*0.05; t.position.copy(_lp); t.lookAt(R.g.localToWorld(_lp.copy(u.p))); }); });
+}
+defineZone('ringue', { name:'Ringue de Boxe', build: buildRingue, camDist:4, bounds:{ minX:-3, maxX:3, minZ:-3, maxZ:3 },
+  light:{ hemi:0.66, sun:0.72, dir:[3,14,9], fog:[16,46] }, spawns:{ canto:[0, 0.62, Math.PI] },
+  onEnter(){ lutaLuz(true); }, onLeave(){ lutaLuz(false); } });
+function lutaLuz(on){ const L = Luta; if(L.luz === on) return; L.luz = on; if(on){ L.ceu0 = scene.background; L.cor0 = scene.fog.color.clone(); scene.background = new THREE.Color(0x40358c).convertSRGBToLinear(); scene.fog.color.set(0x40358c).convertSRGBToLinear(); } else if(L.ceu0){ scene.background = L.ceu0; scene.fog.color.copy(L.cor0); } }
+
+/* ------------------------------ começo e fim ------------------------------ */
+function startLuta(n){
+  if(Luta.active || traveling || !GameState.gameStarted) return;
+  traveling = true; $('fade-text').textContent = 'Subindo no ringue…'; $('fade').classList.add('on'); Audio1.door();
+  if(typeof izaSetGear === 'function') izaSetGear(['capacete_boxe','luva_E','luva_D']);
+  setTimeout(()=>{ activateZone('ringue', 'canto'); lutaComeca(n); setTimeout(()=>{ $('fade').classList.remove('on'); traveling = false; }, 260); }, 420);
+}
+function lutaComeca(n){
+  const L = Luta; L.active = true; L.n = n; L.cfg = LUTA_RIVAIS[n]; L.robos.forEach((r,i)=>{ r.g.visible = i === n; }); L.R = L.robos[n];
+  document.body.classList.add('luta'); document.body.classList.toggle('lt-on', !!IS_MOBILE); closeCartPanel(); $('interact-prompt').classList.remove('show');
+  if(IS_MOBILE){ $('joystick-zone').style.display = 'none'; $('camera-touch-zone').style.display = 'none'; $('interact-btn-mobile').style.display = 'none'; }
+  avatarRig.state.celebrate = 0; avatar.rotation.order = 'YXZ'; $('lh-rival').textContent = L.cfg.nome; lutaZera();
+}
+function lutaZera(){
+  const L = Luta, c = L.cfg; closeModal('luta-modal');
+  Object.assign(L, { round:1, vida:100, folego:100, rival:c.vida, quedas:0, levantou:0, socos:0, desvios:0, tempo:LUTA_TEMPO, pend:null, premio:0, camp:null }); lutaRound();
+}
+function lutaRound(){
+  const L = Luta; Object.assign(L, { estado:'conta', t:0, bip:0, tempo:LUTA_TEMPO, folego:100, esq:null, def:false, soco:null, dor:0, lado:0, op:{ s:'guarda', t:0, ate:1.6, tipo:null }, tremor:0 }); L.R.g.position.set(0, 0, -0.55); L.R.rosto('normal'); lutaMsg(`Round ${L.round}`, 1.5); lutaHud();
+}
+function lutaEnd(){
+  const L = Luta; if(!L.active) return; L.active = false; L.estado = ''; L.pend = null; if(run && run.luta) run = null;
+  document.body.classList.remove('luta','lt-on'); ['luta-modal','challenge-modal'].forEach(closeModal); $('luta-conta').classList.remove('show'); $('luta-msg').classList.remove('show');
+  L.giro.forEach(q=>{ q.visible = false; }); L.faisca.forEach(f=>{ f.q.visible = false; f.t = 9; });
+  if(typeof izaSetGear === 'function') izaSetGear([]); avatar.rotation.order = 'XYZ'; avatar.rotation.set(0, 0, 0); avatar.position.y = 0; Player.vx = Player.vz = 0;
+  if(Pega.dedos) Pega.dedos.forEach(D=>D.rest.forEach(([b, q])=>b.quaternion.copy(q))); showMobileControls(true);
+}
+function lutaExit(){ if(!Luta.active || traveling) return; Audio1.click(); lutaEnd(); travel('games', 'boxe', 'Voltando para a sala de games…'); }
+function lutaMsg(txt, s, cor){ const e = $('luta-msg'); if(!txt){ e.classList.remove('show'); return; } e.textContent = txt; e.dataset.cor = cor || ''; e.classList.remove('show'); void e.offsetWidth; e.classList.add('show'); Luta.msgT = s || 1; }
+function lutaHud(){
+  const L = Luta; $('lh-vida').style.width = Math.max(0, L.vida) + '%'; $('lh-rvida').style.width = Math.max(0, L.rival/L.cfg.vida*100) + '%'; $('lh-folego').style.width = L.folego + '%';
+  const q = `${L.round}|${Math.ceil(L.tempo)}`; if(L._q !== q){ L._q = q; $('lh-round').textContent = `Round ${L.round} de ${LUTA_ROUNDS}`; $('lh-tempo').textContent = Math.ceil(L.tempo); }
+}
+function lutaSom(f, d, v){ if(!GameState.soundOn) return; try{ const c = Audio1.ctx(), o = c.createOscillator(), g = c.createGain(), t = c.currentTime; o.type = 'triangle'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(Math.max(30, f*0.35), t + d); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + d); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + 0.03); }catch(e){} }
+function lutaFaisca(x, y, z, n){ let k = 0; Luta.faisca.forEach(f=>{ if(k >= n || f.t < 0.45) return; k++; f.t = 0; f.q.visible = true; f.q.position.set(x, y, z); f.v.set((Math.random() - 0.5)*2.4, 0.6 + Math.random()*1.5, (Math.random() - 0.3)*1.2); }); }
+
+/* ------------------------------ comandos ------------------------------ */
+function lutaPode(){ return Luta.active && Luta.estado === 'luta' && !isAnyModalOpen(); }
+function lutaSoco(l){                            // l: -1 luva esquerda, 1 luva direita (na tela)
+  const L = Luta; if(!lutaPode() || L.dor > 0.12 || (L.esq && L.esq.t < 0.3)) return;
+  if(L.soco && L.soco.t < 0.2){ L.fila = l; return; } if(L.folego < 9){ lutaMsg('Respire um pouquinho!', 0.8); return; }
+  L.fila = 0; L.soco = { l, t:0, bateu:false }; L.folego -= 9; lutaSom(420, 0.09, 0.05);
+}
+function lutaEsquiva(d){ const L = Luta; if(!lutaPode() || (L.esq && L.esq.t < 0.5)) return; L.esq = { d, t:0 }; L.soco = null; L.fila = 0; lutaSom(620, 0.12, 0.04); }
+function lutaDefende(on){ const L = Luta; if(on && !lutaPode()) return; L.def = !!on; if(on){ L.soco = null; L.fila = 0; } $('lt-def').classList.toggle('on', !!on); }
+
+/* ------------------------------ perguntas ------------------------------ */
+function lutaConta(){
+  const r = Math.random(), a = randInt(4, 12), b = randInt(3, 9);
+  if(r < 0.35) return numQ(`Você deu ${a} socos e depois mais ${b}. Quantos socos ao todo?`, a + b, `Some: ${a} + ${b}.`);
+  if(r < 0.65) return numQ(`O robô tinha ${a + b} pontos de energia e perdeu ${b}. Quantos sobraram?`, a, `Faça ${a + b} − ${b}.`);
+  if(r < 0.85){ const k = pick([2, 5, 10]); return numQ(`Cada desvio vale ${k} pontos. Você desviou 3 vezes. Quantos pontos?`, k*3, `Some ${k} três vezes: ${k} + ${k} + ${k}.`); }
+  const t = randInt(20, 40), g = randInt(5, 15); return numQ(`O round tem ${t} segundos e já passaram ${g}. Quantos faltam?`, t - g, `Faça ${t} − ${g}.`);
+}
+function lutaPergunta(selo, fim){ const L = Luta; L.pend = { selo, fim, q:lutaConta(), t:0 }; lutaAbre(); }
+function lutaAbre(){ const P = Luta.pend; lutaDefende(false); startRun({ luta:true, task:null, silent:true, n:1, badge:P.selo, color:'#c21f77', gen:()=>P.q, onDone:r=>{ if(Luta.pend !== P || !Luta.active) return; Luta.pend = null; P.fim(r.right > 0); } }); }
+
+/* ------------------------------ a luta ------------------------------ */
+function lutaOp(s, ate, tipo){ Luta.op = { s, t:0, ate, tipo:tipo || null, seg:Luta.op && Luta.op.seg || 0 }; }
+function updateLuta(dt){
+  const L = Luta, c = L.cfg, R = L.R, op = L.op; L.t += dt; let fimSoco = false;
+  if(L.msgT > 0){ L.msgT -= dt; if(L.msgT <= 0) lutaMsg(''); }
+  if(L.pend && !run && !$('challenge-modal').classList.contains('show')){ L.pend.t += dt; if(L.pend.t > 0.8){ L.pend.t = 0; lutaAbre(); } }      // fechou no X: pergunta de novo
+  const parado = isAnyModalOpen();
+  if(L.estado === 'conta'){
+    const n = Math.floor((L.t - 0.9)/0.7); if(n !== L.bip && n >= 0 && n <= 3){ L.bip = n; if(n >= 1){ const e = $('luta-conta'); e.textContent = n < 3 ? String(3 - n) : 'BOX!'; e.classList.remove('show'); void e.offsetWidth; e.classList.add('show'); n < 3 ? Audio1.beep() : Audio1.correct(); } }
+    if(L.t > 3.4){ L.estado = 'luta'; L.t = 0; $('luta-conta').classList.remove('show'); if(L.round === 1) lutaMsg(IS_MOBILE ? 'Luva acesa? Desvie para o outro lado!' : 'Setas desviam, seta para baixo defende, Z e X socam.', 3.2); }
+  }
+  if(L.estado === 'luta' && !parado){
+    L.tempo -= dt; L.folego = Math.min(100, L.folego + dt*(L.def ? 14 : 30)); if(L.dor > 0) L.dor -= dt; op.t += dt;
+    if(L.esq){ L.esq.t += dt; if(L.esq.t > 0.62) L.esq = null; }
+    if(L.soco){ L.soco.t += dt; if(!L.soco.bateu && L.soco.t > 0.1){ L.soco.bateu = true; lutaAcerta(); } if(L.soco.t > 0.3) fimSoco = true; }
+    if(fimSoco){ L.soco = null; if(L.fila) lutaSoco(L.fila); }
+    // o robô
+    if(op.s === 'guarda' && op.t > op.ate){ const tp = pick(['E','D','C','E','D']); lutaOp('aviso', c.aviso*(op.seg ? 0.72 : 1), tp); L.op.seg = op.seg; lutaSom(tp === 'C' ? 300 : 360, 0.18, 0.05); }
+    else if(op.s === 'aviso' && op.t > op.ate) { const sg = op.seg; lutaOp('golpe', 0.15, op.tipo); L.op.seg = sg; }
+    else if(op.s === 'golpe' && op.t > op.ate) lutaImpacto();
+    else if(op.s === 'volta' && op.t > op.ate){ const outro = !op.seg && Math.random() < c.combo; lutaOp('guarda', outro ? 0.16 : c.espera[0] + Math.random()*(c.espera[1] - c.espera[0])); L.op.seg = outro ? 1 : 0; }
+    else if(op.s === 'tonto' && op.t > op.ate){ lutaOp('guarda', c.espera[0]); L.op.seg = 0; }
+    if(L.estado === 'luta' && L.tempo <= 0){ L.tempo = 0; lutaFimRound(); }
+  }
+  else if(L.estado === 'intervalo' && L.t > 1.7 && !L.pend && !L.jaPerg){ L.jaPerg = true; lutaPergunta('CANTO DO RINGUE', ok=>{ L.vida = Math.min(100, L.vida + (ok ? 35 : 15)); lutaMsg(ok ? 'Boa! Energia recuperada!' : 'Descansou um pouco!', 1.4, 'ok'); L.round++; setTimeout(()=>{ if(L.active) lutaRound(); }, 900); }); }
+  else if(L.estado === 'caiu' && L.t > 1.3 && !L.pend && !L.jaPerg){ L.jaPerg = true; if(L.quedas > 2){ lutaAcaba(false); return; } lutaPergunta('PARA LEVANTAR', ok=>{ L.vida = ok ? 60 : 35; L.estado = 'luta'; L.dor = 0; L.esq = L.soco = null; lutaOp('guarda', 2); lutaMsg(ok ? 'Levantou com tudo!' : 'De pé! Vamos lá!', 1.3, 'ok'); Audio1.correct(); }); }
+  else if(L.estado === 'nocaute'){ const n = Math.floor(L.t/0.62); if(n !== L.bip && n >= 1 && n <= 5){ L.bip = n; const e = $('luta-conta'); if(n === 4 && L.levantou < c.levanta){ L.levantou++; e.classList.remove('show'); L.rival = c.vida*0.35; L.estado = 'luta'; lutaOp('guarda', 1.6); lutaMsg('O robô levantou!', 1.4); lutaHud(); } else { e.textContent = String(n); e.classList.remove('show'); void e.offsetWidth; e.classList.add('show'); Audio1.beep(); if(n === 5) setTimeout(()=>{ if(L.active && L.estado === 'nocaute'){ e.classList.remove('show'); lutaAcaba(true); } }, 500); } } }
+  else if(L.estado === 'fim' && L.t > 2 && !L.mostrou){ L.mostrou = true; lutaResultado(); } else if(L.estado === 'fim' && L.mostrou && !traveling && !isAnyModalOpen()) lutaResultado();
+  lutaDesenha(dt); lutaHud(); lutaDicas();
+}
+function lutaAcerta(){
+  const L = Luta, op = L.op, s = L.soco, R = L.R; const tonto = op.s === 'tonto', aberto = tonto || op.s === 'volta', d = tonto ? 4.2 : aberto ? 1.6 : 0.2;
+  L.rival -= d; L.socos++; R.dor = tonto ? 1 : 0.45; R.dorL = s.l; lutaSom(tonto ? 190 : 130, 0.12, tonto ? 0.22 : 0.1); if(aberto) lutaFaisca(s.l*0.06, 1.2, -0.3, tonto ? 3 : 1);
+  if(!aberto && Math.random() < 0.25 && op.s === 'guarda') lutaMsg('Ele defendeu! Espere o golpe.', 0.9);
+  if(L.rival <= 0){ L.rival = 0; L.estado = 'nocaute'; L.t = 0; L.bip = 0; L.def = false; R.rosto('tonto'); lutaMsg('Nocaute!', 1.2, 'ok'); Audio1.pick(); L.tremor = 0.5; }
+}
+function lutaImpacto(){
+  const L = Luta, op = L.op, c = L.cfg, e = L.esq, sg = op.seg; let livre = false, meio = false;
+  if(op.tipo === 'C'){ livre = L.def; meio = !!e; }                                    // golpe reto: defender
+  else { const vem = op.tipo === 'E' ? -1 : 1; livre = !!e && e.t < 0.58 && (e.d !== vem || L.n === 0); meio = L.def; }      // golpe de lado: desviar para o outro lado
+  if(livre){ L.desvios++; lutaOp('tonto', c.tonto); lutaMsg(op.tipo === 'C' ? 'Defendeu! Agora soque!' : 'Desviou! Agora soque!', 1.1, 'ok'); lutaSom(520, 0.16, 0.1); L.R.rosto('tonto'); return; }
+  L.vida -= meio ? c.dano*0.35 : c.dano; L.dor = meio ? 0.15 : 0.42; L.dorL = op.tipo === 'E' ? -1 : op.tipo === 'D' ? 1 : 0; L.tremor = meio ? 0.2 : 0.6; L.soco = null; L.fila = 0; lutaSom(meio ? 150 : 95, 0.2, 0.2); lutaOp('volta', 0.5); L.op.seg = sg;
+  if(!meio){ lutaFaisca(0, 1.2, 0.35, 3); lutaMsg(op.tipo === 'C' ? 'Golpe reto: use DEFENDER!' : 'Desvie para o outro lado!', 1.2, 'mal'); }
+  if(L.vida <= 0){ L.vida = 0; L.quedas++; L.estado = 'caiu'; L.t = 0; L.jaPerg = false; lutaDefende(false); lutaMsg(L.quedas > 2 ? 'Acabou a energia!' : 'Caiu! Responda para levantar.', 1.6, 'mal'); L.R.rosto('feliz'); lutaOp('guarda', 9); }
+}
+function lutaFimRound(){
+  const L = Luta; L.t = 0; L.def = false; lutaDefende(false); L.esq = L.soco = null; Audio1.complete(); lutaOp('guarda', 99); L.R.rosto('normal');
+  if(L.round >= LUTA_ROUNDS){ lutaAcaba(L.vida/100 >= L.rival/L.cfg.vida); return; }
+  L.estado = 'intervalo'; L.jaPerg = false; lutaMsg('Fim do round!', 1.6);
+}
+function lutaAcaba(venceu){
+  const L = Luta; L.estado = 'fim'; L.t = 0; L.mostrou = false; L.venceu = venceu; L.premio = venceu ? L.cfg.premio : 5; GameState.points += L.premio; updateHUD(); saveState();
+  if(venceu){ Audio1.complete(); avatarRig.state.celebrate = 1.4; lutaMsg('Bella venceu!', 2, 'ok'); L.R.rosto(L.rival <= 0 ? 'tonto' : 'feliz'); } else { lutaMsg('Boa luta!', 2); L.R.rosto('feliz'); }
+}
+function lutaResultado(){
+  const L = Luta; $('lm-title').textContent = L.venceu ? 'Você venceu!' : 'Boa luta! Tente de novo';
+  $('lm-body').innerHTML = `<div class="stats"><div class="stat"><b>${L.premio}</b><span>estrelas</span></div><div class="stat"><b>${L.socos}</b><span>socos</span></div><div class="stat"><b>${L.desvios}</b><span>defesas</span></div></div><p class="km-say">${L.venceu ? `${L.cfg.nome} disse: “Que luta! Toca aqui!”` : 'Espere a luva acender, desvie para o outro lado e só então soque.'}</p>`;
+  openModal('luta-modal');
+}
+/* acende o botão certo nos adversários mais fáceis */
+function lutaDicas(){
+  const L = Luta, op = L.op, on = {}; if(L.estado === 'luta' && L.cfg.ajuda){ if(op.s === 'aviso'){ if(op.tipo === 'C') on['lt-def'] = 1; else on[op.tipo === 'E' ? 'lt-dta' : 'lt-esq'] = 1; } else if(op.s === 'tonto' && L.cfg.ajuda > 1) on['lt-se'] = on['lt-sd'] = 1; }
+  ['lt-esq','lt-dta','lt-def','lt-se','lt-sd'].forEach(id=>{ const e = $(id); if(e.classList.contains('dica') !== !!on[id]) e.classList.toggle('dica', !!on[id]); });
+}
+/* ------------------------------ desenho ------------------------------ */
+function lutaDesenha(dt){
+  const L = Luta, op = L.op, R = L.R, k = Math.min(1, dt*10), T = elapsed;
+  // robô: luvas, corpo e rosto
+  const ko = L.estado === 'nocaute' || (L.estado === 'fim' && L.rival <= 0), luta = L.estado === 'luta'; R.dor = Math.max(0, (R.dor || 0) - dt*3.4);
+  const tonto = luta && op.s === 'tonto', vento = Math.sin(T*3.1)*0.02; let vel = 11;
+  R.luvas.forEach(u=>{ u.esc = 1; u.alvo.set(u.l*0.16, 0.97 + vento + Math.sin(T*3 + u.l)*0.015, 0.31); if(u.aceso){ u.aceso = false; u.m.material.emissive.setHex(0); u.m.material.color.copy(u.corL); } });
+  const usa = op.tipo === 'C' ? R.luvas : R.luvas.filter(u=>u.l === (op.tipo === 'E' ? -1 : 1));
+  if(luta && op.s === 'aviso'){ const f = clamp(op.t/op.ate, 0, 1), pis = 0.5 + 0.5*Math.sin(op.t*22); usa.forEach(u=>{ if(op.tipo === 'C') u.alvo.set(u.l*0.23, 1.4, 0.12 - 0.12*f); else u.alvo.set(u.l*(0.44 + 0.08*f), 1.3, 0.05 - 0.15*f); u.esc = 1.45; if(!u.corL) u.corL = u.m.material.color.clone(); u.aceso = true; u.m.material.color.setHex(0x1a0000); u.m.material.emissive.setHex(op.tipo === 'C' ? 0xff9000 : 0xff0800); u.m.material.emissiveIntensity = 0.75 + 0.75*pis; }); R.rosto('bravo'); }
+  else if(luta && op.s === 'golpe'){ vel = 34; usa.forEach(u=>{ u.alvo.set(op.tipo === 'C' ? u.l*0.08 : u.l*0.02, 1.12, 1.0); u.esc = 1.4; }); }
+  else if(tonto || ko){ R.luvas.forEach(u=>u.alvo.set(u.l*0.34, 0.5 + Math.sin(T*5 + u.l)*0.03, 0.12)); }
+  else if(L.estado === 'fim' && !L.venceu) R.luvas.forEach(u=>u.alvo.set(u.l*0.34, 1.55 + Math.sin(T*9)*0.05, 0.05));
+  if(luta && (op.s === 'guarda' || op.s === 'volta')) R.rosto(L.dor > 0.2 ? 'feliz' : 'normal'); if(tonto) R.rosto('tonto');
+  const b = R.corpo; b.position.y = lerp(b.position.y, ko ? -0.34 : Math.sin(T*3.1)*0.012 - (tonto ? 0.05 : 0), k); b.rotation.x = lerp(b.rotation.x, ko ? 0.18 : -0.24*R.dor + (luta && op.s === 'golpe' ? 0.16 : 0), k); b.rotation.z = lerp(b.rotation.z, tonto ? Math.sin(T*4)*0.13 : -(R.dorL || 0)*0.14*R.dor, k); b.rotation.y = lerp(b.rotation.y, luta && op.s === 'aviso' && op.tipo !== 'C' ? (op.tipo === 'E' ? 0.5 : -0.5) : luta && op.s === 'golpe' && op.tipo !== 'C' ? (op.tipo === 'E' ? -0.4 : 0.4) : 0, k); b.updateMatrix();
+  R.g.position.z = lerp(R.g.position.z, luta && op.s === 'golpe' ? -0.4 : -0.55 - 0.08*R.dor, k); roboBracos(R, dt, vel);
+  L.giro.forEach((q, i)=>{ q.visible = tonto || ko; if(q.visible){ const a = T*4 + i*1.257; R.cab.getWorldPosition(_lp); q.position.set(_lp.x + Math.cos(a)*0.32, _lp.y + 0.52 + Math.sin(a*2)*0.03, _lp.z + Math.sin(a)*0.32); } });
+  L.faisca.forEach(f=>{ if(f.t > 0.5){ f.q.visible = false; return; } f.t += dt; f.v.y -= dt*5; f.q.position.addScaledVector(f.v, dt); f.q.material.opacity = clamp(1.4 - f.t*2.6, 0, 1); });
+  // Bella: desvio, recuo e avanço do soco
+  const e = L.esq ? Math.sin(Math.PI*clamp(L.esq.t/0.62, 0, 1))*L.esq.d : 0, s = L.soco ? Math.sin(Math.PI*clamp(L.soco.t/0.3, 0, 1)) : 0, dor = clamp(L.dor/0.42, 0, 1), caiu = L.estado === 'caiu' || (L.estado === 'fim' && !L.venceu && L.vida <= 0);
+  L.lado = lerp(L.lado, e, Math.min(1, dt*18)); L.p = s; Player.x = 0; Player.z = 0.62; Player.yaw = Math.PI;
+  avatar.position.set(L.lado*0.42 - (L.dorL || 0)*0.08*dor, 0, 0.62 - 0.16*s + 0.16*dor); avatar.rotation.set(0.12*dor*-1, Math.PI, L.lado*0.3 + (L.dorL || 0)*0.12*dor); animateCharacter(avatarRig, dt, 0, {});
+  if(!(typeof useIzabella === 'function' && useIzabella()) && avatarRig.arms) avatarRig.arms.forEach(A=>{ const so = L.soco && L.soco.l === (A.s > 0 ? -1 : 1) ? s : 0; A.sh.rotation.x = caiu ? -0.2 : -0.95 - 0.6*so; A.sh.rotation.z = A.s*(L.def ? -0.25 : -0.1)*(1 - so); A.el.rotation.x = caiu ? -0.3 : -2.0 + 1.9*so; });
+  if(caiu && !(typeof useIzabella === 'function' && useIzabella())) exercisePose(avatarRig, 'squat', 0.5, 0);
+  // torcida e câmera
+  const an = L.estado === 'fim' || tonto || ko ? 1 : 0.25; L.torcida.forEach((q, i)=>{ q.position.y = Math.abs(Math.sin(T*(an > 0.5 ? 7 : 2.4) + i*1.6))*0.14*an; });
+  L.tremor = Math.max(0, L.tremor - dt*1.6); const tr = L.tremor*0.07, cam = L.estado === 'fim' ? [1.5, 1.5, 2.6] : [1.32, 1.72, 1.72], q = Math.min(1, dt*(L.camp ? 4 : 99)); L.camp = L.camp || new THREE.Vector3(...cam); L.camp.lerp(_lp.set(...cam), q);
+  camera.position.set(L.camp.x + (Math.random() - 0.5)*tr + L.lado*0.1, L.camp.y + (Math.random() - 0.5)*tr, L.camp.z); camera.lookAt(0.08, 1.02, -0.2);
+}
+/* a Izabella lutando: guarda, soco, defesa e tombo, osso a osso */
+function bracoIK(D, pulso, polo, i, Y){          // tudo em coordenadas do mundo; pulso = onde a mão chega
+  const S = D.up.getWorldPosition(new THREE.Vector3()), E0 = D.fo.getWorldPosition(new THREE.Vector3()), H0 = D.ha.getWorldPosition(new THREE.Vector3()), l1 = S.distanceTo(E0), l2 = E0.distanceTo(H0);
+  const d = pulso.clone().sub(S), dist = clamp(d.length(), 0.06, (l1 + l2)*0.995); d.normalize(); const x = (l1*l1 - l2*l2 + dist*dist)/(2*dist), h = Math.sqrt(Math.max(0, l1*l1 - x*x)), po = polo.clone().addScaledVector(d, -polo.dot(d)).normalize();
+  const E = S.clone().addScaledVector(d, x).addScaledVector(po, h), P = S.clone().addScaledVector(d, dist), a = P.sub(E).normalize(); ossoAponta(D.up, E.sub(S).normalize()); ossoAponta(D.fo, a);
+  const y = (Y || a).clone().normalize(), ii = i.clone().addScaledVector(y, -i.dot(y)).normalize(), ia = i.clone().addScaledVector(a, -i.dot(a)).normalize();
+  const qa = new THREE.Quaternion().setFromRotationMatrix(_pm.makeBasis(ia, a, new THREE.Vector3().crossVectors(ia, a))), qf = D.fo.getWorldQuaternion(new THREE.Quaternion()); ossoGira(D.fo, qf.slerp(qa, 0.55));
+  ossoGira(D.ha, new THREE.Quaternion().setFromRotationMatrix(_pm.makeBasis(ii, y, new THREE.Vector3().crossVectors(ii, y))));
+}
+function lutaAnim(dt){
+  if(!Luta.active) return false; const L = Luta, A = Iza.actions, H = Iza.holder, S = avatarRig.state; H.position.set(0, 0, 0); H.quaternion.identity(); pegaPrepara();
+  const caiu = L.estado === 'caiu' || (L.estado === 'fim' && !L.venceu && L.vida <= 0), festa = S.celebrate > 0;
+  L.queda = lerp(L.queda || 0, caiu ? 1 : 0, Math.min(1, dt*6));
+  if(festa){ izaPlay('jump', 0.15); if(A.jump){ A.jump.paused = false; A.jump.setEffectiveTimeScale(1.1); } Iza.mixer.update(dt); return true; }
+  if(L.queda > 0.05 && A.squat){ izaPlay('squat', 0.12); A.squat.paused = true; A.squat.time = A.squat.getClip().duration*0.5*L.queda; } else { izaPlay('idle', 0.15); if(A.idle){ A.idle.paused = false; A.idle.setEffectiveTimeScale(1.6); } }
+  Iza.mixer.update(dt); D0(); avatar.updateMatrixWorld(true);
+  const Q = avatar.getWorldQuaternion(new THREE.Quaternion()), W = (x, y, z)=>new THREE.Vector3(x, y, z).applyQuaternion(Q), up = W(0, 1, 0), so = L.soco, p = so ? (so.t < 0.1 ? so.t/0.1 : Math.max(0, 1 - (so.t - 0.1)/0.2)) : 0, ps = p*p*(3 - 2*p);
+  L.guarda = lerp(L.guarda === undefined ? 1 : L.guarda, L.def ? 1 : 0, Math.min(1, dt*16));
+  // o tronco gira junto com o soco
+  L.gira = lerp(L.gira || 0, so ? -so.l*0.5*ps : 0, Math.min(1, dt*22)); ['Spine01','Spine02'].forEach(n=>{ const b = H.getObjectByName(n); if(!b) return; const q = b.getWorldQuaternion(new THREE.Quaternion()); ossoGira(b, new THREE.Quaternion().setFromAxisAngle(up, L.gira*0.5).multiply(q)); });
+  if(caiu) return true;
+  const s0 = Pega.dedos[0].up.getWorldPosition(new THREE.Vector3()), s1 = Pega.dedos[1].up.getWorldPosition(new THREE.Vector3()), meio = s0.clone().add(s1).multiplyScalar(0.5), g = L.guarda, bal = Math.sin(elapsed*3.4)*0.008;
+  Pega.dedos.forEach(D=>{ const l = D.lado, tela = -l, soca = so && so.l === tela ? ps : 0;      // l = 1 é o braço esquerdo dela, que aparece à esquerda da tela
+    const alvo = W(l*(0.105 - 0.035*g), 0.02 + 0.075*g + bal*l, 0.185 - 0.02*g).add(meio), ombro = D.up.getWorldPosition(new THREE.Vector3()), longe = ombro.clone().add(W(-l*0.1, 0.045, 0.33));
+    alvo.lerp(longe, soca); const i = W(0, 0, -1).lerp(W(-l, 0, 0), soca).normalize(), Y = soca > 0.25 ? W(-l*0.12, 0.05, 1) : null; bracoIK(D, alvo, W(l*0.75, -0.75, -0.1), i, Y); });
+  return true;
+  function D0(){ Pega.dedos.forEach(D=>D.rest.forEach(([b, q])=>b.quaternion.copy(q))); }
+}
+
+/* ------------------------------ escolha e ligações ------------------------------ */
+function lutaDesenhoRival(c){
+  const h = n=>'#' + n.toString(16).padStart(6, '0'), topo = c.topo === 'antena' ? `<path d="M80 26V12" stroke="#3b4046" stroke-width="3"/><circle cx="80" cy="10" r="6" fill="${h(c.luva)}"/>` : c.topo === 'mola' ? `<path d="M72 25h16M73 20h14M74 15h12" stroke="#3b4046" stroke-width="3"/><circle cx="80" cy="9" r="6" fill="${h(c.luva)}"/>` : '<path d="M56 28l-5-20 16 16zM104 28l5-20-16 16z" fill="#ffd23f"/>';
+  return `<svg viewBox="0 0 160 108" aria-hidden="true" style="background:#2b2456"><path d="M0 82h160M0 94h160" stroke="#ff3fa4" stroke-width="3" opacity=".7"/>${topo}<rect x="62" y="68" width="36" height="42" rx="9" fill="${h(c.pele)}"/><rect x="69" y="75" width="22" height="19" rx="3" fill="${h(c.peito)}"/><rect x="50" y="25" width="60" height="43" rx="${c.topo === 'antena' ? 16 : 7}" fill="${h(c.pele)}"/><rect x="57" y="31" width="46" height="31" rx="5" fill="#10202c"/><circle cx="70" cy="43" r="4.500" fill="#6df0d0"/><circle cx="90" cy="43" r="4.500" fill="#6df0d0"/>${c.topo === 'raio' ? '<path d="M63 34l12 5M97 34l-12 5" stroke="#6df0d0" stroke-width="3" stroke-linecap="round"/>' : ''}<path d="M72 52q8 6 16 0" fill="none" stroke="#6df0d0" stroke-width="3" stroke-linecap="round"/><path d="M62 78Q48 88 40 74M98 78Q112 88 120 74" fill="none" stroke="#8b93a3" stroke-width="7" stroke-dasharray="3 2"/><circle cx="37" cy="66" r="14" fill="${h(c.luva)}"/><circle cx="123" cy="66" r="14" fill="${h(c.luva)}"/></svg>`;
+}
+function lutaEscolher(){
+  if(traveling) return; const box = $('lr-grid');
+  if(!box.children.length) LUTA_RIVAIS.forEach((c, n)=>{ const b = document.createElement('button'); b.className = 'kp-card'; b.innerHTML = `<span class="kp-map">${lutaDesenhoRival(c)}</span><span class="kp-nivel" style="background:${c.cor}">${c.nivel}</span><b>${c.nome}</b><small>${c.dica}</small>`; b.addEventListener('click', ()=>{ Audio1.click(); closeModal('luta-rival-modal'); if(Luta.active){ lutaEnd(); } startLuta(n); }); box.appendChild(b); });
+  Audio1.click(); openModal('luta-rival-modal');
+}
+const _startActivityLuta = startActivity;
+startActivity = function(kind){ if(kind === 'boxe'){ lutaEscolher(); return; } _startActivityLuta(kind); };
+$('luta-exit').addEventListener('click', lutaExit);
+$('lm-exit').addEventListener('click', ()=>{ closeModal('luta-modal'); lutaExit(); });
+$('lm-outro').addEventListener('click', ()=>{ closeModal('luta-modal'); lutaEscolher(); });
+$('lm-again').addEventListener('click', ()=>{ Audio1.click(); avatarRig.state.celebrate = 0; lutaZera(); });
+[['lt-esq',()=>lutaEsquiva(-1)],['lt-dta',()=>lutaEsquiva(1)],['lt-se',()=>lutaSoco(-1)],['lt-sd',()=>lutaSoco(1)]].forEach(([id, fn])=>{ const b = $(id); b.addEventListener('pointerdown', e=>{ e.preventDefault(); b.classList.add('on'); fn(); }); ['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t, ()=>b.classList.remove('on'))); b.addEventListener('contextmenu', e=>e.preventDefault()); });
+{ const b = $('lt-def'); b.addEventListener('pointerdown', e=>{ e.preventDefault(); try{ b.setPointerCapture(e.pointerId); }catch(x){} lutaDefende(true); }); ['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.addEventListener(t, ()=>lutaDefende(false))); b.addEventListener('contextmenu', e=>e.preventDefault()); }
+window.addEventListener('blur', ()=>{ if(Luta.active) lutaDefende(false); });
+window.addEventListener('keydown', e=>{ if(!Luta.active || isAnyModalOpen()) return; const c = e.code; if(c === 'ArrowDown' || c === 'KeyS'){ if(!e.repeat) lutaDefende(true); e.preventDefault(); return; } if(e.repeat) return;
+  if(c === 'ArrowLeft' || c === 'KeyA') lutaEsquiva(-1); else if(c === 'ArrowRight' || c === 'KeyD') lutaEsquiva(1); else if(c === 'KeyZ' || c === 'KeyJ') lutaSoco(-1); else if(c === 'KeyX' || c === 'KeyK' || c === 'Space') lutaSoco(1); else return; e.preventDefault(); });
+window.addEventListener('keyup', e=>{ if(Luta.active && (e.code === 'ArrowDown' || e.code === 'KeyS')) lutaDefende(false); });
 </script>
 
 <script>
@@ -6394,7 +6710,7 @@ function loadIzabellaModel(){
 const IZA_OUTFITS = [ {id:'padrao', label:'Camiseta e legging'}, {id:'vestido', label:'Vestido rosa', pieces:['saia']}, {id:'passeio', label:'Short e boné', pieces:['bone']}, {id:'natacao', label:'Natação', auto:true} ];
 const IZA_PIECE_FILE = { saia:'roupas', bone:'roupas', capacete_kart:'equipamentos', capacete_boxe:'equipamentos', luva_E:'equipamentos', luva_D:'equipamentos', colete:'equipamentos' };
 const IzaWear = { body:null, baseMap:null, tex:null, texId:'padrao', want:'padrao', loadingId:null, files:{}, pieces:{}, gear:[], mat:null };
-function izaOutfitId(){ if(zone && zone.id === 'gym' && GameState.avatarCfg.outfit === 'vestido' && !GameState.customizing) return 'padrao';      // treina de legging
+function izaOutfitId(){ if(zone && (zone.id === 'gym' || zone.id === 'ringue') && GameState.avatarCfg.outfit === 'vestido' && !GameState.customizing) return 'padrao';      // treina de legging
  
   if(Club.swim) return 'natacao';                 // no clube, de roupa de banho
   const id = GameState.avatarCfg.outfit;
@@ -6552,6 +6868,7 @@ function pegaAtualiza(dt){
 function updateAvatarModel(dt){
   if(!avatarRig || avatarRig.model !== Iza || !Iza.holder || Iza.holder.parent !== avatar) return;
   if(Kart.active && kartDriveAnim(dt)) return;      // no kart, a animação é a de dirigir
+  if(Luta.active && lutaAnim(dt)) return;           // no ringue, guarda, socos e defesa
   const S = avatarRig.state, H = Iza.holder, W = Workout;
   const swimming = W.active && W.kind === 'swim' && W.swim && W.swim.moving;
   const ex = W.active && W.me && W.me.cur;
@@ -6661,7 +6978,7 @@ function wkModelPose(n, A, dt){
   if(act){
     if(m.cur !== name){ Object.values(m.actions).forEach(a=>a.stop()); act.reset(); act.play(); m.cur = name; }
     act.paused = true; act.time = clamp(c.t/c.dur, 0, 1)*act.getClip().duration; m.mixer.update(0);
-  } else { if(m.cur !== 'idle') npcPlay(m, 'idle', 0.15); m.mixer.update(dt); }
+  } else { const p = A.rig.state.celebrate > 0 && m.actions.festa ? 'festa' : 'idle'; if(m.cur !== p) npcPlay(m, p, 0.2); m.mixer.update(dt); }
 }
 function updateNpcModel(n, dt, nearP, look){
   const m = n.model;
@@ -7725,6 +8042,8 @@ function animate(){
       updateLesson(dt); updateSun();
     } else if(Workout.active){
       updateWorkout(dt); updateSun();
+    } else if(Luta.active){
+      updateLuta(dt); updateSun();
     } else if(Kart.active){
       updateKart(dt); updateSun();
     } else if(Ride.active){
