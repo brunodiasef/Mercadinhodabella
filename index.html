@@ -404,7 +404,10 @@ body.workout #challenge-question{font-size:26px; line-height:1.2;}
 body.lesson #challenge-modal, body.lesson #challenge-modal .modal-card{visibility:hidden !important; opacity:0 !important; animation:none !important; pointer-events:none; background:none; backdrop-filter:none; -webkit-backdrop-filter:none;}
 body.lesson #chip-zone, body.workout #chip-zone, body.lesson #mission-card, body.lesson #minimap, body.lesson .hud-buttons, body.lesson #interact-prompt, body.lesson #hud-bottom-hint, body.lesson #zone-banner{display:none !important;}
 #btn-home{position:fixed; top:62px; left:calc(12px + var(--safe-l)); z-index:85; display:flex; align-items:center; gap:7px; background:#e8590c; color:#fff; font-family:var(--font-display); font-weight:800; font-size:16px; line-height:1; padding:9px 14px 9px 11px; border-radius:14px; border:2px solid rgba(255,255,255,.85); box-shadow:0 4px 0 rgba(0,0,0,.22); cursor:pointer;}
-#btn-home .ic{width:20px; height:20px;} #btn-home:active{transform:translateY(2px); box-shadow:0 2px 0 rgba(0,0,0,.22);} #btn-home.hidden{display:none;} #btn-home.atras{z-index:20;}
+#btn-home .ic{width:20px; height:20px;} #btn-home:active{transform:translateY(2px); box-shadow:0 2px 0 rgba(0,0,0,.22);} #btn-home.hidden{display:none;} #btn-home.atras{z-index:20;} #btn-home.ir{background:var(--brand);}
+#atalho-modal .modal-card{max-width:680px; text-align:center;} #at-grid{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:14px;}
+.at-card{flex:0 1 calc((100% - 24px)/3); display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px 8px 12px; background:#fff; border:2px solid var(--line); border-radius:16px; box-shadow:0 4px 0 #e2d9c6; color:var(--ink); font-family:var(--font-display); font-weight:800; font-size:18px; line-height:1.1; transition:transform .06s;} .at-card:active{transform:translateY(3px); box-shadow:0 1px 0 #e2d9c6;}
+@media (max-height:480px){ #at-grid{margin-top:8px; gap:10px;} .at-card{padding:10px 6px 9px; font-size:17px; gap:6px;} }
 /* corrida de kart */
 #kart-hud{position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:26; display:none; gap:8px; pointer-events:none; font-family:var(--font-display);}
 body.kart #kart-hud{display:flex;}
@@ -533,6 +536,7 @@ body.lesson #lesson-exit{display:block;}
   <symbol id="i-user" viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5Z"/></symbol>
   <symbol id="i-car" viewBox="0 0 24 24"><path fill="currentColor" d="M6.3 5h11.4a2 2 0 0 1 1.9 1.4L21 11h.5a1.5 1.5 0 0 1 1.5 1.5V17a1 1 0 0 1-1 1h-1v1.5a1.5 1.5 0 0 1-3 0V18H6v1.5a1.5 1.5 0 0 1-3 0V18H2a1 1 0 0 1-1-1v-4.5A1.5 1.5 0 0 1 2.5 11H3l1.4-4.6A2 2 0 0 1 6.3 5Zm.4 2-1.2 4h13l-1.2-4H6.7ZM5.5 13a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm13 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></symbol>
   <symbol id="i-wave" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 9c1.6 0 1.6-1.6 3.2-1.6S7.300 9 8.900 9s1.600-1.600 3.200-1.600S13.700 9 15.300 9s1.600-1.600 3.200-1.600S20.100 9 21.500 9M2.500 15.500c1.600 0 1.600-1.600 3.200-1.600s1.600 1.600 3.200 1.600 1.600-1.600 3.200-1.600 1.600 1.600 3.200 1.600 1.600-1.600 3.200-1.600 1.600 1.600 3 1.600"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2a7.500 7.500 0 0 0-7.500 7.500c0 5.300 6 11.300 6.900 12.200a.9.9 0 0 0 1.200 0c.9-.9 6.900-6.900 6.900-12.200A7.500 7.500 0 0 0 12 2Zm0 10.300a2.900 2.900 0 1 1 0-5.800 2.900 2.900 0 0 1 0 5.800Z"/></symbol>
   <symbol id="i-dumbbell" viewBox="0 0 24 24"><path fill="currentColor" d="M3.500 7.500A1.500 1.500 0 0 1 5 6h1a1.500 1.500 0 0 1 1.500 1.500V11h9V7.500A1.500 1.500 0 0 1 18 6h1a1.500 1.500 0 0 1 1.500 1.500V9h.500a1.500 1.500 0 0 1 1.500 1.500v3A1.500 1.500 0 0 1 21 15h-.500v1.500A1.500 1.500 0 0 1 19 18h-1a1.500 1.500 0 0 1-1.500-1.500V13h-9v3.500A1.500 1.500 0 0 1 6 18H5a1.500 1.500 0 0 1-1.500-1.500V15H3a1.500 1.500 0 0 1-1.500-1.500v-3A1.500 1.500 0 0 1 3 9h.500V7.500Z"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.200c2.700-.900 5.400-.700 8 .800v13.500c-2.600-1.500-5.300-1.700-8-.800V5.200Zm18 0v13.500c-2.700-.900-5.400-.700-8 .800V6c2.600-1.500 5.300-1.700 8-.800Z"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24"><path fill="currentColor" d="M5 8h14l-1 12.2A2 2 0 0 1 16 22H8a2 2 0 0 1-2-1.8L5 8Zm4-1V6a3 3 0 0 1 6 0v1h-2V6a1 1 0 0 0-2 0v1H9Z"/></symbol>
@@ -854,6 +858,14 @@ body.lesson #lesson-exit{display:block;}
 </div>
 
 <!-- MENU DE ATIVIDADES -->
+<!-- CASA: atalho para os lugares -->
+<div class="modal-overlay" id="atalho-modal">
+  <div class="modal-card">
+    <button class="close-x" data-close="atalho-modal" aria-label="Fechar">✕</button>
+    <h2>Para onde vamos?</h2>
+    <div id="at-grid"></div>
+  </div>
+</div>
 <div class="modal-overlay" id="activity-modal">
   <div class="modal-card">
     <button class="close-x" data-close="activity-modal">✕</button>
@@ -3105,7 +3117,7 @@ function activateZone(id, spawn){
   $('chip-zone-name').textContent = z.name;
   $('zone-banner').classList.remove('show');
   if(z.onEnter) z.onEnter(spawn);
-  updateSun(true);
+  updateSun(true); placeHomeBtn();
 }
 function updateSun(force){
   // a luz (e a sombra) acompanha a jogadora; anda de 2 em 2 metros para a sombra não tremer
@@ -4828,8 +4840,30 @@ function goHome(){
   travel('home', 'start', 'Voltando para casa…');
   if(hadItems) setTimeout(()=>showToast('As compras voltaram para as prateleiras.', 'info'), 900);
 }
+/* dentro de casa o botão "Casa" vira "Ir para…": leva direto para a porta de cada lugar, sem ir andando */
+const ATALHOS = [
+  { id:'market', nome:'Mercado',       cor:'#c2570a', ic:'cart',     em:[-35, -8.4, Math.PI] },
+  { id:'school', nome:'Escola',        cor:'#2468d6', ic:'book',     em:[24, -6.3, Math.PI] },
+  { id:'club',   nome:'Clube',         cor:'#137ba8', ic:'wave',     em:[54, 6.4, 0] },
+  { id:'gym',    nome:'Academia',      cor:'#c9343a', ic:'dumbbell', em:[60, -6.4, Math.PI] },
+  { id:'games',  nome:'Sala de games', cor:'#8e44d8', ic:'trophy',   em:[-16.8, 6.5, 0] }
+];
+function abreAtalhos(){
+  if(traveling || !zone || zone.id !== 'home') return;
+  const box = $('at-grid');
+  if(!box.children.length) ATALHOS.forEach(A=>{
+    Zones.city.spawns['atalho_' + A.id] = A.em;            // de frente para a porta
+    const b = document.createElement('button'); b.className = 'at-card'; b.dataset.lugar = A.id;
+    b.innerHTML = `<span class="am-ico" style="background:${A.cor}"><svg class="ic"><use href="#i-${A.ic}"/></svg></span>${A.nome}`;
+    b.addEventListener('click', ()=>{ if(traveling) return; closeModal('atalho-modal'); travel('city', 'atalho_' + A.id, `Indo para ${A.id === 'market' || A.id === 'club' ? 'o' : 'a'} ${A.nome.toLowerCase()}…`); });
+    box.appendChild(b);
+  });
+  Audio1.click(); openModal('atalho-modal');
+}
 function placeHomeBtn(){
   const b = $('btn-home'), tl = document.querySelector('.hud-tl'); if(!b || !tl) return;
+  const ir = !!zone && zone.id === 'home' && GameState.gameStarted;
+  if(b.classList.contains('ir') !== ir){ b.classList.toggle('ir', ir); b.title = ir ? 'Ir direto para um lugar' : 'Voltar para casa'; b.querySelector('use').setAttribute('href', ir ? '#i-pin' : '#i-home'); b.querySelector('span').textContent = ir ? 'Ir para…' : 'Casa'; }
   b.classList.toggle('hidden', $('hud').classList.contains('hidden') || !GameState.gameStarted || !!GameState.customizing);
   if(document.body.classList.contains('lesson') || document.body.classList.contains('workout')){ b.classList.remove('atras');      // na aula e nos treinos: na fileira de cima, ao lado das estrelas, fora da lousa
     const p = $('chip-points').getBoundingClientRect(); if(p.height){ b.style.top = Math.round(p.top + (p.height - b.offsetHeight)/2) + 'px'; b.style.left = Math.round(p.right + 10) + 'px'; } return;
@@ -4843,7 +4877,7 @@ function placeHomeBtn(){
   const h = b.getBoundingClientRect();
   b.classList.toggle('atras', [...document.querySelectorAll('.modal-overlay.show .modal-card')].some(c=>{ const k = c.getBoundingClientRect(); return k.left < h.right && k.right > h.left && k.top < h.bottom && k.bottom > h.top; }));
 }
-$('btn-home').addEventListener('click', goHome);
+$('btn-home').addEventListener('click', ()=>{ if(zone && zone.id === 'home' && !traveling) abreAtalhos(); else goHome(); });
 setInterval(placeHomeBtn, 400); window.addEventListener('resize', placeHomeBtn);
 function abortWorkout(){ run = null; Workout.tick = null; movesState = null; closeModal('challenge-modal'); exitWorkout(); }
 $('wk-close').addEventListener('click', ()=>{ Audio1.click(); abortWorkout(); });
