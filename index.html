@@ -401,7 +401,7 @@ body.workout #challenge-modal{background:none; backdrop-filter:none; -webkit-bac
 body.workout #challenge-modal .modal-card{pointer-events:auto; width:min(380px,46%); max-width:none; height:100%; max-height:none; border-radius:0; display:flex; flex-direction:column; justify-content:center; overflow:auto; box-shadow:-8px 0 30px rgba(0,0,0,.25); animation:none;}
 body.workout #challenge-question{font-size:26px; line-height:1.2;}
 body.lesson #challenge-modal, body.lesson #challenge-modal .modal-card{visibility:hidden !important; opacity:0 !important; animation:none !important; pointer-events:none; background:none; backdrop-filter:none; -webkit-backdrop-filter:none;}
-body.lesson #mission-card, body.lesson #minimap, body.lesson .hud-buttons, body.lesson #interact-prompt, body.lesson #hud-bottom-hint, body.lesson #zone-banner{display:none !important;}
+body.lesson #chip-zone, body.lesson #mission-card, body.lesson #minimap, body.lesson .hud-buttons, body.lesson #interact-prompt, body.lesson #hud-bottom-hint, body.lesson #zone-banner{display:none !important;}
 #btn-home{position:fixed; top:62px; left:calc(12px + var(--safe-l)); z-index:85; display:flex; align-items:center; gap:7px; background:#e8590c; color:#fff; font-family:var(--font-display); font-weight:800; font-size:16px; line-height:1; padding:9px 14px 9px 11px; border-radius:14px; border:2px solid rgba(255,255,255,.85); box-shadow:0 4px 0 rgba(0,0,0,.22); cursor:pointer;}
 #btn-home .ic{width:20px; height:20px;} #btn-home:active{transform:translateY(2px); box-shadow:0 2px 0 rgba(0,0,0,.22);} #btn-home.hidden{display:none;} #btn-home.atras{z-index:20;}
 /* corrida de kart */
@@ -3425,8 +3425,8 @@ function buildCity(){
   });
   // postes e árvores nas calçadas da avenida
   for(let x=-62; x<=62; x+=14){ if(Math.abs(x) < 10) continue; lampPost(x, 4.95, 1); lampPost(x+7, -4.95, -1); }
-  for(let x=-55; x<=62; x+=14){ if(Math.abs(x) < 12 || (x > -40 && x < -30)) continue; tree(x === -13 ? -9.2 : x, 7.6, 0.75); }
-  for(let x=44; x<=62; x+=9) tree(x, -7.7, 0.7);
+  for(let x=-55; x<=62; x+=14){ if(Math.abs(x) < 12 || (x > -40 && x < -30)) continue; tree(x === -13 ? -9.2 : x === 57 ? 60 : x, 7.6, 0.75); }
+  for(let x=44; x<=62; x+=9) tree(x === 62 ? 65.6 : x, -7.7, 0.7);
 
   // ---------- NOROESTE: mercado ----------
   hplane('paving', 48, 4.4, -35, 0.055, -10.2, 2);
@@ -3439,36 +3439,34 @@ function buildCity(){
     g.fillStyle = '#3a4046'; g.fillRect(W*0.02, H*0.47, W*0.96, H*0.47); g.fillStyle = gl;
     for(let i=0;i<14;i++) g.fillRect(W*0.025 + i*(W*0.95/14) + 4, H*0.5, W*0.95/14 - 8, H*0.42);
     ['OFERTAS','PÃO QUENTINHO','FRUTAS','FRIOS'].forEach((t,i)=>{ const x = W*(0.13 + i*0.25) - (i>1?W*0.03:0); g.fillStyle = ['#e5484d','#ff8a1f','#2fa765','#2f7cf6'][i]; g.fillRect(x-70, H*0.56, 140, H*0.3); textC(g, t, x, H*0.71, 128, 30, '#fff', 800); });
-    g.fillStyle = '#20262b'; g.fillRect(W*0.5-150, H*0.5, 300, H*0.5); g.fillStyle = '#bfe6f5'; g.fillRect(W*0.5-140, H*0.53, 136, H*0.47); g.fillRect(W*0.5+4, H*0.53, 136, H*0.47);
-    textC(g, 'ENTRADA', W/2, H*0.455, 260, 26, '#1f7a4d', 800);
   });
-  mf.position.set(-35, 3.3, -12.38); Z.add(mf);
+  mf.position.set(-35, 3.3, -12.38); Z.add(mf); entradaMercado();
   sBox('brand', 9, 0.3, 2.6, -35, 3.2, -11.1);                         // marquise da entrada
   [-38.8,-31.2].forEach(x=>addStatic('alu', xf(new THREE.CylinderGeometry(0.07,0.07,3.2,8), x, 1.6, -10.0)));
   for(let i=0;i<5;i++){ const c = buildCartModel(); c.position.set(-27.5 + i*0.36, 0, -11.4); c.rotation.y = Math.PI/2; Z.add(c); }
   [-52,-46,-20,-15].forEach(x=>{ sBox('brick', 1.5, 0.5, 1.0, x, 0.25, -10.9); addStatic('hedge', xf(new THREE.SphereGeometry(0.62, 8, 6), x, 0.85, -10.9, 0,0,0, 1.1, 0.8, 0.8)); addCollider(x-0.8, x+0.8, -11.5, -10.3, 1.2); });
   addCollider(-60, -10.8, -40, -12.2, 7);
   addCollider(-28.2, -25.4, -12.2, -10.9, 1.1);
-  interactables.push({ pos:{x:-35, z:-10.9}, type:'door', data:{ to:'market', spawn:'entrance', label:'Mercadinho da Izabella', sub:'Entrar no mercado', fade:'Entrando no mercado…' }, radius:2.4, markerY:2.6 });
+  interactables.push({ pos:{x:-35, z:-10.4}, type:'door', data:{ to:'market', spawn:'entrance', label:'Mercadinho da Izabella', sub:'Entrar no mercado', fade:'Entrando no mercado…' }, radius:2.4, markerY:1.9 });
 
   // ---------- NORDESTE: escola, padaria e academia ----------
   hplane('paving', 31, 12, 24, 0.04, -15, 2);
   for(let x=8.5; x<=39.6; x+=1.55){ if(Math.abs(x-24) < 1.9) continue; sBox('fence', 0.07, 1.5, 0.07, x, 0.75, -8.6); }
   [[8.5,22.1],[25.9,39.5]].forEach(([a,b])=>{ sBox('fence', b-a, 0.07, 0.07, (a+b)/2, 1.45, -8.6); sBox('fence', b-a, 0.07, 0.07, (a+b)/2, 0.3, -8.6); });
-  sBox('brick', 0.5, 2.0, 0.5, 22.1, 1.0, -8.6); sBox('brick', 0.5, 2.0, 0.5, 25.9, 1.0, -8.6);
-  sBox('metalDark', 0.9, 1.6, 0.06, 22.8, 0.85, -8.9, 0.9); sBox('metalDark', 0.9, 1.6, 0.06, 25.2, 0.85, -8.9, -0.9);
+  entradaEscola();
   const sch = facadeTex({ px:1024, wall:'#f6e3a6', trim:'#ffffff', floors:2, cols:9, shop:{ name:'ESCOLA APRENDER BRINCANDO', color:'#2f7cf6', panes:8 } });
   building(24, -27, 30, 10, 7, sch, 0xb5532f);
   addStatic('alu', xf(new THREE.CylinderGeometry(0.05,0.05,6,6), 13, 3, -12)); sBox('brand', 1.4, 0.9, 0.03, 13.75, 5.4, -12);
   hplane('paintY', 8, 0.12, 30, 0.05, -12); hplane('paintY', 8, 0.12, 30, 0.05, -18); hplane('paintY', 0.12, 6, 26, 0.05, -15); hplane('paintY', 0.12, 6, 34, 0.05, -15);
   tree(11, -17, 1, false); tree(37, -12, 0.9, false);
   addCollider(8, 40, -40, -8.4, 7);
-  interactables.push({ pos:{x:24, z:-7.4}, type:'door', data:{ to:'school', spawn:'gate', label:'Escola Aprender Brincando', sub:'Entrar na escola', fade:'Entrando na escola…' }, radius:2.0, markerY:2.7 });
+  interactables.push({ pos:{x:24, z:-7.4}, type:'door', data:{ to:'school', spawn:'gate', label:'Escola Aprender Brincando', sub:'Entrar na escola', fade:'Entrando na escola…' }, radius:2.0, markerY:1.8 });
   building(47, -15, 12, 11, 7.5, facadeTex({ wall:'#f3c9a0', floors:2, cols:4, shop:{ name:'PADARIA PÃO QUENTE', color:'#a35a12', sub:'Pão fresquinho' } }), 0x7a4a2a);
-  building(60, -15, 12, 11, 9, facadeTex({ wall:'#cfd8e6', floors:3, cols:4, shop:{ name:'ACADEMIA CORPO ATIVO', color:'#e5484d', sub:'Venha treinar' } }), 0x6a7078);
-  [[47,0xff8a1f],[60,0xe5484d]].forEach(([x,c])=>{ const aw = new THREE.Mesh(boxG(10.5, 0.1, 1.5), mat(c, 0.8)); aw.position.set(x, 2.9, -8.9); aw.rotation.x = 0.22; aw.castShadow = true; Z.add(aw); });
+  building(60, -15, 12, 11, 10.2, facadeTex({ wall:'#cfd8e6', floors:3, cols:4, shop:{ name:'ACADEMIA CORPO ATIVO', color:'#e5484d', sub:'Venha treinar' } }), 0x6a7078);
+  entradaAcademia();
+  [[47,0xff8a1f,2.9],[60,0xe5484d,3.4]].forEach(([x,c,y])=>{ const aw = new THREE.Mesh(boxG(10.5, 0.1, 1.5), mat(c, 0.8)); aw.position.set(x, y, -8.9); aw.rotation.x = 0.22; aw.castShadow = true; Z.add(aw); });
   addCollider(40, 67, -40, -9.4, 9);
-  interactables.push({ pos:{x:60, z:-8.3}, type:'door', data:{ to:'gym', spawn:'door', label:'Academia Corpo Ativo', sub:'Entrar na academia', fade:'Entrando na academia…' }, radius:2.0, markerY:2.7 });
+  interactables.push({ pos:{x:60, z:-7.7}, type:'door', data:{ to:'gym', spawn:'door', label:'Academia Corpo Ativo', sub:'Entrar na academia', fade:'Entrando na academia…' }, radius:2.0, markerY:1.75 });
   // ponto de ônibus
   [[12.2],[15.8]].forEach(([x])=>addStatic('alu', xf(new THREE.CylinderGeometry(0.04,0.04,2.4,6), x, 1.2, -7.7)));
   sBox('glassCase', 3.8, 1.5, 0.04, 14, 1.4, -7.75); sBox('brand', 4.1, 0.08, 1.3, 14, 2.42, -7.2); sBox('wood', 2.6, 0.06, 0.4, 14, 0.5, -7.5);
@@ -3505,11 +3503,11 @@ function buildCity(){
   addTotem(13.2, 19.0, 1);
   // clube
   sBox('wall', 26, 3.4, 0.5, 54, 1.7, 9.4);
-  const cl = makeSign(26, 3.4, 1300, 170, (g,W,H)=>{ g.fillStyle='#f4efe4'; g.fillRect(0,0,W,H); g.fillStyle='#1f9bd1'; g.fillRect(0,H*0.82,W,H*0.18); for(let i=0;i<26;i++){ g.fillStyle = i%2?'#2f7cf6':'#ffffff'; g.fillRect(i*50, H*0.76, 50, H*0.07); } g.fillStyle='#1f9bd1'; rr(g, W/2-230, H*0.06, 460, H*0.42, 22); g.fill(); textC(g,'CLUBE CAMPESTRE', W/2, H*0.28, 430, 56, '#fff', 800); g.fillStyle='#3a4046'; g.fillRect(W/2-80, H*0.5, 160, H*0.5); g.fillStyle='#8fc4de'; g.fillRect(W/2-72, H*0.54, 68, H*0.46); g.fillRect(W/2+4, H*0.54, 68, H*0.46); });
-  cl.position.set(54, 1.7, 9.13); cl.rotation.y = Math.PI; Z.add(cl);
+  const cl = makeSign(26, 3.4, 1300, 170, (g,W,H)=>{ g.fillStyle='#f4efe4'; g.fillRect(0,0,W,H); g.fillStyle='#1f9bd1'; g.fillRect(0,H*0.82,W,H*0.18); for(let i=0;i<26;i++){ g.fillStyle = i%2?'#2f7cf6':'#ffffff'; g.fillRect(i*50, H*0.76, 50, H*0.07); } [['PISCINA',0.26],['QUADRA',0.74]].forEach(([t,x])=>textC(g, t, W*x, H*0.42, 300, 62, '#1b76bd', 800)); });
+  cl.position.set(54, 1.7, 9.13); cl.rotation.y = Math.PI; Z.add(cl); entradaClube();
   [44,49,59,64].forEach(x=>{ addStatic('trunk', xf(new THREE.CylinderGeometry(0.16,0.24,6.5,7), x, 3.25, 13)); for(let i=0;i<7;i++){ const a = i/7*6.28; addStatic('leaf', xf(new THREE.ConeGeometry(0.35, 2.6, 4), x+Math.cos(a)*1.0, 6.4, 13+Math.sin(a)*1.0, Math.sin(a)*1.15, 0, -Math.cos(a)*1.15)); } });
   addCollider(40.6, 67, 9.1, 40, 3.6);
-  interactables.push({ pos:{x:54, z:8.1}, type:'door', data:{ to:'club', spawn:'gate', label:'Clube Campestre', sub:'Entrar no clube', fade:'Entrando no clube…' }, radius:2.0, markerY:2.7 });
+  interactables.push({ pos:{x:54, z:7.5}, type:'door', data:{ to:'club', spawn:'gate', label:'Clube Campestre', sub:'Entrar no clube', fade:'Entrando no clube…' }, radius:2.0, markerY:1.8 });
 
   // ---------- fundo: prédios ao longe e nuvens ----------
   const texA = facadeTex({ wall:'#d9c7b0', floors:5, cols:5 }), texB = facadeTex({ wall:'#b9c9d9', floors:6, cols:4 }), texC = facadeTex({ wall:'#e6d5a8', floors:4, cols:6 });
@@ -4797,6 +4795,10 @@ function goHome(){
 function placeHomeBtn(){
   const b = $('btn-home'), tl = document.querySelector('.hud-tl'); if(!b || !tl) return;
   b.classList.toggle('hidden', $('hud').classList.contains('hidden') || !GameState.gameStarted || !!GameState.customizing);
+  if(document.body.classList.contains('lesson')){ b.classList.remove('atras');      // na aula: na fileira de cima, ao lado das estrelas, fora da lousa
+    const p = $('chip-points').getBoundingClientRect(); if(p.height){ b.style.top = Math.round(p.top + (p.height - b.offsetHeight)/2) + 'px'; b.style.left = Math.round(p.right + 10) + 'px'; } return;
+  }
+  b.style.left = '';
   const r = tl.getBoundingClientRect(); if(r.height) b.style.top = Math.round(r.bottom + 8) + 'px';
   // se for tapar a janela aberta (celular), fica atrás dela; toda janela tem o seu botão de fechar
   const h = b.getBoundingClientRect();
@@ -5106,13 +5108,13 @@ function enterLesson(){
   Lesson.active = true; Lesson.sig = ''; Lesson.saved = [camera.position.x, camera.position.y, camera.position.z];
   Lesson.idle.visible = false; Lesson.plane.visible = true; avatar.visible = false; if(Player.cartMesh) Player.cartMesh.visible = false;
   interactables.forEach(it=>{ if(it.marker) it.marker.visible = false; });
-  document.body.classList.add('lesson'); showMobileControls(false); closeCartPanel();
+  document.body.classList.add('lesson'); showMobileControls(false); closeCartPanel(); placeHomeBtn();
   return true;
 }
 function exitLesson(){
   if(!Lesson.active) return;
   Lesson.active = false; Lesson.idle.visible = true; Lesson.plane.visible = false; avatar.visible = true; if(Player.cartMesh) Player.cartMesh.visible = true;
-  document.body.classList.remove('lesson'); showMobileControls(true); CameraCtl.curDist = 1;
+  document.body.classList.remove('lesson'); showMobileControls(true); CameraCtl.curDist = 1; placeHomeBtn();
 }
 function updateLesson(dt){
   const open = $('challenge-modal').classList.contains('show');
