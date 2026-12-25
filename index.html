@@ -4856,7 +4856,7 @@ function rideAnim(dt){
 function rideSai(){                              // desfaz tudo o que é do passeio
   document.body.classList.remove('ride', 'passeio'); rideFovVolta(); if(Ride.cab) Ride.cab.visible = false; Ride.cena = null; Ride.corte = null; Ride.visao = 'tras'; $('ride-corte').style.opacity = 0;
   if(Ride.escort){ Ride.escort.def.modelLoop = null; Ride.escort.root.position.y = 0; }
-  if(Iza.actions && Iza.actions.drive){ Iza.actions.drive.stop(); if(Iza.cur === 'drive') Iza.cur = null; }
+  ossosVoltam(); if(Iza.actions && Iza.actions.drive){ Iza.actions.drive.stop(); if(Iza.cur === 'drive') Iza.cur = null; }
   avatar.position.y = 0;
 }
 $('ride-cam').addEventListener('click', ()=>{ if(!Ride.active || Ride.phase === 'entra' || Ride.corte) return; Audio1.click(); Ride.manual = true; rideTroca(Ride.visao === 'frente' ? 'tras' : 'frente'); });
@@ -7017,7 +7017,11 @@ function pegaPose(kind, a, l){                   // a: 0 = começo da repetiçã
   return { b:V(l*0.24, -1, 0.02), a:V(l*0.17, -1, 0.06), i:V(0, 0, 1) };                                                                                // agachamento: braços esticados ao lado do corpo
 }
 function pegaMistura(p, q, t){ return { b:p.b.clone().lerp(q.b, t).normalize(), a:p.a.clone().lerp(q.a, t).normalize(), i:p.i.clone().lerp(q.i, t).normalize() }; }
-function ossoGira(b, q){ b.parent.getWorldQuaternion(_pq[5]); b.quaternion.copy(_pq[5].invert()).multiply(q); b.updateMatrixWorld(true); }
+/* Osso que o código gira por cima da animação: guarda a pose da animação e devolve no começo do quadro seguinte.
+   Sem isso, quando a animação não mexe naquele osso, o giro de um quadro soma no outro e a cabeça dá a volta inteira. */
+const _ossosMexidos = new Map();
+function ossosVoltam(){ _ossosMexidos.forEach((q, b)=>b.quaternion.copy(q)); _ossosMexidos.clear(); }
+function ossoGira(b, q){ if(!_ossosMexidos.has(b)) _ossosMexidos.set(b, b.quaternion.clone()); b.parent.getWorldQuaternion(_pq[5]); b.quaternion.copy(_pq[5].invert()).multiply(q); b.updateMatrixWorld(true); }
 function ossoAponta(b, dir){ b.getWorldQuaternion(_pq[0]); _pv[0].set(0, 1, 0).applyQuaternion(_pq[0]); _pq[1].setFromUnitVectors(_pv[0], dir); ossoGira(b, _pq[1].multiply(_pq[0])); }
 function pegaPrepara(){
   if(Pega.dedos) return; const N = n=>Iza.holder.getObjectByName(n);
@@ -7072,6 +7076,7 @@ function pegaAtualiza(dt){
 }
 function updateAvatarModel(dt){
   if(!avatarRig || avatarRig.model !== Iza || !Iza.holder || Iza.holder.parent !== avatar) return;
+  ossosVoltam();
   if(Kart.active && kartDriveAnim(dt)) return;      // no kart, a animação é a de dirigir
   if(Ride.active && rideAnim(dt)) return;           // no carro, sentada no banco de trás
   if(Luta.active && lutaAnim(dt)) return;           // no ringue, guarda, socos e defesa
