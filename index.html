@@ -380,7 +380,7 @@ button:focus-visible{outline:3px solid #fff; outline-offset:2px; box-shadow:0 0 
 .am-card.current{border-color:var(--brand); background:#eef7f1;}
 .am-ico{width:52px; height:52px; flex:none; border-radius:14px; color:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; font-family:var(--font-display);} .am-ico b{font-size:19px; font-weight:800;}
 .am-txt{display:flex; flex-direction:column; min-width:0; line-height:1.15;} .am-txt b{font-family:var(--font-display); font-size:18px;} .am-txt small{font-family:var(--font-body); font-weight:800; font-size:12.5px; color:var(--ink-soft);}
-.dest-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px;} .dest-btn{font-size:18px; padding:16px 8px;}
+.dest-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px;} .dest-btn{font-size:18px; padding:16px 8px;} .dest-btn[data-dest="tour"]{grid-column:1/-1;}
 #wk-panel{position:fixed; top:0; right:0; bottom:0; width:min(380px,46%); z-index:60; background:#fffdf7; box-shadow:-8px 0 30px rgba(0,0,0,.25); display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:18px 18px; text-align:center;}
 #wk-panel.show{display:flex;}
 #wk-close{position:absolute; top:10px; right:10px;}
@@ -488,7 +488,7 @@ body.lesson #lesson-exit{display:block;}
   #challenge-modal .modal-card{max-width:600px; padding:12px 16px 10px;} #challenge-question{margin:4px 0 8px;} #challenge-question.long{font-size:18px; line-height:1.2;} .opts{gap:8px;} .opt-btn.text{font-size:16px; padding:9px 8px;} #challenge-hint-text{font-size:14px; padding:6px 10px; margin-bottom:8px;} #challenge-feedback{font-size:14px;} #challenge-hint-btn{margin-top:4px;}
   #wk-panel{gap:8px; padding:10px 12px;} #wk-text{font-size:17px; min-height:44px;} #wk-btn, #wk-tread{font-size:22px; padding:16px 8px;} #wk-aim{flex-direction:row; gap:6px;} #wk-aim button{flex:1; font-size:14px; padding:14px 2px;} #wk-tiles{gap:7px;} #wk-tiles .mv-tile{padding:8px 6px;} #wk-tiles .mv-tile b{font-size:26px;} #wk-count-big{font-size:64px;} #wk-count-small{font-size:17px;} body.workout #challenge-question{font-size:20px; margin:4px 0 8px;} body.workout .opt-btn{padding:8px 6px; font-size:21px;}
   #activity-modal .modal-card{max-width:760px; padding-top:16px;} #activity-modal h2{font-size:21px; margin-bottom:10px;} #am-grid{grid-template-columns:repeat(3,1fr); gap:8px;} .am-card{padding:8px;} .am-ico{width:40px; height:40px; font-size:20px;} .am-ico b{font-size:14px;} .am-txt b{font-size:15px;} .am-txt small{font-size:11.5px;}
-  .dest-grid{grid-template-columns:repeat(4,1fr);} .dest-btn{font-size:15px; padding:12px 6px;}
+  .dest-grid{grid-template-columns:repeat(4,1fr);} .dest-btn{font-size:15px; padding:12px 6px; white-space:nowrap;}
   #moves-modal .modal-card{max-width:640px;} #mv-tiles{grid-template-columns:repeat(4,1fr);} .mv-tile{padding:10px 6px;} .mv-tile b{font-size:30px;}
   #checkout-modal .modal-card{max-width:780px; flex-direction:row; align-items:stretch;}
   #checkout-modal .receipt{flex:0 0 44%; margin:14px 0 14px 14px; max-height:none; border-radius:8px;}
@@ -4526,6 +4526,7 @@ const DESTS = {
   school:{ label:'Escola',   to:'para a escola', x:24, side:'esquerdo', arrive:[24, -6.9, Math.PI], escort:[26.3, -6.7] },
   club:  { label:'Clube',    to:'para o clube', x:54, side:'direito',  arrive:[54, 7.2, 0],        escort:[56.3, 7.0] },
   gym:   { label:'Academia', to:'para a academia', x:60, side:'esquerdo', arrive:[60, -7.4, Math.PI], escort:[62.3, -7.0] },
+  games: { label:'Sala de games', to:'para a sala de games', x:-16.8, side:'direito', arrive:[-16.8, 6.9, 0], escort:[-14.2, 6.9] },
   tour:  { label:'Só passear', x:70 },
   home:  { label:'Casa',     x:-30, arrive:[-30, 10.7, 0] },
 };
@@ -4587,7 +4588,7 @@ function onCar(it){
   Audio1.click();
   if(it.data.back){ startRide('home', true); return; }
   const who = guardian().label;
-  showHomeModal('Aonde vamos de carro?', `<p class="hm-tip" style="margin-bottom:10px">${who} dirige e você vai no banco de trás.</p><div class="dest-grid">` + ['school','club','gym','tour'].map(k=>`<button class="btn secondary dest-btn" data-dest="${k}">${DESTS[k].label}</button>`).join('') + '</div>', 'Agora não');
+  showHomeModal('Aonde vamos de carro?', `<p class="hm-tip" style="margin-bottom:10px">${who} dirige e você vai no banco de trás.</p><div class="dest-grid">` + ['school','club','gym','games','tour'].map(k=>`<button class="btn secondary dest-btn" data-dest="${k}">${DESTS[k].label}</button>`).join('') + '</div>', 'Agora não');
   document.querySelectorAll('.dest-btn').forEach(b=>b.addEventListener('click', ()=>{ closeModal('home-modal'); startRide(b.dataset.dest, false); }));
 }
 function startRide(dest, back){
