@@ -423,6 +423,16 @@ body.kart #kart-exit{display:inline-flex;}
 #kt-freio{width:74px; height:74px; border-radius:50%; background:linear-gradient(#d9484d,#a92a30); border:3px solid #fff; box-shadow:0 5px 0 #6d161b; font-size:14px;}
 .kt-b.on{transform:translateY(4px); box-shadow:0 1px 0 rgba(0,0,0,.35) !important; filter:brightness(1.25);}
 body.kart.kt-on #kart-exit{top:calc(12px + var(--safe-t, 0px)); bottom:auto;}
+#kp-dois{margin-top:14px; gap:10px;} #kp-dois svg{width:38px; height:25px; fill:none; stroke:currentColor; stroke-width:3.5; stroke-linecap:round;}
+#kart-dupla-modal .modal-card{max-width:680px; width:100%; text-align:center;}
+.kd-duas{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;} .kd-op{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; min-height:118px; padding:14px; border:0; border-radius:18px; background:#1f8f55; color:#fff; box-shadow:0 5px 0 #125c36;} .kd-op.azul{background:#2468d6; box-shadow:0 5px 0 #16458f;} .kd-op b{font-family:var(--font-display); font-size:24px; line-height:1.1;} .kd-op small{font-weight:700; font-size:15px; line-height:1.3;} .kd-op:active{transform:translateY(3px); box-shadow:none;}
+.kd-num{display:flex; justify-content:center; gap:10px; margin:12px 0 10px;} .kd-num i{display:flex; align-items:center; justify-content:center; width:62px; height:72px; border-radius:14px; background:#fff; border:3px solid var(--line); font-family:var(--font-display); font-style:normal; font-weight:800; font-size:46px; line-height:1; color:var(--ink);} .kd-num i.vez{border-color:#2468d6;}
+.kd-dica, .kd-voce, .kd-espera{margin:10px 0 0; font-weight:700; font-size:16px; line-height:1.35; color:var(--ink-soft);} .kd-voce{font-size:19px; color:var(--ink);} .kd-espera{font-family:var(--font-display); font-weight:800; font-size:20px; color:#1f6f46; animation:kdPisca 1.6s ease-in-out infinite;} @keyframes kdPisca{50%{opacity:.55;}}
+.kd-papel{display:flex; align-items:center; justify-content:center; gap:8px; margin-top:12px; font-weight:800; color:var(--ink-soft);} .kd-papel button{min-height:46px; padding:4px 22px; background:#fff; border:2px solid var(--line); border-radius:14px; font-family:var(--font-display); font-weight:800; font-size:18px; color:var(--ink);} .kd-papel button.on{background:#1f8f55; border-color:#1f8f55; color:#fff;}
+.kd-pistas{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px;} .kd-digita{display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:center;} .kd-digita .kd-num{gap:7px;} .kd-digita .kd-num i{width:54px;}
+.kd-teclas{margin-top:14px; display:grid; grid-template-columns:repeat(3,1fr); gap:8px;} .kd-teclas button{min-height:52px; border-radius:14px; border:2px solid var(--line); background:#fff; font-family:var(--font-display); font-weight:800; font-size:26px; line-height:1; color:var(--ink); box-shadow:0 3px 0 #e2d9c6;} .kd-teclas button.txt{font-size:16px;} .kd-teclas button:active{transform:translateY(2px); box-shadow:none;}
+@media (max-height:480px){ #kart-dupla-modal .modal-card{padding:14px 18px 16px;} #kart-dupla-modal h2{margin:0;} .kd-num{margin:8px 0 6px;} .kd-num i{height:62px; font-size:40px;} .kd-dica{margin-top:6px;} .kd-papel, .kd-pistas{margin-top:8px;} .kd-pistas .kp-map svg, #kp-grid .kp-map svg{height:min(110px, 27vh);} #kp-dois{margin-top:10px;} }
+@media (max-width:560px){ .kd-duas, .kd-digita{grid-template-columns:1fr;} .kd-pistas{gap:8px;} }
 #kart-count{position:fixed; inset:0; z-index:27; display:none; align-items:center; justify-content:center; pointer-events:none; font-family:var(--font-display); font-weight:800; font-size:min(38vh, 200px); color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.28), 0 0 44px rgba(0,0,0,.35);}
 #kart-count.show{display:flex; animation:kartPop .45s ease-out;}
 @keyframes kartPop{ from{transform:scale(1.6); opacity:0;} to{transform:scale(1); opacity:1;} }
@@ -460,11 +470,12 @@ body.luta #mission-card, body.luta .hud-buttons, body.luta #interact-prompt, bod
 .lt-soco{width:98px; height:98px; border-radius:50%; background:linear-gradient(#ef5350,#b3262d); border:3px solid #fff; box-shadow:0 6px 0 #6d161b; font-size:15px;} .lt-soco svg{width:46px; height:46px; stroke-width:4;} #lt-se{margin-bottom:0;} #lt-sd{margin-bottom:26px;}
 .kt-b.dica{animation:ltDica .42s ease-in-out infinite alternate; border-color:#ffe14a;} @keyframes ltDica{ from{box-shadow:0 0 0 0 rgba(255,225,74,.9);} to{box-shadow:0 0 0 12px rgba(255,225,74,.35); filter:brightness(1.3);} }
 /* barraca de alvos */
-#alvo-toque, #alvo-hud, #alvo-exit{display:none;} body.alvo #alvo-toque{display:block; position:fixed; inset:0; z-index:12; touch-action:none; cursor:crosshair;} body.alvo #alvo-hud{display:block;} body.alvo #alvo-exit{display:inline-flex; position:fixed; right:calc(12px + var(--safe-r)); top:calc(12px + var(--safe-t, 0px)); z-index:31;}
+#alvo-toque, #alvo-hud, #alvo-exit, #alvo-lanca{display:none;} body.alvo #alvo-lanca{display:flex; position:fixed; right:calc(16px + var(--safe-r)); bottom:calc(18px + var(--safe-b)); z-index:30; width:116px; height:116px; gap:4px; border-radius:50%; background:linear-gradient(#f0721c,#c24a05); border:4px solid #fff; box-shadow:0 6px 0 #7a2e02; font-size:19px; cursor:pointer;} #alvo-lanca svg{width:44px; height:44px; stroke-width:4.5;} #alvo-lanca.espera{filter:saturate(.45) brightness(.9);}
+body.alvo #joystick-base{background:rgba(20,40,34,.42); border:3px solid #fff;} body.alvo #alvo-toque{display:block; position:fixed; inset:0; z-index:12; touch-action:none; cursor:crosshair;} body.alvo #alvo-hud{display:block;} body.alvo #alvo-exit{display:inline-flex; position:fixed; right:calc(12px + var(--safe-r)); top:calc(12px + var(--safe-t, 0px)); z-index:31;}
 body.alvo #mission-card, body.alvo .hud-buttons, body.alvo #interact-prompt, body.alvo #hud-bottom-hint, body.alvo #zone-banner, body.alvo #chip-wallet, body.alvo #chip-points, body.alvo #chip-zone, body.alvo #minimap-wrap, body.alvo .hud-tl{display:none !important;}
 #alvo-hud{position:fixed; top:calc(10px + var(--safe-t, 0px)); left:50%; transform:translateX(-50%); z-index:26; width:min(560px, calc(100vw - 290px - var(--safe-l) - var(--safe-r))); padding:7px 16px 8px; background:#fffdf6; border:3px solid #1d2b24; border-radius:18px; box-shadow:0 4px 0 rgba(0,0,0,.25); text-align:center; pointer-events:none; font-family:var(--font-display); font-weight:800; color:var(--ink);}
 #av-pergunta{font-size:clamp(19px, 2.9vw, 27px); line-height:1.12; text-wrap:balance;} .av-linha{display:flex; align-items:center; justify-content:center; gap:12px; margin-top:4px; font-size:14px; line-height:1; color:var(--ink-soft);} #av-num{white-space:nowrap;} #av-bolas{display:flex; gap:3px;} #av-bolas i{width:11px; height:11px; border-radius:50%; background:#f0a500; border:1.5px solid #1d2b24;} #av-bolas i.foi{background:transparent; opacity:.35;}
-#alvo-msg{position:fixed; left:50%; bottom:calc(18px + var(--safe-b, 0px)); transform:translateX(-50%); z-index:27; display:none; max-width:min(460px,70vw); text-align:center; padding:7px 18px 5px; border-radius:14px; background:rgba(20,16,46,.9); color:#fff; font-family:var(--font-display); font-weight:800; font-size:19px; line-height:1.2; pointer-events:none;} #alvo-msg.show{display:block;} #alvo-msg[data-cor=ok]{background:#17713f;} #alvo-msg[data-cor=mal]{background:#a92a30;}
+#alvo-msg{position:fixed; left:50%; bottom:calc(18px + var(--safe-b, 0px)); transform:translateX(-50%); z-index:27; display:none; width:max-content; max-width:min(460px, calc(100vw - 350px)); text-align:center; padding:7px 18px 5px; border-radius:14px; background:rgba(20,16,46,.9); color:#fff; font-family:var(--font-display); font-weight:800; font-size:19px; line-height:1.2; pointer-events:none;} #alvo-msg.show{display:block;} #alvo-msg[data-cor=ok]{background:#17713f;} #alvo-msg[data-cor=mal]{background:#a92a30;}
 #alvo-nivel-modal .modal-card{max-width:760px; text-align:center;} #an-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px;} #alvo-modal .modal-card{max-width:500px; text-align:center;} #alvo-modal .modal-actions .btn{padding-left:8px; padding-right:8px;} #am-body .stats{grid-template-columns:1fr 1fr 1fr;}
 @media (max-height:480px){ #alvo-modal .modal-card{max-width:520px; padding:12px 18px 14px;} #alvo-modal .medal{width:46px; height:46px; margin:0 auto 6px; box-shadow:0 4px 0 #b07a00, 0 8px 16px rgba(0,0,0,.2);} #alvo-modal .medal svg{width:25px; height:25px;} #alvo-modal .stat{padding:7px 8px;} #alvo-modal .km-say{margin-top:6px; font-size:15px; line-height:1.3;} #an-grid .kp-map svg{height:min(110px, 28vh);} }
 #lesson-exit{position:fixed; top:12px; right:12px; z-index:90; display:none; background:rgba(20,30,25,.8); color:#fff; font-family:var(--font-display); font-weight:800; font-size:15px; padding:9px 14px; border-radius:14px;}
@@ -875,6 +886,14 @@ body.lesson #lesson-exit{display:block;}
     <button class="close-x" data-close="kart-pista-modal" aria-label="Fechar">✕</button>
     <h2>Escolha a pista</h2>
     <div id="kp-grid"></div>
+    <button type="button" class="btn secondary" id="kp-dois"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="3" y="2" width="16" height="28" rx="3"/><rect x="29" y="2" width="16" height="28" rx="3"/><path d="M22 16h4"/></svg>Correr a dois, em dois celulares</button>
+  </div>
+</div>
+<div class="modal-overlay" id="kart-dupla-modal">
+  <div class="modal-card">
+    <button class="close-x" data-close="kart-dupla-modal" aria-label="Fechar">✕</button>
+    <h2 id="kd-titulo"></h2>
+    <div id="kd-corpo" aria-live="polite"></div>
   </div>
 </div>
 <!-- BOXE -->
@@ -886,6 +905,7 @@ body.lesson #lesson-exit{display:block;}
 <div id="alvo-toque" aria-hidden="true"></div>
 <div id="alvo-hud"><div id="av-pergunta" aria-live="polite"></div><div class="av-linha"><span id="av-num"></span><span id="av-bolas" role="img"></span></div></div>
 <div id="alvo-msg" aria-live="polite"></div>
+<div class="kt-b" id="alvo-lanca" role="button" aria-label="Lançar a bola"><svg viewBox="0 0 48 48"><circle cx="31" cy="17" r="10"/><path d="M6 42c3-7 7-12 12-16M16 43c2-5 5-8 8-11"/></svg><span>LANÇAR</span></div>
 <button class="btn small secondary" id="alvo-exit">Sair do jogo</button>
 <div class="modal-overlay" id="alvo-nivel-modal">
   <div class="modal-card">
@@ -6124,6 +6144,7 @@ function kartDrawMap(ctx, X, Zf, s){
   KT.P.forEach((p,i)=>{ if(i % 4) return; if(i) ctx.lineTo(X(p.x), Zf(p.z)); else ctx.moveTo(X(p.x), Zf(p.z)); }); ctx.closePath(); ctx.stroke();
   ctx.fillStyle = '#ffffff'; ctx.fillRect(X(KT.P[0].x) - 2, Zf(KT.P[0].z) - 7, 4, 14);
   if(Kart.active) Kart.rivals.forEach(a=>{ ctx.fillStyle = a.cor; ctx.beginPath(); ctx.arc(X(a.x), Zf(a.z), 5, 0, 7); ctx.fill(); });
+  if(Kart.active && Kart.dupla && !Kart.outro.saiu){ ctx.fillStyle = Dupla.papel === 'bella' ? '#2fa765' : '#e0457b'; ctx.beginPath(); ctx.arc(X(Kart.outro.x), Zf(Kart.outro.z), 6, 0, 7); ctx.fill(); }
 }
 KART_PISTAS.forEach(c=>defineZone(c.zona, { name:c.nome, build: ()=>buildKartTrack(c), camDist:5.0,
   bounds:c.bounds,
@@ -6189,9 +6210,10 @@ function kartReset(){
   Object.assign(K, { state:'count', t:0, coins:0, boost:0, camYaw:s.yaw, wrongT:0, bumpT:0, time:0, place:4, lapSeen:0, beeps:0, hud:{}, resultShown:false, msgT:0 });
   Player.x = s.x; Player.z = s.z; Player.yaw = s.yaw;
   camera.position.set(s.x - Math.sin(s.yaw)*6, 2.8, s.z - Math.cos(s.yaw)*6);
+  if(K.dupla) duplaReset();
   $('kart-count').textContent = ''; $('kart-count').classList.remove('show'); $('kart-msg').classList.remove('show');
 }
-function startKart(n){
+function startKart(n, dupla){
   const cfg = KART_PISTAS[n] || KART_PISTAS[0];
   if(Kart.active || traveling || !GameState.gameStarted) return;
   traveling = true; $('fade-text').textContent = 'Indo para a pista…'; $('fade').classList.add('on'); Audio1.door();
@@ -6199,8 +6221,8 @@ function startKart(n){
   kartLoad(()=>{ pronto = true; });
   const espera = performance.now();
   (function tenta(){
-    if(!pronto){ if(performance.now() - espera > 12000 || (!Kart.loading && !Kart.models)){ $('fade').classList.remove('on'); traveling = false; showToast('Não consegui carregar os karts. Confira a internet.', 'info'); return; } setTimeout(tenta, 150); return; }
-    setTimeout(()=>{ activateZone(cfg.zona, 'grid'); KT = cfg; kartBegin(); setTimeout(()=>{ $('fade').classList.remove('on'); traveling = false; }, 220); }, 320);
+    if(!pronto){ if(performance.now() - espera > 12000 || (!Kart.loading && !Kart.models)){ $('fade').classList.remove('on'); traveling = false; showToast('Não consegui carregar os karts. Confira a internet.', 'info'); if(dupla) duplaSai(); return; } setTimeout(tenta, 150); return; }
+    setTimeout(()=>{ activateZone(cfg.zona, 'grid'); KT = cfg; Kart.dupla = !!dupla; kartBegin(); setTimeout(()=>{ $('fade').classList.remove('on'); traveling = false; if(dupla) duplaPronto(); }, 220); }, 320);
   })();
 }
 /* celular: pedais na esquerda (acelerar e frear) e direcional redondo na direita (só vira), um dedo em cada lado.
@@ -6231,9 +6253,11 @@ function kartBegin(){
   const K = Kart, root = Zones[KT.zona].root;
   if(!K.me){
     K.me = { k: kartPrep(K.models['kart-bella']) };
-    K.rivals = KART_RIVAIS.map((r, n)=>{ const k = kartPrep(K.models[r.file]); k.scene.add(kartPilot(r.cor)); return { k, cor:r.cor, nome:r.nome, top:0, fase: n*2.1 }; });
+    K.rivals = KART_RIVAIS.map((r, n)=>{ const k = kartPrep(K.models[r.file]); const pil = kartPilot(r.cor); pil.name = 'piloto'; k.scene.add(pil); return { k, cor:r.cor, nome:r.nome, top:0, fase: n*2.1 }; });
+    K.kBella = K.me.k; K.todos = K.rivals;
   }
-  root.add(K.me.k.root); K.rivals.forEach((a, n)=>{ root.add(a.k.root); a.top = KART_VMAX*KT.tops[n]; kartFarois(a.k); }); kartFarois(K.me.k);
+  K.rivals = K.todos; K.me.k = K.kBella; K.outro = null; if(K.dupla) duplaMonta(); K.todos.forEach(a=>{ a.k.root.visible = !K.dupla || a === K.todos[0]; if(a.k.papai){ a.k.papai.h.visible = K.dupla; a.k.scene.getObjectByName('piloto').visible = !K.dupla; } });
+  root.add(K.kBella.root); K.todos.forEach((a, n)=>{ root.add(a.k.root); a.top = KART_VMAX*KT.tops[n]; kartFarois(a.k); }); kartFarois(K.kBella);
   K.active = true; kartReset();
   document.body.classList.add('kart'); closeCartPanel(); $('interact-prompt').classList.remove('show');
   document.body.classList.toggle('kt-on', !!IS_MOBILE); ktouchSolta();
@@ -6244,10 +6268,13 @@ function kartBegin(){
   if(KT.clima === 'noite') K.tip = 'Corrida noturna! Siga os postes e procure o túnel.';
   if(KT.clima === 'chuva') K.tip = 'Pista molhada! Vire com calma e desvie das poças.';
   kartSom(true); chuvaSom(KT.clima === 'chuva'); kartHud(true);
+  if(K.dupla) kartMsg('Esperando o outro celular…', 999);
 }
-function kartEnd(){                              // desfaz o modo corrida (sem sair do lugar)
+function kartEnd(manter){                            // desfaz o modo corrida (sem sair do lugar)
   const K = Kart; if(!K.active) return;
-  K.active = false; K.state = '';
+  if(K.dupla && !manter) duplaSai();
+  if(K.dupla){ avatar.visible = true; ['km-outra','km-again'].forEach(i=>{ $(i).style.display = ''; $(i).disabled = false; }); }
+  K.active = false; K.state = ''; K.dupla = false;
   document.body.classList.remove('kart', 'kt-on'); ktouchSolta(); $('kart-count').classList.remove('show'); $('kart-msg').classList.remove('show'); closeModal('kart-modal');
   if(typeof izaSetGear === 'function') izaSetGear([]);
   if(typeof Iza !== 'undefined' && Iza.actions){ ['drive','driveL','driveR'].forEach(n=>{ if(Iza.actions[n]) Iza.actions[n].stop(); }); if(Iza.cur === 'drive') Iza.cur = null; if(Iza.holder){ Iza.holder.position.set(0, 0, 0); Iza.holder.quaternion.identity(); } }
@@ -6287,6 +6314,7 @@ function kartShowResult(){
   $('km-body').innerHTML = `<div class="stats"><div class="stat"><b>${lugar}º</b><span>lugar</span></div><div class="stat"><b>${K.coins}</b><span>moedas</span></div><div class="stat"><b>${Math.floor(seg/60)}:${String(seg%60).padStart(2,'0')}</b><span>tempo</span></div></div><p class="km-say">Você ganhou <b>${K.premio} estrelas</b>.${lugar > 1 ? ' Fique no asfalto e pegue as faixas laranja de turbo para chegar na frente.' : ''}</p>`;
   openModal('kart-modal');
 }
+function kartDaBella(){ return Kart.dupla && Dupla.papel === 'papai' ? Kart.outro : Kart.me; }
 function updateKart(dt){
   const K = Kart, me = K.me, P = KT.P, N = KT.N;
   K.t += dt;
@@ -6295,7 +6323,7 @@ function updateKart(dt){
     const n = Math.floor(K.t/0.9), el = $('kart-count');
     if(n !== K.beeps && n >= 1 && n <= 4){ K.beeps = n; el.textContent = n === 4 ? 'JÁ!' : String(4 - n); el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); if(n === 4){ Audio1.correct(); K.state = 'race'; K.t = 0; kartMsg(K.tip, 4.5); } else Audio1.beep(); }
   } else if(K.state === 'race'){ K.time += dt; if(K.t > 0.9) $('kart-count').classList.remove('show'); }
-  else if(K.state === 'finish'){ if(K.t > 2.2 && !K.resultShown){ K.resultShown = true; kartShowResult(); } else if(K.resultShown && !traveling && !isAnyModalOpen()) kartShowResult(); }   // fechou sem escolher: o resultado volta
+  else if(K.state === 'finish'){ if(K.t > 2.2 && !K.resultShown){ K.resultShown = true; K.dupla ? duplaPremia() : kartShowResult(); } else if(K.resultShown && !traveling && !isAnyModalOpen()) K.dupla ? openModal('kart-modal') : kartShowResult(); }   // fechou sem escolher: o resultado volta
   if(K.msgT > 0){ K.msgT -= dt; if(K.msgT <= 0) kartMsg(null); }
   // ---- comando
   let f = 0, r = 0;
@@ -6381,13 +6409,16 @@ function updateKart(dt){
     if(!a.done && a.prog >= N*KART_LAPS){ a.done = true; }
     if(a.done || a.prog > me.prog) naFrente++;
   });
-  if(K.state === 'race'){ K.place = 1 + naFrente; if(me.prog >= N*KART_LAPS){ K.place = 1 + K.rivals.filter(a=>a.done).length; kartFinish(); } }
+  if(K.dupla) duplaAnda(dt);
+  else if(K.state === 'race'){ K.place = 1 + naFrente; if(me.prog >= N*KART_LAPS){ K.place = 1 + K.rivals.filter(a=>a.done).length; kartFinish(); } }
   // ---- desenha
   me.k.root.position.set(me.x, 0, me.z); me.k.root.rotation.y = me.yaw; kartPose(me.k, me.steer, me.v, dt);
   Player.x = me.x; Player.z = me.z; Player.yaw = me.yaw;
   const usaIza = typeof useIzabella === 'function' && useIzabella();
   const atras = usaIza ? 0.184*KART_K : 0.3, baixo = usaIza ? -0.098*KART_K : -0.3;
-  avatar.position.set(me.x - Math.sin(me.yaw)*atras, baixo, me.z - Math.cos(me.yaw)*atras); avatar.rotation.y = me.yaw;
+  const bk = kartDaBella();                       // na corrida a dois, a Bella pode estar no kart do outro celular
+  avatar.position.set(bk.x - Math.sin(bk.yaw)*atras, baixo, bk.z - Math.cos(bk.yaw)*atras); avatar.rotation.y = bk.yaw;
+  if(K.dupla) duplaMaos(K.todos[0].k);
   animateCharacter(avatarRig, dt, 0, {});
   if(!usaIza && avatarRig.legs){ const [L, R] = avatarRig.legs, [AL, AR] = avatarRig.arms; [L, R].forEach(q=>{ q.hip.rotation.x = -1.5; q.knee.rotation.x = 1.15; q.ankle.rotation.x = 0.3; }); [AL, AR].forEach(A=>{ A.sh.rotation.x = -1.0; A.sh.rotation.z = A.s*0.05; A.el.rotation.x = -0.35; }); }
   // câmera atrás do kart
@@ -6407,7 +6438,7 @@ function kartDriveAnim(dt){
   const A = Iza.actions, H = Iza.holder; H.position.set(0, 0, 0); H.quaternion.identity();
   if(A.drive){
     if(Iza.cur !== 'drive'){ Object.keys(A).forEach(n=>{ if(n !== 'drive' && n !== 'driveL' && n !== 'driveR') A[n].stop(); }); Iza.cur = 'drive'; }
-    const s = clamp(Kart.me.steer, -1, 1);
+    const s = clamp(kartDaBella().steer, -1, 1);
     [['drive', 1 - Math.abs(s)], ['driveL', Math.max(0, s)], ['driveR', Math.max(0, -s)]].forEach(([n, w])=>{ const a = A[n]; if(!a) return; if(!a.isRunning()){ a.reset(); a.play(); } a.enabled = true; a.paused = false; a.setEffectiveTimeScale(1); a.setEffectiveWeight(w); });
   } else { izaPlay('squat', 0.1); const a = A.squat; if(a){ a.paused = true; a.time = a.getClip().duration*0.5; } }
   Iza.mixer.update(dt);
@@ -6433,7 +6464,7 @@ function kartEscolher(){
   });
   Audio1.click(); openModal('kart-pista-modal');
 }
-$('km-outra').addEventListener('click', ()=>{ if(!Kart.active || traveling) return; closeModal('kart-modal'); kartEscolher(); });
+$('km-outra').addEventListener('click', ()=>{ if(!Kart.active || traveling) return; if(Kart.dupla){ if(Dupla.on && Dupla.host){ Audio1.click(); duplaTela('pista'); openModal('kart-dupla-modal'); } return; } closeModal('kart-modal'); kartEscolher(); });
 const _startActivityGames = startActivity;
 startActivity = function(kind){
   if(kind === 'kart'){ kartEscolher(); return; }
@@ -6454,7 +6485,258 @@ openActivityMenu = function(){
 };
 $('kart-exit').addEventListener('click', kartExit);
 $('km-exit').addEventListener('click', ()=>{ closeModal('kart-modal'); kartExit(); });
-$('km-again').addEventListener('click', ()=>{ Audio1.click(); closeModal('kart-modal'); kartReset(); kartHud(true); });
+$('km-again').addEventListener('click', ()=>{ Audio1.click(); if(Kart.dupla){ if(Dupla.on){ Dupla.denovo.eu = true; duplaManda({ t:'denovo', id:Dupla.corrida }); duplaResultado(); duplaDeNovo(); } return; } closeModal('kart-modal'); kartReset(); kartHud(true); });
+</script>
+
+<script>
+/* ====================== 51A2. KART A DOIS, EM DOIS CELULARES ======================
+   Um celular cria a corrida e mostra um número de 4 dígitos; o outro digita o número.
+   O serviço gratuito do PeerJS (0.peerjs.com) só apresenta um celular ao outro; depois
+   disso eles conversam direto (WebRTC). Só passam a posição do kart e o tempo: nenhum
+   nome, foto, voz ou texto. Quem cria escolhe a pista e quem é a Bella e quem é o papai. */
+const DUPLA_V = 1, DUPLA_PRE = 'cidade-da-bella-kart-', DUPLA_ICE = [{ urls:['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
+const Dupla = { on:false, host:false, papel:'bella', etapa:'', num:'', dig:'', ws:null, pc:null, ev:null, st:null, rtt:0.06, ouviu:0, corrida:0, pista:0, pronto:{}, denovo:{}, envia:0, liga:0, tenta:0, papai:null };
+const duplaOutro = ()=>Dupla.papel === 'bella' ? 'papai' : 'bella';
+const DUPLA_NOME = { bella:'A Bella', papai:'O papai' };
+
+/* ---------- ligação ---------- */
+function duplaManda(o){ const c = Dupla.ev; if(c && c.readyState === 'open') try{ c.send(JSON.stringify(o)); }catch(e){} }
+function duplaServidor(id, aoAbrir, aoFalhar){
+  const D = Dupla; let abriu = false, ws;
+  const token = Math.random().toString(36).slice(2, 12);
+  try{ ws = new WebSocket('wss://0.peerjs.com/peerjs?key=peerjs&version=1.5.4&id=' + id + '&token=' + token); }catch(e){ aoFalhar('internet'); return; }
+  D.ws = ws;
+  ws.onmessage = e=>{
+    if(D.ws !== ws) return; let m; try{ m = JSON.parse(e.data); }catch(x){ return; }
+    if(m.type === 'OPEN'){ abriu = true; aoAbrir(); }
+    else if(m.type === 'ID-TAKEN') aoFalhar('ocupado');
+    else if(m.type === 'EXPIRE'){ if(!D.host && D.etapa === 'ligando') duplaErro('Não achei a corrida ' + D.num + '. Confira o número no outro celular.'); }
+    else if(m.type === 'OFFER' && D.host) duplaRecebeConvite(m);
+    else if(m.type === 'ANSWER' && !D.host && D.pc && m.payload && m.payload.sdp) D.pc.setRemoteDescription(m.payload.sdp).then(duplaGelo).catch(()=>{});
+    else if(m.type === 'CANDIDATE' && m.payload && m.payload.candidate && (!D.par || m.src === D.par)){ D.gelo.push(m.payload.candidate); duplaGelo(); }
+  };
+  ws.onclose = ()=>{ if(D.ws !== ws) return; D.ws = null; aoFalhar(abriu ? 'caiu' : 'internet'); };
+}
+function duplaGelo(){ const D = Dupla; if(D.pc && D.pc.remoteDescription) D.gelo.splice(0).forEach(c=>D.pc.addIceCandidate(c).catch(()=>{})); }      // os caminhos só valem depois do convite
+function duplaDiz(tipo, extra){ const D = Dupla; if(D.ws && D.ws.readyState === 1) D.ws.send(JSON.stringify({ type:tipo, dst:D.par, payload:Object.assign({ type:'data', connectionId:D.cid }, extra) })); }
+function duplaPc(){
+  const D = Dupla; if(D.pc){ D.pc.onconnectionstatechange = null; D.pc.close(); }
+  const pc = D.pc = new RTCPeerConnection({ iceServers:DUPLA_ICE }); D.gelo = []; D.ev = D.st = null;
+  pc.onicecandidate = e=>{ if(e.candidate && D.pc === pc) duplaDiz('CANDIDATE', { candidate:e.candidate }); };
+  pc.onconnectionstatechange = ()=>{ if(D.pc === pc && pc.connectionState === 'failed') duplaCaiu(); };
+  return pc;
+}
+function duplaCanal(c){
+  const D = Dupla;
+  if(c.label === 'ev'){ D.ev = c; c.onopen = duplaLigou; c.onclose = ()=>{ if(D.ev === c) duplaCaiu(); }; if(c.readyState === 'open') duplaLigou(); }
+  else if(c.label === 'st') D.st = c; else return;
+  c.onmessage = e=>{ if(D.ev !== c && D.st !== c) return; let m; try{ m = JSON.parse(e.data); }catch(x){ return; } D.ouviu = performance.now(); if(c.label === 'st') duplaPosicao(m); else duplaEvento(m); };
+}
+function duplaCria(){
+  const D = Dupla; duplaLimpa(); D.host = true; D.num = String(1000 + Math.floor(Math.random()*9000)); D.tenta++;
+  duplaTela('criando');
+  duplaServidor(DUPLA_PRE + D.num, ()=>{ D.tenta = 0; duplaTela('esperando'); }, m=>{
+    if(D.on) return;
+    if((m === 'ocupado' || m === 'caiu') && D.tenta < 6){ setTimeout(()=>{ if(D.host && !D.on && duplaAberta()) duplaCria(); }, 500); return; }
+    D.tenta = 0; duplaErro('Não consegui criar a corrida. Confira a internet e tente de novo.');
+  });
+}
+function duplaRecebeConvite(m){
+  const D = Dupla; if(D.on || !m.payload || !m.payload.sdp) return;
+  D.par = m.src; D.cid = m.payload.connectionId; const pc = duplaPc(); D.par = m.src;
+  pc.ondatachannel = e=>duplaCanal(e.channel);
+  pc.setRemoteDescription(m.payload.sdp).then(()=>{ duplaGelo(); return pc.setLocalDescription(); }).then(()=>duplaDiz('ANSWER', { sdp:pc.localDescription })).catch(()=>{});
+}
+function duplaEntra(num){
+  const D = Dupla; duplaLimpa(); D.host = false; D.num = num; D.par = DUPLA_PRE + num; D.cid = 'dc_' + Math.random().toString(36).slice(2, 12);
+  duplaTela('ligando');
+  D.liga = setTimeout(()=>{ if(!D.on && D.etapa === 'ligando') duplaErro('Os dois celulares não conseguiram se ligar. Coloque os dois no mesmo Wi-Fi e tente de novo.'); }, 16000);
+  duplaServidor(DUPLA_PRE + 'j-' + Math.random().toString(36).slice(2, 12), ()=>{
+    const pc = duplaPc(); D.par = DUPLA_PRE + num;
+    duplaCanal(pc.createDataChannel('ev')); duplaCanal(pc.createDataChannel('st', { ordered:false, maxRetransmits:0 }));
+    pc.setLocalDescription().then(()=>duplaDiz('OFFER', { sdp:pc.localDescription, label:D.cid, reliable:true, serialization:'json' })).catch(()=>{});
+  }, ()=>{ if(!D.on && D.etapa === 'ligando') duplaErro('Não consegui procurar a corrida. Confira a internet e tente de novo.'); });
+}
+function duplaLigou(){
+  const D = Dupla; if(D.on) return; D.on = true; D.ouviu = performance.now(); D.rtt = 0.06; clearTimeout(D.liga);
+  duplaManda({ t:'oi', v:DUPLA_V }); if(D.host) duplaManda({ t:'papel', host:D.papel });
+  const ws = D.ws; D.ws = null; if(ws) setTimeout(()=>ws.close(), 1500);
+  Audio1.correct(); duplaTela(D.host ? 'pista' : 'aguarda');
+}
+function duplaLimpa(){
+  const D = Dupla, ws = D.ws, pc = D.pc; clearTimeout(D.liga); D.on = false; D.ws = D.pc = D.ev = D.st = null; D.par = ''; D.gelo = []; D.pronto = {}; D.denovo = {};
+  if(ws) ws.close(); if(pc){ pc.onconnectionstatechange = null; setTimeout(()=>pc.close(), 250); }          // dá tempo de o aviso de saída chegar
+}
+function duplaSai(){ if(Dupla.on) duplaManda({ t:'sair' }); duplaLimpa(); Dupla.etapa = ''; Dupla.host = false; }
+function duplaCaiu(saiu){                        // o outro celular saiu ou perdeu a internet
+  const D = Dupla, K = Kart; if(!D.on) return; duplaLimpa(); const nome = DUPLA_NOME[duplaOutro()], txt = saiu ? nome + ' saiu da corrida.' : 'A ligação com o outro celular caiu.';
+  if(K.active && K.dupla){
+    if(K.outro.fim === null) K.outro.saiu = true;
+    if(K.state === 'espera'){ showToast(txt, 'info'); kartExit(); return; }
+    if(K.outro.saiu){ K.outro.k.root.visible = false; if(D.papel === 'papai') avatar.visible = false; }
+    kartMsg(txt, 3); duplaResultado();
+  } else if(duplaAberta()) duplaErro(txt); else showToast(txt, 'info');
+}
+setInterval(()=>{                                // batimento: mede a demora e percebe quando o outro some
+  const D = Dupla; if(D.ws && D.ws.readyState === 1 && (D.bat = (D.bat || 0) + 1) % 5 === 0) D.ws.send('{"type":"HEARTBEAT"}');
+  if(D.etapa && !duplaAberta() && !Kart.active && !traveling){ duplaSai(); return; }                       // fechou a janela ou foi para casa
+  if(!D.on) return; duplaManda({ t:'p', a:performance.now() }); if(performance.now() - D.ouviu > 9000) duplaCaiu();
+}, 1000);
+window.addEventListener('pagehide', ()=>{ if(Dupla.etapa || Dupla.on) duplaSai(); });
+
+/* ---------- recados entre os celulares ---------- */
+function duplaEvento(m){
+  const D = Dupla, K = Kart; if(!m || !D.on) return;
+  if(m.t === 'p') duplaManda({ t:'q', a:m.a });
+  else if(m.t === 'q'){ const r = (performance.now() - m.a)/1000; if(r >= 0 && r < 3) D.rtt = lerp(D.rtt, r, 0.3); }
+  else if(m.t === 'oi'){ if(m.v !== DUPLA_V){ duplaLimpa(); duplaErro('Os celulares estão com versões diferentes do jogo. Feche e abra o jogo nos dois.'); } }
+  else if(m.t === 'papel' && !D.host){ D.papel = m.host === 'papai' ? 'bella' : 'papai'; if(D.etapa === 'aguarda') duplaTela('aguarda'); }
+  else if(m.t === 'corre' && !D.host && KART_PISTAS[m.n] && Number.isFinite(m.id)){ D.papel = m.host === 'papai' ? 'bella' : 'papai'; duplaCorre(m.n, m.id); }
+  else if(m.t === 'pronto' && m.id === D.corrida){ D.pronto.outro = true; duplaVai(); }
+  else if(m.t === 'vai' && !D.host && m.id === D.corrida) duplaLargada();
+  else if(m.t === 'fim' && m.id === D.corrida && Number.isFinite(m.tempo) && K.dupla){ K.outro.fim = m.tempo; if(K.state === 'race') kartMsg(DUPLA_NOME[duplaOutro()] + ' já chegou! Termine a sua corrida.', 2.4); duplaResultado(); }
+  else if(m.t === 'denovo' && m.id === D.corrida){ D.denovo.outro = true; duplaResultado(); duplaDeNovo(); }
+  else if(m.t === 'sair') duplaCaiu(true);
+}
+function duplaPosicao(m){
+  const o = Kart.outro; if(!Kart.dupla || !o || !Array.isArray(m) || m.length !== 9 || !m.every(Number.isFinite) || m[0] !== Dupla.corrida || m[1] <= o.seq) return;
+  o.seq = m[1]; o.p = { x:clamp(m[2], -90, 90), z:clamp(m[3], -90, 90), yaw:m[4], w:clamp(m[5], -4, 4), v:clamp(m[6], -4, 22), steer:clamp(m[7], -1, 1), prog:m[8], em:performance.now() };
+}
+function duplaCorre(n, id){                      // os dois celulares vão para a mesma pista
+  const D = Dupla; D.corrida = id; D.pista = n; D.pronto = {}; D.denovo = {}; D.etapa = 'corrida';
+  if(D.host) duplaManda({ t:'corre', n, id, host:D.papel });
+  ['kart-dupla-modal','kart-pista-modal','kart-modal'].forEach(closeModal); if(Kart.active) kartEnd(true);
+  let vezes = 0; (function vai(){ if(!D.on || D.corrida !== id) return; if(traveling){ if(vezes++ < 40) setTimeout(vai, 200); return; } startKart(n, true); })();
+}
+function duplaPronto(){ const D = Dupla; if(!D.on){ showToast('A ligação com o outro celular caiu.', 'info'); traveling = false; kartExit(); return; } D.pronto.eu = true; duplaManda({ t:'pronto', id:D.corrida }); duplaVai(); }
+function duplaVai(){ const D = Dupla; if(!D.host || !D.pronto.eu || !D.pronto.outro) return; D.pronto = {}; duplaManda({ t:'vai', id:D.corrida }); setTimeout(duplaLargada, Math.min(400, D.rtt*500)); }      // quem criou espera o recado chegar no outro
+function duplaLargada(){ const K = Kart; if(!K.active || !K.dupla || K.state !== 'espera') return; kartMsg(null); K.state = 'count'; K.t = 0; K.beeps = 0; }
+function duplaDeNovo(){ const D = Dupla; if(D.host && D.denovo.eu && D.denovo.outro) duplaCorre(D.pista, D.corrida + 1); }
+
+/* ---------- na pista ---------- */
+function duplaMonta(){                           // troca os karts de lugar: neste celular dirige quem foi escolhido
+  const K = Kart, eu = Dupla.papel; const kB = K.kBella, kP = K.todos[0].k;
+  K.me.k = eu === 'bella' ? kB : kP; K.rivals = []; K.outro = { k: eu === 'bella' ? kP : kB };
+  duplaPapai(kP);
+}
+function duplaReset(){
+  const K = Kart, me = K.me, o = K.outro, N = KT.N, sB = kartGridSlot(1), sP = kartGridSlot(0), eu = Dupla.papel === 'bella' ? sB : sP, ele = eu === sB ? sP : sB;
+  Object.assign(me, { x:eu.x, z:eu.z, yaw:eu.yaw, dir:eu.yaw, v:0, steer:0, idx:eu.i, prog:eu.i - N, w:0, yawA:eu.yaw });
+  Object.assign(o, { x:ele.x, z:ele.z, yaw:ele.yaw, v:0, steer:0, prog:ele.i - N, seq:0, p:null, fim:null, saiu:false }); o.k.root.visible = true; avatar.visible = true;
+  me.k.root.position.set(me.x, 0, me.z); me.k.root.rotation.y = me.yaw; o.k.root.position.set(o.x, 0, o.z); o.k.root.rotation.y = o.yaw;
+  K.camYaw = me.yaw; K.place = 1; K.state = 'espera'; K.seq = 0; K.meuTempo = null; Player.x = me.x; Player.z = me.z; Player.yaw = me.yaw;
+  camera.position.set(me.x - Math.sin(me.yaw)*6, 2.8, me.z - Math.cos(me.yaw)*6);
+}
+function duplaAnda(dt){                          // o kart do outro celular: anda sozinho entre um recado e outro e se corrige aos poucos
+  const K = Kart, me = K.me, o = K.outro, D = Dupla, p = o.p;
+  me.w = lerp(me.w, dt > 0 ? (me.yaw - me.yawA)/dt : 0, Math.min(1, dt*12)); me.yawA = me.yaw;
+  D.envia += dt; if(D.envia >= 0.05){ D.envia = 0; const c = D.st; if(c && c.readyState === 'open' && c.bufferedAmount < 4000) try{ c.send(JSON.stringify([D.corrida, ++K.seq, +me.x.toFixed(2), +me.z.toFixed(2), +me.yaw.toFixed(3), +clamp(me.w, -4, 4).toFixed(2), +me.v.toFixed(2), +me.steer.toFixed(2), me.prog])); }catch(e){} }
+  if(p){
+    const idade = (performance.now() - p.em)/1000, parado = idade > 1.2, a = Math.min(0.4, idade + D.rtt/2), ym = p.yaw + p.w*a/2, v = parado ? 0 : p.v;
+    const px = p.x + Math.sin(ym)*p.v*a, pz = p.z + Math.cos(ym)*p.v*a, longe = Math.hypot(px - o.x, pz - o.z) > 7, k = longe ? 1 : Math.min(1, dt*7);
+    o.x += Math.sin(o.yaw)*v*dt; o.z += Math.cos(o.yaw)*v*dt; o.x = lerp(o.x, px, k); o.z = lerp(o.z, pz, k);
+    o.yaw = lerpAngle(o.yaw, p.yaw + p.w*a, longe ? 1 : Math.min(1, dt*11)); o.v = lerp(o.v, v, Math.min(1, dt*8)); o.steer = lerp(o.steer, p.steer, Math.min(1, dt*10)); o.prog = p.prog + p.v*a/KT.ds;
+  }
+  if(!o.saiu){                                   // batida de leve: cada celular empurra só o próprio kart
+    const dx = me.x - o.x, dz = me.z - o.z, d = Math.hypot(dx, dz);
+    if(K.state !== 'espera' && d < 1.45 && d > 0.001){ const e = 1.45 - d; me.x += dx/d*e*0.55; me.z += dz/d*e*0.55; if(K.bumpT <= 0){ K.bumpT = 0.45; me.v *= 0.92; Audio1.click(); } }
+  }
+  o.k.root.position.set(o.x, 0, o.z); o.k.root.rotation.y = o.yaw; kartPose(o.k, o.steer, o.v, dt);
+  if(K.state === 'race'){
+    K.place = !o.saiu && (o.fim !== null || o.prog > me.prog) ? 2 : 1;
+    if(me.prog >= KT.N*KART_LAPS){ K.meuTempo = K.time; K.state = 'finish'; K.t = 0; duplaManda({ t:'fim', id:D.corrida, tempo:K.time }); Audio1.complete(); kartMsg('Chegou!', 2.2); }
+  }
+}
+function duplaVenceu(){ const K = Kart, o = K.outro; return o.fim === null || K.meuTempo < o.fim || (K.meuTempo === o.fim && Dupla.host); }
+function duplaPremia(){                          // só depois de dar tempo de o recado do outro chegar
+  const K = Kart, v = duplaVenceu(); K.place = v ? 1 : 2; K.premio = KT.premio[v ? 0 : 1] + Math.floor(K.coins/4);
+  GameState.points += K.premio; updateHUD(); saveState(); duplaResultado(true); openModal('kart-modal');
+}
+function duplaResultado(forca){
+  const K = Kart, D = Dupla, o = K.outro; if(!K.active || !K.dupla || (!forca && !K.resultShown)) return;
+  const tempo = s=>{ const d = Math.round(s*10), g = Math.floor(d/10); return `${Math.floor(g/60)}:${String(g%60).padStart(2,'0')},${d%10}`; };
+  const nome = DUPLA_NOME[duplaOutro()], v = duplaVenceu(), correndo = o.fim === null && !o.saiu;
+  $('km-title').textContent = v ? 'Você venceu!' : nome + ' chegou primeiro!';
+  $('km-body').innerHTML = `<div class="stats"><div class="stat"><b>${tempo(K.meuTempo)}</b><span>seu tempo</span></div><div class="stat"><b>${o.fim === null ? '…' : tempo(o.fim)}</b><span>${duplaOutro() === 'papai' ? 'tempo do papai' : 'tempo da Bella'}</span></div><div class="stat"><b>${K.coins}</b><span>moedas</span></div></div><p class="km-say">Você ganhou <b>${K.premio} estrelas</b>. ${
+    !D.on ? 'O outro celular não está mais ligado.' : correndo ? nome + ' ainda está correndo…' : D.denovo.eu ? 'Esperando o outro celular querer correr de novo…' : D.denovo.outro ? nome + ' quer correr de novo!' : D.host ? '' : 'Quem criou a corrida pode escolher outra pista.'}</p>`;
+  $('km-outra').style.display = D.on && D.host ? '' : 'none'; $('km-outra').disabled = correndo; $('km-again').style.display = D.on ? '' : 'none'; $('km-again').disabled = !!D.denovo.eu;
+}
+
+/* ---------- o papai sentado no kart, com as mãos no volante ---------- */
+const _dA = new THREE.Vector3(), _dB = new THREE.Vector3(), _dC = new THREE.Vector3(), _dD = new THREE.Vector3(), _dQ = new THREE.Quaternion(), _dQ2 = new THREE.Quaternion(), _dY = new THREE.Vector3(0, 1, 0);
+function duplaAponta(b, dir){ b.getWorldQuaternion(_dQ); _dC.copy(_dY).applyQuaternion(_dQ); _dQ2.setFromUnitVectors(_dC, dir); _dQ.premultiply(_dQ2); b.parent.getWorldQuaternion(_dQ2); b.quaternion.copy(_dQ2.invert().multiply(_dQ)); }
+function duplaAlcanca(o1, o2, l1, l2, alvo, lado){      // dobra braço ou perna para a ponta chegar no alvo; "lado" é para onde o cotovelo ou o joelho aponta
+  o1.getWorldPosition(_dA); _dB.copy(alvo).sub(_dA); const d = clamp(_dB.length(), 0.01, (l1 + l2)*0.999); _dB.normalize();
+  const c = (l1*l1 + d*d - l2*l2)/(2*l1*d), a = c*l1, h = Math.sqrt(Math.max(0, l1*l1 - a*a));
+  _dD.copy(lado).addScaledVector(_dB, -lado.dot(_dB)).normalize().multiplyScalar(h).addScaledVector(_dB, a);
+  const meio = _dA.clone().add(_dD); duplaAponta(o1, _dD.normalize()); o2.getWorldPosition(meio); duplaAponta(o2, _dD.copy(alvo).sub(meio).normalize());
+}
+const DP = { alt:1.72, y:0.64, z:-0.33, incl:-0.08, pe:[0.17, 0.42, 0.26] };
+function duplaPapai(k){
+  if(k.papai || k.pedindo || !THREE.GLTFLoader) return; k.pedindo = true;
+  const g = GUARDIANS.find(q=>q.id === 'papai'); if(!g) return;
+  paiReady(g, F=>new THREE.GLTFLoader().parse(F.buffer.slice(0), '', gltf=>{
+    const m = gltf.scene, h = new THREE.Group(), e = DP.alt/PAI_H; m.traverse(o=>{ if(o.isMesh){ o.castShadow = true; o.frustumCulled = false; if(o.material){ o.material.metalness = 0; o.material.roughness = Math.max(0.6, o.material.roughness); } } });
+    const c = gltf.animations.find(a=>a.name === 'idle'); if(c){ const mx = new THREE.AnimationMixer(m); mx.clipAction(c).play(); mx.update(0); }
+    h.add(m); h.scale.setScalar(e); h.position.set(0, DP.y, DP.z); k.root.add(h);
+    const b = {}; ['raiz','coluna','peito','pescoco','cabeca','braco.L','braco.R','antebraco.L','antebraco.R','coxa.L','coxa.R','canela.L','canela.R','pe.L','pe.R'].forEach(n=>{ b[n.replace('.','')] = m.getObjectByName(n) || m.getObjectByName(n.replace('.','')); });
+    k.papai = { h, b, e, pegas:null }; const p = k.scene.getObjectByName('piloto'); if(p) p.visible = false;
+    duplaSenta(k); duplaCapacete(k);
+  }), ()=>{ k.pedindo = false; });
+}
+function duplaSenta(k){
+  const P = k.papai, b = P.b, r = k.root; r.updateMatrixWorld(true);
+  const q = r.getWorldQuaternion(new THREE.Quaternion()), v = (x, y, z)=>new THREE.Vector3(x, y, z).applyQuaternion(q), pt = (x, y, z)=>r.localToWorld(new THREE.Vector3(x, y, z));
+  duplaAponta(b.coluna, v(0, 1, DP.incl).normalize()); duplaAponta(b.peito, v(0, 1, DP.incl).normalize()); duplaAponta(b.pescoco, v(0, 1, 0.12).normalize()); duplaAponta(b.cabeca, v(0, 1, 0.03).normalize());
+  [['L', 1], ['R', -1]].forEach(([s, x])=>{ duplaAlcanca(b['coxa' + s], b['canela' + s], 0.351*P.e, 0.367*P.e, pt(DP.pe[0]*x, DP.pe[1], DP.pe[2]), v(0.35*x, 1, 0.1)); duplaAponta(b['pe' + s], v(0.1*x, 0.55, 0.8).normalize()); });
+  if(k.sw){ const c = r.worldToLocal(k.sw.getWorldPosition(new THREE.Vector3())); k.sw.quaternion.copy(k.swBase); k.sw.updateWorldMatrix(true, false); P.pegas = [1, -1].map(x=>k.sw.worldToLocal(pt(c.x + 0.13*x, c.y + 0.02, c.z - 0.03))); P.eixo = c; }
+  duplaMaos(k);
+}
+function duplaMaos(k){                           // as mãos acompanham o volante
+  const P = k.papai; if(!P || !P.pegas) return; k.root.updateMatrixWorld(true); k.root.getWorldQuaternion(_dQ); const q = _dQ.clone();
+  [['L', 0, 1], ['R', 1, -1]].forEach(([s, i, x])=>{ const lado = new THREE.Vector3(0.75*x, -0.75, -0.1).applyQuaternion(q); duplaAlcanca(P.b['braco' + s], P.b['antebraco' + s], 0.309*P.e, 0.27*P.e, k.sw.localToWorld(P.pegas[i].clone()), lado); });
+}
+function duplaCapacete(k){                       // o mesmo capacete da Bella, no tamanho da cabeça do papai
+  new THREE.GLTFLoader().load('models/roupas/equipamentos.glb', gltf=>{
+    let c = null; gltf.scene.traverse(o=>{ if(o.isMesh && o.name === 'capacete_kart') c = o; }); if(!c || !k.papai || k.papai.casco) return;
+    const g = c.geometry.clone(); g.deleteAttribute('skinIndex'); g.deleteAttribute('skinWeight'); g.attributes.color = g.attributes.color.clone(); g.computeBoundingBox(); const m = new THREE.Vector3(); g.boundingBox.getCenter(m); g.translate(-m.x, -m.y, -m.z);
+    const casco = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors:true, roughness:0.6, metalness:0 })); casco.castShadow = true; k.papai.casco = casco;
+    const cor = g.attributes.color, u = cor.array.constructor === Float32Array ? 1 : cor.array.constructor === Uint8Array ? 255 : 65535;
+    for(let i=0;i<cor.count;i++){ const r = cor.getX(i)/u; if(r - cor.getY(i)/u > 0.3) cor.setXYZ(i, r*0.08*u, r*0.42*u, r*0.27*u); }      // o rosa vira o verde do kart dele
+    casco.rotation.y = -Math.PI/2; casco.scale.set(1.3, 1.3, 1.08); casco.position.set(0, 1.435, -0.325); k.root.add(casco); k.root.updateMatrixWorld(true); k.papai.b.cabeca.attach(casco);
+  });
+}
+
+/* ---------- telas ---------- */
+const duplaAberta = ()=>$('kart-dupla-modal').classList.contains('show');
+function duplaErro(txt){ duplaLimpa(); Dupla.erro = txt; Audio1.wrong(); duplaTela('erro'); if(!duplaAberta()) openModal('kart-dupla-modal'); }
+function duplaPapelHtml(){ return `<div class="kd-papel" role="group" aria-label="Quem dirige neste celular"><span>Neste celular:</span>${[['bella','Bella'],['papai','Papai']].map(([k, n])=>`<button type="button" data-papel="${k}" class="${Dupla.papel === k ? 'on' : ''}" aria-pressed="${Dupla.papel === k}">${n}</button>`).join('')}</div>`; }
+function duplaTela(etapa){
+  const D = Dupla, box = $('kd-corpo'), T = $('kd-titulo'); D.etapa = etapa;
+  const por = (t, h)=>{ T.textContent = t; box.innerHTML = h; };
+  if(etapa === 'inicio') por('Correr a dois', `<div class="kd-duas"><button type="button" class="kd-op" data-ir="criar"><b>Criar corrida</b><small>Aparece um número para digitar no outro celular</small></button><button type="button" class="kd-op azul" data-ir="digitar"><b>Tenho o número</b><small>O outro celular já criou a corrida</small></button></div><p class="kd-dica">Funciona melhor com os dois celulares no mesmo Wi-Fi.</p>`);
+  else if(etapa === 'criando') por('Correr a dois', `<p class="kd-espera">Criando a corrida…</p>`);
+  else if(etapa === 'esperando') por('Número da corrida', `<div class="kd-num" aria-label="Número ${D.num.split('').join(' ')}">${D.num.split('').map(d=>`<i>${d}</i>`).join('')}</div><p class="kd-dica">No outro celular: Kart, <b>Correr a dois</b>, <b>Tenho o número</b>.</p>${duplaPapelHtml()}<p class="kd-espera">Esperando o outro celular…</p>`);
+  else if(etapa === 'digitar') por('Digite o número', `<div class="kd-digita"><div><div class="kd-num">${[0,1,2,3].map(i=>`<i class="${i === D.dig.length ? 'vez' : ''}">${D.dig[i] || ''}</i>`).join('')}</div><p class="kd-dica">Ele aparece no celular que criou a corrida.</p></div><div class="kd-teclas">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('')}<button type="button" data-ir="inicio" class="txt">Voltar</button><button type="button" data-n="0">0</button><button type="button" data-n="x" class="txt">Apagar</button></div></div>`);
+  else if(etapa === 'ligando') por('Correr a dois', `<p class="kd-espera">Procurando a corrida ${D.num}…</p>`);
+  else if(etapa === 'pista') por('Ligados! Escolha a pista', `${duplaPapelHtml()}<div class="kd-pistas">${KART_PISTAS.map((c, n)=>`<button type="button" class="kp-card" data-pista="${n}"><span class="kp-map">${kartDesenho(c)}</span><span class="kp-nivel" style="background:${c.cor}">${c.nivel}</span><b>${c.nome}</b></button>`).join('')}</div>`);
+  else if(etapa === 'aguarda') por('Ligados!', `<p class="kd-voce">Neste celular você é <b>${D.papel === 'bella' ? 'a Bella' : 'o papai'}</b>.</p><p class="kd-espera">O outro celular está escolhendo a pista…</p>`);
+  else if(etapa === 'erro') por('Não deu certo', `<p class="kd-voce">${D.erro}</p><div class="modal-actions"><button type="button" class="btn" data-ir="inicio">Tentar de novo</button></div>`);
+}
+$('kd-corpo').addEventListener('click', e=>{
+  const b = e.target.closest('button'), D = Dupla; if(!b) return; Audio1.click();
+  if(b.dataset.ir === 'criar') duplaCria();
+  else if(b.dataset.ir === 'digitar'){ D.dig = ''; duplaTela('digitar'); }
+  else if(b.dataset.ir === 'inicio'){ duplaLimpa(); duplaTela('inicio'); }
+  else if(b.dataset.papel){ D.papel = b.dataset.papel; if(D.on) duplaManda({ t:'papel', host:D.papel }); duplaTela(D.etapa); }
+  else if(b.dataset.pista && D.on && D.host) duplaCorre(+b.dataset.pista, D.corrida + 1);
+  else if(b.dataset.n) duplaDigita(b.dataset.n);
+});
+function duplaDigita(n){ const D = Dupla; if(D.etapa !== 'digitar') return; if(n === 'x') D.dig = D.dig.slice(0, -1); else if(D.dig.length < 4) D.dig += n; duplaTela('digitar'); if(D.dig.length === 4) duplaEntra(D.dig); }
+window.addEventListener('keydown', e=>{ if(Dupla.etapa !== 'digitar' || !duplaAberta()) return; if(/^\d$/.test(e.key)) duplaDigita(e.key); else if(e.key === 'Backspace') duplaDigita('x'); });
+$('kp-dois').addEventListener('click', ()=>{ if(traveling) return; Audio1.click(); closeModal('kart-pista-modal'); if(Kart.active){ kartEnd(); travel('games', 'kart', 'Voltando para a sala de games…'); setTimeout(()=>{ duplaTela('inicio'); openModal('kart-dupla-modal'); }, 1200); return; } duplaTela(window.RTCPeerConnection && window.WebSocket ? 'inicio' : 'erro'); openModal('kart-dupla-modal'); });
+document.querySelector('[data-close="kart-dupla-modal"]').addEventListener('click', ()=>{ if(Kart.active && Dupla.on) Dupla.etapa = 'corrida'; else duplaSai(); });
+Dupla.erro = 'Este aparelho não consegue se ligar com outro celular.';
 </script>
 
 <script>
@@ -6767,14 +7049,15 @@ window.addEventListener('keyup', e=>{ if(Luta.active && ['ArrowUp','KeyW','Arrow
 /* ==================== 51C. ACERTE O ALVO ====================
    Barraca de parque: a Bella joga bolinhas com a mão em alvos redondos, cada um com uma resposta.
    São 10 perguntas por rodada (contas e português, alternadas) e um número certo de bolas.
-   Quem joga toca no alvo; a bola sai da mão, faz uma curva e chega onde o alvo vai estar.
+   O direcional leva a mira e o botão LANÇAR joga a bola, que cai onde a mira estava. Como a bola demora
+   um pouco para chegar, no alvo que anda é preciso jogar um pouquinho antes. No computador: setas e espaço, ou mouse.
    Alvo errado deita e sai da pergunta; a certa continua valendo, mas sem o ponto "de primeira". */
 const ALVO_NIVEIS = [
-  { nome:'Alvos parados',   nivel:'Fácil',   cor:'#1f8f55', dica:'Contas até 20 e sílabas',            bolas:15, premio:15, anda:0,    vel:0,   folga:1.35 },
-  { nome:'Alvos que andam', nivel:'Médio',   cor:'#2468d6', dica:'Contas até 100, contrários e plural', bolas:14, premio:20, anda:0.5,  vel:0.8, folga:1.2 },
-  { nome:'Alvos ligeiros',  nivel:'Difícil', cor:'#c9343a', dica:'Vezes, ortografia e ordem alfabética', bolas:13, premio:26, anda:0.85, vel:1.35, folga:1.05 }
+  { nome:'Alvos parados',   nivel:'Fácil',   cor:'#1f8f55', dica:'Contas até 20 e sílabas',            bolas:14, premio:15, anda:0,    vel:0,   tam:1 },
+  { nome:'Alvos que andam', nivel:'Médio',   cor:'#2468d6', dica:'Contas até 100, contrários e plural', bolas:16, premio:20, anda:0.8,  vel:1.35, tam:1 },
+  { nome:'Alvos ligeiros',  nivel:'Difícil', cor:'#c9343a', dica:'Vezes, ortografia e ordem alfabética', bolas:18, premio:26, anda:1,    vel:1.8, tam:0.88 }
 ];
-const ALVO_N = 10, ALVO_Z = -1.2, ALVO_VOO = 0.46;
+const ALVO_N = 10, ALVO_Z = -1.2, ALVO_ARMA = 0.16, ALVO_VOO = 0.4;
 const Alvo = { active:false, estado:'', n:0, alvos:[], conf:[] };
 
 /* ------------------------------ perguntas ------------------------------ */
@@ -6853,7 +7136,7 @@ function buildBarraca(){
   [[0,0],[0.12,0.03],[-0.12,0.02],[0.03,0.12],[-0.05,-0.12],[0.1,-0.1],[0.02,0.02,1]].forEach(([x,z,c],i)=>pecas.push(tint(xf(new THREE.SphereGeometry(0.065, 14, 10), 0.1 + x, 0.92 + (c ? 0.08 : 0), 0.2 + z), cores[i%5])));
   const urso = (x, y, z, s, c, b)=>[[0,0.2,0,0.2],[0,0.5,0,0.16],[-0.13,0.63,0,0.06],[0.13,0.63,0,0.06],[-0.2,0.27,0.05,0.075],[0.2,0.27,0.05,0.075],[-0.12,0.06,0.16,0.085],[0.12,0.06,0.16,0.085],[0,0.47,0.13,0.07,1],[0,0.21,0.09,0.14,1]].forEach(([a,e,d,r,cl])=>pecas.push(tint(xf(new THREE.SphereGeometry(r*s, 14, 10), x + a*s, y + e*s, z + d*s), cl ? b : c)))
     , olho = (x, y, z, s)=>[-1,1].forEach(l=>pecas.push(tint(xf(new THREE.SphereGeometry(0.021*s, 8, 6), x + l*0.06*s, y + 0.53*s, z + 0.15*s), 0x1d1512))), dupla = (x, y, z, s, c, b)=>{ urso(x, y, z, s, c, b); olho(x, y, z, s); pecas.push(tint(xf(new THREE.SphereGeometry(0.026*s, 8, 6), x, y + 0.49*s, z + 0.2*s), 0x1d1512)); };
-  dupla(1.75, 0.76, 0.18, 0.62, 0xc98a4b, 0xf3dcb8); dupla(2.35, 0.76, 0.2, 0.78, 0xf06aa6, 0xffe3ee); dupla(2.95, 0.76, 0.16, 0.62, 0x5aa9e0, 0xe3f3ff);
+  dupla(1.4, 0.76, 0.18, 0.5, 0xc98a4b, 0xf3dcb8); dupla(1.87, 0.76, 0.2, 0.6, 0xf06aa6, 0xffe3ee); dupla(2.34, 0.76, 0.16, 0.5, 0x5aa9e0, 0xe3f3ff);
   const m = new THREE.Mesh(mergeGeos(pecas, true), new THREE.MeshStandardMaterial({ vertexColors:true, roughness:0.75 })); m.castShadow = true; Z.add(m);
   // os quatro alvos: disco de anéis, placa com a resposta e haste
   const anel = ctex(256, 256, (g,W)=>{ g.clearRect(0, 0, W, W); ['#c4161c','#fffdf6','#c4161c','#fffdf6','#f5a300'].forEach((c,k)=>{ g.fillStyle = c; g.beginPath(); g.arc(W/2, W/2, W*0.5*(1 - k*0.19), 0, 7); g.fill(); }); });
@@ -6866,6 +7149,9 @@ function buildBarraca(){
     const o = { k, g, gira, haste:h, txt:'', vivo:false, cai:1, treme:0, fase:0, bx:0, by:0, dir:1 };
     o.escreve = (t, cor)=>{ o.txt = t; const c = cv.getContext('2d'), W = 384, H = 152; c.clearRect(0, 0, W, H); c.fillStyle = cor || '#ffffff'; c.strokeStyle = '#1d2b24'; c.lineWidth = 8; rr(c, 6, 6, W - 12, H - 12, 40); c.fill(); c.stroke(); textC(c, t, W/2, H/2 + 7, W - 44, 112, cor ? '#ffffff' : '#1d2b24', 800); tx.needsUpdate = true; };
     return o; });
+  // mira: argola azul com um ponto no meio
+  const tm = ctex(256, 256, (g,W)=>{ g.clearRect(0, 0, W, W); const c = W/2; [['#ffffff',30],['#1746a8',16]].forEach(([cor,l])=>{ g.strokeStyle = cor; g.lineWidth = l; g.beginPath(); g.arc(c, c, 98, 0, 7); g.stroke(); g.fillStyle = cor; g.beginPath(); g.arc(c, c, l*0.85, 0, 7); g.fill(); }); });
+  Alvo.mira = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.62), new THREE.MeshBasicMaterial({ map:tm, transparent:true, depthTest:false, depthWrite:false })); Alvo.mira.renderOrder = 20; Alvo.mira.position.z = ALVO_Z + 0.1; Z.add(Alvo.mira);
   // bola da mão, bola que voa e papel picado
   Alvo.mBola = mat(0xffbe1a, 0.45); Alvo.bola = new THREE.Mesh(new THREE.SphereGeometry(0.07, 20, 14), Alvo.mBola); Alvo.bola.castShadow = true; Z.add(Alvo.bola);
   const geo = new THREE.PlaneGeometry(0.075, 0.05); Alvo.conf = Array.from({ length:26 }, (_, i)=>{ const q = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color:new THREE.Color(cores[i%5]).convertSRGBToLinear(), side:THREE.DoubleSide })); q.visible = false; Z.add(q); return { q, t:9, v:new THREE.Vector3() }; });
@@ -6881,18 +7167,18 @@ function startAlvo(n){
 }
 function alvoComeca(n){
   Alvo.active = true; document.body.classList.add('alvo'); closeCartPanel(); $('interact-prompt').classList.remove('show');
-  if(IS_MOBILE){ $('joystick-zone').style.display = 'none'; $('camera-touch-zone').style.display = 'none'; $('interact-btn-mobile').style.display = 'none'; }
+  if(IS_MOBILE){ $('joystick-zone').style.display = 'none'; $('camera-touch-zone').style.display = 'none'; $('interact-btn-mobile').style.display = 'none'; $('joystick-zone').style.display = 'block'; }
   alvoZera(n);
 }
 function alvoZera(n){
   const A = Alvo; ['alvo-modal','alvo-nivel-modal'].forEach(closeModal); avatarRig.state.celebrate = 0; A.conf.forEach(f=>{ f.q.visible = false; f.t = 9; });
-  Object.assign(A, { n, cfg:ALVO_NIVEIS[n], i:0, bolas:ALVO_NIVEIS[n].bolas, certas:0, primeira:0, jogadas:0, fora:0, acabou:false, usadas:new Set(), vez:randInt(0, 1), tiro:null, solta:null, yaw:Math.PI, premio:0, semModal:0 });
-  alvoProxima(); alvoMsg('Toque no alvo com a resposta certa!', 2.6);
+  Object.assign(A, { n, cfg:ALVO_NIVEIS[n], i:0, bolas:ALVO_NIVEIS[n].bolas, certas:0, primeira:0, jogadas:0, fora:0, acabou:false, usadas:new Set(), vez:randInt(0, 1), tiro:null, solta:null, yaw:Math.PI, premio:0, semModal:0, mx:0.1, my:1.9, mvx:0, mvy:0 });
+  alvoProxima(); alvoMsg(IS_MOBILE ? 'Leve a mira até a resposta certa e lance!' : 'Mire com as setas ou o mouse. Espaço ou clique lança!', 3);
 }
 function alvoProxima(){
   const A = Alvo, q = A.q = alvoSorteia(), op = shuffle([q.c].concat(q.e.slice(0, 3))), duas = A.n > 0; A.estado = 'joga'; A.t = 0; A.errou = false; A.trilho.visible = duas;
-  A.alvos.forEach((o, k)=>{ o.escreve(op[k]); o.certo = op[k] === q.c; o.vivo = true; o.cai = 1; o.quer = 0; o.treme = 0; const cima = duas && k < 2;
-    o.bx = duas ? (k%2 ? 1 : -1)*(cima ? 1.15 : 1.2) + (cima ? 0 : 0.3) : (k - 1.5)*1.36 + 0.1; o.by = duas ? (cima ? 2.42 : 1.26) : (k === 0 || k === 3 ? 1.5 : 1.85); o.dir = cima ? 1 : -1; o.fase = 0;
+  A.alvos.forEach((o, k)=>{ o.escreve(op[k]); o.certo = op[k] === q.c; o.vivo = true; o.cai = 1; o.quer = 0; o.treme = 0; o.gira.scale.setScalar(A.cfg.tam); const cima = duas && k < 2;
+    o.bx = duas ? (k%2 ? 1 : -1)*(cima ? 1.15 : 1.2) + (cima ? 0.1 : 0.4) : (k - 1.5)*1.36 + 0.1; o.by = duas ? (cima ? 2.42 : 1.26) : (k === 0 || k === 3 ? 1.5 : 1.85); o.dir = cima ? 1 : -1; o.fase = 0;
     const y0 = cima ? 3.3 : 0.42; o.haste.scale.y = Math.abs(y0 - o.by); o.haste.position.y = (y0 - o.by)/2; });
   alvoHud();
 }
@@ -6912,16 +7198,21 @@ function alvoLugar(o, em){                       // onde o alvo vai estar daqui 
   const c = Alvo.cfg, f = o.fase + em*c.vel; return _lp.set(o.bx + Math.sin(f)*c.anda*o.dir, o.by, ALVO_Z);
 }
 const _avR = new THREE.Raycaster(), _avP = new THREE.Vector2(), _avPl = new THREE.Plane(new THREE.Vector3(0, 0, 1), -ALVO_Z);
-function alvoToque(x, y){
-  if(!alvoPode()) return; _avP.set(x/window.innerWidth*2 - 1, 1 - y/window.innerHeight*2); _avR.setFromCamera(_avP, camera); const p = _avR.ray.intersectPlane(_avPl, new THREE.Vector3()); if(!p) return;
-  let bom = null, dm = 9; Alvo.alvos.forEach(o=>{ if(!o.vivo) return; const dx = Math.abs(p.x - o.g.position.x), dy = Math.abs(p.y - o.g.position.y), r = Math.hypot(dx, dy), f = Alvo.cfg.folga; if((r < 0.5*f || (dx < 0.62*f && dy < 0.25*f)) && r < dm){ dm = r; bom = o; } });
-  p.x = clamp(p.x, -3.3, 3.3); p.y = clamp(p.y, 0.5, 3.3); alvoJoga(bom, p);
+function alvoMouse(x, y){                          // só no computador: a mira segue o mouse
+  if(!Alvo.active || Alvo.tiro) return; _avP.set(x/window.innerWidth*2 - 1, 1 - y/window.innerHeight*2); _avR.setFromCamera(_avP, camera); const p = _avR.ray.intersectPlane(_avPl, new THREE.Vector3()); if(p){ Alvo.mx = clamp(p.x, -2.8, 2.9); Alvo.my = clamp(p.y, 0.75, 2.95); }
 }
-function alvoPode(){ return Alvo.active && Alvo.estado === 'joga' && Alvo.t > 0.45 && !Alvo.tiro && Alvo.bolas > 0 && !isAnyModalOpen(); }
-function alvoJoga(o, p){ const A = Alvo; if(!alvoPode()) return; A.tiro = { o, p:p ? p.clone() : new THREE.Vector3(), t:0, voo:-1, de:new THREE.Vector3() }; A.bolas--; A.jogadas++; if(o) A.tiro.p.copy(alvoLugar(o, 0.24 + ALVO_VOO)); alvoHud(); alvoMsg(''); }
+function alvoMira(dt){                           // direcional ou setas: quanto mais empurra, mais rápido anda
+  const A = Alvo; let x = Joystick.vecX, y = -Joystick.vecY; const t = readKeyboardMove(); x += -t.r; y += t.f; const m = Math.hypot(x, y); let q = 0; if(m > 0.12) q = Math.pow(Math.min(1, m), 1.4)*2.7/m;
+  const k = Math.min(1, dt*14); A.mvx = lerp(A.mvx, x*q, k); A.mvy = lerp(A.mvy, y*q, k); A.mx = clamp(A.mx + A.mvx*dt, -2.8, 2.9); A.my = clamp(A.my + A.mvy*dt, 0.75, 2.95);
+}
+function alvoPode(){ return Alvo.active && Alvo.estado === 'joga' && Alvo.t > 0.35 && !Alvo.tiro && Alvo.bolas > 0 && !isAnyModalOpen(); }
+function alvoLanca(){ const A = Alvo; if(!alvoPode()) return; A.solta = null; A.tiro = { p:new THREE.Vector3(A.mx, A.my, ALVO_Z), t:0, voo:-1, de:new THREE.Vector3() }; A.bolas--; A.jogadas++; alvoHud(); alvoMsg(''); }
+function alvoAcertou(p){                         // em qual alvo a bola bateu, onde ele está agora
+  let bom = null, dm = 9; Alvo.alvos.forEach(o=>{ if(!o.vivo) return; const dx = Math.abs(p.x - o.g.position.x), dy = Math.abs(p.y - o.g.position.y), r = Math.hypot(dx, dy); const e = Alvo.cfg.tam; if((r < 0.5*e + 0.04 || (dx < 0.62*e + 0.04 && dy < 0.245*e + 0.04)) && r < dm){ dm = r; bom = o; } }); return bom;
+}
 function alvoChega(){
-  const A = Alvo, T = A.tiro, o = T.o; A.tiro = null; const b = A.bola; A.solta = { t:0, v:new THREE.Vector3((Math.random() - 0.5)*1.4, 1.1, o ? 1.9 : 0.5) };
-  if(!o){ A.fora++; lutaSom(150, 0.12, 0.07); alvoMsg('Passou do lado! Mire no meio do alvo.', 1.3); }
+  const A = Alvo, T = A.tiro, o = alvoAcertou(T.p); A.tiro = null; const b = A.bola; A.solta = { t:0, v:new THREE.Vector3((Math.random() - 0.5)*1.4, 1.1, o ? 1.9 : 0.5) };
+  if(!o){ A.fora++; lutaSom(150, 0.12, 0.07); alvoMsg(A.n ? 'Passou do lado! Jogue um pouquinho antes do alvo chegar.' : 'Passou do lado! Mire no meio do alvo.', 1.6); }
   else if(o.certo){ A.certas++; if(!A.errou) A.primeira++; o.vivo = false; o.treme = 1; o.escreve(o.txt, '#0c5a2d'); A.estado = 'certo'; A.t = 0; Audio1.correct(); alvoConf(b.position); alvoMsg(A.errou ? 'Isso! Agora acertou.' : pick(['Na mosca!', 'Acertou em cheio!', 'Que pontaria!']), 1.2, 'ok'); avatarRig.state.celebrate = 0.9; return; }
   else { A.errou = true; o.vivo = false; o.quer = 1; o.escreve(o.txt, '#8f1a20'); Audio1.wrong(); alvoMsg(`${o.txt} não é. Pense de novo!`, 1.5, 'mal'); }
   if(A.bolas <= 0) A.acabou = true;
@@ -6933,7 +7224,7 @@ function alvoFim(){
 }
 function alvoResultado(){
   const A = Alvo, cheio = A.certas >= ALVO_N; $('am-title').textContent = A.primeira >= 9 ? 'Pontaria de campeã!' : cheio ? 'Muito bem!' : 'As bolas acabaram!';
-  $('am-body').innerHTML = `<div class="stats"><div class="stat"><b>${A.premio}</b><span>estrelas</span></div><div class="stat"><b>${A.certas} de ${ALVO_N}</b><span>acertos</span></div><div class="stat"><b>${A.primeira}</b><span>de primeira</span></div></div><p class="km-say">${cheio ? (A.bolas ? `Ainda ${A.bolas === 1 ? 'sobrou 1 bola' : `sobraram ${A.bolas} bolas`}.` : 'Você usou todas as bolas.') : A.fora*2 > A.jogadas ? 'Toque bem no meio do alvo para a bola não passar do lado.' : 'Leia a pergunta e pense na resposta antes de jogar a bola.'}</p>`;
+  $('am-body').innerHTML = `<div class="stats"><div class="stat"><b>${A.premio}</b><span>estrelas</span></div><div class="stat"><b>${A.certas} de ${ALVO_N}</b><span>acertos</span></div><div class="stat"><b>${A.primeira}</b><span>de primeira</span></div></div><p class="km-say">${cheio ? (A.bolas ? `Ainda ${A.bolas === 1 ? 'sobrou 1 bola' : `sobraram ${A.bolas} bolas`}.` : 'Você usou todas as bolas.') : A.fora*2 > A.jogadas ? (A.n ? 'O alvo anda enquanto a bola voa: jogue um pouquinho antes dele chegar.' : 'Leve a mira bem no meio do alvo antes de lançar.') : 'Leia a pergunta e pense na resposta antes de jogar a bola.'}</p>`;
   openModal('alvo-modal');
 }
 
@@ -6942,9 +7233,12 @@ function updateAlvo(dt){
   const A = Alvo, c = A.cfg, parado = isAnyModalOpen(), k = Math.min(1, dt*10); A.t += dt; if(A.msgT > 0){ A.msgT -= dt; if(A.msgT <= 0) alvoMsg(''); }
   // alvos: andam, tremem e deitam
   A.alvos.forEach(o=>{ if(A.estado === 'joga' && !parado) o.fase += dt*c.vel; const p = alvoLugar(o, 0); o.g.position.copy(p); o.treme = Math.max(0, o.treme - dt*1.3); o.cai = lerp(o.cai, o.quer, Math.min(1, dt*9)); o.gira.rotation.set(-1.5*o.cai, Math.sin(o.treme*18)*0.5*o.treme, 0); });
+  // a mira: para enquanto a bola voa, para dar para ver onde ela cai
+  if(!A.tiro && !parado && A.estado !== 'fim') alvoMira(dt); A.mira.position.x = A.mx; A.mira.position.y = A.my; A.mira.visible = A.estado === 'joga' && !parado; A.mira.scale.setScalar(lerp(A.mira.scale.x, A.tiro ? 0.72 : 1, k));
+  { const pode = alvoPode(); if(A._pode !== pode){ A._pode = pode; $('alvo-lanca').classList.toggle('espera', !pode); } }
   // a bola: na mão, no ar ou caindo
   const T = A.tiro, b = A.bola;
-  if(T){ T.t += dt; if(T.voo < 0 && T.t >= 0.24){ T.voo = 0; T.de.copy(b.position); lutaSom(700, 0.12, 0.05); }
+  if(T){ T.t += dt; if(T.voo < 0 && T.t >= ALVO_ARMA){ T.voo = 0; T.de.copy(b.position); lutaSom(700, 0.12, 0.05); }
     if(T.voo >= 0){ T.voo += dt/ALVO_VOO; const u = Math.min(1, T.voo); b.position.lerpVectors(T.de, T.p, u); b.position.z += 0.06*u; b.position.y += 0.42*4*u*(1 - u); b.rotation.x -= dt*14; if(u >= 1) alvoChega(); } }
   else if(A.solta){ const s = A.solta; s.t += dt; s.v.y -= dt*9; b.position.addScaledVector(s.v, dt); if(b.position.y < 0.06){ b.position.y = 0.06; s.v.y = Math.abs(s.v.y)*0.45; s.v.x *= 0.7; s.v.z *= 0.7; } if(s.t > 0.75){ A.solta = null; const L = [0xffbe1a,0xe5484d,0x2468d6,0x2fa765,0xf06aa6]; A.mBola.color.setHex(L[A.jogadas%5]).convertSRGBToLinear(); } }
   A.naMao = (T ? T.voo < 0 : !A.solta) && (T || A.bolas > 0); b.visible = !!(T || A.solta || A.naMao);
@@ -6954,21 +7248,21 @@ function updateAlvo(dt){
   else if(A.estado === 'joga' && A.acabou && !A.solta){ A.acabou = false; A.alvos.forEach(o=>{ if(o.certo) o.escreve(o.txt, '#0c5a2d'); }); alvoMsg(`A resposta era ${A.q.c}.`, 2.2); alvoFim(); A.t = -1; }
   else if(A.estado === 'fim'){ if(!A.mostrou && A.t > 1.1){ A.mostrou = true; alvoResultado(); } else if(A.mostrou && !parado){ A.semModal += dt; if(A.semModal > 0.5){ A.semModal = 0; alvoResultado(); } } else A.semModal = 0; }
   // Bella: vira para o alvo e joga
-  Player.x = -1.45; Player.z = 0.85; const mira = T ? Math.atan2(T.p.x - Player.x, T.p.z - Player.z) : Math.atan2(1.1, ALVO_Z - Player.z); let dy = mira - A.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); A.yaw += dy*k; Player.yaw = A.yaw;
+  Player.x = -1.45; Player.z = 0.85; const mira = Math.atan2(A.mx - Player.x + (T ? 0 : 0.35), ALVO_Z - Player.z); let dy = mira - A.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); A.yaw += dy*k; Player.yaw = A.yaw;
   avatar.position.set(Player.x, 0, Player.z); avatar.rotation.set(0, A.yaw, 0); animateCharacter(avatarRig, dt, 0, {});
-  if(!(typeof useIzabella === 'function' && useIzabella()) && avatarRig.arms){ const D = avatarRig.arms[1], [x, e] = alvoQuadro(T, [[0,-0.95,-1.7],[0.17,-2.5,-1.9],[0.27,-1.75,-0.25],[0.45,-0.7,-0.3],[0.8,-0.95,-1.7]]); if(!(avatarRig.state.celebrate > 0)){ D.sh.rotation.x = x; D.el.rotation.x = e; } if(A.naMao){ avatar.updateMatrixWorld(true); D.hand.getWorldPosition(b.position); b.position.y += 0.02; } }
+  if(!(typeof useIzabella === 'function' && useIzabella()) && avatarRig.arms){ const D = avatarRig.arms[1], [x, e] = alvoQuadro(T, [[0,-0.95,-1.7],[0.1,-2.5,-1.9],[0.18,-1.75,-0.25],[0.34,-0.7,-0.3],[0.66,-0.95,-1.7]]); if(!(avatarRig.state.celebrate > 0)){ D.sh.rotation.x = x; D.el.rotation.x = e; } if(A.naMao){ avatar.updateMatrixWorld(true); D.hand.getWorldPosition(b.position); b.position.y += 0.02; } }
   // câmera: atrás dela, do lado, com os quatro alvos sempre inteiros na tela
   const tg = Math.tan(camera.fov*Math.PI/360), d = Math.max(2.66/tg, 2.95/(tg*camera.aspect)); camera.position.set(0.05, 1.95, ALVO_Z + d); camera.lookAt(0.05, 1.62, ALVO_Z);
 }
 function alvoQuadro(T, L){                       // junta as poses do arremesso: [tempo, valores…]
-  if(!T && Alvo.solta && Alvo.solta.t < 0.2) T = { t:0.24 + ALVO_VOO + Alvo.solta.t }; const t = T ? T.t : 0; let i = 0; while(i < L.length - 2 && t > L[i + 1][0]) i++; let u = clamp((t - L[i][0])/(L[i + 1][0] - L[i][0]), 0, 1); u = u*u*(3 - 2*u); return L[i].slice(1).map((v, j)=>v + (L[i + 1][j + 1] - v)*u);
+  if(!T && Alvo.solta && Alvo.solta.t < 0.2) T = { t:ALVO_ARMA + ALVO_VOO + Alvo.solta.t }; const t = T ? T.t : 0; let i = 0; while(i < L.length - 2 && t > L[i + 1][0]) i++; let u = clamp((t - L[i][0])/(L[i + 1][0] - L[i][0]), 0, 1); u = u*u*(3 - 2*u); return L[i].slice(1).map((v, j)=>v + (L[i + 1][j + 1] - v)*u);
 }
 /* a Izabella jogando: tronco e braço direito, osso a osso */
 function alvoAnim(dt){
   const A = Alvo, X = Iza.actions, H = Iza.holder, festa = avatarRig.state.celebrate > 0; H.position.set(0, 0, 0); H.quaternion.identity(); pegaPrepara();
   izaPlay(festa ? 'jump' : 'idle', 0.15); const a = X[festa ? 'jump' : 'idle']; if(a){ a.paused = false; a.setEffectiveTimeScale(festa ? 1.1 : 1); } Iza.mixer.update(dt); Pega.dedos.forEach(D=>D.rest.forEach(([b, q])=>b.quaternion.copy(q))); avatar.updateMatrixWorld(true);
   const D = Pega.dedos[1], Q = avatar.getWorldQuaternion(new THREE.Quaternion()), W = (x, y, z)=>new THREE.Vector3(x, y, z).applyQuaternion(Q), up = W(0, 1, 0);
-  const [gi, x, y, z, vira] = alvoQuadro(A.tiro, [[0, 0,-0.03,-0.03,0.2,0],[0.17, -0.55,-0.17,0.12,-0.1,0.6],[0.27, 0.35,-0.02,0.2,0.24,1],[0.45, 0.5,0.14,-0.12,0.24,1],[0.8, 0,-0.03,-0.03,0.2,0]]);
+  const [gi, x, y, z, vira] = alvoQuadro(A.tiro, [[0, 0,-0.03,-0.03,0.2,0],[0.1, -0.55,-0.17,0.12,-0.1,0.6],[0.18, 0.35,-0.02,0.2,0.24,1],[0.34, 0.5,0.14,-0.12,0.24,1],[0.66, 0,-0.03,-0.03,0.2,0]]);
   if(!festa){
     ['Spine01','Spine02'].forEach(n=>{ const b = H.getObjectByName(n); if(b) ossoGira(b, new THREE.Quaternion().setFromAxisAngle(up, gi*0.5).multiply(b.getWorldQuaternion(new THREE.Quaternion()))); });
     const S = D.up.getWorldPosition(new THREE.Vector3()); bracoIK(D, S.add(W(x, y, z)), W(-0.7, -0.7, -0.2), W(0, 0, -1).lerp(W(1, 0, 0), vira).normalize(), null);
@@ -6993,9 +7287,11 @@ $('alvo-exit').addEventListener('click', alvoExit);
 $('am-exit').addEventListener('click', ()=>{ closeModal('alvo-modal'); alvoExit(); });
 $('am-outro').addEventListener('click', ()=>{ closeModal('alvo-modal'); alvoEscolher(); });
 $('am-again').addEventListener('click', ()=>{ Audio1.click(); alvoZera(Alvo.n); });
-$('alvo-toque').addEventListener('pointerdown', e=>{ e.preventDefault(); alvoToque(e.clientX, e.clientY); });
+$('alvo-toque').addEventListener('pointermove', e=>{ if(e.pointerType === 'mouse') alvoMouse(e.clientX, e.clientY); });
+$('alvo-toque').addEventListener('pointerdown', e=>{ e.preventDefault(); if(e.pointerType === 'mouse'){ if(e.button === 0){ alvoMouse(e.clientX, e.clientY); alvoLanca(); } } else if(alvoPode()) alvoMsg('Leve a mira com o direcional e aperte LANÇAR.', 1.6); });
 $('alvo-toque').addEventListener('contextmenu', e=>e.preventDefault());
-window.addEventListener('keydown', e=>{ if(!Alvo.active || e.repeat || isAnyModalOpen()) return; const k = '1234'.indexOf(e.key); if(k < 0 || !e.key) return; const o = Alvo.alvos.slice().sort((a, b)=>(Alvo.n ? Math.round(b.by - a.by) : 0) || a.g.position.x - b.g.position.x)[k]; if(o && o.vivo) alvoJoga(o); });
+{ const b = $('alvo-lanca'); b.addEventListener('pointerdown', e=>{ e.preventDefault(); b.classList.add('on'); alvoLanca(); }); ['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t, ()=>b.classList.remove('on'))); b.addEventListener('contextmenu', e=>e.preventDefault()); }
+window.addEventListener('keydown', e=>{ if(!Alvo.active || isAnyModalOpen()) return; if(e.code === 'Space'){ e.preventDefault(); if(!e.repeat) alvoLanca(); } else if(e.code.startsWith('Arrow')) e.preventDefault(); });
 </script>
 
 <script>
