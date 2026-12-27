@@ -423,7 +423,7 @@ body.kart #kart-exit{display:inline-flex;}
 #kt-freio{width:74px; height:74px; border-radius:50%; background:linear-gradient(#d9484d,#a92a30); border:3px solid #fff; box-shadow:0 5px 0 #6d161b; font-size:14px;}
 .kt-b.on{transform:translateY(4px); box-shadow:0 1px 0 rgba(0,0,0,.35) !important; filter:brightness(1.25);}
 body.kart.kt-on #kart-exit{top:calc(12px + var(--safe-t, 0px)); bottom:auto;}
-#kp-dois{margin-top:14px; gap:10px;} #kp-dois svg{width:38px; height:25px; fill:none; stroke:currentColor; stroke-width:3.5; stroke-linecap:round;}
+#kp-dois, #lr-dois{margin-top:14px; gap:10px;} #kp-dois svg, #lr-dois svg{width:38px; height:25px; fill:none; stroke:currentColor; stroke-width:3.5; stroke-linecap:round;}
 #kart-dupla-modal .modal-card{max-width:680px; width:100%; text-align:center;}
 .kd-duas{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;} .kd-op{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; min-height:118px; padding:14px; border:0; border-radius:18px; background:#1f8f55; color:#fff; box-shadow:0 5px 0 #125c36;} .kd-op.azul{background:#2468d6; box-shadow:0 5px 0 #16458f;} .kd-op b{font-family:var(--font-display); font-size:24px; line-height:1.1;} .kd-op small{font-weight:700; font-size:15px; line-height:1.3;} .kd-op:active{transform:translateY(3px); box-shadow:none;}
 .kd-num{display:flex; justify-content:center; gap:10px; margin:12px 0 10px;} .kd-num i{display:flex; align-items:center; justify-content:center; width:62px; height:72px; border-radius:14px; background:#fff; border:3px solid var(--line); font-family:var(--font-display); font-style:normal; font-weight:800; font-size:46px; line-height:1; color:var(--ink);} .kd-num i.vez{border-color:#2468d6;}
@@ -431,7 +431,7 @@ body.kart.kt-on #kart-exit{top:calc(12px + var(--safe-t, 0px)); bottom:auto;}
 .kd-papel{display:flex; align-items:center; justify-content:center; gap:8px; margin-top:12px; font-weight:800; color:var(--ink-soft);} .kd-papel button{min-height:46px; padding:4px 22px; background:#fff; border:2px solid var(--line); border-radius:14px; font-family:var(--font-display); font-weight:800; font-size:18px; color:var(--ink);} .kd-papel button.on{background:#1f8f55; border-color:#1f8f55; color:#fff;}
 .kd-pistas{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px;} .kd-digita{display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:center;} .kd-digita .kd-num{gap:7px;} .kd-digita .kd-num i{width:54px;}
 .kd-teclas{margin-top:14px; display:grid; grid-template-columns:repeat(3,1fr); gap:8px;} .kd-teclas button{min-height:52px; border-radius:14px; border:2px solid var(--line); background:#fff; font-family:var(--font-display); font-weight:800; font-size:26px; line-height:1; color:var(--ink); box-shadow:0 3px 0 #e2d9c6;} .kd-teclas button.txt{font-size:16px;} .kd-teclas button:active{transform:translateY(2px); box-shadow:none;}
-@media (max-height:480px){ #kart-dupla-modal .modal-card{padding:14px 18px 16px;} #kart-dupla-modal h2{margin:0;} .kd-num{margin:8px 0 6px;} .kd-num i{height:62px; font-size:40px;} .kd-dica{margin-top:6px;} .kd-papel, .kd-pistas{margin-top:8px;} .kd-pistas .kp-map svg, #kp-grid .kp-map svg{height:min(110px, 27vh);} #kp-dois{margin-top:10px;} }
+@media (max-height:480px){ #kart-dupla-modal .modal-card{padding:14px 18px 16px;} #kart-dupla-modal h2{margin:0;} .kd-num{margin:8px 0 6px;} .kd-num i{height:62px; font-size:40px;} .kd-dica{margin-top:6px;} .kd-papel, .kd-pistas{margin-top:8px;} .kd-pistas .kp-map svg, #kp-grid .kp-map svg{height:min(110px, 27vh);} #kp-dois, #lr-dois{margin-top:10px;} }
 @media (max-width:560px){ .kd-duas, .kd-digita{grid-template-columns:1fr;} .kd-pistas{gap:8px;} }
 #kart-count{position:fixed; inset:0; z-index:27; display:none; align-items:center; justify-content:center; pointer-events:none; font-family:var(--font-display); font-weight:800; font-size:min(38vh, 200px); color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.28), 0 0 44px rgba(0,0,0,.35);}
 #kart-count.show{display:flex; animation:kartPop .45s ease-out;}
@@ -444,7 +444,7 @@ body.kart.kt-on #kart-exit{top:calc(12px + var(--safe-t, 0px)); bottom:auto;}
 #lr-visao{display:flex; align-items:center; justify-content:center; gap:8px; margin-top:10px; font-weight:800; color:var(--ink-soft);} #lr-visao button{display:flex; align-items:center; gap:8px; min-height:48px; padding:4px 16px; background:#fff; border:2px solid var(--line); border-radius:14px; font-family:var(--font-display); font-weight:800; font-size:17px; color:var(--ink);} #lr-visao svg{width:46px; height:27px; fill:none; stroke:currentColor; stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round;} #lr-visao button.on{background:var(--brand-dark); border-color:var(--brand-dark); color:#fff;}
 #ride-corte{position:fixed; inset:0; z-index:19; background:#0c2a1d; opacity:0; pointer-events:none;}
 #ride-cam{position:fixed; right:calc(16px + var(--safe-r)); bottom:16px; z-index:24; display:none; align-items:center; gap:8px; min-height:52px; padding:6px 18px; background:#fff; color:var(--ink); border:2px solid var(--line); border-radius:16px; box-shadow:0 4px 0 rgba(0,0,0,.22); font-family:var(--font-display); font-weight:800; font-size:17px; cursor:pointer;} #ride-cam svg{width:40px; height:27px; fill:none; stroke:currentColor; stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round;} #ride-cam:active{transform:translateY(2px); box-shadow:0 2px 0 rgba(0,0,0,.22);} body.ride #ride-cam{display:flex;} body.passeio #mission-card{display:none !important;}
-@media (max-height:430px){ #luta-rival-modal h2{margin:0;} #lr-visao{margin-top:6px;} #lr-visao button{min-height:44px;} #lr-grid{margin-top:8px;} #lr-grid .kp-card{padding:8px 8px 9px;} #lr-grid .kp-map svg{height:min(96px, 25vh);} }
+@media (max-height:430px){ #luta-rival-modal h2{margin:0;} #lr-visao{margin-top:6px;} #lr-visao button{min-height:44px;} #lr-grid{margin-top:8px;} #lr-grid .kp-card{padding:8px 8px 9px;} #lr-grid .kp-map svg{height:min(96px, 19vh);} #lr-dois{min-height:46px; padding-top:6px; padding-bottom:6px;} }
 .kp-card{display:flex; flex-direction:column; align-items:center; gap:4px; padding:10px 10px 14px; background:#fff; border:2px solid var(--line); border-radius:16px; box-shadow:0 4px 0 #e2d9c6; color:var(--ink); transition:transform .06s;}
 .kp-card:active{transform:translateY(3px); box-shadow:0 1px 0 #e2d9c6;}
 .kp-map{width:100%; border-radius:10px; background:#cfe8b4; margin-bottom:-14px;} .kp-map svg{display:block; width:100%; height:auto; border-radius:10px;}
@@ -897,7 +897,7 @@ body.lesson #lesson-exit{display:block;}
   </div>
 </div>
 <!-- BOXE -->
-<div id="luta-hud"><div class="lh-lado"><b>Bella</b><div class="lh-bar"><i id="lh-vida"></i></div><div class="lh-bar lh-fol" title="Fôlego"><i id="lh-folego"></i></div></div><div class="lh-meio"><span id="lh-round"></span><b id="lh-tempo"></b></div><div class="lh-lado lh-dir"><b id="lh-rival"></b><div class="lh-bar lh-riv"><i id="lh-rvida"></i></div></div></div>
+<div id="luta-hud"><div class="lh-lado"><b id="lh-eu">Bella</b><div class="lh-bar"><i id="lh-vida"></i></div><div class="lh-bar lh-fol" title="Fôlego"><i id="lh-folego"></i></div></div><div class="lh-meio"><span id="lh-round"></span><b id="lh-tempo"></b></div><div class="lh-lado lh-dir"><b id="lh-rival"></b><div class="lh-bar lh-riv"><i id="lh-rvida"></i></div></div></div>
 <div id="luta-conta"></div><div id="luta-msg" aria-live="polite"></div>
 <button class="btn small secondary" id="luta-exit">Sair da luta</button>
 <div id="luta-touch"><div id="lt-esqd"><div class="kt-b lt-seta" id="lt-esq" role="button" aria-label="Recuar"><svg viewBox="0 0 48 48"><path d="M40 24H10M22 11 9 24l13 13"/></svg><span>RECUAR</span></div><div class="kt-b" id="lt-def" role="button"><svg viewBox="0 0 48 48"><path d="M24 7l14 5v11c0 9-6 15-14 18-8-3-14-9-14-18V12z"/></svg><span>DEFENDER</span></div><div class="kt-b lt-seta" id="lt-dta" role="button" aria-label="Abaixar"><svg viewBox="0 0 48 48"><path d="M24 8v30M11 26l13 13 13-13"/></svg><span>ABAIXAR</span></div></div><div id="lt-socos"><div class="kt-b lt-soco" id="lt-se" role="button" aria-label="Soco com a esquerda"><svg viewBox="0 0 48 48"><path d="M12 30V18c0-6 5-10 12-10s13 4 13 11v7c0 4-3 7-7 7H15"/><path d="M15 33v7h16v-7M12 24h10"/></svg><span>SOCO</span></div><div class="kt-b lt-soco" id="lt-sd" role="button" aria-label="Soco com a direita"><svg viewBox="0 0 48 48" style="transform:scaleX(-1)"><path d="M12 30V18c0-6 5-10 12-10s13 4 13 11v7c0 4-3 7-7 7H15"/><path d="M15 33v7h16v-7M12 24h10"/></svg><span>SOCO</span></div></div></div>
@@ -928,6 +928,7 @@ body.lesson #lesson-exit{display:block;}
     <h2>Quem vai lutar com a Bella?</h2>
     <div id="lr-visao" role="group" aria-label="Como ver a luta"><span>Ver a luta</span><button type="button" data-v="lado"><svg viewBox="0 0 56 32" aria-hidden="true"><circle cx="15" cy="8" r="5"/><path d="M15 14v10M15 17h9M12 30l3-6 3 6"/><circle cx="41" cy="8" r="5"/><path d="M41 14v10M41 17h-9M38 30l3-6 3 6"/></svg>De lado</button><button type="button" data-v="costas"><svg viewBox="0 0 56 32" aria-hidden="true"><circle cx="34" cy="6" r="4"/><path d="M34 11v6M29 13h10"/><circle cx="22" cy="14" r="6"/><path d="M12 31c0-7 4-9 10-9s10 2 10 9"/></svg>De trás</button></div>
     <div id="lr-grid"></div>
+    <button type="button" class="btn secondary" id="lr-dois"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="3" y="2" width="16" height="28" rx="3"/><rect x="29" y="2" width="16" height="28" rx="3"/><path d="M22 16h4"/></svg>Lutar a dois, em dois celulares</button>
   </div>
 </div>
 <div class="modal-overlay" id="luta-modal">
@@ -3863,7 +3864,7 @@ const PAI_FALAS = {
   escola: 'Hoje é dia de escola! A escola fica do outro lado da avenida, depois da Rua do Sol. Atravessa na faixa e espera o bonequinho verde aparecer, tá?',
   clube: 'Hoje é dia de ir no Campestre! O clube fica desse lado da calçada, depois da pracinha, tá? Só atravessa com o bonequinho verde.',
   academia: 'Hoje é dia de ir para a academia! A academia fica do outro lado da rua, perto da padaria. Atravessa na faixa e espera o bonequinho verde aparecer.',
-  passeio: 'Hoje é dia de passear de carro! O carro tá aqui na frente, Izabella. Eu dirijo e você vai lá no banco de trás, tá bom?',
+  passeio: 'Hoje é dia de passeio! O vovô tá lá na sala. Pede ele pra levar você de carro.',
   desafios: 'Ainda faltam desafios para terminar a etapa. Tem totem na calçada e na praça!',
   parabens: 'Parabéns, Izabella! Você terminou essa etapa. Toca no botão da etapa para ver o que você vai fazer agora.',
 };
@@ -3880,13 +3881,13 @@ function guidanceKey(){
 function stopPaiVoice(){ if(_paiVoice){ _paiVoice.pause(); _paiVoice = null; } }
 function playPaiVoice(key){
   stopPaiVoice();
-  if(GameState.guardian !== 'papai' || !PAI_FALAS[key] || !GameState.soundOn || key === 'passeio') return;      // na gravação do passeio o papai diz que ele dirige; agora quem dirige é o vovô
+  if(GameState.guardian !== 'papai' || !PAI_FALAS[key] || !GameState.soundOn) return;
   const a = new Audio('sounds/papai/fala-' + key + '.mp3'); a.volume = 1; _paiVoice = a;
   a.play().catch(()=>{});
 }
 function guidanceText(){
   const m = currentMission(); const step = stageStep(m);
-  if(GameState.guardian === 'papai' && PAI_FALAS[guidanceKey()] && guidanceKey() !== 'desafios' && guidanceKey() !== 'passeio') return PAI_FALAS[guidanceKey()];   // nos desafios o texto continua mostrando quantos faltam
+  if(GameState.guardian === 'papai' && PAI_FALAS[guidanceKey()] && guidanceKey() !== 'desafios') return PAI_FALAS[guidanceKey()];   // nos desafios o texto continua mostrando quantos faltam
   if(GameState.missionDone) return 'Parabéns, Bella! Você terminou esta etapa. Toque no cartão da etapa para escolher o que fazer agora.';
   if(step === 'tasks') return m.place === 'car' ? 'Hoje é dia de passeio! O vovô está no sofá da sala. Chame ele para levar você de carro.' : 'Hoje é dia de ' + PLACES_INFO[m.place].name + '! ' + PLACES_INFO[m.place].way + ' Atravesse só na faixa, com o bonequinho verde.';
   if(step === 'see') return 'Bella, está faltando comida em casa! Abra a geladeira para ver a lista de compras.';
@@ -6494,10 +6495,11 @@ $('km-again').addEventListener('click', ()=>{ Audio1.click(); if(Kart.dupla){ if
    O serviço gratuito do PeerJS (0.peerjs.com) só apresenta um celular ao outro; depois
    disso eles conversam direto (WebRTC). Só passam a posição do kart e o tempo: nenhum
    nome, foto, voz ou texto. Quem cria escolhe a pista e quem é a Bella e quem é o papai. */
-const DUPLA_V = 1, DUPLA_PRE = 'cidade-da-bella-kart-', DUPLA_ICE = [{ urls:['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
-const Dupla = { on:false, host:false, papel:'bella', etapa:'', num:'', dig:'', ws:null, pc:null, ev:null, st:null, rtt:0.06, ouviu:0, corrida:0, pista:0, pronto:{}, denovo:{}, envia:0, liga:0, tenta:0, papai:null };
+const DUPLA_V = 2, DUPLA_PRE = 'cidade-da-bella-kart-', DUPLA_ICE = [{ urls:['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
+const Dupla = { jogo:'kart', on:false, host:false, papel:'bella', etapa:'', num:'', dig:'', ws:null, pc:null, ev:null, st:null, rtt:0.06, ouviu:0, corrida:0, pista:0, pronto:{}, denovo:{}, envia:0, liga:0, tenta:0, papai:null };
 const duplaOutro = ()=>Dupla.papel === 'bella' ? 'papai' : 'bella';
 const DUPLA_NOME = { bella:'A Bella', papai:'O papai' };
+const duplaT = ()=>Dupla.jogo === 'luta' ? { fazer:'Lutar a dois', coisa:'a luta', criar:'Criar luta', num:'Número da luta', onde:'Ringue', escolhe:'começar a luta' } : { fazer:'Correr a dois', coisa:'a corrida', criar:'Criar corrida', num:'Número da corrida', onde:'Kart', escolhe:'escolher a pista' };
 
 /* ---------- ligação ---------- */
 function duplaManda(o){ const c = Dupla.ev; if(c && c.readyState === 'open') try{ c.send(JSON.stringify(o)); }catch(e){} }
@@ -6510,7 +6512,7 @@ function duplaServidor(id, aoAbrir, aoFalhar){
     if(D.ws !== ws) return; let m; try{ m = JSON.parse(e.data); }catch(x){ return; }
     if(m.type === 'OPEN'){ abriu = true; aoAbrir(); }
     else if(m.type === 'ID-TAKEN') aoFalhar('ocupado');
-    else if(m.type === 'EXPIRE'){ if(!D.host && D.etapa === 'ligando') duplaErro('Não achei a corrida ' + D.num + '. Confira o número no outro celular.'); }
+    else if(m.type === 'EXPIRE'){ if(!D.host && D.etapa === 'ligando') duplaErro('Não achei ' + duplaT().coisa + ' ' + D.num + '. Confira o número no outro celular.'); }
     else if(m.type === 'OFFER' && D.host) duplaRecebeConvite(m);
     else if(m.type === 'ANSWER' && !D.host && D.pc && m.payload && m.payload.sdp) D.pc.setRemoteDescription(m.payload.sdp).then(duplaGelo).catch(()=>{});
     else if(m.type === 'CANDIDATE' && m.payload && m.payload.candidate && (!D.par || m.src === D.par)){ D.gelo.push(m.payload.candidate); duplaGelo(); }
@@ -6538,7 +6540,7 @@ function duplaCria(){
   duplaServidor(DUPLA_PRE + D.num, ()=>{ D.tenta = 0; duplaTela('esperando'); }, m=>{
     if(D.on) return;
     if((m === 'ocupado' || m === 'caiu') && D.tenta < 6){ setTimeout(()=>{ if(D.host && !D.on && duplaAberta()) duplaCria(); }, 500); return; }
-    D.tenta = 0; duplaErro('Não consegui criar a corrida. Confira a internet e tente de novo.');
+    D.tenta = 0; duplaErro('Não consegui criar ' + duplaT().coisa + '. Confira a internet e tente de novo.');
   });
 }
 function duplaRecebeConvite(m){
@@ -6555,11 +6557,11 @@ function duplaEntra(num){
     const pc = duplaPc(); D.par = DUPLA_PRE + num;
     duplaCanal(pc.createDataChannel('ev')); duplaCanal(pc.createDataChannel('st', { ordered:false, maxRetransmits:0 }));
     pc.setLocalDescription().then(()=>duplaDiz('OFFER', { sdp:pc.localDescription, label:D.cid, reliable:true, serialization:'json' })).catch(()=>{});
-  }, ()=>{ if(!D.on && D.etapa === 'ligando') duplaErro('Não consegui procurar a corrida. Confira a internet e tente de novo.'); });
+  }, ()=>{ if(!D.on && D.etapa === 'ligando') duplaErro('Não consegui procurar ' + duplaT().coisa + '. Confira a internet e tente de novo.'); });
 }
 function duplaLigou(){
   const D = Dupla; if(D.on) return; D.on = true; D.ouviu = performance.now(); D.rtt = 0.06; clearTimeout(D.liga);
-  duplaManda({ t:'oi', v:DUPLA_V }); if(D.host) duplaManda({ t:'papel', host:D.papel });
+  duplaManda({ t:'oi', v:DUPLA_V, jogo:D.jogo }); if(D.host) duplaManda({ t:'papel', host:D.papel });
   const ws = D.ws; D.ws = null; if(ws) setTimeout(()=>ws.close(), 1500);
   Audio1.correct(); duplaTela(D.host ? 'pista' : 'aguarda');
 }
@@ -6569,17 +6571,18 @@ function duplaLimpa(){
 }
 function duplaSai(){ if(Dupla.on) duplaManda({ t:'sair' }); duplaLimpa(); Dupla.etapa = ''; Dupla.host = false; }
 function duplaCaiu(saiu){                        // o outro celular saiu ou perdeu a internet
-  const D = Dupla, K = Kart; if(!D.on) return; duplaLimpa(); const nome = DUPLA_NOME[duplaOutro()], txt = saiu ? nome + ' saiu da corrida.' : 'A ligação com o outro celular caiu.';
+  const D = Dupla, K = Kart; if(!D.on) return; duplaLimpa(); const nome = DUPLA_NOME[duplaOutro()], txt = saiu ? nome + ' saiu ' + (D.jogo === 'luta' ? 'da luta.' : 'da corrida.') : 'A ligação com o outro celular caiu.';
   if(K.active && K.dupla){
     if(K.outro.fim === null) K.outro.saiu = true;
     if(K.state === 'espera'){ showToast(txt, 'info'); kartExit(); return; }
     if(K.outro.saiu){ K.outro.k.root.visible = false; if(D.papel === 'papai') avatar.visible = false; }
     kartMsg(txt, 3); duplaResultado();
-  } else if(duplaAberta()) duplaErro(txt); else showToast(txt, 'info');
+  } else if(Luta.active && Luta.dupla){ showToast(txt, 'info'); if(Luta.estado === 'fim') ldResultado(); }
+  else if(duplaAberta()) duplaErro(txt); else showToast(txt, 'info');
 }
 setInterval(()=>{                                // batimento: mede a demora e percebe quando o outro some
   const D = Dupla; if(D.ws && D.ws.readyState === 1 && (D.bat = (D.bat || 0) + 1) % 5 === 0) D.ws.send('{"type":"HEARTBEAT"}');
-  if(D.etapa && !duplaAberta() && !Kart.active && !traveling){ duplaSai(); return; }                       // fechou a janela ou foi para casa
+  if(D.etapa && !duplaAberta() && !Kart.active && !(Luta.active && Luta.dupla) && !traveling){ duplaSai(); return; }                       // fechou a janela ou foi para casa
   if(!D.on) return; duplaManda({ t:'p', a:performance.now() }); if(performance.now() - D.ouviu > 9000) duplaCaiu();
 }, 1000);
 window.addEventListener('pagehide', ()=>{ if(Dupla.etapa || Dupla.on) duplaSai(); });
@@ -6589,9 +6592,11 @@ function duplaEvento(m){
   const D = Dupla, K = Kart; if(!m || !D.on) return;
   if(m.t === 'p') duplaManda({ t:'q', a:m.a });
   else if(m.t === 'q'){ const r = (performance.now() - m.a)/1000; if(r >= 0 && r < 3) D.rtt = lerp(D.rtt, r, 0.3); }
-  else if(m.t === 'oi'){ if(m.v !== DUPLA_V){ duplaLimpa(); duplaErro('Os celulares estão com versões diferentes do jogo. Feche e abra o jogo nos dois.'); } }
+  else if(m.t === 'oi'){ if(m.v !== DUPLA_V){ duplaLimpa(); duplaErro('Os celulares estão com versões diferentes do jogo. Feche e abra o jogo nos dois.'); } else if(!D.host){ D.jogo = m.jogo === 'luta' ? 'luta' : 'kart'; if(D.etapa === 'aguarda') duplaTela('aguarda'); } }
   else if(m.t === 'papel' && !D.host){ D.papel = m.host === 'papai' ? 'bella' : 'papai'; if(D.etapa === 'aguarda') duplaTela('aguarda'); }
   else if(m.t === 'corre' && !D.host && KART_PISTAS[m.n] && Number.isFinite(m.id)){ D.papel = m.host === 'papai' ? 'bella' : 'papai'; duplaCorre(m.n, m.id); }
+  else if(m.t === 'luta' && !D.host && Number.isFinite(m.id)){ D.papel = m.host === 'papai' ? 'bella' : 'papai'; ldVai(m.id); }
+  else if(['ls','lc','le','ld','lr','lk','lw','lg','lp','ln','lf'].includes(m.t)) ldEvento(m);
   else if(m.t === 'pronto' && m.id === D.corrida){ D.pronto.outro = true; duplaVai(); }
   else if(m.t === 'vai' && !D.host && m.id === D.corrida) duplaLargada();
   else if(m.t === 'fim' && m.id === D.corrida && Number.isFinite(m.tempo) && K.dupla){ K.outro.fim = m.tempo; if(K.state === 'race') kartMsg(DUPLA_NOME[duplaOutro()] + ' já chegou! Termine a sua corrida.', 2.4); duplaResultado(); }
@@ -6610,8 +6615,8 @@ function duplaCorre(n, id){                      // os dois celulares vão para 
 }
 function duplaPronto(){ const D = Dupla; if(!D.on){ showToast('A ligação com o outro celular caiu.', 'info'); traveling = false; kartExit(); return; } D.pronto.eu = true; duplaManda({ t:'pronto', id:D.corrida }); duplaVai(); }
 function duplaVai(){ const D = Dupla; if(!D.host || !D.pronto.eu || !D.pronto.outro) return; D.pronto = {}; duplaManda({ t:'vai', id:D.corrida }); setTimeout(duplaLargada, Math.min(400, D.rtt*500)); }      // quem criou espera o recado chegar no outro
-function duplaLargada(){ const K = Kart; if(!K.active || !K.dupla || K.state !== 'espera') return; kartMsg(null); K.state = 'count'; K.t = 0; K.beeps = 0; }
-function duplaDeNovo(){ const D = Dupla; if(D.host && D.denovo.eu && D.denovo.outro) duplaCorre(D.pista, D.corrida + 1); }
+function duplaLargada(){ if(Dupla.jogo === 'luta'){ if(Luta.active && Luta.dupla && Luta.estado === 'espera') ldRound(1); return; } const K = Kart; if(!K.active || !K.dupla || K.state !== 'espera') return; kartMsg(null); K.state = 'count'; K.t = 0; K.beeps = 0; }
+function duplaDeNovo(){ const D = Dupla; if(D.host && D.denovo.eu && D.denovo.outro) D.jogo === 'luta' ? ldVai(D.corrida + 1) : duplaCorre(D.pista, D.corrida + 1); }
 
 /* ---------- na pista ---------- */
 function duplaMonta(){                           // troca os karts de lugar: neste celular dirige quem foi escolhido
@@ -6653,6 +6658,7 @@ function duplaPremia(){                          // só depois de dar tempo de o
   GameState.points += K.premio; updateHUD(); saveState(); duplaResultado(true); openModal('kart-modal');
 }
 function duplaResultado(forca){
+  if(Dupla.jogo === 'luta'){ ldResultado(); return; }
   const K = Kart, D = Dupla, o = K.outro; if(!K.active || !K.dupla || (!forca && !K.resultShown)) return;
   const tempo = s=>{ const d = Math.round(s*10), g = Math.floor(d/10); return `${Math.floor(g/60)}:${String(g%60).padStart(2,'0')},${d%10}`; };
   const nome = DUPLA_NOME[duplaOutro()], v = duplaVenceu(), correndo = o.fim === null && !o.saiu;
@@ -6710,22 +6716,24 @@ function duplaCapacete(k){                       // o mesmo capacete da Bella, n
 /* ---------- telas ---------- */
 const duplaAberta = ()=>$('kart-dupla-modal').classList.contains('show');
 function duplaErro(txt){ duplaLimpa(); Dupla.erro = txt; Audio1.wrong(); duplaTela('erro'); if(!duplaAberta()) openModal('kart-dupla-modal'); }
-function duplaPapelHtml(){ return `<div class="kd-papel" role="group" aria-label="Quem dirige neste celular"><span>Neste celular:</span>${[['bella','Bella'],['papai','Papai']].map(([k, n])=>`<button type="button" data-papel="${k}" class="${Dupla.papel === k ? 'on' : ''}" aria-pressed="${Dupla.papel === k}">${n}</button>`).join('')}</div>`; }
+function duplaPapelHtml(){ return `<div class="kd-papel" role="group" aria-label="Quem joga neste celular"><span>Neste celular:</span>${[['bella','Bella'],['papai','Papai']].map(([k, n])=>`<button type="button" data-papel="${k}" class="${Dupla.papel === k ? 'on' : ''}" aria-pressed="${Dupla.papel === k}">${n}</button>`).join('')}</div>`; }
 function duplaTela(etapa){
-  const D = Dupla, box = $('kd-corpo'), T = $('kd-titulo'); D.etapa = etapa;
+  const D = Dupla, box = $('kd-corpo'), T = $('kd-titulo'), X = duplaT(); D.etapa = etapa;
   const por = (t, h)=>{ T.textContent = t; box.innerHTML = h; };
-  if(etapa === 'inicio') por('Correr a dois', `<div class="kd-duas"><button type="button" class="kd-op" data-ir="criar"><b>Criar corrida</b><small>Aparece um número para digitar no outro celular</small></button><button type="button" class="kd-op azul" data-ir="digitar"><b>Tenho o número</b><small>O outro celular já criou a corrida</small></button></div><p class="kd-dica">Funciona melhor com os dois celulares no mesmo Wi-Fi.</p>`);
-  else if(etapa === 'criando') por('Correr a dois', `<p class="kd-espera">Criando a corrida…</p>`);
-  else if(etapa === 'esperando') por('Número da corrida', `<div class="kd-num" aria-label="Número ${D.num.split('').join(' ')}">${D.num.split('').map(d=>`<i>${d}</i>`).join('')}</div><p class="kd-dica">No outro celular: Kart, <b>Correr a dois</b>, <b>Tenho o número</b>.</p>${duplaPapelHtml()}<p class="kd-espera">Esperando o outro celular…</p>`);
-  else if(etapa === 'digitar') por('Digite o número', `<div class="kd-digita"><div><div class="kd-num">${[0,1,2,3].map(i=>`<i class="${i === D.dig.length ? 'vez' : ''}">${D.dig[i] || ''}</i>`).join('')}</div><p class="kd-dica">Ele aparece no celular que criou a corrida.</p></div><div class="kd-teclas">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('')}<button type="button" data-ir="inicio" class="txt">Voltar</button><button type="button" data-n="0">0</button><button type="button" data-n="x" class="txt">Apagar</button></div></div>`);
-  else if(etapa === 'ligando') por('Correr a dois', `<p class="kd-espera">Procurando a corrida ${D.num}…</p>`);
+  if(etapa === 'inicio') por(X.fazer, `<div class="kd-duas"><button type="button" class="kd-op" data-ir="criar"><b>${X.criar}</b><small>Aparece um número para digitar no outro celular</small></button><button type="button" class="kd-op azul" data-ir="digitar"><b>Tenho o número</b><small>O outro celular já criou ${X.coisa}</small></button></div><p class="kd-dica">Funciona melhor com os dois celulares no mesmo Wi-Fi.</p>`);
+  else if(etapa === 'criando') por(X.fazer, `<p class="kd-espera">Criando ${X.coisa}…</p>`);
+  else if(etapa === 'esperando') por(X.num, `<div class="kd-num" aria-label="Número ${D.num.split('').join(' ')}">${D.num.split('').map(d=>`<i>${d}</i>`).join('')}</div><p class="kd-dica">No outro celular: ${X.onde}, <b>${X.fazer}</b>, <b>Tenho o número</b>.</p>${duplaPapelHtml()}<p class="kd-espera">Esperando o outro celular…</p>`);
+  else if(etapa === 'digitar') por('Digite o número', `<div class="kd-digita"><div><div class="kd-num">${[0,1,2,3].map(i=>`<i class="${i === D.dig.length ? 'vez' : ''}">${D.dig[i] || ''}</i>`).join('')}</div><p class="kd-dica">Ele aparece no celular que criou ${X.coisa}.</p></div><div class="kd-teclas">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('')}<button type="button" data-ir="inicio" class="txt">Voltar</button><button type="button" data-n="0">0</button><button type="button" data-n="x" class="txt">Apagar</button></div></div>`);
+  else if(etapa === 'ligando') por(X.fazer, `<p class="kd-espera">Procurando ${X.coisa} ${D.num}…</p>`);
+  else if(etapa === 'pista' && D.jogo === 'luta') por('Ligados!', `${duplaPapelHtml()}<p class="kd-dica"><b>Alto</b>: o outro abaixa. <b>Baixo</b>: o outro recua. <b>Defender</b> segura os dois, mas cansa.</p><div class="modal-actions"><button type="button" class="btn" data-ir="lutar">Começar a luta</button></div>`);
   else if(etapa === 'pista') por('Ligados! Escolha a pista', `${duplaPapelHtml()}<div class="kd-pistas">${KART_PISTAS.map((c, n)=>`<button type="button" class="kp-card" data-pista="${n}"><span class="kp-map">${kartDesenho(c)}</span><span class="kp-nivel" style="background:${c.cor}">${c.nivel}</span><b>${c.nome}</b></button>`).join('')}</div>`);
-  else if(etapa === 'aguarda') por('Ligados!', `<p class="kd-voce">Neste celular você é <b>${D.papel === 'bella' ? 'a Bella' : 'o papai'}</b>.</p><p class="kd-espera">O outro celular está escolhendo a pista…</p>`);
+  else if(etapa === 'aguarda') por('Ligados!', `<p class="kd-voce">Neste celular você é <b>${D.papel === 'bella' ? 'a Bella' : 'o papai'}</b>.</p><p class="kd-espera">${D.jogo === 'luta' ? 'O outro celular já vai começar a luta…' : 'O outro celular está escolhendo a pista…'}</p>`);
   else if(etapa === 'erro') por('Não deu certo', `<p class="kd-voce">${D.erro}</p><div class="modal-actions"><button type="button" class="btn" data-ir="inicio">Tentar de novo</button></div>`);
 }
 $('kd-corpo').addEventListener('click', e=>{
   const b = e.target.closest('button'), D = Dupla; if(!b) return; Audio1.click();
   if(b.dataset.ir === 'criar') duplaCria();
+  else if(b.dataset.ir === 'lutar'){ if(D.on && D.host) ldVai(D.corrida + 1); }
   else if(b.dataset.ir === 'digitar'){ D.dig = ''; duplaTela('digitar'); }
   else if(b.dataset.ir === 'inicio'){ duplaLimpa(); duplaTela('inicio'); }
   else if(b.dataset.papel){ D.papel = b.dataset.papel; if(D.on) duplaManda({ t:'papel', host:D.papel }); duplaTela(D.etapa); }
@@ -6734,7 +6742,7 @@ $('kd-corpo').addEventListener('click', e=>{
 });
 function duplaDigita(n){ const D = Dupla; if(D.etapa !== 'digitar') return; if(n === 'x') D.dig = D.dig.slice(0, -1); else if(D.dig.length < 4) D.dig += n; duplaTela('digitar'); if(D.dig.length === 4) duplaEntra(D.dig); }
 window.addEventListener('keydown', e=>{ if(Dupla.etapa !== 'digitar' || !duplaAberta()) return; if(/^\d$/.test(e.key)) duplaDigita(e.key); else if(e.key === 'Backspace') duplaDigita('x'); });
-$('kp-dois').addEventListener('click', ()=>{ if(traveling) return; Audio1.click(); closeModal('kart-pista-modal'); if(Kart.active){ kartEnd(); travel('games', 'kart', 'Voltando para a sala de games…'); setTimeout(()=>{ duplaTela('inicio'); openModal('kart-dupla-modal'); }, 1200); return; } duplaTela(window.RTCPeerConnection && window.WebSocket ? 'inicio' : 'erro'); openModal('kart-dupla-modal'); });
+$('kp-dois').addEventListener('click', ()=>{ if(traveling) return; Dupla.jogo = 'kart'; Audio1.click(); closeModal('kart-pista-modal'); if(Kart.active){ kartEnd(); travel('games', 'kart', 'Voltando para a sala de games…'); setTimeout(()=>{ duplaTela('inicio'); openModal('kart-dupla-modal'); }, 1200); return; } duplaTela(window.RTCPeerConnection && window.WebSocket ? 'inicio' : 'erro'); openModal('kart-dupla-modal'); });
 document.querySelector('[data-close="kart-dupla-modal"]').addEventListener('click', ()=>{ if(Kart.active && Dupla.on) Dupla.etapa = 'corrida'; else duplaSai(); });
 Dupla.erro = 'Este aparelho não consegue se ligar com outro celular.';
 </script>
@@ -6829,7 +6837,7 @@ function lutaLuz(on){ const L = Luta; if(L.luz === on) return; L.luz = on; if(on
 /* ------------------------------ começo e fim ------------------------------ */
 /* deixa a arena, os botões e as regras na visão escolhida */
 function lutaCena(){
-  const L = Luta, v = L.vl = GameState.lutaVisao !== 'costas'; L.lona.rotation.z = v ? Math.PI/2 : 0; L.fachos.rotation.y = v ? Math.PI/2 : 0; L.cordas.forEach(([z, q])=>{ q.visible = z ? v : !v; });
+  const L = Luta, v = L.vl = L.dupla || GameState.lutaVisao !== 'costas'; ldRotulos(!!L.dupla); L.lona.rotation.z = v ? Math.PI/2 : 0; L.fachos.rotation.y = v ? Math.PI/2 : 0; L.cordas.forEach(([z, q])=>{ q.visible = z ? v : !v; });
   if(v){ L.placa.position.set(-10.7, 3.5, 0); L.placa.rotation.y = Math.PI/2; } else { L.placa.position.set(-3.6, 2.55, -10.7); L.placa.rotation.y = 0; }
   document.body.classList.toggle('lt-costas', !v);
   [['lt-esq', v ? 'RECUAR' : 'DESVIAR', v ? 'Recuar' : 'Desviar para a esquerda', 'M40 24H10M22 11 9 24l13 13'], ['lt-dta', v ? 'ABAIXAR' : 'DESVIAR', v ? 'Abaixar' : 'Desviar para a direita', v ? 'M24 8v30M11 26l13 13 13-13' : 'M8 24h30M26 11l13 13-13 13']].forEach(([id, t, a, d])=>{ const e = $(id); e.setAttribute('aria-label', a); e.innerHTML = `<svg viewBox="0 0 48 48"><path d="${d}"/></svg><span>${t}</span>`; });
@@ -6853,8 +6861,8 @@ function lutaZera(){
 function lutaRound(){
   const L = Luta; Object.assign(L, { estado:'conta', t:0, bip:0, tempo:LUTA_TEMPO, folego:100, esq:null, def:false, soco:null, dor:0, lado:0, op:{ s:'guarda', t:0, ate:1.6, tipo:null }, tremor:0 }); L.R.g.position.set(0, 0, -0.55); L.R.rosto('normal'); lutaMsg(`Round ${L.round}`, 1.5); lutaHud();
 }
-function lutaEnd(){
-  const L = Luta; if(!L.active) return; L.active = false; L.estado = ''; L.pend = null; if(run && run.luta) run = null;
+function lutaEnd(manter){
+  const L = Luta; if(!L.active) return; L.active = false; if(L.dupla){ ldSaiu(); if(!manter) duplaSai(); } L.estado = ''; L.pend = null; if(run && run.luta) run = null;
   document.body.classList.remove('luta','lt-on','lt-costas'); ['luta-modal','challenge-modal'].forEach(closeModal); $('luta-conta').classList.remove('show'); $('luta-msg').classList.remove('show');
   L.giro.forEach(q=>{ q.visible = false; }); L.faisca.forEach(f=>{ f.q.visible = false; f.t = 9; });
   if(typeof izaSetGear === 'function') izaSetGear([]); avatar.rotation.order = 'XYZ'; avatar.rotation.set(0, 0, 0); avatar.position.y = 0; Player.vx = Player.vz = 0;
@@ -6872,19 +6880,19 @@ function lutaFaisca(x, y, z, n){ let k = 0; Luta.faisca.forEach(f=>{ if(k >= n |
 /* ------------------------------ comandos ------------------------------ */
 function lutaPode(){ return Luta.active && Luta.estado === 'luta' && !isAnyModalOpen(); }
 function lutaSoco(l){                            // l: -1 luva esquerda, 1 luva direita (na tela)
-  const L = Luta; if(!lutaPode() || L.dor > 0.12 || (L.esq && L.esq.t < 0.3)) return;
+  const L = Luta; if(L.dupla){ ldSoco(l); return; } if(!lutaPode() || L.dor > 0.12 || (L.esq && L.esq.t < 0.3)) return;
   if(L.soco && L.soco.t < 0.2){ L.fila = l; return; } if(L.folego < 9){ lutaMsg('Respire um pouquinho!', 0.8); return; }
   L.fila = 0; L.soco = { l, t:0, bateu:false }; L.folego -= 9; lutaSom(420, 0.09, 0.05);
 }
 function lutaEsquiva(d){                         // de lado: -1 recua, 1 abaixa; de trás: -1 esquerda, 1 direita
-  const L = Luta; if(!lutaPode() || (L.esq && L.esq.t < 0.5)) return; L.esq = { d, t:0 }; L.soco = null; L.fila = 0; lutaSom(620, 0.12, 0.04); }
-function lutaDefende(on){ const L = Luta; if(on && !lutaPode()) return; L.def = !!on; if(on){ L.soco = null; L.fila = 0; } $('lt-def').classList.toggle('on', !!on); }
+  const L = Luta; if(L.dupla){ ldEsquiva(d); return; } if(!lutaPode() || (L.esq && L.esq.t < 0.5)) return; L.esq = { d, t:0 }; L.soco = null; L.fila = 0; lutaSom(620, 0.12, 0.04); }
+function lutaDefende(on){ const L = Luta; if(L.dupla){ ldDefende(on); return; } if(on && !lutaPode()) return; L.def = !!on; if(on){ L.soco = null; L.fila = 0; } $('lt-def').classList.toggle('on', !!on); }
 
 /* ------------------------------ perguntas ------------------------------ */
 function lutaConta(){
   const r = Math.random(), a = randInt(4, 12), b = randInt(3, 9);
   if(r < 0.35) return numQ(`Você deu ${a} socos e depois mais ${b}. Quantos socos ao todo?`, a + b, `Some: ${a} + ${b}.`);
-  if(r < 0.65) return numQ(`O robô tinha ${a + b} pontos de energia e perdeu ${b}. Quantos sobraram?`, a, `Faça ${a + b} − ${b}.`);
+  if(r < 0.65) return numQ(`${Luta.dupla ? 'Você' : 'O robô'} tinha ${a + b} pontos de energia e perdeu ${b}. Quantos sobraram?`, a, `Faça ${a + b} − ${b}.`);
   if(r < 0.85){ const k = pick([2, 5, 10]); return numQ(`Cada desvio vale ${k} pontos. Você desviou 3 vezes. Quantos pontos?`, k*3, `Some ${k} três vezes: ${k} + ${k} + ${k}.`); }
   const t = randInt(20, 40), g = randInt(5, 15); return numQ(`O round tem ${t} segundos e já passaram ${g}. Quantos faltam?`, t - g, `Faça ${t} − ${g}.`);
 }
@@ -6894,6 +6902,7 @@ function lutaAbre(){ const P = Luta.pend; lutaDefende(false); startRun({ luta:tr
 /* ------------------------------ a luta ------------------------------ */
 function lutaOp(s, ate, tipo){ Luta.op = { s, t:0, ate, tipo:tipo || null, seg:Luta.op && Luta.op.seg || 0 }; }
 function updateLuta(dt){
+  if(Luta.dupla){ ldAtualiza(dt); return; }
   const L = Luta, c = L.cfg, R = L.R, op = L.op; L.t += dt; let fimSoco = false;
   if(L.msgT > 0){ L.msgT -= dt; if(L.msgT <= 0) lutaMsg(''); }
   if(L.pend && !run && !$('challenge-modal').classList.contains('show')){ L.pend.t += dt; if(L.pend.t > 0.8){ L.pend.t = 0; lutaAbre(); } }      // fechou no X: pergunta de novo
@@ -6948,7 +6957,7 @@ function lutaAcaba(venceu){
 function lutaResultado(){
   const L = Luta; $('lm-title').textContent = L.venceu ? 'Você venceu!' : 'Boa luta! Tente de novo';
   $('lm-body').innerHTML = `<div class="stats"><div class="stat"><b>${L.premio}</b><span>estrelas</span></div><div class="stat"><b>${L.socos}</b><span>socos</span></div><div class="stat"><b>${L.desvios}</b><span>defesas</span></div></div><p class="km-say">${L.venceu ? `${L.cfg.nome} disse: “Que luta! Toca aqui!”` : L.vl ? 'Olhe a cor da luva, aperte o botão da mesma cor e só então soque.' : 'Espere a luva acender, desvie para o outro lado e só então soque.'}</p>`;
-  openModal('luta-modal');
+  $('lm-outro').style.display = $('lm-again').style.display = ''; $('lm-again').disabled = false; openModal('luta-modal');
 }
 /* acende o botão certo nos adversários mais fáceis */
 function lutaDicas(){
@@ -7001,7 +7010,7 @@ function bracoIK(D, pulso, polo, i, Y){          // tudo em coordenadas do mundo
 }
 function lutaAnim(dt){
   if(!Luta.active) return false; const L = Luta, A = Iza.actions, H = Iza.holder, S = avatarRig.state; H.position.set(0, 0, 0); H.quaternion.identity(); pegaPrepara();
-  const caiu = L.estado === 'caiu' || (L.estado === 'fim' && !L.venceu && L.vida <= 0), festa = S.celebrate > 0;
+  const caiu = L.dupla ? L.bCaiu : L.estado === 'caiu' || (L.estado === 'fim' && !L.venceu && L.vida <= 0), festa = S.celebrate > 0;
   L.queda = lerp(L.queda || 0, caiu ? 1 : 0, Math.min(1, dt*6));
   if(festa){ izaPlay('jump', 0.15); if(A.jump){ A.jump.paused = false; A.jump.setEffectiveTimeScale(1.1); } Iza.mixer.update(dt); return true; }
   const ag = Math.max(L.queda, L.baixa || 0); if(ag > 0.05 && A.squat){ izaPlay('squat', 0.08); A.squat.paused = true; A.squat.time = A.squat.getClip().duration*0.5*ag; } else { izaPlay('idle', 0.15); if(A.idle){ A.idle.paused = false; A.idle.setEffectiveTimeScale(1.6); } }
@@ -7013,7 +7022,8 @@ function lutaAnim(dt){
   if(caiu) return true;
   const s0 = Pega.dedos[0].up.getWorldPosition(new THREE.Vector3()), s1 = Pega.dedos[1].up.getWorldPosition(new THREE.Vector3()), meio = s0.clone().add(s1).multiplyScalar(0.5), g = L.guarda, bal = Math.sin(elapsed*3.4)*0.008;
   Pega.dedos.forEach(D=>{ const l = D.lado, tela = -l, soca = so && so.l === tela ? ps : 0;      // l = 1 é o braço esquerdo dela, que aparece à esquerda da tela
-    const alvo = W(l*(0.105 - 0.035*g), 0.02 + 0.075*g + bal*l, 0.185 - 0.02*g).add(meio), ombro = D.up.getWorldPosition(new THREE.Vector3()), longe = ombro.clone().add(W(-l*0.1, 0.045, 0.33));
+    const alvo = W(l*(0.105 - 0.035*g), 0.02 + 0.075*g + bal*l, 0.185 - 0.02*g).add(meio), ombro = D.up.getWorldPosition(new THREE.Vector3()), longe = ombro.clone().add(W(-l*0.1, L.dupla && L.golpeBaixo ? -0.2 : 0.045, 0.33));
+    if(L.dupla && L.prep && L.prep.l === tela){ const f = Math.min(1, L.prep.f*3); alvo.add(W(l*0.16*f, (L.prep.tp === 'R' ? -0.24 : 0.16)*f, -0.24*f)); }
     alvo.lerp(longe, soca); const i = W(0, 0, -1).lerp(W(-l, 0, 0), soca).normalize(), Y = soca > 0.25 ? W(-l*0.12, 0.05, 1) : null; bracoIK(D, alvo, W(l*0.75, -0.75, -0.1), i, Y); });
   return true;
   function D0(){ Pega.dedos.forEach(D=>D.rest.forEach(([b, q])=>b.quaternion.copy(q))); }
@@ -7036,13 +7046,245 @@ startActivity = function(kind){ if(kind === 'boxe'){ lutaEscolher(); return; } _
 $('luta-exit').addEventListener('click', lutaExit);
 $('lm-exit').addEventListener('click', ()=>{ closeModal('luta-modal'); lutaExit(); });
 $('lm-outro').addEventListener('click', ()=>{ closeModal('luta-modal'); lutaEscolher(); });
-$('lm-again').addEventListener('click', ()=>{ Audio1.click(); avatarRig.state.celebrate = 0; lutaZera(); });
+$('lm-again').addEventListener('click', ()=>{ Audio1.click(); if(Luta.dupla){ if(Dupla.on){ Dupla.denovo.eu = true; duplaManda({ t:'denovo', id:Dupla.corrida }); ldResultado(); duplaDeNovo(); } return; } avatarRig.state.celebrate = 0; lutaZera(); });
 [['lt-esq',()=>lutaEsquiva(-1)],['lt-dta',()=>lutaEsquiva(1)],['lt-se',()=>lutaSoco(-1)],['lt-sd',()=>lutaSoco(1)]].forEach(([id, fn])=>{ const b = $(id); b.addEventListener('pointerdown', e=>{ e.preventDefault(); b.classList.add('on'); fn(); }); ['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t, ()=>b.classList.remove('on'))); b.addEventListener('contextmenu', e=>e.preventDefault()); });
 { const b = $('lt-def'); b.addEventListener('pointerdown', e=>{ e.preventDefault(); try{ b.setPointerCapture(e.pointerId); }catch(x){} lutaDefende(true); }); ['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.addEventListener(t, ()=>lutaDefende(false))); b.addEventListener('contextmenu', e=>e.preventDefault()); }
 window.addEventListener('blur', ()=>{ if(Luta.active) lutaDefende(false); });
 window.addEventListener('keydown', e=>{ if(!Luta.active || isAnyModalOpen()) return; const c = e.code; const dn = c === 'ArrowDown' || c === 'KeyS'; if(c === 'ArrowUp' || c === 'KeyW' || (dn && !Luta.vl)){ if(!e.repeat) lutaDefende(true); e.preventDefault(); return; } if(e.repeat) return;
   if(c === 'ArrowLeft' || c === 'KeyA') lutaEsquiva(-1); else if(Luta.vl ? dn : (c === 'ArrowRight' || c === 'KeyD')) lutaEsquiva(1); else if(c === 'KeyZ' || c === 'KeyJ') lutaSoco(-1); else if(c === 'KeyX' || c === 'KeyK' || c === 'Space') lutaSoco(1); else return; e.preventDefault(); });
 window.addEventListener('keyup', e=>{ if(Luta.active && ['ArrowUp','KeyW','ArrowDown','KeyS'].includes(e.code)) lutaDefende(false); });
+</script>
+
+<script>
+/* ==================== 51B2. LUTA A DOIS, EM DOIS CELULARES ====================
+   Usa a mesma ligação do kart a dois (bloco 51A2). Cada um se vê à esquerda da tela. Dois socos: alto (luva verde,
+   o outro abaixa) e baixo (luva amarela, o outro recua); DEFENDER segura os dois, mas gasta fôlego. Quem erra o soco
+   fica tonto e leva socos rápidos. Quem decide se o soco pegou é o celular de quem se defende, para a demora da
+   internet nunca atrapalhar a defesa. Quem criou a luta cuida do relógio. O papai avisa o soco por mais tempo. */
+const LD_AVISO = { bella:0.5, papai:0.85 }, LD_DANO = 7, LD_TONTO = 1.1, LD_QUEDAS = 3, LD_COR = { A:0x19d04a, R:0xffc400 };
+const LP = { e:1.6/1.9, base:0.16 };          // o papai com 1,60 m no ringue (o modelo tem 1,90)
+const ldNovo = papel=>({ papel, vida:100, folego:100, quedas:0, caido:false, socos:0, defesas:0, soco:null, esq:null, def:false, dor:0, tonto:0, lado:0, vira:0.5 });
+const ldEu = ()=>Luta.eu, ldBella = ()=>Luta.eu.papel === 'bella' ? Luta.eu : Luta.ele;
+function ldManda(o){ o.id = Dupla.corrida; duplaManda(o); }
+
+/* ---------- entrada e saída ---------- */
+function ldVai(id){                              // os dois celulares sobem no ringue
+  const D = Dupla; D.jogo = 'luta'; D.corrida = id; D.pronto = {}; D.denovo = {}; D.etapa = 'corrida';
+  if(D.host) duplaManda({ t:'luta', id, host:D.papel });
+  ['kart-dupla-modal','luta-rival-modal','luta-modal','kart-pista-modal'].forEach(closeModal); if(Luta.active) lutaEnd(true);
+  let vezes = 0; (function vai(){ if(!D.on || D.corrida !== id) return; if(traveling){ if(vezes++ < 40) setTimeout(vai, 200); return; } ldSobe(id); })();
+}
+function ldSobe(id){
+  traveling = true; $('fade-text').textContent = 'Subindo no ringue…'; $('fade').classList.add('on'); Audio1.door();
+  if(typeof izaSetGear === 'function') izaSetGear(['capacete_boxe','luva_E','luva_D']);
+  const t0 = performance.now(), falha = txt=>{ $('fade').classList.remove('on'); traveling = false; showToast(txt, 'info'); duplaSai(); }; ldPapai();
+  setTimeout(function abre(){
+    if(!Dupla.on || Dupla.corrida !== id){ $('fade').classList.remove('on'); traveling = false; if(typeof izaSetGear === 'function') izaSetGear([]); return; }
+    if(!Luta.pai){ if(performance.now() - t0 > 15000){ if(typeof izaSetGear === 'function') izaSetGear([]); falha('Não consegui carregar o papai. Confira a internet.'); return; } setTimeout(abre, 150); return; }
+    activateZone('ringue', 'canto'); ldMonta();
+    setTimeout(()=>{ $('fade').classList.remove('on'); traveling = false; if(!Dupla.on) return; Dupla.pronto.eu = true; duplaManda({ t:'pronto', id }); duplaVai(); }, 260);
+  }, 420);
+}
+function ldMonta(){
+  const L = Luta, D = Dupla; L.active = true; L.dupla = true; L.n = 0; L.cfg = { vida:100, nome:DUPLA_NOME[duplaOutro()], premio:0, ajuda:0 };
+  L.eu = ldNovo(D.papel); L.ele = ldNovo(duplaOutro()); L.robos.forEach(r=>{ r.g.visible = false; }); L.R = L.robos[0]; lutaCena(); scene.add(L.pai.g); L.pai.g.visible = true;
+  document.body.classList.add('luta'); document.body.classList.toggle('lt-on', !!IS_MOBILE); closeCartPanel(); $('interact-prompt').classList.remove('show');
+  if(IS_MOBILE){ $('joystick-zone').style.display = 'none'; $('camera-touch-zone').style.display = 'none'; $('interact-btn-mobile').style.display = 'none'; }
+  avatarRig.state.celebrate = 0; avatar.rotation.order = 'YXZ'; const nome = p=>p === 'bella' ? 'Bella' : 'Papai'; $('lh-eu').textContent = nome(L.eu.papel); $('lh-rival').textContent = nome(L.ele.papel);
+  Object.assign(L, { estado:'espera', t:0, round:1, tempo:LUTA_TEMPO, pend:null, jaPerg:false, prox:{}, venc:'', mostrou:false, camp:null, tremor:0, k:0, soco:null, prep:null, def:false, baixa:0, bCaiu:false, gira:0, queda:0 });
+  ldHud(); lutaMsg('Esperando o outro celular…', 999);
+}
+function ldSaiu(){ const L = Luta; L.dupla = false; L.prep = null; L.bCaiu = false; if(L.pai) scene.remove(L.pai.g); ldLuvaBella(null); $('lh-eu').textContent = 'Bella'; ldRotulos(false); }
+function ldRotulos(on){ [['lt-se', on ? 'ALTO' : 'SOCO', on ? 'Soco alto' : 'Soco com a esquerda'], ['lt-sd', on ? 'BAIXO' : 'SOCO', on ? 'Soco baixo' : 'Soco com a direita']].forEach(([id, t, a])=>{ const e = $(id); e.setAttribute('aria-label', a); e.querySelector('span').textContent = t; }); }
+function ldHud(){ const L = Luta; L.vida = L.eu.vida; L.folego = L.eu.folego; L.rival = L.ele.vida; lutaHud(); }
+function ldSolta(){ const L = Luta; [L.eu, L.ele].forEach(F=>{ F.soco = F.esq = null; F.def = false; F.tonto = 0; }); $('lt-def').classList.remove('on'); }
+function ldFechaConta(){ const L = Luta; if(L.pend){ L.pend = null; if(run && run.luta) run = null; closeModal('challenge-modal'); } }
+function ldRound(n){ const L = Luta; if(!L.active || !L.dupla) return; ldFechaConta(); ldSolta(); [L.eu, L.ele].forEach(F=>{ F.folego = 100; F.dor = 0; F.caido = false; }); Object.assign(L, { round:n, estado:'conta', t:0, bip:0, tempo:LUTA_TEMPO, prox:{}, jaPerg:false }); lutaMsg('Round ' + n, 1.5); ldHud(); }
+
+/* ---------- comandos deste celular ---------- */
+function ldSoco(l){                              // -1 soco alto, 1 soco baixo
+  const L = Luta, F = L.eu, tp = l < 0 ? 'A' : 'R'; if(!lutaPode() || F.dor > 0.12 || F.tonto > 0 || F.def || (F.esq && F.esq.t < 0.3) || F.soco) return;
+  if(F.folego < 12){ lutaMsg('Respire um pouquinho!', 0.8); return; }
+  const q = L.ele.tonto > 0, av = q ? 0.16 : LD_AVISO[F.papel]; F.folego -= 12; F.esq = null; F.soco = { tp, t:0, av, q, k:++L.k }; ldManda({ t:'ls', k:L.k, tp, av, q }); lutaSom(420, 0.09, 0.05);
+}
+function ldEsquiva(d){ const L = Luta, F = L.eu; if(!lutaPode() || F.tonto > 0 || F.def || F.folego < 5 || (F.esq && F.esq.t < 0.5)) return; F.folego -= 5; ldLarga(); F.esq = { d, t:0 }; ldManda({ t:'le', d }); lutaSom(620, 0.12, 0.04); }
+function ldDefende(on){
+  const L = Luta, F = L.eu; on = !!on && lutaPode() && F.tonto <= 0 && F.folego > 4; if(!F || F.def === on) return;
+  if(on){ ldLarga(); F.esq = null; } F.def = on; ldManda({ t:'ld', on }); $('lt-def').classList.toggle('on', on);
+}
+function ldLarga(){ const F = Luta.eu; if(F.soco && F.soco.t < F.soco.av){ F.soco = null; ldManda({ t:'lc' }); } }      // desistiu do soco: vale como finta
+
+/* ---------- recados do outro celular ---------- */
+function ldEvento(m){
+  const L = Luta, D = Dupla, F = L.ele, eu = L.eu, luta = L.estado === 'luta'; if(!L.active || !L.dupla || m.id !== D.corrida) return;
+  const vida = v=>clamp(+v || 0, 0, 100);
+  if(m.t === 'ls'){ if(luta && (m.tp === 'A' || m.tp === 'R')){ F.esq = null; F.def = false; F.soco = { tp:m.tp, t:0, av:clamp(+m.av || 0.5, 0.12, 1.2), q:!!m.q, k:m.k }; lutaSom(m.tp === 'A' ? 420 : 240, 0.18, 0.05); } }
+  else if(m.t === 'lc') F.soco = null;
+  else if(m.t === 'le'){ if(luta) F.esq = { d:m.d < 0 ? -1 : 1, t:0 }; }
+  else if(m.t === 'ld') F.def = !!m.on;
+  else if(m.t === 'lr') ldVolta(m.r, vida(m.v), !!m.c);
+  else if(m.t === 'lk'){ F.vida = 0; ldCai(F); }
+  else if(m.t === 'lw'){ F.vida = vida(m.v); F.caido = false; ldLevanta(F); }
+  else if(m.t === 'lg' && !D.host) ldFimRound();
+  else if(m.t === 'lp'){ F.vida = vida(m.v); L.prox.ele = true; ldProximo(); }
+  else if(m.t === 'ln' && !D.host && m.n >= 1 && m.n <= LUTA_ROUNDS) ldRound(m.n);
+  else if(m.t === 'lf' && !D.host) ldAcaba(m.venc);
+}
+function ldVolta(r, v, corta){                   // o outro celular contou se o meu soco pegou
+  const L = Luta, eu = L.eu, F = L.ele; if(L.estado === 'fim') return; F.vida = v; if(corta) F.soco = null;
+  if(r === 'livre'){ F.defesas++; if(L.estado === 'luta'){ eu.tonto = LD_TONTO; lutaMsg((F.papel === 'bella' ? 'A Bella' : 'O papai') + ' escapou! Você ficou tonto.', 1.1, 'mal'); lutaSom(300, 0.2, 0.08); } return; }
+  if(r === 'meio'){ F.defesas++; F.dor = 0.12; lutaSom(150, 0.14, 0.1); return; }
+  eu.socos++; F.dor = 0.42; ldBatida(F, eu.soco ? eu.soco.tp : 'A'); lutaSom(190, 0.12, 0.2);
+}
+function ldBatida(F, tp){ const z = (F === Luta.eu ? 1 : -1)*0.42; lutaFaisca(0.18, tp === 'R' ? 0.72 : 1.08, z, 3); Luta.tremor = Math.max(Luta.tremor, F === Luta.eu ? 0.6 : 0.3); }
+
+/* ---------- regras ---------- */
+function ldImpacto(){                            // o soco do outro chegou aqui: vale o que este celular está fazendo agora
+  const L = Luta, F = L.eu, s = L.ele.soco, e = F.esq, livre = !s.q && !!e && e.t < 0.6 && e.d === (s.tp === 'A' ? 1 : -1), meio = !s.q && !livre && F.def;
+  if(livre){ F.defesas++; L.ele.tonto = LD_TONTO; ldManda({ t:'lr', k:s.k, r:'livre', v:F.vida }); lutaMsg(e.d > 0 ? 'Abaixou! Agora soque!' : 'Recuou! Agora soque!', 1.1, 'ok'); lutaSom(520, 0.16, 0.1); return; }
+  F.vida = Math.max(0, F.vida - (s.q ? LD_DANO*0.6 : meio ? LD_DANO*0.2 : LD_DANO)); let corta = false;
+  if(meio){ F.defesas++; F.dor = 0.12; lutaSom(150, 0.14, 0.12); }
+  else { if(F.soco && F.soco.t < F.soco.av){ F.soco = null; corta = true; } F.dor = 0.42; ldBatida(F, s.tp); lutaSom(95, 0.2, 0.2); if(!s.q) lutaMsg(s.tp === 'A' ? 'Luva verde: ABAIXAR!' : 'Luva amarela: RECUAR!', 1, 'mal'); }
+  ldManda({ t:'lr', k:s.k, r:meio ? 'meio' : 'sim', v:F.vida, c:corta });
+  if(F.vida <= 0){ ldManda({ t:'lk' }); ldCai(F); }
+}
+function ldCai(F){
+  const L = Luta; if(F.caido || L.estado === 'fim') return; F.quedas++; if(L.estado !== 'luta' && L.estado !== 'caiu') return;      // o round já tinha acabado: só conta a queda
+  F.caido = true; ldSolta(); if(L.estado !== 'caiu'){ L.estado = 'caiu'; L.t = 0; L.jaPerg = false; }
+  const fim = F.quedas >= LD_QUEDAS; if(F === L.eu) lutaMsg(fim ? 'Acabou a energia!' : 'Você caiu! Responda para levantar.', 1.6, 'mal'); else lutaMsg((F.papel === 'bella' ? 'A Bella' : 'O papai') + (fim ? ' ficou sem energia!' : ' caiu! Espere levantar.'), fim ? 1.6 : 999, 'ok');
+  Audio1.pick(); L.tremor = 0.5;
+}
+function ldLevanta(F){ const L = Luta; if(L.estado !== 'caiu' || L.eu.caido || L.ele.caido) return; L.estado = 'luta'; L.t = 0; ldSolta(); lutaMsg(F === L.eu ? 'De pé! Vamos lá!' : (F.papel === 'bella' ? 'A Bella' : 'O papai') + ' levantou!', 1.3, 'ok'); Audio1.correct(); }
+function ldFimRound(){
+  const L = Luta; if(L.estado === 'fim' || L.estado === 'intervalo') return; ldFechaConta(); ldSolta(); [L.eu, L.ele].forEach(F=>{ F.caido = false; }); if(Dupla.host) ldManda({ t:'lg' });
+  L.estado = 'intervalo'; L.t = 0; L.tempo = 0; L.jaPerg = false; L.prox = {}; Audio1.complete(); lutaMsg('Fim do round!', 1.6);
+}
+function ldProximo(){ const L = Luta, D = Dupla; if(!D.host || L.estado !== 'intervalo' || !L.prox.eu || !L.prox.ele) return; const n = L.round + 1; L.prox = {}; ldManda({ t:'ln', n }); setTimeout(()=>{ if(L.active && L.dupla && L.estado === 'intervalo') ldRound(n); }, Math.min(400, D.rtt*500)); }
+function ldJuiz(){ const a = Luta.eu, b = Luta.ele; if(a.quedas !== b.quedas) return a.quedas < b.quedas ? a.papel : b.papel; return Math.abs(a.vida - b.vida) < 0.5 ? 'empate' : a.vida > b.vida ? a.papel : b.papel; }
+function ldAcaba(venc){
+  const L = Luta; if(L.estado === 'fim' || !['bella','papai','empate'].includes(venc)) return; if(Dupla.host) ldManda({ t:'lf', venc }); ldFechaConta(); ldSolta();
+  Object.assign(L, { estado:'fim', t:0, mostrou:false, venc }); L.premio = venc === L.eu.papel ? 20 : venc === 'empate' ? 15 : 10; GameState.points += L.premio; updateHUD(); saveState(); Audio1.complete();
+  if(venc !== 'papai') avatarRig.state.celebrate = 1.6; lutaMsg(venc === 'empate' ? 'Empate!' : venc === 'bella' ? 'A Bella venceu!' : 'O papai venceu!', 2, 'ok');
+}
+function ldResultado(){
+  const L = Luta, D = Dupla; if(!L.active || !L.dupla || L.estado !== 'fim' || !L.mostrou) return; const nome = DUPLA_NOME[L.ele.papel];
+  $('lm-title').textContent = L.venc === 'empate' ? 'Empate! Que luta!' : L.venc === L.eu.papel ? 'Você venceu!' : nome + ' venceu!';
+  $('lm-body').innerHTML = `<div class="stats"><div class="stat"><b>${L.premio}</b><span>estrelas</span></div><div class="stat"><b>${L.eu.socos}</b><span>socos certos</span></div><div class="stat"><b>${L.eu.defesas}</b><span>defesas</span></div></div><p class="km-say">${!D.on ? 'O outro celular não está mais ligado.' : D.denovo.eu ? 'Esperando o outro celular querer lutar de novo…' : D.denovo.outro ? nome + ' quer lutar de novo!' : 'Toque de luvas! Foi uma boa luta.'}</p>`;
+  $('lm-outro').style.display = 'none'; $('lm-again').style.display = D.on ? '' : 'none'; $('lm-again').disabled = !!D.denovo.eu; openModal('luta-modal');
+}
+
+/* ---------- a cada quadro ---------- */
+function ldAtualiza(dt){
+  const L = Luta, D = Dupla, eu = L.eu, ele = L.ele; L.t += dt; if(L.msgT > 0){ L.msgT -= dt; if(L.msgT <= 0) lutaMsg(''); }
+  if(!D.on && L.estado !== 'fim' && !traveling){ lutaExit(); return; }
+  if(L.pend && !run && !$('challenge-modal').classList.contains('show')){ L.pend.t += dt; if(L.pend.t > 0.8){ L.pend.t = 0; lutaAbre(); } }
+  if(L.estado === 'conta'){
+    const n = Math.floor((L.t - 0.9)/0.7); if(n !== L.bip && n >= 0 && n <= 3){ L.bip = n; if(n >= 1){ const e = $('luta-conta'); e.textContent = n < 3 ? String(3 - n) : 'BOX!'; e.classList.remove('show'); void e.offsetWidth; e.classList.add('show'); n < 3 ? Audio1.beep() : Audio1.correct(); } }
+    if(L.t > 3.4){ L.estado = 'luta'; L.t = 0; $('luta-conta').classList.remove('show'); if(L.round === 1) lutaMsg(IS_MOBILE ? 'Olhe a cor da luva e aperte o botão igual!' : 'Seta ← recua, ↓ abaixa, ↑ defende. Z soca alto, X soca baixo.', 3.2); }
+  }
+  else if(L.estado === 'luta'){
+    L.tempo = Math.max(0, L.tempo - dt);
+    [eu, ele].forEach(F=>{ F.folego = clamp(F.folego + dt*(F.def ? -16 : 28), 0, 100); if(F.dor > 0) F.dor -= dt; if(F.tonto > 0) F.tonto -= dt; if(F.esq && (F.esq.t += dt) > 0.62) F.esq = null; });
+    if(eu.def && eu.folego <= 0){ ldDefende(false); lutaMsg('Cansou de defender!', 0.9); }
+    if(eu.soco && (eu.soco.t += dt) > eu.soco.av + 0.24) eu.soco = null;
+    if(ele.soco){ const s = ele.soco; s.t += dt; if(!s.bateu && s.t >= s.av){ s.bateu = true; ldImpacto(); } else if(s.t > s.av + 0.24) ele.soco = null; }
+    if(D.host && L.estado === 'luta' && L.tempo <= 0) ldFimRound();
+  }
+  else if(L.estado === 'caiu'){
+    if(D.host && L.t > 1.6 && (eu.quedas >= LD_QUEDAS || ele.quedas >= LD_QUEDAS)) ldAcaba(ldJuiz());
+    else if(eu.caido && eu.quedas < LD_QUEDAS && L.t > 1.3 && !L.pend && !L.jaPerg){ L.jaPerg = true; lutaPergunta('PARA LEVANTAR', ok=>{ if(L.estado !== 'caiu' || !eu.caido) return; eu.vida = ok ? 60 : 35; eu.caido = false; ldManda({ t:'lw', v:eu.vida }); ldLevanta(eu); if(ele.caido) lutaMsg('Espere o outro levantar…', 999); }); }
+  }
+  else if(L.estado === 'intervalo'){
+    if(D.host && L.t > 1.6 && (L.round >= LUTA_ROUNDS || eu.quedas >= LD_QUEDAS || ele.quedas >= LD_QUEDAS)) ldAcaba(ldJuiz());
+    else if(L.round < LUTA_ROUNDS && L.t > 1.7 && !L.pend && !L.jaPerg){ L.jaPerg = true; lutaPergunta('CANTO DO RINGUE', ok=>{ if(L.estado !== 'intervalo') return; eu.vida = Math.min(100, eu.vida + (ok ? 35 : 15)); ldManda({ t:'lp', v:eu.vida }); L.prox.eu = true; lutaMsg((ok ? 'Boa! Energia recuperada!' : 'Descansou um pouco!') + (L.prox.ele ? '' : ' Espere o outro…'), 999, 'ok'); ldProximo(); }); }
+  }
+  else if(L.estado === 'fim' && !traveling && L.t > 2.2 && !isAnyModalOpen()){ L.mostrou = true; ldResultado(); }
+  ldDesenha(dt); ldHud(); ldDicas();
+}
+function ldDicas(){                              // só a Bella ganha a ajuda do botão aceso
+  const L = Luta, on = {}, s = L.ele.soco; if(L.estado === 'luta' && L.eu.papel === 'bella'){ if(s && s.t < s.av && !s.q) on[s.tp === 'A' ? 'lt-dta' : 'lt-esq'] = 1; else if(L.ele.tonto > 0) on['lt-se'] = on['lt-sd'] = 1; }
+  ['lt-esq','lt-dta','lt-def','lt-se','lt-sd'].forEach(id=>{ const e = $(id); if(e.classList.contains('dica') !== !!on[id]) e.classList.toggle('dica', !!on[id]); });
+}
+
+/* ---------- desenho ---------- */
+function ldPose(F, dt){                          // contas iguais para os dois: quanto socou, abaixou, recuou
+  const s = F.soco, L = Luta; F.arma = s && s.t < s.av - 0.1 ? clamp(s.t/(s.av - 0.1), 0, 1) : 0; const q = s ? s.t - (s.av - 0.1) : -1; F.gt = q >= 0 && q < 0.34 ? q : -1; F.bate = F.gt < 0 ? 0 : Math.sin(Math.PI*clamp(F.gt/0.34, 0, 1));
+  const e = !F.esq ? 0 : F.esq.d*clamp(Math.min(F.esq.t/0.11, (0.62 - F.esq.t)/0.17), 0, 1); F.lado = lerp(F.lado, e, Math.min(1, dt*18)); F.rec = Math.max(0, -F.lado); F.ab = Math.max(0, F.lado); F.cai = F.caido || (L.estado === 'fim' && L.venc !== 'empate' && L.venc !== F.papel);
+  const fim = L.estado === 'fim' && !F.cai; F.vira = lerp(F.vira, fim ? 1.1 : F.bate > 0.05 ? 0.1 : 0.5, Math.min(1, dt*(F.bate > 0.05 ? 24 : 8)));
+  F.t0 = Math.max(0, F.tonto > 0 ? 1 : 0); F.dk = clamp(F.dor/0.42, 0, 1); F.sinal = F === L.eu ? 1 : -1; F.yaw = F === L.eu ? Math.PI - F.vira : F.vira;
+}
+function ldDesenha(dt){
+  const L = Luta, T = elapsed, B = ldBella(), P = L.eu === B ? L.ele : L.eu; ldPose(B, dt); ldPose(P, dt);
+  // Bella: os campos que a animação dela já usa na luta contra os robôs
+  const l = B === L.eu ? 1 : -1; L.soco = B.gt >= 0 ? { l, t:B.gt } : null; L.prep = B.arma > 0 ? { l, tp:B.soco.tp, f:B.arma } : null; L.golpeBaixo = !!B.soco && B.soco.tp === 'R'; L.def = B.def; L.baixa = B.ab; L.bCaiu = B.cai;
+  avatar.position.set(0, 0.04*B.bate + 0.05*Math.sin(Math.PI*B.rec), B.sinal*(0.6 - 0.3*B.bate + 0.2*B.dk + 0.42*B.rec)); avatar.rotation.set(0.14*B.bate - 0.2*B.dk - 0.16*B.rec + 0.1*B.ab, B.yaw, B.t0*Math.sin(T*7)*0.07); Player.x = 0; Player.z = avatar.position.z; Player.yaw = B.yaw;
+  animateCharacter(avatarRig, dt, 0, {});
+  if(!(typeof useIzabella === 'function' && useIzabella())){
+    if(B.cai || B.ab > 0.03) exercisePose(avatarRig, 'squat', 0.5*Math.max(B.ab, B.cai ? 1 : 0), 0);
+    if(avatarRig.arms) avatarRig.arms.forEach(A=>{ const meu = l === (A.s > 0 ? -1 : 1), so = meu ? B.bate : 0; A.sh.rotation.x = B.cai ? -0.2 : -0.95 - (L.golpeBaixo ? 0.2 : 0.6)*so + (meu ? 0.9*B.arma : 0); A.sh.rotation.z = A.s*(B.def ? -0.25 : -0.1)*(1 - so); A.el.rotation.x = B.cai ? -0.3 : -2.0 + 1.9*so; });
+  }
+  ldLuvaBella(B.arma > 0 || B.bate > 0.3 ? B.soco.tp : null, l); ldPapaiPose(P, dt);
+  // tonto, faíscas, torcida e câmera
+  const tonto = [B, P].find(F=>F.tonto > 0 || F.cai), an = L.estado === 'fim' || L.estado === 'caiu' || tonto ? 1 : 0.25;
+  L.giro.forEach((q, i)=>{ q.visible = !!tonto; if(!tonto) return; const a = T*4 + i*1.257, z = tonto === B ? avatar.position.z : L.pai.g.position.z, y = tonto === B ? (B.cai ? 1.12 : 1.42) : L.pai.topo + 0.1; q.position.set(Math.cos(a)*0.32, y + Math.sin(a*2)*0.03, z + Math.sin(a)*0.32); });
+  L.faisca.forEach(f=>{ if(f.t > 0.5){ f.q.visible = false; return; } f.t += dt; f.v.y -= dt*5; f.q.position.addScaledVector(f.v, dt); f.q.material.opacity = clamp(1.4 - f.t*2.6, 0, 1); });
+  L.torcida.forEach((q, i)=>{ q.position.y = Math.abs(Math.sin(T*(an > 0.5 ? 7 : 2.4) + i*1.6))*0.14*an; });
+  L.tremor = Math.max(0, L.tremor - dt*1.6); const tr = L.tremor*0.07, tg = Math.tan(camera.fov*Math.PI/360), d = Math.max(2.5/2/tg, 3.3/2/(tg*camera.aspect));
+  camera.position.set(d, 1.2 + (Math.random() - 0.5)*tr, 0.03 + (Math.random() - 0.5)*tr); camera.lookAt(0, 0.98, 0.03);
+}
+function ldLuvaBella(tp, l){                      // acende a luva da Bella com a cor do botão certo
+  if(typeof IzaWear === 'undefined') return; [['luva_E', -1], ['luva_D', 1]].forEach(([n, q])=>{ const o = IzaWear.pieces[n]; if(!o) return;
+    if(!o.userData.aviso){ if(!tp) return; o.userData.normal = o.material; o.userData.aviso = new THREE.MeshStandardMaterial({ skinning:true, roughness:0.6, metalness:0 }); }
+    const on = tp && q === l; if(on){ const m = o.userData.aviso; m.color.setHex(LD_COR[tp]).convertSRGBToLinear().multiplyScalar(0.62); m.emissive.copy(m.color); m.emissiveIntensity = 0.25 + 0.2*Math.sin(elapsed*22); } o.material = on ? o.userData.aviso : o.userData.normal; });
+}
+
+/* ---------- o papai de luvas e capacete ---------- */
+function ldPapai(){
+  const L = Luta; if(L.pai || L.paiPede || !THREE.GLTFLoader) return; const def = GUARDIANS.find(q=>q.id === 'papai'); L.paiPede = true;
+  paiReady(def, F=>new THREE.GLTFLoader().parse(F.buffer.slice(0), '', gltf=>{
+    const m = gltf.scene, g = new THREE.Group(), h = new THREE.Group(); m.traverse(o=>{ if(o.isMesh){ o.castShadow = true; o.frustumCulled = false; if(o.material){ o.material.metalness = 0; o.material.roughness = Math.max(0.6, o.material.roughness); } } });
+    const mx = new THREE.AnimationMixer(m), A = {}; gltf.animations.forEach(c=>{ A[c.name] = mx.clipAction(c); }); A.idle.play(); mx.update(0); h.add(m); h.scale.setScalar(LP.e); h.position.y = -PAI_FEET*LP.e; g.add(h);
+    const b = {}; ['raiz','coluna','peito','pescoco','cabeca','braco.L','braco.R','antebraco.L','antebraco.R','mao.L','mao.R'].forEach(n=>{ b[n.replace('.','')] = m.getObjectByName(n) || m.getObjectByName(n.replace('.','')); });
+    const luvas = [1, -1].map(x=>{ const u = new THREE.Group(), mt = new THREE.MeshStandardMaterial({ color:new THREE.Color(0xf4f6fa).convertSRGBToLinear(), roughness:0.45 }), p = (geo, mat2, a, c, d)=>{ const q = new THREE.Mesh(geo, mat2); q.position.set(a, c, d); q.castShadow = true; u.add(q); return q; };
+      p(new THREE.SphereGeometry(0.125, 20, 16), mt, 0, 0, 0.07).scale.set(0.95, 1, 1.12); p(new THREE.SphereGeometry(0.055, 14, 10), mt, -x*0.09, 0.05, 0.05); p(new THREE.CylinderGeometry(0.082, 0.088, 0.1, 18), mat(0x2468d6, 0.6), 0, 0, -0.07).rotation.x = Math.PI/2; return { u, x, mt, cor:mt.color.clone() }; });
+    const pai = { g, h, m, mx, A, b, luvas, cur:'idle', solto:{}, topo:1.7 }; ['braco','antebraco','mao'].forEach(n=>['L','R'].forEach(s=>{ pai.solto[n + s] = b[n + s].quaternion.clone(); })); ['coluna','peito','pescoco','cabeca'].forEach(n=>{ pai.solto[n] = b[n].quaternion.clone(); });
+    luvas.forEach(u=>g.add(u.u)); L.pai = pai; ldCapacete(pai);
+  }, ()=>{ L.paiPede = false; }), ()=>{ L.paiPede = false; });
+}
+function ldCapacete(P){
+  new THREE.GLTFLoader().load('models/roupas/equipamentos.glb', gltf=>{
+    let c = null; gltf.scene.traverse(o=>{ if(o.isMesh && o.name === 'capacete_boxe') c = o; }); if(!c || P.casco) return;
+    const g = c.geometry.clone(); g.deleteAttribute('skinIndex'); g.deleteAttribute('skinWeight'); g.attributes.color = g.attributes.color.clone(); g.computeBoundingBox(); const m = new THREE.Vector3(); g.boundingBox.getCenter(m); g.translate(-m.x, -m.y, -m.z);
+    const cor = g.attributes.color, u = cor.array.constructor === Float32Array ? 1 : cor.array.constructor === Uint8Array ? 255 : 65535; for(let i=0;i<cor.count;i++){ const r = cor.getX(i)/u; if(r - cor.getZ(i)/u > 0.1 && r - cor.getY(i)/u > 0.2) cor.setXYZ(i, r*0.06*u, r*0.28*u, r*0.95*u); }      // o rosa vira azul
+    const q = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors:true, roughness:0.6, metalness:0 })); q.castShadow = true; P.casco = q; P.b.cabeca.add(q); ldCascoPoe(P);
+  });
+}
+const LC = { x:0, y:0.17, z:0.02, ry:-Math.PI/2, s:[1.5, 1.5, 1.5] };
+function ldCascoPoe(P){ const q = P.casco; q.position.set(LC.x, LC.y, LC.z); q.rotation.set(0, LC.ry, 0); q.scale.set(LC.s[0], LC.s[1], LC.s[2]); }
+function ldPapaiPose(F, dt){
+  const L = Luta, P = L.pai, b = P.b, T = elapsed, festa = L.estado === 'fim' && !F.cai, ag = F.cai ? 0.5 : Math.max(LP.base + 0.012*Math.sin(T*3.2), 0.5*F.ab);
+  const quer = festa ? 'jump' : 'squat'; if(P.cur !== quer){ P.mx.stopAllAction(); P.A[quer].reset().play(); P.cur = quer; } const a = P.A[quer]; a.paused = !festa; if(!festa) a.time = a.getClip().duration*ag;
+  Object.keys(P.solto).forEach(n=>b[n].quaternion.copy(P.solto[n])); P.mx.update(festa ? dt*0.9 : 0);
+  P.g.position.set(0, 0, F.sinal*(0.64 - 0.34*F.bate + 0.2*F.dk + 0.42*F.rec)); P.g.rotation.order = 'YXZ'; P.g.rotation.set(0.1*F.bate - 0.16*F.dk - 0.12*F.rec, F.yaw, F.t0*Math.sin(T*7)*0.07); P.g.updateMatrixWorld(true);
+  const q = P.g.getWorldQuaternion(new THREE.Quaternion()), W = (x, y, z)=>new THREE.Vector3(x, y, z).applyQuaternion(q), perto = F === L.eu ? 'R' : 'L';      // o soco sai do braço que a câmera vê
+  if(!festa && !F.cai){ duplaAponta(b.coluna, W(0, 1, 0.1).normalize()); duplaAponta(b.peito, W(0, 1, 0.16).normalize()); duplaAponta(b.pescoco, W(0, 1, 0.08).normalize()); duplaAponta(b.cabeca, W(0, 1, 0.02).normalize()); }
+  const O = ['L','R'].map(s=>b['braco' + s].getWorldPosition(new THREE.Vector3())), meio = O[0].clone().add(O[1]).multiplyScalar(0.5), frente = new THREE.Vector3(0, 0, -F.sinal);
+  F.gd = lerp(F.gd || 0, F.def ? 1 : 0, Math.min(1, dt*16));
+  P.luvas.forEach(u=>{ const s = u.x > 0 ? 'L' : 'R', meu = s === perto, br = b['braco' + s], an = b['antebraco' + s]; let acesa = null;
+    if(!festa && !F.cai){
+      const alvo = meio.clone().add(W(u.x*(0.15 - 0.05*F.gd), 0.04 + 0.1*F.gd + 0.01*Math.sin(T*3.4 + u.x), 0.27 - 0.02*F.gd));
+      if(F.tonto > 0 && !F.soco) alvo.add(W(u.x*0.16, -0.36, -0.08));
+      if(meu && F.soco){ const baixo = F.soco.tp === 'R'; acesa = F.arma > 0 || F.bate > 0.3 ? F.soco.tp : null;
+        if(F.arma > 0){ const f = Math.min(1, F.arma*3); alvo.add(W(u.x*0.2*f, (baixo ? -0.42 : 0.2)*f, -0.34*f)); }
+        if(F.bate > 0){ const fim = meio.clone().addScaledVector(frente, 0.55); fim.y = baixo ? 0.72 : 1.12; alvo.lerp(fim, F.bate); } }
+      duplaAlcanca(br, an, 0.309*LP.e, 0.27*LP.e, alvo, W(u.x*0.75, -0.75, -0.15));
+    }
+    const p0 = an.getWorldPosition(new THREE.Vector3()), p1 = b['mao' + s].getWorldPosition(new THREE.Vector3()); u.u.position.copy(P.g.worldToLocal(p1.clone())); p1.sub(p0).normalize(); u.u.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), p1.applyQuaternion(q.clone().invert()));
+    if(acesa){ u.mt.color.setHex(LD_COR[acesa]).convertSRGBToLinear().multiplyScalar(0.62); u.mt.emissive.copy(u.mt.color); u.mt.emissiveIntensity = 0.25 + 0.2*Math.sin(T*22); } else if(u.acesa){ u.mt.color.copy(u.cor); u.mt.emissive.setHex(0); } u.acesa = !!acesa; u.u.scale.setScalar(acesa ? 1.2 : 1);
+  });
+  P.topo = b.cabeca.getWorldPosition(new THREE.Vector3()).y + 0.34;
+}
+$('lr-dois').addEventListener('click', ()=>{ if(traveling) return; Audio1.click(); closeModal('luta-rival-modal'); Dupla.jogo = 'luta'; const abre = ()=>{ Dupla.jogo = 'luta'; duplaTela(window.RTCPeerConnection && window.WebSocket ? 'inicio' : 'erro'); openModal('kart-dupla-modal'); }; if(Luta.active){ lutaEnd(); travel('games', 'boxe', 'Voltando para a sala de games…'); setTimeout(abre, 1200); return; } abre(); });
 </script>
 
 <script>
