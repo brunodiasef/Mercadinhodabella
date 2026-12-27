@@ -423,7 +423,7 @@ body.kart #kart-exit{display:inline-flex;}
 #kt-freio{width:74px; height:74px; border-radius:50%; background:linear-gradient(#d9484d,#a92a30); border:3px solid #fff; box-shadow:0 5px 0 #6d161b; font-size:14px;}
 .kt-b.on{transform:translateY(4px); box-shadow:0 1px 0 rgba(0,0,0,.35) !important; filter:brightness(1.25);}
 body.kart.kt-on #kart-exit{top:calc(12px + var(--safe-t, 0px)); bottom:auto;}
-#kp-dois, #lr-dois{margin-top:14px; gap:10px;} #kp-dois svg, #lr-dois svg{width:38px; height:25px; fill:none; stroke:currentColor; stroke-width:3.5; stroke-linecap:round;}
+#kp-dois, #lr-dois, #an-dois{margin-top:14px; gap:10px;} #kp-dois svg, #lr-dois svg, #an-dois svg{width:38px; height:25px; fill:none; stroke:currentColor; stroke-width:3.5; stroke-linecap:round;}
 #kart-dupla-modal .modal-card{max-width:680px; width:100%; text-align:center;}
 .kd-duas{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;} .kd-op{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; min-height:118px; padding:14px; border:0; border-radius:18px; background:#1f8f55; color:#fff; box-shadow:0 5px 0 #125c36;} .kd-op.azul{background:#2468d6; box-shadow:0 5px 0 #16458f;} .kd-op b{font-family:var(--font-display); font-size:24px; line-height:1.1;} .kd-op small{font-weight:700; font-size:15px; line-height:1.3;} .kd-op:active{transform:translateY(3px); box-shadow:none;}
 .kd-num{display:flex; justify-content:center; gap:10px; margin:12px 0 10px;} .kd-num i{display:flex; align-items:center; justify-content:center; width:62px; height:72px; border-radius:14px; background:#fff; border:3px solid var(--line); font-family:var(--font-display); font-style:normal; font-weight:800; font-size:46px; line-height:1; color:var(--ink);} .kd-num i.vez{border-color:#2468d6;}
@@ -437,7 +437,7 @@ body.kart.kt-on #kart-exit{top:calc(12px + var(--safe-t, 0px)); bottom:auto;}
 @media (max-width:760px){ .fs-pilotos img{width:50px;} .fs-pilotos button{column-gap:7px; padding-right:4px;} .fs-pilotos b{font-size:18px;} }
 @media (max-width:560px){ .fs-sala{grid-template-columns:1fr;} .fs-pilotos{grid-template-columns:1fr 1fr;} }
 .kd-teclas{margin-top:14px; display:grid; grid-template-columns:repeat(3,1fr); gap:8px;} .kd-teclas button{min-height:52px; border-radius:14px; border:2px solid var(--line); background:#fff; font-family:var(--font-display); font-weight:800; font-size:26px; line-height:1; color:var(--ink); box-shadow:0 3px 0 #e2d9c6;} .kd-teclas button.txt{font-size:16px;} .kd-teclas button:active{transform:translateY(2px); box-shadow:none;}
-@media (max-height:480px){ #kart-dupla-modal .modal-card{padding:14px 18px 16px;} #kart-dupla-modal h2{margin:0;} .kd-num{margin:8px 0 6px;} .kd-num i{height:62px; font-size:40px;} .kd-dica{margin-top:6px;} .kd-papel, .kd-pistas{margin-top:8px;} .kd-pistas .kp-map svg, #kp-grid .kp-map svg{height:min(110px, 27vh);} #kp-dois, #lr-dois{margin-top:10px;} }
+@media (max-height:480px){ #kart-dupla-modal .modal-card{padding:14px 18px 16px;} #kart-dupla-modal h2{margin:0;} .kd-num{margin:8px 0 6px;} .kd-num i{height:62px; font-size:40px;} .kd-dica{margin-top:6px;} .kd-papel, .kd-pistas{margin-top:8px;} .kd-pistas .kp-map svg, #kp-grid .kp-map svg{height:min(110px, 27vh);} #kp-dois, #lr-dois, #an-dois{margin-top:10px;} }
 @media (max-width:560px){ .kd-duas, .kd-digita{grid-template-columns:1fr;} .kd-pistas{gap:8px;} }
 #kart-count{position:fixed; inset:0; z-index:27; display:none; align-items:center; justify-content:center; pointer-events:none; font-family:var(--font-display); font-weight:800; font-size:min(38vh, 200px); color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.28), 0 0 44px rgba(0,0,0,.35);}
 #kart-count.show{display:flex; animation:kartPop .45s ease-out;}
@@ -450,7 +450,7 @@ body.kart.kt-on #kart-exit{top:calc(12px + var(--safe-t, 0px)); bottom:auto;}
 #lr-visao{display:flex; align-items:center; justify-content:center; gap:8px; margin-top:10px; font-weight:800; color:var(--ink-soft);} #lr-visao button{display:flex; align-items:center; gap:8px; min-height:48px; padding:4px 16px; background:#fff; border:2px solid var(--line); border-radius:14px; font-family:var(--font-display); font-weight:800; font-size:17px; color:var(--ink);} #lr-visao svg{width:46px; height:27px; fill:none; stroke:currentColor; stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round;} #lr-visao button.on{background:var(--brand-dark); border-color:var(--brand-dark); color:#fff;}
 #ride-corte{position:fixed; inset:0; z-index:19; background:#0c2a1d; opacity:0; pointer-events:none;}
 #ride-cam{position:fixed; right:calc(16px + var(--safe-r)); bottom:16px; z-index:24; display:none; align-items:center; gap:8px; min-height:52px; padding:6px 18px; background:#fff; color:var(--ink); border:2px solid var(--line); border-radius:16px; box-shadow:0 4px 0 rgba(0,0,0,.22); font-family:var(--font-display); font-weight:800; font-size:17px; cursor:pointer;} #ride-cam svg{width:40px; height:27px; fill:none; stroke:currentColor; stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round;} #ride-cam:active{transform:translateY(2px); box-shadow:0 2px 0 rgba(0,0,0,.22);} body.ride #ride-cam{display:flex;} body.passeio #mission-card{display:none !important;}
-@media (max-height:430px){ #luta-rival-modal h2{margin:0;} #lr-visao{margin-top:6px;} #lr-visao button{min-height:44px;} #lr-grid{margin-top:8px;} #lr-grid .kp-card{padding:8px 8px 9px;} #lr-grid .kp-map svg{height:min(96px, 19vh);} #lr-dois{min-height:46px; padding-top:6px; padding-bottom:6px;} }
+@media (max-height:430px){ #alvo-nivel-modal .modal-card{padding-top:12px; padding-bottom:12px;} #alvo-nivel-modal h2{margin:0;} #an-grid{margin-top:8px;} #an-grid .kp-card{padding:8px 8px 9px;} #alvo-nivel-modal #an-grid .kp-map svg{height:min(96px, 21vh);} #an-dois{min-height:46px; padding-top:6px; padding-bottom:6px;} #luta-rival-modal h2{margin:0;} #lr-visao{margin-top:6px;} #lr-visao button{min-height:44px;} #lr-grid{margin-top:8px;} #lr-grid .kp-card{padding:8px 8px 9px;} #lr-grid .kp-map svg{height:min(96px, 19vh);} #lr-dois{min-height:46px; padding-top:6px; padding-bottom:6px;} }
 .kp-card{display:flex; flex-direction:column; align-items:center; gap:4px; padding:10px 10px 14px; background:#fff; border:2px solid var(--line); border-radius:16px; box-shadow:0 4px 0 #e2d9c6; color:var(--ink); transition:transform .06s;}
 .kp-card:active{transform:translateY(3px); box-shadow:0 1px 0 #e2d9c6;}
 .kp-map{width:100%; border-radius:10px; background:#cfe8b4; margin-bottom:-14px;} .kp-map svg{display:block; width:100%; height:auto; border-radius:10px;}
@@ -476,6 +476,18 @@ body.luta #mission-card, body.luta .hud-buttons, body.luta #interact-prompt, bod
 .lt-soco{width:98px; height:98px; border-radius:50%; background:linear-gradient(#ef5350,#b3262d); border:3px solid #fff; box-shadow:0 6px 0 #6d161b; font-size:15px;} .lt-soco svg{width:46px; height:46px; stroke-width:4;} #lt-se{margin-bottom:0;} #lt-sd{margin-bottom:26px;}
 .kt-b.dica{animation:ltDica .42s ease-in-out infinite alternate; border-color:#ffe14a;} @keyframes ltDica{ from{box-shadow:0 0 0 0 rgba(255,225,74,.9);} to{box-shadow:0 0 0 12px rgba(255,225,74,.35); filter:brightness(1.3);} }
 /* barraca de alvos */
+#ad-hud, #ad-abaixa, #ad-conta, #ad-tinta, #ad-perg{display:none;} body.ad #alvo-hud{display:none;}
+body.ad #ad-hud{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; position:fixed; top:calc(10px + var(--safe-t, 0px)); left:50%; transform:translateX(-50%); z-index:26; width:min(500px, calc(100vw - 290px - var(--safe-l) - var(--safe-r))); padding:5px; background:#fffdf6; border:3px solid #1d2b24; border-radius:18px; box-shadow:0 4px 0 rgba(0,0,0,.25); pointer-events:none; font-family:var(--font-display); font-weight:800; color:var(--ink);}
+.ad-lado{display:flex; align-items:center; gap:8px; min-width:0;} .ad-lado img{width:46px; height:46px; border-radius:12px; object-fit:cover; object-position:50% 20%; background:color-mix(in srgb, var(--cor) 38%, #fff);} .ad-lado b{display:block; font-size:18px; line-height:1.1;} .ad-dir{flex-direction:row-reverse; text-align:right;}
+.ad-pts{display:flex; gap:4px; margin-top:3px;} .ad-dir .ad-pts{justify-content:flex-end;} .ad-pts i{width:16px; height:16px; border-radius:50%; border:2px solid #1d2b24; background:#efe7d6;} .ad-pts i.on{background:var(--cor);}
+.ad-meio{text-align:center;} .ad-meio b{display:block; font-size:16px; line-height:1.1; white-space:nowrap;} #ad-bolas{display:flex; justify-content:center; gap:4px; margin-top:4px;} #ad-bolas i{width:15px; height:15px; border-radius:50%; background:var(--cor); border:2px solid #1d2b24;} #ad-bolas i.foi{background:transparent; opacity:.3;}
+body.ad #ad-abaixa{display:flex; position:fixed; right:calc(146px + var(--safe-r)); bottom:calc(18px + var(--safe-b)); z-index:30; width:98px; height:98px; gap:3px; border-radius:50%; background:linear-gradient(#2f7be0,#1a4f9e); border:4px solid #fff; box-shadow:0 6px 0 #10336a; font-size:16px; cursor:pointer;} #ad-abaixa svg{width:34px; height:34px; stroke-width:6;} #ad-abaixa.espera{filter:saturate(.45) brightness(.9);}
+body.ad #alvo-msg{bottom:auto; top:calc(84px + var(--safe-t, 0px)); max-width:min(520px, calc(100vw - 40px));}
+body.ad #ad-conta.show{display:block; position:fixed; left:50%; top:44%; transform:translate(-50%,-50%); z-index:28; font-family:var(--font-display); font-weight:800; font-size:min(110px, 30vh); line-height:1; color:#fff; -webkit-text-stroke:8px #1d2b24; paint-order:stroke fill; pointer-events:none;}
+body.ad #ad-tinta.show{display:flex; align-items:center; justify-content:center; position:fixed; inset:0; z-index:25; pointer-events:none; animation:adTinta 1.5s ease-in forwards;} #ad-tinta svg{height:112vh; fill:var(--cor);} @keyframes adTinta{0%{opacity:0; transform:scale(.4);} 8%{opacity:.92; transform:scale(1.04);} 14%{transform:scale(1);} 45%{opacity:.9;} 100%{opacity:0; transform:translateY(7%);}}
+body.ad-perg #ad-perg{display:block; position:fixed; left:50%; bottom:calc(12px + var(--safe-b, 0px)); transform:translateX(-50%); z-index:32; width:min(620px, calc(100vw - 28px)); padding:10px 14px 14px; background:#fffdf6; border:3px solid #1d2b24; border-radius:20px; box-shadow:0 5px 0 rgba(0,0,0,.28); text-align:center; color:var(--ink);} #ad-perg small{display:block; font-weight:700; font-size:15px; color:var(--ink-soft);} #ad-q{display:block; margin:2px 0 9px; font-family:var(--font-display); font-weight:800; font-size:clamp(20px, 3vw, 27px); line-height:1.15; text-wrap:balance;}
+#ad-op{display:grid; grid-template-columns:repeat(4,1fr); gap:9px;} #ad-op button{min-height:58px; padding:4px 6px; border:0; border-radius:14px; background:#2468d6; box-shadow:0 4px 0 #16458f; color:#fff; font-family:var(--font-display); font-weight:800; font-size:clamp(17px, 2.6vw, 23px); line-height:1.1; overflow-wrap:anywhere;} #ad-op button:active{transform:translateY(2px); box-shadow:none;} #ad-op button.mal{background:#b9b2a4; box-shadow:none; text-decoration:line-through;} #ad-op button.ok{background:#1f8f55; box-shadow:0 4px 0 #125c36;} @media (max-width:560px){ #ad-op{grid-template-columns:1fr 1fr;} }
+body.ad.ad-perg #alvo-lanca, body.ad.ad-perg #ad-abaixa{display:none;} body.ad-perg #joystick-zone, body.ad-fim #joystick-zone{visibility:hidden;} body.ad.ad-fim #alvo-msg{top:auto; bottom:calc(14px + var(--safe-b, 0px));} body.ad.ad-fim #alvo-lanca, body.ad.ad-fim #ad-abaixa{display:none;}
 #alvo-toque, #alvo-hud, #alvo-exit, #alvo-lanca{display:none;} body.alvo #alvo-lanca{display:flex; position:fixed; right:calc(16px + var(--safe-r)); bottom:calc(18px + var(--safe-b)); z-index:30; width:116px; height:116px; gap:4px; border-radius:50%; background:linear-gradient(#f0721c,#c24a05); border:4px solid #fff; box-shadow:0 6px 0 #7a2e02; font-size:19px; cursor:pointer;} #alvo-lanca svg{width:44px; height:44px; stroke-width:4.5;} #alvo-lanca.espera{filter:saturate(.45) brightness(.9);}
 body.alvo #joystick-base{background:rgba(20,40,34,.42); border:3px solid #fff;} body.alvo #alvo-toque{display:block; position:fixed; inset:0; z-index:12; touch-action:none; cursor:crosshair;} body.alvo #alvo-hud{display:block;} body.alvo #alvo-exit{display:inline-flex; position:fixed; right:calc(12px + var(--safe-r)); top:calc(12px + var(--safe-t, 0px)); z-index:31;}
 body.alvo #mission-card, body.alvo .hud-buttons, body.alvo #interact-prompt, body.alvo #hud-bottom-hint, body.alvo #zone-banner, body.alvo #chip-wallet, body.alvo #chip-points, body.alvo #chip-zone, body.alvo #minimap-wrap, body.alvo .hud-tl{display:none !important;}
@@ -913,11 +925,18 @@ body.lesson #lesson-exit{display:block;}
 <div id="alvo-msg" aria-live="polite"></div>
 <div class="kt-b" id="alvo-lanca" role="button" aria-label="Lançar a bola"><svg viewBox="0 0 48 48"><circle cx="31" cy="17" r="10"/><path d="M6 42c3-7 7-12 12-16M16 43c2-5 5-8 8-11"/></svg><span>LANÇAR</span></div>
 <button class="btn small secondary" id="alvo-exit">Sair do jogo</button>
+<!-- alvo a dois: placar, abaixar, contagem, respingo e pergunta -->
+<div id="ad-hud"><div class="ad-lado" id="ad-eu"></div><div class="ad-meio"><b id="ad-rod"></b><span id="ad-bolas" role="img"></span></div><div class="ad-lado ad-dir" id="ad-ele"></div></div>
+<div class="kt-b" id="ad-abaixa" role="button" aria-label="Abaixar atrás da mureta"><svg viewBox="0 0 48 48"><path d="M24 8v28M11 24l13 13 13-13"/></svg><span>ABAIXAR</span></div>
+<div id="ad-conta" aria-live="polite"></div>
+<div id="ad-tinta" aria-hidden="true"><svg viewBox="0 0 200 200"><path d="M100 28c14-2 16 20 30 22s22-18 34-8-10 26-4 38 30 8 30 22-26 8-34 20 14 30 2 40-24-14-38-10-10 32-24 32-8-26-20-32-30 16-40 4 14-22 10-36-32-4-34-18 24-10 28-24-16-28-4-38 22 12 34 6 14-16 30-18z"/><circle cx="30" cy="34" r="8"/><circle cx="178" cy="176" r="10"/><circle cx="180" cy="30" r="6"/><circle cx="22" cy="172" r="7"/></svg></div>
+<div id="ad-perg" role="group" aria-labelledby="ad-q"><small>Acabaram as bolas! Acerte e ganhe mais 3</small><b id="ad-q"></b><div id="ad-op"></div></div>
 <div class="modal-overlay" id="alvo-nivel-modal">
   <div class="modal-card">
     <button class="close-x" data-close="alvo-nivel-modal" aria-label="Fechar">✕</button>
     <h2>Escolha os alvos</h2>
     <div id="an-grid"></div>
+    <button type="button" class="btn secondary" id="an-dois"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="3" y="2" width="16" height="28" rx="3"/><rect x="29" y="2" width="16" height="28" rx="3"/><path d="M22 16h4"/></svg>Jogar a dois, em dois celulares</button>
   </div>
 </div>
 <div class="modal-overlay" id="alvo-modal">
@@ -5105,6 +5124,7 @@ function goHome(){
   if(Kart.active) kartEnd();
   if(Luta.active) lutaEnd();
   if(Alvo.active) alvoEnd();
+  if(AD.active){ duplaSai(); adEnd(); }
   const hadItems = GameState.cart.length > 0;
   if(hadItems){ GameState.cart = []; rebuildCartVisual(); renderCartPanel(); }
   if(Player.cartMesh) returnCart();
@@ -6497,12 +6517,12 @@ $('km-again').addEventListener('click', ()=>{ Audio1.click(); if(Kart.dupla){ if
 
 <script>
 /* ====================== 51A2. JOGAR JUNTO, CADA UM NO SEU CELULAR ======================
-   Kart em família (de 2 a 6 celulares) e luta a dois. Um celular cria e mostra um número de
+   Kart em família (de 2 a 6 celulares), luta a dois e alvo a dois. Um celular cria e mostra um número de
    4 dígitos; os outros digitam o número. O serviço gratuito do PeerJS (0.peerjs.com) só
    apresenta um celular ao outro; depois disso eles conversam direto (WebRTC). No kart, quem
    criou é o centro: cada celular se liga a ele, e ele repassa a posição de todos. Só passam a
    posição, o tempo e o piloto escolhido: nenhum nome, foto, voz ou texto. */
-const DUPLA_V = 3, DUPLA_PRE = 'cidade-da-bella-kart-', DUPLA_ICE = [{ urls:['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
+const DUPLA_V = 4, DUPLA_PRE = 'cidade-da-bella-kart-', DUPLA_ICE = [{ urls:['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
 const Dupla = { jogo:'kart', on:false, host:false, papel:'bella', etapa:'', num:'', dig:'', ws:null, links:[], rtt:0.06, corrida:0, pista:0, pronto:{}, denovo:{}, envia:0, liga:0, tenta:0, aberta:false, sessao:0, sala:[], pilotos:[], vaiId:-1, comecou:false };
 const duplaOutro = ()=>Dupla.papel === 'bella' ? 'papai' : 'bella';
 const DUPLA_NOME = { bella:'A Bella', papai:'O papai', vovo:'A vovó', vovoh:'O vovô', tio:'O tio', tia:'A tia' };
@@ -6517,7 +6537,9 @@ const FAMILIA = [
 ];
 const famDe = id=>FAMILIA.find(f=>f.id === id);
 const duplaT = ()=>Dupla.jogo === 'luta' ? { fazer:'Lutar a dois', coisa:'a luta', criar:'Criar luta', num:'Número da luta', onde:'Ringue', dica:'Funciona melhor com os dois celulares no mesmo Wi-Fi.', falhou:'Os dois celulares não conseguiram se ligar. Coloque os dois no mesmo Wi-Fi e tente de novo.' }
+  : Dupla.jogo === 'alvo' ? { fazer:'Jogar a dois', coisa:'o jogo', criar:'Criar jogo', num:'Número do jogo', onde:'Alvo', dica:'Um boneco de cada lado. Quem acertar a bola de tinta primeiro ganha a rodada.', falhou:'Os dois celulares não conseguiram se ligar. Entre no Wi-Fi e tente de novo, ou peça para o outro criar o jogo.' }
   : { fazer:'Correr em família', coisa:'a corrida', criar:'Criar corrida', num:'Número da corrida', onde:'Kart', dica:'De 2 a 6 celulares, na mesma casa ou em outra cidade.', falhou:'Os celulares não conseguiram se ligar. Entre no Wi-Fi e tente de novo, ou peça para outra pessoa criar a corrida.' };
+const duplaVagas = ()=>Dupla.jogo === 'kart' ? FAMILIA.length - 1 : 1;          // quantos celulares cabem além de quem criou
 function famLembra(p){ try{ if(p) localStorage.setItem('bella-piloto', p); else return famDe(localStorage.getItem('bella-piloto')) ? localStorage.getItem('bella-piloto') : ''; }catch(e){} return ''; }
 
 /* ---------- ligação ---------- */
@@ -6534,7 +6556,7 @@ function duplaServidor(id, aoAbrir, aoFalhar){
     else if(m.type === 'ID-TAKEN'){ D.ws = null; ws.close(); aoFalhar('ocupado'); }
     else if(m.type === 'EXPIRE'){ if(!D.host && D.etapa === 'ligando') duplaErro('Não achei ' + duplaT().coisa + ' ' + D.num + '. Confira o número no outro celular.'); }
     else if(m.type === 'OFFER' && D.host) duplaRecebeConvite(m);
-    else if(m.type === 'ANSWER' && !D.host && L && m.payload){ if(m.payload.sdp && String(m.payload.sdp.sdp).includes('s=cheia')) duplaErro(D.jogo === 'luta' ? 'Essa luta já tem dois lutadores.' : 'Essa corrida já está cheia: são seis pilotos no máximo.'); else if(m.payload.sdp) L.pc.setRemoteDescription(m.payload.sdp).then(()=>duplaGelo(L)).catch(()=>{}); }
+    else if(m.type === 'ANSWER' && !D.host && L && m.payload){ if(m.payload.sdp && String(m.payload.sdp.sdp).includes('s=cheia')) duplaErro(D.jogo === 'luta' ? 'Essa luta já tem dois lutadores.' : D.jogo === 'alvo' ? 'Esse jogo já tem dois jogadores.' : 'Essa corrida já está cheia: são seis pilotos no máximo.'); else if(m.payload.sdp) L.pc.setRemoteDescription(m.payload.sdp).then(()=>duplaGelo(L)).catch(()=>{}); }
     else if(m.type === 'CANDIDATE' && L && m.payload && m.payload.candidate){ L.gelo.push(m.payload.candidate); duplaGelo(L); }
   };
   ws.onclose = ()=>{ if(D.ws !== ws) return; D.ws = null; aoFalhar(abriu ? 'caiu' : 'internet'); };
@@ -6567,7 +6589,7 @@ function duplaReabre(){ const D = Dupla, s = D.sessao; setTimeout(()=>{ if(D.abe
 function duplaRecebeConvite(m){
   const D = Dupla, p = m.payload; if(!p || !p.sdp) return;
   D.links.filter(l=>l.par === m.src).forEach(duplaSolta);
-  if(D.links.filter(l=>l.on).length >= (D.jogo === 'luta' ? 1 : FAMILIA.length - 1)){ duplaDiz('ANSWER', { sdp:{ type:'answer', sdp:'v=0\r\ns=cheia\r\n' } }, m.src, p.connectionId); return; }          // o servidor só repassa resposta com esse formato
+  if(D.links.filter(l=>l.on).length >= duplaVagas()){ duplaDiz('ANSWER', { sdp:{ type:'answer', sdp:'v=0\r\ns=cheia\r\n' } }, m.src, p.connectionId); return; }          // o servidor só repassa resposta com esse formato
   const L = duplaLink(m.src, p.connectionId); setTimeout(()=>{ if(!L.on && D.links.includes(L)) duplaSolta(L); }, 25000);
   L.pc.ondatachannel = e=>duplaCanal(L, e.channel);
   L.pc.setRemoteDescription(p.sdp).then(()=>{ duplaGelo(L); return L.pc.setLocalDescription(); }).then(()=>duplaDiz('ANSWER', { sdp:L.pc.localDescription }, L.par, L.cid)).catch(()=>{});
@@ -6584,11 +6606,11 @@ function duplaEntra(num){
 }
 function duplaLigou(L){
   const D = Dupla; if(L.on || !D.links.includes(L)) return;
-  if(D.host && D.links.filter(l=>l.on).length >= (D.jogo === 'luta' ? 1 : FAMILIA.length - 1)){ duplaSolta(L); return; }          // dois chegaram juntos na última vaga
+  if(D.host && D.links.filter(l=>l.on).length >= duplaVagas()){ duplaSolta(L); return; }          // dois chegaram juntos na última vaga
   L.on = D.on = true; L.ouviu = performance.now(); clearTimeout(D.liga);
   duplaManda({ t:'oi', v:DUPLA_V, jogo:D.jogo, quer:famLembra() }, L);
   if(!D.host || D.jogo === 'luta'){ const ws = D.ws; D.ws = null; D.aberta = false; if(ws) setTimeout(()=>ws.close(), 1500); }
-  if(D.host && D.jogo === 'kart') return;                                                       // no kart, espera o "oi" para dar o piloto
+  if(D.host && D.jogo !== 'luta') return;                                                       // na sala, espera o "oi" para dar o piloto
   if(D.host) duplaManda({ t:'papel', host:D.papel }); Audio1.correct(); duplaTela(D.host ? 'pista' : 'aguarda');
 }
 function duplaLimpa(){
@@ -6599,21 +6621,23 @@ function duplaSai(){ duplaManda({ t:'sair' }); duplaLimpa(); Dupla.etapa = ''; D
 function duplaCaiu(L, saiu){                     // o celular do outro lado saiu ou perdeu a internet
   const D = Dupla, K = Kart; if(!D.links.includes(L)) return;
   if(!L.on){ duplaSolta(L); if(!D.host && D.etapa === 'ligando') duplaErro(duplaT().falhou); return; }
-  if(D.host && D.jogo === 'kart'){               // a sala continua com quem ficou
-    duplaSolta(L); if(!L.papel) return; duplaManda({ t:'foi', p:L.papel, saiu:!!saiu }); famFoi(L.papel, saiu); famSala();
+  if(D.host && D.jogo !== 'luta'){               // a sala continua com quem ficou
+    duplaSolta(L); if(!L.papel) return;
+    if(D.jogo === 'alvo'){ showToast(DUPLA_NOME[L.papel] + (saiu ? ' saiu do jogo.' : ' perdeu a ligação.'), 'info'); if(AD.active) adResultado(); else famSala(); return; } duplaManda({ t:'foi', p:L.papel, saiu:!!saiu }); famFoi(L.papel, saiu); famSala();
     if(K.active && K.dupla && K.state === 'espera'){ if(K.outros.every(o=>o.saiu)){ showToast('Os outros pilotos saíram.', 'info'); kartExit(); } else duplaVai(); } return;
   }
   const nome = DUPLA_NOME[duplaOutro()]; duplaLimpa();
-  const txt = !saiu ? 'A ligação com o outro celular caiu.' : D.jogo === 'luta' ? nome + ' saiu da luta.' : 'Quem criou a corrida saiu.';
+  const txt = !saiu ? 'A ligação com o outro celular caiu.' : D.jogo === 'luta' ? nome + ' saiu da luta.' : D.jogo === 'alvo' ? 'O outro jogador saiu do jogo.' : 'Quem criou a corrida saiu.';
   if(K.active && K.dupla){
     if(K.state === 'espera'){ showToast(txt, 'info'); kartExit(); return; }
     K.outros.forEach(o=>{ if(o.fim === null) o.saiu = true; }); famEsconde(); kartMsg(txt, 3); famResultado();
   } else if(Luta.active && Luta.dupla){ showToast(txt, 'info'); if(Luta.estado === 'fim') ldResultado(); }
+  else if(AD.active){ showToast(txt, 'info'); adResultado(); }
   else if(duplaAberta()) duplaErro(txt); else showToast(txt, 'info');
 }
 setInterval(()=>{                                // batimento: mede a demora e percebe quando o outro some
   const D = Dupla; if(D.ws && D.ws.readyState === 1 && (D.bat = (D.bat || 0) + 1) % 5 === 0) D.ws.send('{"type":"HEARTBEAT"}');
-  if(D.etapa && !duplaAberta() && !Kart.active && !(Luta.active && Luta.dupla) && !traveling){ duplaSai(); return; }                       // fechou a janela ou foi para casa
+  if(D.etapa && !duplaAberta() && !Kart.active && !(Luta.active && Luta.dupla) && !AD.active && !traveling){ duplaSai(); return; }                       // fechou a janela ou foi para casa
   if(!D.on) return; duplaManda({ t:'p', a:performance.now() }); D.links.slice().forEach(L=>{ if(L.on && performance.now() - L.ouviu > 9000) duplaCaiu(L); });
   if(Kart.active && Kart.dupla && Kart.resultShown) famResultado();
 }, 1000);
@@ -6625,16 +6649,18 @@ function duplaEvento(m, L){
   if(m.t === 'p') duplaManda({ t:'q', a:m.a }, L);
   else if(m.t === 'q'){ const r = (performance.now() - m.a)/1000; if(r >= 0 && r < 3) L.rtt = lerp(L.rtt, r, 0.3); D.rtt = Math.max(...D.links.filter(l=>l.on).map(l=>l.rtt)); }
   else if(m.t === 'oi'){
-    if(m.v !== DUPLA_V){ if(D.host && D.jogo === 'kart'){ duplaSolta(L); showToast('Um celular está com o jogo em outra versão. Feche e abra o jogo nele.', 'info'); return; } duplaLimpa(); duplaErro('Os celulares estão com versões diferentes do jogo. Feche e abra o jogo nos dois.'); }
-    else if(!D.host){ D.jogo = m.jogo === 'luta' ? 'luta' : 'kart'; if(D.etapa === 'aguarda') duplaTela('aguarda'); }
-    else if(D.jogo === 'kart' && !L.papel){ L.papel = famLivre(m.quer); if(!L.papel){ duplaSolta(L); return; } Audio1.correct(); famSala(); if(D.etapa === 'corrida') showToast(DUPLA_NOME[L.papel] + ' entrou e corre na próxima.', 'info'); }
+    if(m.v !== DUPLA_V){ if(D.host && D.jogo !== 'luta'){ duplaSolta(L); showToast('Um celular está com o jogo em outra versão. Feche e abra o jogo nele.', 'info'); return; } duplaLimpa(); duplaErro('Os celulares estão com versões diferentes do jogo. Feche e abra o jogo nos dois.'); }
+    else if(!D.host){ D.jogo = ['luta', 'alvo'].includes(m.jogo) ? m.jogo : 'kart'; if(D.etapa === 'aguarda') duplaTela('aguarda'); }
+    else if(D.jogo !== 'luta' && !L.papel){ L.papel = famLivre(m.quer); if(!L.papel){ duplaSolta(L); return; } Audio1.correct(); famSala(); if(D.etapa === 'corrida' && D.jogo === 'kart') showToast(DUPLA_NOME[L.papel] + ' entrou e corre na próxima.', 'info'); }
   }
   else if(m.t === 'papel' && !D.host){ D.papel = m.host === 'papai' ? 'bella' : 'papai'; if(D.etapa === 'aguarda') duplaTela('aguarda'); }
   else if(m.t === 'sala' && !D.host && Array.isArray(m.l) && famDe(m.eu)){ D.sala = m.l.filter(famDe); D.papel = m.eu; D.comecou = !!m.c; if(D.etapa !== 'corrida') duplaTela('sala'); }
-  else if(m.t === 'quero' && D.host && D.jogo === 'kart' && famDe(m.p)){ if(!(K.active && L.corre === D.corrida) && famLivre(m.p) === m.p) L.papel = m.p; famSala(); }
+  else if(m.t === 'quero' && D.host && D.jogo !== 'luta' && !AD.active && famDe(m.p)){ if(!(K.active && L.corre === D.corrida) && famLivre(m.p) === m.p) L.papel = m.p; famSala(); }
   else if(m.t === 'corre' && !D.host && KART_PISTAS[m.n] && Number.isFinite(m.id) && Array.isArray(m.ps) && m.ps.every(famDe) && m.ps.includes(D.papel)) famCorre(m.n, m.id, m.ps);
   else if(m.t === 'luta' && !D.host && Number.isFinite(m.id)){ D.papel = m.host === 'papai' ? 'bella' : 'papai'; ldVai(m.id); }
   else if(['ls','lc','le','ld','lr','lk','lw','lg','lp','ln','lf'].includes(m.t)) ldEvento(m);
+  else if(m.t === 'aj' && !D.host && Number.isFinite(m.id) && Array.isArray(m.ps) && m.ps.length === 2 && m.ps.every(famDe) && m.ps[0] !== m.ps[1] && m.ps[1] === D.papel) adVai(m.id, m.ps);
+  else if(['ab','aq','ar','av','an'].includes(m.t)) adEvento(m, L);
   else if(m.t === 'pronto'){ L.pronto = m.id; duplaVai(); }
   else if(m.t === 'vai' && !D.host && m.id === D.corrida){ D.vaiId = m.id; setTimeout(duplaLargada, clamp(+m.e || 0, 0, 400)); }
   else if(m.t === 'fim' && m.id === D.corrida && Number.isFinite(m.tempo)){ const p = D.host ? L.papel : m.p; if(D.host) D.links.forEach(l=>{ if(l !== L) duplaManda({ t:'fim', id:m.id, p, tempo:m.tempo }, l); }); famChegou(p, m.tempo); }
@@ -6653,18 +6679,18 @@ function duplaPronto(){
 }
 function duplaVai(semEsperar){                   // quem criou dá a largada quando todos avisaram; espera no máximo 25 segundos por alguém lento
   const D = Dupla; if(!D.host || !D.pronto.eu) return; const vao = D.links.filter(l=>l.on && (D.jogo === 'luta' || l.corre === D.corrida)); if(!vao.length) return;
-  if(!semEsperar && vao.some(l=>l.pronto !== D.corrida)){ if(D.jogo === 'kart' && D.esperaId !== D.corrida){ D.esperaId = D.corrida; clearTimeout(D.espera); D.espera = setTimeout(()=>{ if(D.corrida === D.esperaId) duplaVai(true); }, 25000); } return; }
+  if(!semEsperar && vao.some(l=>l.pronto !== D.corrida)){ if(D.jogo !== 'luta' && D.esperaId !== D.corrida){ D.esperaId = D.corrida; clearTimeout(D.espera); D.espera = setTimeout(()=>{ if(D.corrida === D.esperaId) duplaVai(true); }, 25000); } return; }
   clearTimeout(D.espera); D.pronto = {}; const r = Math.min(0.8, Math.max(...vao.map(l=>l.rtt))); vao.forEach(l=>duplaManda({ t:'vai', id:D.corrida, e:Math.max(0, Math.round((r - l.rtt)*500)) }, l)); setTimeout(duplaLargada, r*500);      // cada um espera o recado chegar no mais distante
 }
-function duplaLargada(){ if(Dupla.jogo === 'luta'){ if(Luta.active && Luta.dupla && Luta.estado === 'espera') ldRound(1); return; } const K = Kart; if(!K.active || !K.dupla || K.state !== 'espera') return; kartMsg(null); K.state = 'count'; K.t = 0; K.beeps = 0; }
-function duplaDeNovo(){ const D = Dupla; if(D.host && D.denovo.eu && D.denovo.outro) ldVai(D.corrida + 1); }
-function duplaResultado(){ if(Dupla.jogo === 'luta') ldResultado(); else famResultado(); }
+function duplaLargada(){ if(Dupla.jogo === 'luta'){ if(Luta.active && Luta.dupla && Luta.estado === 'espera') ldRound(1); return; } if(Dupla.jogo === 'alvo'){ if(AD.active && AD.estado === 'espera') adRodada(1); return; } const K = Kart; if(!K.active || !K.dupla || K.state !== 'espera') return; kartMsg(null); K.state = 'count'; K.t = 0; K.beeps = 0; }
+function duplaDeNovo(){ const D = Dupla; if(D.host && D.denovo.eu && D.denovo.outro){ if(D.jogo === 'alvo') adConvida(); else ldVai(D.corrida + 1); } }
+function duplaResultado(){ if(Dupla.jogo === 'luta') ldResultado(); else if(Dupla.jogo === 'alvo') adResultado(); else famResultado(); }
 
 /* ---------- a sala da corrida ---------- */
 function famOcupados(){ const D = Dupla; return [D.papel].concat(D.links.filter(l=>l.on && l.papel).map(l=>l.papel)); }
 function famLivre(quer){ const o = famOcupados(); return [quer, 'papai', 'bella', 'vovo', 'vovoh', 'tio', 'tia'].find(p=>famDe(p) && !o.includes(p)) || ''; }
 function famSala(){                              // quem criou conta para todos quem está na sala
-  const D = Dupla; if(!D.host || D.jogo !== 'kart') return; D.sala = famOcupados();
+  const D = Dupla; if(!D.host || D.jogo === 'luta') return; D.sala = famOcupados();
   D.links.forEach(L=>{ if(L.on && L.papel) duplaManda({ t:'sala', l:D.sala, eu:L.papel, c:D.etapa === 'corrida' }, L); });
   if(D.etapa === 'sala' || D.etapa === 'pista') duplaTela(D.etapa);
 }
@@ -6836,19 +6862,19 @@ const duplaAberta = ()=>$('kart-dupla-modal').classList.contains('show');
 function duplaErro(txt){ duplaLimpa(); Dupla.erro = txt; Audio1.wrong(); duplaTela('erro'); if(!duplaAberta()) openModal('kart-dupla-modal'); }
 function duplaPapelHtml(){ return `<div class="kd-papel" role="group" aria-label="Quem joga neste celular"><span>Neste celular:</span>${[['bella','Bella'],['papai','Papai']].map(([k, n])=>`<button type="button" data-papel="${k}" class="${Dupla.papel === k ? 'on' : ''}" aria-pressed="${Dupla.papel === k}">${n}</button>`).join('')}</div>`; }
 function famSalaHtml(){
-  const D = Dupla, S = D.sala.length ? D.sala : [D.papel], falta = D.host && !D.links.some(l=>l.on && l.papel);
-  const base = D.host ? (falta ? '<p class="kd-espera">Esperando a família…</p>' : '<button type="button" class="btn" data-ir="pistas">Escolher a pista</button>') : `<p class="kd-espera">${D.comecou ? 'A corrida já começou. Você entra na próxima!' : 'Quem criou já vai escolher a pista…'}</p>`;
-  return `<div class="fs-sala"><div class="fs-lado"><div class="kd-num" aria-label="Número ${D.num.split('').join(' ')}">${D.num.split('').map(d=>`<i>${d}</i>`).join('')}</div><p class="kd-dica">Nos outros celulares: Kart, <b>Correr em família</b>, <b>Tenho o número</b>.</p>${base}</div><div class="fs-pilotos" role="group" aria-label="Escolha o seu piloto">${FAMILIA.map(f=>{ const eu = D.papel === f.id, tem = !eu && S.includes(f.id); return `<button type="button" data-piloto="${f.id}" class="${eu ? 'eu' : tem ? 'tem' : ''}" style="--cor:${f.cor}" aria-pressed="${eu}"${tem ? ' disabled' : ''}><img src="icons/pilotos/${f.id}.webp" alt=""><b>${f.nome}</b><small>${eu ? 'Você' : tem ? 'Entrou' : 'Livre'}</small></button>`; }).join('')}</div></div>`;
+  const D = Dupla, alvo = D.jogo === 'alvo', S = D.sala.length ? D.sala : [D.papel], falta = D.host && !D.links.some(l=>l.on && l.papel);
+  const base = D.host ? (falta ? `<p class="kd-espera">${alvo ? 'Esperando o outro celular…' : 'Esperando a família…'}</p>` : alvo ? '<button type="button" class="btn" data-ir="tinta">Começar o jogo</button>' : '<button type="button" class="btn" data-ir="pistas">Escolher a pista</button>') : `<p class="kd-espera">${alvo ? 'Quem criou já vai começar…' : D.comecou ? 'A corrida já começou. Você entra na próxima!' : 'Quem criou já vai escolher a pista…'}</p>`;
+  return `<div class="fs-sala"><div class="fs-lado"><div class="kd-num" aria-label="Número ${D.num.split('').join(' ')}">${D.num.split('').map(d=>`<i>${d}</i>`).join('')}</div><p class="kd-dica">${alvo ? 'No outro celular: Alvo, <b>Jogar a dois</b>' : 'Nos outros celulares: Kart, <b>Correr em família</b>'}, <b>Tenho o número</b>.</p>${base}</div><div class="fs-pilotos" role="group" aria-label="${alvo ? 'Escolha o seu boneco' : 'Escolha o seu piloto'}">${FAMILIA.map(f=>{ const eu = D.papel === f.id, tem = !eu && S.includes(f.id); return `<button type="button" data-piloto="${f.id}" class="${eu ? 'eu' : tem ? 'tem' : ''}" style="--cor:${f.cor}" aria-pressed="${eu}"${tem ? ' disabled' : ''}><img src="icons/pilotos/${f.id}.webp" alt=""><b>${f.nome}</b><small>${eu ? 'Você' : tem ? 'Entrou' : 'Livre'}</small></button>`; }).join('')}</div></div>`;
 }
 function duplaTela(etapa){
   const D = Dupla, box = $('kd-corpo'), T = $('kd-titulo'), X = duplaT(), luta = D.jogo === 'luta'; D.etapa = etapa;
   const por = (t, h)=>{ T.textContent = t; box.innerHTML = h; };
-  if(etapa === 'inicio') por(X.fazer, `<div class="kd-duas"><button type="button" class="kd-op" data-ir="criar"><b>${X.criar}</b><small>Aparece um número para digitar ${luta ? 'no outro celular' : 'nos outros celulares'}</small></button><button type="button" class="kd-op azul" data-ir="digitar"><b>Tenho o número</b><small>O outro celular já criou ${X.coisa}</small></button></div><p class="kd-dica">${X.dica}</p>`);
+  if(etapa === 'inicio') por(X.fazer, `<div class="kd-duas"><button type="button" class="kd-op" data-ir="criar"><b>${X.criar}</b><small>Aparece um número para digitar ${D.jogo !== 'kart' ? 'no outro celular' : 'nos outros celulares'}</small></button><button type="button" class="kd-op azul" data-ir="digitar"><b>Tenho o número</b><small>O outro celular já criou ${X.coisa}</small></button></div><p class="kd-dica">${X.dica}</p>`);
   else if(etapa === 'criando') por(X.fazer, `<p class="kd-espera">Criando ${X.coisa}…</p>`);
   else if(etapa === 'esperando') por(X.num, `<div class="kd-num" aria-label="Número ${D.num.split('').join(' ')}">${D.num.split('').map(d=>`<i>${d}</i>`).join('')}</div><p class="kd-dica">No outro celular: ${X.onde}, <b>${X.fazer}</b>, <b>Tenho o número</b>.</p>${duplaPapelHtml()}<p class="kd-espera">Esperando o outro celular…</p>`);
   else if(etapa === 'digitar') por('Digite o número', `<div class="kd-digita"><div><div class="kd-num">${[0,1,2,3].map(i=>`<i class="${i === D.dig.length ? 'vez' : ''}">${D.dig[i] || ''}</i>`).join('')}</div><p class="kd-dica">Ele aparece no celular que criou ${X.coisa}.</p></div><div class="kd-teclas">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('')}<button type="button" data-ir="inicio" class="txt">Voltar</button><button type="button" data-n="0">0</button><button type="button" data-n="x" class="txt">Apagar</button></div></div>`);
   else if(etapa === 'ligando') por(X.fazer, `<p class="kd-espera">Procurando ${X.coisa} ${D.num}…</p>`);
-  else if(etapa === 'sala') por('Quem vai correr?', famSalaHtml());
+  else if(etapa === 'sala') por(D.jogo === 'alvo' ? 'Quem vai jogar?' : 'Quem vai correr?', famSalaHtml());
   else if(etapa === 'pista' && luta) por('Ligados!', `${duplaPapelHtml()}<p class="kd-dica"><b>Alto</b>: o outro abaixa. <b>Baixo</b>: o outro recua. <b>Defender</b> segura os dois, mas cansa.</p><div class="modal-actions"><button type="button" class="btn" data-ir="lutar">Começar a luta</button></div>`);
   else if(etapa === 'pista'){ const n = famOcupados().length; por('Escolha a pista', `<div class="kd-pistas">${KART_PISTAS.map((c, i)=>`<button type="button" class="kp-card" data-pista="${i}"><span class="kp-map">${kartDesenho(c)}</span><span class="kp-nivel" style="background:${c.cor}">${c.nivel}</span><b>${c.nome}</b></button>`).join('')}</div><div class="fs-pe"><button type="button" class="btn secondary" data-ir="sala">Ver a sala</button><span>${n === 1 ? 'Só você na sala' : n + ' pilotos na sala'}</span></div>`); }
   else if(etapa === 'aguarda') por('Ligados!', luta ? `<p class="kd-voce">Neste celular você é <b>${D.papel === 'bella' ? 'a Bella' : 'o papai'}</b>.</p><p class="kd-espera">O outro celular já vai começar a luta…</p>` : '<p class="kd-espera">Entrando na sala…</p>');
@@ -6858,6 +6884,7 @@ $('kd-corpo').addEventListener('click', e=>{
   const b = e.target.closest('button'), D = Dupla; if(!b || b.disabled) return; Audio1.click();
   if(b.dataset.ir === 'criar') duplaCria();
   else if(b.dataset.ir === 'lutar'){ if(D.on && D.host) ldVai(D.corrida + 1); }
+  else if(b.dataset.ir === 'tinta') adConvida();
   else if(b.dataset.ir === 'pistas'){ if(D.host) duplaTela('pista'); }
   else if(b.dataset.ir === 'sala'){ if(D.host) duplaTela('sala'); }
   else if(b.dataset.ir === 'digitar'){ D.dig = ''; duplaTela('digitar'); }
@@ -7655,12 +7682,338 @@ startActivity = function(kind){ if(kind === 'alvos'){ alvoEscolher(); return; } 
 $('alvo-exit').addEventListener('click', alvoExit);
 $('am-exit').addEventListener('click', ()=>{ closeModal('alvo-modal'); alvoExit(); });
 $('am-outro').addEventListener('click', ()=>{ closeModal('alvo-modal'); alvoEscolher(); });
-$('am-again').addEventListener('click', ()=>{ Audio1.click(); alvoZera(Alvo.n); });
+$('am-again').addEventListener('click', ()=>{ if(AD.active){ adDeNovo(); return; } Audio1.click(); alvoZera(Alvo.n); });
 $('alvo-toque').addEventListener('pointermove', e=>{ if(e.pointerType === 'mouse') alvoMouse(e.clientX, e.clientY); });
 $('alvo-toque').addEventListener('pointerdown', e=>{ e.preventDefault(); if(e.pointerType === 'mouse'){ if(e.button === 0){ alvoMouse(e.clientX, e.clientY); alvoLanca(); } } else if(alvoPode()) alvoMsg('Leve a mira com o direcional e aperte LANÇAR.', 1.6); });
 $('alvo-toque').addEventListener('contextmenu', e=>e.preventDefault());
 { const b = $('alvo-lanca'); b.addEventListener('pointerdown', e=>{ e.preventDefault(); b.classList.add('on'); alvoLanca(); }); ['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t, ()=>b.classList.remove('on'))); b.addEventListener('contextmenu', e=>e.preventDefault()); }
 window.addEventListener('keydown', e=>{ if(!Alvo.active || isAnyModalOpen()) return; if(e.code === 'Space'){ e.preventDefault(); if(!e.repeat) alvoLanca(); } else if(e.code.startsWith('Arrow')) e.preventDefault(); });
+</script>
+
+<script>
+/* ==================== 51D. ALVO A DOIS: BOLA DE TINTA ====================
+   Dois celulares, um boneco de cada lado, cada um atrás de uma mureta. Cada celular mostra o seu boneco de
+   costas, perto da tela, e o outro de frente, no fundo. As bolas de tinta são jogadas com a mão. Os bonecos dão
+   passinhos para os lados sozinhos, iguais nos dois celulares; quem joga leva a mira, lança e abaixa.
+   Quem acertar primeiro ganha a rodada; quem fizer três primeiro ganha a partida. Cada rodada começa com três
+   bolas; quando acabam, o boneco se esconde e aparece uma pergunta que vale mais três.
+   Quem decide se a bola pegou é o celular de quem se defende, para a internet nunca atrapalhar quem abaixou a tempo.
+   Se os dois se acertarem quase juntos, quem criou o jogo compara os tempos.
+   Medidas sempre do ponto de vista deste celular: eu em z = AD_Z olhando para o fundo, o outro em z = -AD_Z. */
+const AD_Z = 1.9, AD_MUR = 0.64, AD_VOO = 0.85, AD_RAPIDA = 0.6, AD_PRESSA = 30, AD_ARMA = 0.16, AD_RITMO = 0.62, AD_BOLAS = 3, AD_META = 3, AD_LARGO = 0.3, AD_FOV = 36;
+const AD_BAIXO = { min:0.55, max:1.6, folga:0.6 };          // quanto tempo dá para ficar abaixado e quanto espera para abaixar de novo
+const AD = { active:false, estado:'', voos:[], manchas:[], decalques:[], gotas:[], n:0 };
+const AdBonecos = {};
+const adOutro = ()=>Dupla.pilotos.find(p=>p !== Dupla.papel) || (Dupla.papel === 'bella' ? 'papai' : 'bella');
+const adBella = ()=>AD.eu && AD.eu.papel === 'bella' ? AD.eu : AD.ele && AD.ele.papel === 'bella' ? AD.ele : null;
+const adCor = p=>new THREE.Color(famDe(p).cor).convertSRGBToLinear();
+const adAgora = ()=>(performance.now() - AD.t0)/1000;
+function adManda(o){ duplaManda(Object.assign({ id:Dupla.corrida, n:AD.n }, o)); }
+
+/* ---------- a arena ---------- */
+function buildTinta(){
+  initGamesMaterials(); initDoorMaterials();
+  M.avGrama = M.avGrama || mat(0x7cc36a, 0.95); M.avCreme = M.avCreme || mat(0xfff3da, 0.8); M.avMad = M.avMad || mat(0xb5743c, 0.8); M.adAreia = M.adAreia || mat(0xe3bd84, 0.95); M.adAzul = M.adAzul || mat(0x3a86c8, 0.8);
+  hplane('avGrama', 44, 44, 0, -0.02, 0, 4); hplane('adAreia', 5.6, 7.4, 0, 0, 0, 2); [-1, 1].forEach(x=>sBox('avCreme', 0.08, 0.02, 7.4, x*2.8, 0.005, 0)); sBox('avCreme', 5.6, 0.02, 0.08, 0, 0.005, 0);
+  // o parque em volta: o mesmo desenho repete dos dois lados, para os dois verem igual
+  const ceu = ctex(1024, 512, (g,W,H)=>{
+    const c = g.createLinearGradient(0, 0, 0, H); c.addColorStop(0, '#58bfe4'); c.addColorStop(0.8, '#d6f2f3'); g.fillStyle = c; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#ffffff'; [[170,120,0.9],[520,70,0.7],[850,150,0.8]].forEach(([x,y,s])=>[[0,0,40],[46,-16,48],[98,0,38],[50,14,44]].forEach(([a,b,r])=>{ g.beginPath(); g.arc(x + a*s, y + b*s, r*s, 0, 7); g.fill(); }));
+    [['#9ad28a',318,44,2,0.4],['#72b866',366,34,3,2]].forEach(([cor,y0,am,f,o])=>{ g.fillStyle = cor; g.beginPath(); g.moveTo(0, H); for(let x=0;x<=W;x+=16) g.lineTo(x, y0 - am*(0.5 + 0.5*Math.sin(x/W*Math.PI*2*f + o))); g.lineTo(W, H); g.fill(); });
+    [[60,1],[330,0.8],[440,1.1],[640,0.9],[930,1]].forEach(([x,s])=>{ g.fillStyle = '#8a5a34'; g.fillRect(x - 5*s, 352, 10*s, 50); g.fillStyle = '#4e9c4a'; [[0,-20,30],[-20,0,24],[20,0,24]].forEach(([a,b,r])=>{ g.beginPath(); g.arc(x + a*s, 345 + b*s, r*s, 0, 7); g.fill(); }); });
+    const tx = 760, ty = 400; for(let i=0;i<8;i++){ g.fillStyle = i%2 ? '#fff3da' : '#e5484d'; g.beginPath(); g.moveTo(tx, ty - 150); g.lineTo(tx - 100 + i*25, ty - 66); g.lineTo(tx - 75 + i*25, ty - 66); g.fill(); g.fillRect(tx - 85 + i*21.25, ty - 67, 22, 70); }
+  });
+  ceu.wrapS = THREE.RepeatWrapping; ceu.repeat.x = 4; const pano = new THREE.Mesh(new THREE.CylinderGeometry(14, 14, 11, 48, 1, true), new THREE.MeshBasicMaterial({ map:ceu, side:THREE.BackSide, fog:false })); pano.material.color.setScalar(0.86); pano.position.y = 3.7; Z.add(pano);
+  // muretas: tijolões creme e azuis; a tampa ganha a cor de quem está atrás
+  AD.lados = [1, -1].map(s=>{
+    const z = s*(AD_Z - 0.45), tampa = new THREE.Mesh(boxG(4.5, 0.07, 0.34), new THREE.MeshStandardMaterial({ roughness:0.6 })); tampa.position.set(0, AD_MUR - 0.035, z); tampa.castShadow = true; Z.add(tampa);
+    [0, 1].forEach(l=>{ for(let i=0;i<7;i++) sBox((i + l)%2 ? 'avCreme' : 'adAzul', 0.6, 0.275, 0.24, (i - 3)*0.62, 0.145 + l*0.285, z); });
+    // lona que segura as bolas que passam: a de trás deste celular some para não tapar a câmera
+    const g = new THREE.Group(), lona = new THREE.Mesh(boxG(5.2, 2.5, 0.05), mat(0xf7f0df, 0.9)); lona.position.y = 1.35; lona.receiveShadow = true; g.add(lona); [-2.68, 2.68].forEach(x=>{ const p = new THREE.Mesh(boxG(0.14, 2.8, 0.14), M.avMad); p.position.set(x, 1.4, 0); p.castShadow = true; g.add(p); }); const v = new THREE.Mesh(boxG(5.5, 0.14, 0.16), M.avMad); v.position.y = 2.67; g.add(v);
+    g.position.z = -s*(AD_Z + 1.25); Z.add(g); return { tampa, lona:g };
+  });
+  // bandeirinhas e baldes de tinta nas laterais
+  const cores = FAMILIA.map(f=>parseInt(f.cor.slice(1), 16)), pecas = [];
+  [-1, 1].forEach(x=>{ [-1, 1].forEach(z=>sBox('avMad', 0.1, 2.7, 0.1, x*3.15, 1.35, z*3.4)); for(let i=0;i<13;i++){ const u = i/12, t = new THREE.BufferGeometry(), y = 2.55 - 0.45*4*u*(1 - u), z = -3.3 + 6.6*u; t.setAttribute('position', new THREE.Float32BufferAttribute([x*3.15,y,z - 0.17, x*3.15,y,z + 0.17, x*3.15,y - 0.34,z, x*3.15,y,z + 0.17, x*3.15,y,z - 0.17, x*3.15,y - 0.34,z], 3)); t.setAttribute('uv', new THREE.Float32BufferAttribute(new Array(12).fill(0), 2)); t.computeVertexNormals(); pecas.push(tint(t, cores[i%6])); }
+    [[-1.1,0],[-0.6,3],[0.1,1],[0.65,4],[1.15,2]].forEach(([z,c])=>{ addStatic('avCreme', xf(new THREE.CylinderGeometry(0.17, 0.14, 0.32, 18), x*3.2, 0.16, z)); pecas.push(tint(xf(new THREE.CylinderGeometry(0.155, 0.155, 0.02, 18), x*3.2, 0.322, z), cores[c])); }); });
+  const mi = pecas.map(g=>g.index ? g.toNonIndexed() : g); Z.add(new THREE.Mesh(mergeGeos(mi, true), new THREE.MeshStandardMaterial({ vertexColors:true, roughness:0.7 })));
+  // a mancha: um borrão com pingos, branco, que recebe a cor da tinta
+  AD.tex = ctex(256, 256, (g,W)=>{ g.clearRect(0, 0, W, W); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(128, 124, 56, 0, 7); g.fill();
+    for(let i=0;i<11;i++){ const a = i*0.571 + (i%3)*0.12, r = 58 + (i*37%31), t = 11 + (i*23%13), x = 128 + Math.cos(a)*r, y = 124 + Math.sin(a)*r; g.lineWidth = t*1.25; g.strokeStyle = '#ffffff'; g.lineCap = 'round'; g.beginPath(); g.moveTo(128, 124); g.lineTo(x, y); g.stroke(); g.beginPath(); g.arc(x, y, t, 0, 7); g.fill(); if(i%2){ g.beginPath(); g.arc(128 + Math.cos(a + 0.25)*(r + 30), 124 + Math.sin(a + 0.25)*(r + 30), 5 + i%4, 0, 7); g.fill(); } }
+    [[104,190,9],[140,206,11]].forEach(([x,y,r])=>{ g.fillRect(x - r*0.6, 150, r*1.2, y - 150); g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }); });
+  AD.manchas = Array.from({ length:18 }, ()=>{ const q = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ map:AD.tex, transparent:true, roughness:0.35, depthWrite:false, side:THREE.DoubleSide, polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-2 })); q.visible = false; Z.add(q); return q; }); AD.vez = 0;
+  AD.gotas = Array.from({ length:22 }, ()=>{ const q = new THREE.Mesh(new THREE.SphereGeometry(0.028, 8, 6), new THREE.MeshStandardMaterial({ roughness:0.35 })); q.visible = false; Z.add(q); return { q, t:9, v:new THREE.Vector3() }; });
+  // a mira
+  const tm = ctex(256, 256, (g,W)=>{ g.clearRect(0, 0, W, W); const c = W/2; [['#ffffff',30],['#1746a8',16]].forEach(([cor,l])=>{ g.strokeStyle = cor; g.lineWidth = l; g.beginPath(); g.arc(c, c, 98, 0, 7); g.stroke(); g.fillStyle = cor; g.beginPath(); g.arc(c, c, l*0.85, 0, 7); g.fill(); }); });
+  AD.mira = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), new THREE.MeshBasicMaterial({ map:tm, transparent:true, depthTest:false, depthWrite:false })); AD.mira.renderOrder = 20; Z.add(AD.mira);
+  AD.root = Z;
+}
+defineZone('tinta', { name:'Arena de tinta', build: buildTinta, camDist:4, bounds:{ minX:-3, maxX:3, minZ:-3, maxZ:3 },
+  light:{ hemi:0.62, sun:0.5, dir:[7,12,2], fog:[40,90] }, spawns:{ eu:[0, AD_Z, Math.PI] } });
+
+/* ---------- os bonecos ---------- */
+function adCarrega(p){                           // cópia própria do boneco: a do kart fica sentada no kart
+  const f = famDe(p); if(!f || !f.arq || !THREE.GLTFLoader || (AdBonecos[p] && AdBonecos[p].estado !== 'falhou')) return; const B = AdBonecos[p] = { estado:'vindo' };
+  new THREE.GLTFLoader().load(f.arq, gl=>{
+    const m = gl.scene, g = new THREE.Group(), h = new THREE.Group(), e = 0.86*(f.h || 1), b = {};
+    m.traverse(o=>{ if(o.isMesh){ o.castShadow = true; o.frustumCulled = false; if(o.material){ o.material.metalness = 0; o.material.roughness = Math.max(0.6, o.material.roughness); } } });
+    const idle = gl.animations.find(a=>a.name === 'idle'); if(idle){ const mx = new THREE.AnimationMixer(m); mx.clipAction(idle).play(); mx.update(0); }
+    ['raiz','coluna','peito','pescoco','cabeca','braco.L','braco.R','antebraco.L','antebraco.R','mao.L','mao.R','coxa.L','coxa.R','canela.L','canela.R','pe.L','pe.R'].forEach(n=>{ b[n.replace('.','')] = m.getObjectByName(n) || m.getObjectByName(n.replace('.','')); });
+    h.add(m); h.scale.setScalar(e); g.add(h); g.updateMatrixWorld(true);
+    if(!idle) [['L', 1], ['R', -1]].forEach(([s, x])=>{ b['braco' + s].rotateY(x*Math.PI/2); b['antebraco' + s].rotateY(x*Math.PI/2); });
+    const pes = {}; ['L','R'].forEach(s=>{ pes[s] = b['pe' + s].getWorldPosition(new THREE.Vector3()); }); let fundo = 9, topo = 0; const v = new THREE.Vector3();
+    m.traverse(o=>{ if(!o.isSkinnedMesh) return; const n = o.geometry.attributes.position.count; for(let i=0;i<n;i+=7){ o.boneTransform(i, v); v.applyMatrix4(o.matrixWorld); fundo = Math.min(fundo, v.y); topo = Math.max(topo, v.y); } }); if(fundo > 8) fundo = 0;
+    h.position.y = -fundo; ['L','R'].forEach(s=>{ pes[s].y -= fundo; }); const rest = Object.values(b).filter(Boolean).map(o=>[o, o.quaternion.clone()]);
+    Object.assign(B, { estado:'pronto', g, h, b, rest, pes, y0:-fundo, alto:topo - fundo, med:{ braco:b.antebracoL.position.length()*e, ante:(b.maoL.position.length() + 0.05)*e, coxa:b.canelaL.position.length()*e, canela:b.peL.position.length()*e } });
+  }, undefined, ()=>{ B.estado = 'falhou'; });
+}
+function adGira(b, q){ b.getWorldQuaternion(_dQ); _dQ.premultiply(q); b.parent.getWorldQuaternion(_dQ2); b.quaternion.copy(_dQ2.invert().multiply(_dQ)); b.updateMatrixWorld(true); }
+function adQuadro(t, L){ let i = 0; while(i < L.length - 2 && t > L[i + 1][0]) i++; let u = clamp((t - L[i][0])/(L[i + 1][0] - L[i][0]), 0, 1); u = u*u*(3 - 2*u); return L[i].slice(1).map((v, j)=>v + (L[i + 1][j + 1] - v)*u); }
+/* [tempo, giro do tronco, mão direita a partir do ombro: lado, altura, frente, e quanto a palma vira] */
+const AD_JOGA = [[0, 0,-0.03,-0.03,0.2,0],[0.1, -0.55,-0.17,0.12,-0.1,0.6],[0.18, 0.35,-0.02,0.2,0.24,1],[0.34, 0.5,0.14,-0.12,0.24,1],[0.66, 0,-0.03,-0.03,0.2,0]];
+function adPose(F, dt){                          // os cinco bonecos da família, osso a osso
+  const B = AdBonecos[F.papel], b = B.b, g = B.g, ab = F.ab, T = elapsed; B.rest.forEach(([o, q])=>o.quaternion.copy(q));
+  g.position.set(F.x, F.pulo, F.z); g.rotation.set(0, F.yaw, 0); B.h.position.y = B.y0 - ab*Math.max(0, B.alto - 0.62); g.updateMatrixWorld(true);
+  const Q = g.getWorldQuaternion(new THREE.Quaternion()), W = (x, y, z)=>new THREE.Vector3(x, y, z).applyQuaternion(Q), P = v=>g.localToWorld(v.clone()), M2 = B.med, resp = Math.sin(T*2.2 + F.i)*0.012;
+  [['coluna', 0.03 + resp + 0.3*ab], ['peito', 0.05 + resp + 0.4*ab], ['pescoco', 0.08 + 0.25*ab], ['cabeca', F.triste ? 0.5 : 0.02 + 0.2*ab]].forEach(([n, z])=>{ if(b[n]) duplaAponta(b[n], W(0, 1, z).normalize()); });          // a tia não tem o osso do pescoço
+  ['L','R'].forEach(s=>{ const x = s === 'L' ? 1 : -1; duplaAlcanca(b['coxa' + s], b['canela' + s], M2.coxa, M2.canela, P(B.pes[s]), W(0.3*x*ab, 0.15, 1)); b['pe' + s].updateMatrixWorld(true); });
+  const L = M2.braco + M2.ante, esc = L/0.36, [gi, x, y, z, vira] = adQuadro(F.tiro ? F.tiro.t : 9, AD_JOGA), up = W(0, 1, 0);
+  if(!F.festa) ['coluna','peito'].forEach(n=>b[n] && adGira(b[n], new THREE.Quaternion().setFromAxisAngle(up, gi*0.5)));
+  const om = s=>b['braco' + s].getWorldPosition(new THREE.Vector3());
+  if(F.festa) ['L','R'].forEach(s=>{ const k = s === 'L' ? 1 : -1; duplaAlcanca(b['braco' + s], b['antebraco' + s], M2.braco, M2.ante, om(s).add(W(k*0.16*esc*0.6, 0.93*L, 0.04)), W(k, 0, -0.2)); });
+  else {
+    duplaAlcanca(b.bracoR, b.antebracoR, M2.braco, M2.ante, F.triste || !F.bolas ? om('R').add(W(-0.1, -0.9*L, 0.05)) : om('R').add(W(x*esc*0.85, y*esc*0.85, z*esc*0.85)), W(-0.7, -0.7, -0.2));
+    duplaAlcanca(b.bracoL, b.antebracoL, M2.braco, M2.ante, om('L').add(ab > 0.4 ? W(0.05, -0.1*L, 0.5*L) : W(0.1, -0.86*L, 0.12)), W(0.7, -0.5, -0.4));
+  }
+  b.maoR.updateWorldMatrix(true, false); b.maoR.getWorldPosition(F.mao); b.maoR.getWorldQuaternion(_dQ); F.mao.add(_dC.set(0, 0.075*B.h.scale.x, 0).applyQuaternion(_dQ)).addScaledVector(W(0, 0.35, 1), 0.03);
+}
+function adPoeBella(F, dt){ avatar.position.set(F.x, F.pulo, F.z); avatar.rotation.set(0, F.yaw, 0); avatarRig.state.celebrate = F.festa ? 0.3 : 0; animateCharacter(avatarRig, dt, 0, {});
+  if(!(typeof useIzabella === 'function' && useIzabella()) && avatarRig.arms){ if(F.ab > 0.03) exercisePose(avatarRig, 'squat', 0.5*F.ab, 0); const D = avatarRig.arms[1], [x, e] = adQuadro(F.tiro ? F.tiro.t : 9, [[0,-0.95,-1.7],[0.1,-2.5,-1.9],[0.18,-1.75,-0.25],[0.34,-0.7,-0.3],[0.66,-0.95,-1.7]]); if(!F.festa){ D.sh.rotation.x = x; D.el.rotation.x = e; } avatar.updateMatrixWorld(true); D.hand.getWorldPosition(F.mao); F.mao.y += 0.02; } }
+function adAnim(dt){                             // a Izabella: tronco, pernas e braço direito
+  if(!AD.active) return false; const F = adBella(); if(!F) return true;
+  const X = Iza.actions, H = Iza.holder; H.position.set(0, 0, 0); H.quaternion.identity(); pegaPrepara();
+  if(F.festa){ izaPlay('jump', 0.15); if(X.jump){ X.jump.paused = false; X.jump.setEffectiveTimeScale(1.1); } }
+  else if(F.ab > 0.04 && X.squat){ izaPlay('squat', 0.06); X.squat.paused = true; X.squat.time = X.squat.getClip().duration*0.5*F.ab; H.position.y = -0.56*F.ab; }
+  else { izaPlay('idle', 0.12); if(X.idle){ X.idle.paused = false; X.idle.setEffectiveTimeScale(1); } }
+  Iza.mixer.update(dt); Pega.dedos.forEach(D=>D.rest.forEach(([b, q])=>b.quaternion.copy(q))); avatar.updateMatrixWorld(true);
+  const D = Pega.dedos[1], Q = avatar.getWorldQuaternion(new THREE.Quaternion()), W = (x, y, z)=>new THREE.Vector3(x, y, z).applyQuaternion(Q), up = W(0, 1, 0);
+  if(F.triste && Pega.cabeca){ Pega.cabeca.getWorldQuaternion(_pq[2]); ossoGira(Pega.cabeca, new THREE.Quaternion().setFromAxisAngle(W(1, 0, 0), 0.4).multiply(_pq[2])); }
+  if(F.festa || F.triste || F.ab > 0.5){ D.ha.getWorldPosition(F.mao); return true; }
+  const [gi, x, y, z, vira] = adQuadro(F.tiro ? F.tiro.t : 9, AD_JOGA);
+  ['Spine01','Spine02'].forEach(n=>{ const b = H.getObjectByName(n); if(b) ossoGira(b, new THREE.Quaternion().setFromAxisAngle(up, gi*0.5).multiply(b.getWorldQuaternion(new THREE.Quaternion()))); });
+  bracoIK(D, D.up.getWorldPosition(new THREE.Vector3()).add(W(x, y, z)), W(-0.7, -0.7, -0.2), W(0, 0, -1).lerp(W(1, 0, 0), vira).normalize(), null);
+  if(F.segura){ const w = [0.55, 0.6, 0.4]; D.dd.forEach(o=>o.forEach((b, j)=>b.quaternion.multiply(_pq[0].setFromAxisAngle(_pv[0].set(1, 0, 0), w[j])))); }
+  D.ha.updateMatrixWorld(true); D.ha.getWorldQuaternion(_pq[1]); D.ha.getWorldPosition(F.mao); F.mao.addScaledVector(_pv[1].set(0, 1, 0).applyQuaternion(_pq[1]), 0.07).addScaledVector(_pv[2].set(0, 0, 1).applyQuaternion(_pq[1]), 0.06); if(F.bola) F.bola.position.copy(F.mao);
+  return true;
+}
+
+/* ---------- a tinta ---------- */
+function adMancha(x, y, z, cor, r){ const q = AD.manchas[AD.vez++ % AD.manchas.length]; q.material.color.copy(cor); q.position.set(x, y, z); q.rotation.set(0, 0, Math.random()*0.8 - 0.4); q.scale.set((Math.random() < 0.5 ? -1 : 1)*r, r, 1); q.visible = true; }
+function adPingos(p, cor, n){ AD.gotas.slice(0, n).forEach(f=>{ f.t = 0; f.q.visible = true; f.q.material.color.copy(cor); f.q.position.copy(p); f.v.set((Math.random() - 0.5)*2.6, 0.4 + Math.random()*2, (Math.random() - 0.5)*2.2); f.q.scale.setScalar(0.6 + Math.random()*0.9); }); }
+/* mancha na roupa: recorta os pedacinhos do corpo que ficam de frente para a bola e pinta por cima, preso nos mesmos ossos */
+function adDecalque(raiz, p, para, r, cor){
+  const n = para.clone().normalize(), u = new THREE.Vector3(0, 1, 0).cross(n).normalize(), w = n.clone().cross(u), v = new THREE.Vector3(), alvo = []; raiz.updateMatrixWorld(true); raiz.traverseVisible(o=>{ if(o.isSkinnedMesh && !o.userData.tinta && o.geometry.attributes.skinIndex) alvo.push(o); });
+  alvo.forEach(o=>{
+    const G = o.geometry, A = G.attributes, N = A.position.count, I = G.index, c = new Float32Array(N*3); for(let i=0;i<N;i++){ o.boneTransform(i, v); v.applyMatrix4(o.matrixWorld).sub(p); c[i*3] = v.dot(u); c[i*3+1] = v.dot(w); c[i*3+2] = v.dot(n); }
+    const vs = [], T = I ? I.count : N; for(let t=0;t<T;t+=3){ const a = I ? I.getX(t) : t, b = I ? I.getX(t+1) : t + 1, d = I ? I.getX(t+2) : t + 2, dentro = i=>Math.abs(c[i*3]) < r && Math.abs(c[i*3+1]) < r && Math.abs(c[i*3+2]) < 0.34; if(!dentro(a) && !dentro(b) && !dentro(d)) continue;
+      const nz = (c[b*3] - c[a*3])*(c[d*3+1] - c[a*3+1]) - (c[b*3+1] - c[a*3+1])*(c[d*3] - c[a*3]); if(nz > 0) vs.push(a, b, d); }
+    if(!vs.length) return; const K = vs.length, pos = new Float32Array(K*3), nor = new Float32Array(K*3), uv = new Float32Array(K*2), si = new Uint16Array(K*4), sw = new Float32Array(K*4), g = new THREE.BufferGeometry();
+    vs.forEach((i, k)=>{ pos.set([A.position.getX(i), A.position.getY(i), A.position.getZ(i)], k*3); if(A.normal) nor.set([A.normal.getX(i), A.normal.getY(i), A.normal.getZ(i)], k*3); uv.set([0.5 + c[i*3]/(2*r), 0.5 + c[i*3+1]/(2*r)], k*2); si.set([A.skinIndex.getX(i), A.skinIndex.getY(i), A.skinIndex.getZ(i), A.skinIndex.getW(i)], k*4); const s = [A.skinWeight.getX(i), A.skinWeight.getY(i), A.skinWeight.getZ(i), A.skinWeight.getW(i)], q = s[0] + s[1] + s[2] + s[3] || 1; sw.set(s.map(z=>z/q), k*4); });
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4));
+    const m = new THREE.SkinnedMesh(g, new THREE.MeshStandardMaterial({ map:AD.tex, color:cor, transparent:true, roughness:0.35, metalness:0, skinning:true, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-4, polygonOffsetUnits:-4 }));
+    m.userData.tinta = true; m.frustumCulled = false; m.renderOrder = 5; m.position.copy(o.position); m.quaternion.copy(o.quaternion); m.scale.copy(o.scale); m.bind(o.skeleton, o.bindMatrix); m.bindMode = o.bindMode; o.parent.add(m); AD.decalques.push(m);
+  });
+}
+function adLimpaTinta(){ AD.decalques.splice(0).forEach(m=>{ if(m.parent) m.parent.remove(m); m.geometry.dispose(); m.material.dispose(); }); AD.manchas.forEach(q=>{ q.visible = false; }); AD.gotas.forEach(f=>{ f.t = 9; f.q.visible = false; }); }
+function adAcerta(F, dono, x, y){                // F levou a bola: mancha na roupa e pingos
+  const cor = adCor(dono.papel), s = F === AD.eu ? -1 : 1, bella = F.papel === 'bella', p = new THREE.Vector3(clamp(x, F.x - 0.1, F.x + 0.1), bella ? clamp(y, 0.66, 0.74) : clamp(y, F.alto*0.56, F.alto*0.68), F.z), n = new THREE.Vector3(0, 0, s); adDecalque(bella ? avatar : AdBonecos[F.papel].g, p, n, bella ? 0.19 : 0.24, cor); p.z += s*0.18; adPingos(p, cor, 22); lutaSom(260, 0.22, 0.22); F.dor = 0.5;
+}
+
+/* ---------- entrada e saída ---------- */
+function adConvida(){ const D = Dupla, id = D.corrida + 1, L = D.links.find(l=>l.on && l.papel); if(!D.host || !L) return; L.corre = id; const ps = [D.papel, L.papel]; duplaManda({ t:'aj', id, ps }, L); adVai(id, ps); }
+function adVai(id, ps){                          // os dois celulares entram na arena
+  const D = Dupla; Object.assign(D, { jogo:'alvo', corrida:id, pilotos:ps, pronto:{}, denovo:{}, etapa:'corrida' }); ps.forEach(adCarrega);
+  ['kart-dupla-modal','alvo-nivel-modal','alvo-modal'].forEach(closeModal); if(Alvo.active) alvoEnd(); if(AD.active) adEnd();
+  let vezes = 0; (function vai(){ if(!D.on || D.corrida !== id) return; if(traveling){ if(vezes++ < 40) setTimeout(vai, 200); return; } adEntra(id); })();
+}
+function adEntra(id){
+  const D = Dupla, t0 = performance.now(), falha = txt=>{ $('fade').classList.remove('on'); traveling = false; if(txt) showToast(txt, 'info'); if(D.corrida === id) duplaSai(); };
+  traveling = true; $('fade-text').textContent = 'Entrando na arena de tinta…'; $('fade').classList.add('on'); Audio1.door();
+  setTimeout(function abre(){
+    if(!D.on || D.corrida !== id){ falha(''); return; } const est = D.pilotos.map(p=>AdBonecos[p] ? AdBonecos[p].estado : 'pronto');
+    if(est.includes('falhou') || performance.now() - t0 > 20000){ falha('Não consegui carregar os bonecos. Confira a internet.'); return; }
+    if(est.includes('vindo')){ setTimeout(abre, 150); return; }
+    activateZone('tinta', 'eu'); adMonta();
+    setTimeout(()=>{ $('fade').classList.remove('on'); traveling = false; if(!D.on || !AD.active) return; D.pronto.eu = true; if(D.host) duplaVai(); else { duplaManda({ t:'pronto', id }); if(D.vaiId === id) duplaLargada(); } }, 260);
+  }, 420);
+}
+function adNovo(papel, i, lado){
+  const B = AdBonecos[papel]; let bola = new THREE.Mesh(new THREE.SphereGeometry(0.065, 18, 12), new THREE.MeshStandardMaterial({ color:adCor(papel), roughness:0.35 })); bola.castShadow = true; AD.root.add(bola);
+  return { papel, i, lado, z:lado*AD_Z, x:0, yaw:lado > 0 ? Math.PI : 0, alto:B ? B.alto : 1.3, bolas:AD_BOLAS, ab:0, abaixa:null, livre:0, tiro:null, pontos:0, acertos:0, desvios:0, dor:0, pulo:0, mao:new THREE.Vector3(0, 1, lado*AD_Z), bola };
+}
+function adMonta(){
+  const D = Dupla, i = D.pilotos.indexOf(D.papel); AD.active = true; document.body.classList.add('alvo', 'ad'); closeCartPanel(); $('interact-prompt').classList.remove('show'); adLimpaTinta();
+  AD.eu = adNovo(D.papel, i, 1); AD.ele = adNovo(adOutro(), 1 - i, -1); [AD.eu, AD.ele].forEach((F, k)=>{ const B = AdBonecos[F.papel]; if(B) AD.root.add(B.g); AD.lados[k].tampa.material.color.copy(adCor(F.papel)); });
+  AD.lados[1].lona.visible = false; avatar.visible = !!adBella(); avatarRig.state.celebrate = 0; if(typeof izaSetGear === 'function') izaSetGear([]);
+  if(avatar.visible){ avatar.position.set(0, 0, adBella().z); avatar.rotation.set(0, adBella().yaw, 0); avatar.updateMatrixWorld(true); }
+  if(IS_MOBILE){ $('camera-touch-zone').style.display = 'none'; $('interact-btn-mobile').style.display = 'none'; $('joystick-zone').style.display = 'block'; }
+  Object.assign(AD, { estado:'espera', n:0, t:0, t0:performance.now(), mx:0, my:1.1, mvx:0, mvy:0, voos:[], golpes:[], juiz:0, q:null, k:0, vazio:0, venc:'', mostrou:false, premio:0, cam:null, usadas:new Set(), niv:0, fov0:camera.fov, conta:-1 });
+  camera.fov = AD_FOV; camera.updateProjectionMatrix(); adHud(true); alvoMsg('Esperando o outro celular…', 999); AD.msgT = 999;
+}
+function adEnd(){
+  if(!AD.active) return; AD.active = false; AD.estado = ''; clearTimeout(AD.juiz); AD.juiz = 0; adFechaPergunta(); adLimpaTinta(); AD.voos.forEach(v=>AD.root.remove(v.m)); AD.voos = [];
+  [AD.eu, AD.ele].forEach(F=>{ AD.root.remove(F.bola); const B = AdBonecos[F.papel]; if(B) AD.root.remove(B.g); }); AD.lados.forEach(l=>{ l.lona.visible = true; });
+  camera.fov = AD.fov0; camera.updateProjectionMatrix(); document.body.classList.remove('alvo', 'ad', 'ad-fim'); $('alvo-msg').classList.remove('show'); $('ad-tinta').classList.remove('show'); $('ad-conta').classList.remove('show'); closeModal('alvo-modal'); $('am-outro').style.display = $('am-again').style.display = ''; $('am-again').disabled = false; Alvo._pode = null;
+  avatar.visible = true; avatar.rotation.set(0, 0, 0); avatar.position.y = 0; avatarRig.state.celebrate = 0; Player.vx = Player.vz = 0; if(Pega.dedos) Pega.dedos.forEach(D=>D.rest.forEach(([b, q])=>b.quaternion.copy(q))); showMobileControls(true);
+}
+function adExit(){ if(!AD.active || traveling) return; Audio1.click(); duplaSai(); adEnd(); travel('games', 'alvos', 'Voltando para a sala de games…'); }
+function adMsg(txt, s, cor){ alvoMsg(txt, s, cor); AD.msgT = s || 1; }
+function adHud(tudo){
+  const A = AD, lado = F=>{ const f = famDe(F.papel); return `<img src="icons/pilotos/${F.papel}.webp" alt=""><div><b>${F === A.eu ? 'Você' : f.nome}</b><span class="ad-pts" role="img" aria-label="${F.pontos} de ${AD_META}">${[0,1,2].map(i=>`<i class="${i < F.pontos ? 'on' : ''}"></i>`).join('')}</span></div>`; };
+  if(tudo) [['ad-eu', A.eu], ['ad-ele', A.ele]].forEach(([id, F])=>{ const e = $(id); e.style.setProperty('--cor', famDe(F.papel).cor); e.innerHTML = lado(F); });
+  $('ad-rod').textContent = A.n ? 'Rodada ' + A.n : 'Bola de tinta'; const n = A.eu.bolas; if(A._b !== n || tudo){ A._b = n; $('ad-bolas').style.setProperty('--cor', famDe(A.eu.papel).cor); $('ad-bolas').innerHTML = [0,1,2].map(i=>`<i class="${i < n ? '' : 'foi'}"></i>`).join(''); $('ad-bolas').setAttribute('aria-label', n + ' bolas'); }
+}
+
+/* ---------- rodadas ---------- */
+function adRodada(n){
+  const A = AD; if(!A.active || n <= A.n) return; clearTimeout(A.juiz); A.voos.forEach(v=>A.root.remove(v.m)); adFechaPergunta();
+  Object.assign(A, { n, estado:'conta', t:0, t0:performance.now(), voos:[], golpes:[], juiz:0, conta:-1, vazio:0, pressa:false }); [A.eu, A.ele].forEach(F=>Object.assign(F, { bolas:AD_BOLAS, abaixa:null, livre:0, tiro:null, dor:0, festa:false, triste:false, prox:0 }));
+  $('ad-tinta').classList.remove('show'); adMsg(''); adHud(true);
+}
+function adPasso(F, t){                          // passinhos para os lados: contas iguais nos dois celulares
+  if(t <= 0) return 0; const h = k=>{ const s = Math.sin((k + 1)*12.9898 + (Dupla.corrida*7 + AD.n)*78.233 + F.i*37.719)*43758.5453; return s - Math.floor(s); }, P = k=>k < 0 ? 0 : ((k + (h(k + 50) > 0.72 ? 1 : 0))%2 ? 1 : -1)*(0.2 + 0.85*h(k)), D = 1.9, k = Math.floor(t/D), u = clamp((t - k*D)/1.05, 0, 1), a = P(k - 1), b = P(k); return a + (b - a)*u*u*(3 - 2*u);
+}
+function adPode(){ const A = AD, F = A.eu; return A.active && A.estado === 'joga' && !A.q && F.bolas > 0 && !F.abaixa && F.ab < 0.25 && adAgora() >= F.prox && !isAnyModalOpen(); }
+function adLanca(){
+  const A = AD, F = A.eu; if(!adPode()) return; const t = adAgora(), voo = A.pressa ? AD_RAPIDA : AD_VOO, k = ++A.k; F.bolas--; F.prox = t + AD_RITMO; adJoga(F, k, A.mx, A.my, voo, 0); adManda({ t:'ab', k, x:+A.mx.toFixed(3), y:+A.my.toFixed(3), v:voo }); adHud(); if(!F.bolas) A.vazio = 0.9;
+}
+function adJoga(F, k, x, y, voo, atraso){ F.tiro = { t:0, t0:performance.now() - atraso*1000 }; AD.voos.push({ F, k, x, y, z:-F.z, voo, t0:performance.now() - atraso*1000, solto:false, m:null, de:new THREE.Vector3() }); lutaSom(F === AD.eu ? 700 : 480, 0.12, 0.05); }
+function adAbaixa(on){
+  const A = AD, F = A.eu; if(!A.active || !F) return; const t = adAgora();
+  if(on){ if(A.estado !== 'joga' || A.q || F.abaixa || t < F.livre || isAnyModalOpen()) return; F.abaixa = { t, solta:false }; F.tiro = F.tiro && F.tiro.t < AD_ARMA ? F.tiro : null; adManda({ t:'aq', on:1 }); lutaSom(620, 0.1, 0.04); }
+  else if(F.abaixa && !A.q) F.abaixa.solta = true;
+}
+function adLevanta(){ const F = AD.eu; if(!F.abaixa) return; F.abaixa = null; F.livre = adAgora() + AD_BAIXO.folga; adManda({ t:'aq', on:0 }); }
+function adChega(v){                             // a bola chegou na linha do outro lado
+  const A = AD, F = v.F === A.eu ? A.ele : A.eu, meu = F === A.eu, cor = adCor(v.F.papel); v.feito = true;
+  if(!meu){                                      // a minha bola: quem decide é o outro celular; aqui só mostro o caminho dela
+    if(v.y < AD_MUR){ adBateMureta(v, F, cor); return; } v.some = !(F.ab > 0.5) && Math.abs(v.x - F.x) < AD_LARGO + 0.08 && v.y < F.alto + 0.1; if(!v.some) v.segue = true; else { v.m.visible = false; v.fim = performance.now() + 700; } return;
+  }
+  const dx = Math.abs(v.x - F.x); let r = 'fora';
+  if(v.y < AD_MUR){ adBateMureta(v, F, cor); r = 'mureta'; } else if(dx < AD_LARGO && v.y < F.alto + 0.05){ if(F.ab > 0.5) r = 'abaixou'; else if(A.estado === 'joga') r = 'sim'; }
+  if(r === 'sim'){ const t = +adAgora().toFixed(3); v.m.visible = false; v.fim = 0; adManda({ t:'ar', k:v.k, r, c:t, x:v.x, y:v.y }); adFerido(F, v.F, v.x, v.y, t); return; }
+  if(r === 'abaixou'){ F.desvios++; if(A.estado === 'joga' && !A.q) adMsg('Abaixou a tempo!', 0.9, 'ok'); }
+  adManda({ t:'ar', k:v.k, r }); if(r !== 'mureta') v.segue = true;
+}
+function adBateMureta(v, F, cor){ const s = F === AD.eu ? -1 : 1, z = F.z - F.lado*0.45 + s*0.125; adMancha(clamp(v.x, -2.1, 2.1), clamp(v.y, 0.22, AD_MUR - 0.24), z, cor, 0.42); adPingos(v.m.position, cor, 10); v.m.visible = false; v.fim = 0; lutaSom(180, 0.14, 0.12); }
+function adFerido(F, dono, x, y, t){             // alguém levou tinta: para tudo e quem criou decide
+  const A = AD; if(A.golpes.some(g=>g.F === F)) return; A.golpes.push({ F, t }); adAcerta(F, dono, x, y); if(A.estado === 'joga'){ A.estado = 'julga'; A.t = 0; adFechaPergunta(); }
+  if(F === A.eu){ const e = $('ad-tinta'); e.style.setProperty('--cor', famDe(dono.papel).cor); e.classList.remove('show'); void e.offsetWidth; e.classList.add('show'); }
+  if(Dupla.host && !A.juiz) A.juiz = setTimeout(()=>{ A.juiz = 0; if(!A.active || A.estado !== 'julga') return; const g = A.golpes.slice().sort((a, b)=>a.t - b.t)[0], venc = g.F === A.eu ? A.ele : A.eu; venc.pontos++; adManda({ t:'av', v:venc.papel, p:[A.eu.pontos, A.ele.pontos] }); adPonto(venc); }, clamp(Dupla.rtt*1000 + 80, 150, 600));      // espera um instante: a bola do outro pode ter chegado antes
+}
+function adPonto(venc){
+  const A = AD, perde = venc === A.eu ? A.ele : A.eu, meu = venc === A.eu; A.estado = 'ponto'; A.t = 0; venc.acertos++; venc.festa = true; perde.triste = true; [A.eu, A.ele].forEach(F=>{ F.abaixa = null; F.tiro = null; }); adHud(true);
+  meu ? Audio1.correct() : Audio1.wrong(); adMsg(A.golpes.length > 1 ? (meu ? 'Os dois acertaram, mas você foi mais rápido!' : 'Os dois acertaram, mas ' + DUPLA_NOME[venc.papel].toLowerCase().replace('bella', 'Bella') + ' foi mais rápido!') : meu ? pick(['Acertou! Ponto seu!', 'Que pontaria! Ponto seu!', 'Em cheio! Ponto seu!']) : 'Pegou em você! Ponto para ' + DUPLA_NOME[venc.papel].toLowerCase().replace('bella', 'Bella') + '.', 2.2, meu ? 'ok' : 'mal');
+  if(venc.pontos >= AD_META) A.venc = venc.papel;
+}
+function adFim(){
+  const A = AD, ganhei = A.venc === A.eu.papel; Object.assign(A, { estado:'fim', t:0, mostrou:false, premio:ganhei ? 20 : 10 }); GameState.points += A.premio; updateHUD(); saveState(); Audio1.complete(); [A.eu, A.ele].forEach(F=>{ F.festa = F.papel === A.venc; F.triste = !F.festa; F.x = 0.5; F.z = F.lado*0.62; }); A.lados[1].lona.visible = true; document.body.classList.add('ad-fim'); $('ad-tinta').classList.remove('show'); A.voos.forEach(v=>v.m && A.root.remove(v.m)); A.voos = [];
+  adMsg(ganhei ? 'Você venceu!' : DUPLA_NOME[A.venc] + ' venceu!', 2, 'ok');
+}
+function adResultado(){
+  const A = AD, D = Dupla; if(!A.active || A.estado !== 'fim' || !A.mostrou) return; const nome = DUPLA_NOME[A.ele.papel];
+  $('am-title').textContent = A.venc === A.eu.papel ? 'Você venceu!' : nome + ' venceu!';
+  $('am-body').innerHTML = `<div class="stats"><div class="stat"><b>${A.premio}</b><span>estrelas</span></div><div class="stat"><b>${A.eu.pontos} a ${A.ele.pontos}</b><span>placar</span></div><div class="stat"><b>${A.eu.desvios}</b><span>${A.eu.desvios === 1 ? 'bola desviada' : 'bolas desviadas'}</span></div></div><p class="km-say">${!D.on ? 'O outro celular não está mais ligado.' : D.denovo.eu ? 'Esperando o outro celular querer jogar de novo…' : D.denovo.outro ? nome + ' quer jogar de novo!' : A.eu.pontos + A.ele.pontos === 5 ? 'Foi por pouco! Que partida!' : 'Agora é hora de lavar a roupa!'}</p>`;
+  $('am-outro').style.display = 'none'; $('am-again').style.display = D.on ? '' : 'none'; $('am-again').disabled = !!D.denovo.eu; openModal('alvo-modal');
+}
+function adDeNovo(){ const D = Dupla; Audio1.click(); if(!D.on || D.denovo.eu) return; D.denovo.eu = true; duplaManda({ t:'denovo', id:D.corrida }); adResultado(); duplaDeNovo(); }
+
+/* ---------- a pergunta que vale mais bolas ---------- */
+function adPergunta(){                           // a Bella recebe as do nível fácil e médio; os adultos, as difíceis
+  const A = AD, F = A.eu, n = F.papel === 'bella' ? A.niv++ % 2 : 2; let q, g = 0; do { q = Math.random() < 0.5 ? alvoConta(n) : alvoPalavra(n); q.k = q.k || q.t; } while(A.usadas.has(q.k) && g++ < 40); A.usadas.add(q.k); A.q = q; q.op = shuffle([q.c].concat(q.e.slice(0, 3)));
+  F.abaixa = F.abaixa || { t:adAgora() }; F.abaixa.preso = true; adManda({ t:'aq', on:1, p:1 });          // escondido enquanto responde
+  $('ad-q').textContent = q.t; $('ad-op').innerHTML = q.op.map((o, i)=>`<button type="button" data-o="${i}">${o}</button>`).join(''); document.body.classList.add('ad-perg'); adMsg(''); A.mvx = A.mvy = 0;
+}
+function adResponde(i){
+  const A = AD, q = A.q, b = $('ad-op').children[i]; if(!q || !b || b.disabled || q.ok) return;
+  if(q.op[i] !== q.c){ b.disabled = true; b.classList.add('mal'); Audio1.wrong(); return; }
+  q.ok = true; b.classList.add('ok'); Audio1.correct(); setTimeout(()=>{ if(A.q !== q) return; adFechaPergunta(); if(A.estado !== 'joga') return; A.eu.bolas = AD_BOLAS; adHud(); adLevanta(); adMsg('Mais 3 bolas!', 1, 'ok'); }, 350);
+}
+function adFechaPergunta(){ AD.q = null; AD.vazio = 0; document.body.classList.remove('ad-perg'); }
+
+/* ---------- recados do outro celular ---------- */
+function adEvento(m, L){
+  const A = AD, D = Dupla, ele = A.ele; if(!A.active || m.id !== D.corrida) return; const F = Number.isFinite;
+  if(m.t === 'an'){ if(!D.host && m.n >= 1 && m.n <= 2*AD_META - 1) adRodada(m.n); return; }
+  if(m.n !== A.n) return;
+  if(m.t === 'ab'){ if(A.estado === 'joga' && F(m.x) && F(m.y) && F(m.k)){ ele.abaixa = null; ele.bolas = Math.max(0, ele.bolas - 1); adJoga(ele, m.k, -clamp(m.x, -3, 3), clamp(m.y, 0, 3), clamp(+m.v || AD_VOO, 0.5, 1.2), clamp(L.rtt/2, 0, 0.35)); } }          // desconta o tempo que o recado levou, para a bola chegar junto nos dois
+  else if(m.t === 'aq'){ ele.abaixa = m.on ? { t:adAgora() } : null; if(m.p && A.estado === 'joga' && !A.q) adMsg((ele.papel === 'bella' ? 'A Bella' : DUPLA_NOME[ele.papel]) + ' foi buscar mais bolas!', 1.6); if(!m.on && !ele.bolas) ele.bolas = AD_BOLAS; }
+  else if(m.t === 'ar'){
+    const v = A.voos.find(q=>q.F === A.eu && q.k === m.k); if(m.r === 'sim'){ if(v){ v.m && (v.m.visible = false); v.feito = true; v.segue = false; v.fim = 0; } adFerido(ele, A.eu, F(m.x) ? -m.x : ele.x, F(m.y) ? m.y : 1, F(m.c) ? m.c : adAgora()); }
+    else { if(v && v.some && m.r !== 'mureta'){ v.some = false; v.segue = true; v.fim = 0; v.m.visible = true; } if(A.estado === 'joga' && !A.q && m.r === 'abaixou'){ ele.desvios++; adMsg((ele.papel === 'bella' ? 'A Bella' : DUPLA_NOME[ele.papel]) + ' abaixou!', 0.9); } }
+  }
+  else if(m.t === 'av' && !D.host && A.estado !== 'ponto' && A.estado !== 'fim' && Array.isArray(m.p) && D.pilotos.includes(m.v)){ A.ele.pontos = clamp(m.p[0] | 0, 0, AD_META); A.eu.pontos = clamp(m.p[1] | 0, 0, AD_META); adPonto(m.v === A.eu.papel ? A.eu : A.ele); }
+}
+
+/* ---------- a cada quadro ---------- */
+function updateAD(dt){
+  const A = AD, D = Dupla, eu = A.eu, ele = A.ele, agora = performance.now(), parado = isAnyModalOpen(); A.t += dt; if(A.msgT > 0){ A.msgT -= dt; if(A.msgT <= 0) alvoMsg(''); }
+  if(!D.on && A.estado !== 'fim' && !traveling){ adExit(); return; }
+  // sequência
+  if(A.estado === 'conta'){ const s = (agora - A.t0)/1000, n = Math.floor(s/0.65); if(n !== A.conta && n <= 3){ A.conta = n; const e = $('ad-conta'); e.textContent = n < 3 ? String(3 - n) : 'JÁ!'; e.classList.remove('show'); void e.offsetWidth; e.classList.add('show'); n < 3 ? Audio1.beep() : Audio1.correct(); } if(s >= 1.95){ A.estado = 'joga'; A.t = 0; A.t0 += 1950; if(A.n === 1) adMsg(IS_MOBILE ? 'Mire no outro boneco e lance. Abaixe da bola!' : 'Setas levam a mira, espaço lança e C abaixa.', 3.4); } }
+  else if(A.estado === 'joga'){ const t = adAgora(); if(!A.pressa && t > AD_PRESSA){ A.pressa = true; if(!A.q) adMsg('Agora a bola voa mais rápido!', 1.4); } if(A.vazio > 0 && (A.vazio -= dt) <= 0 && !A.q) adPergunta(); }
+  else if(A.estado === 'ponto'){ if(A.t > 2.5){ if(A.venc) adFim(); else if(D.host && !A.indo){ A.indo = true; const n = A.n + 1; duplaManda({ t:'an', id:D.corrida, n }); setTimeout(()=>{ A.indo = false; if(A.active && A.estado === 'ponto') adRodada(n); }, clamp(D.rtt*500, 0, 400)); } } }
+  else if(A.estado === 'fim' && !traveling && A.t > 2.4 && !parado){ A.mostrou = true; adResultado(); }
+  if(A.estado === 'conta') $('ad-conta').classList.toggle('show', true); else if(A.t > 0.6) $('ad-conta').classList.remove('show');
+  // os dois bonecos: passinhos, abaixar e arremesso
+  const t = A.estado === 'joga' ? adAgora() : 0;
+  if(eu.abaixa && !eu.abaixa.preso && !A.q){ const f = adAgora() - eu.abaixa.t; if((eu.abaixa.solta && f > AD_BAIXO.min) || f > AD_BAIXO.max) adLevanta(); }
+  [eu, ele].forEach(F=>{
+    if(A.estado === 'joga'){ const x = adPasso(F, t)*(F.i ? -1 : 1), vx = x - (F.xa === undefined ? x : F.xa); F.xa = x; F.anda = lerp(F.anda || 0, Math.min(1, Math.abs(vx)/Math.max(dt, 0.001)/0.5), Math.min(1, dt*8)); F.x = F.lado*x; } else { F.anda = 0; if(A.estado === 'conta' || A.estado === 'espera'){ F.x = lerp(F.x, 0, Math.min(1, dt*6)); F.xa = undefined; } }
+    F.passo = (F.passo || 0) + dt*9; F.dor = Math.max(0, F.dor - dt); const quer = F.abaixa ? 1 : 0; F.ab += clamp(quer - F.ab, -dt*7, dt*8.5); F.ab = clamp(F.ab, 0, 1);
+    F.pulo = F.festa && F.papel !== 'bella' ? Math.abs(Math.sin(elapsed*6))*0.12 : F.ab > 0.3 ? 0 : Math.abs(Math.sin(F.passo))*0.035*F.anda;
+    if(F.tiro){ F.tiro.t = (agora - F.tiro.t0)/1000; if(F.tiro.t > 0.66) F.tiro = null; }
+    const alvoX = F === eu ? A.mx : eu.x, reto = Math.atan2(alvoX - F.x + (F === eu ? 0.2 : -0.2), -2*F.z), base = A.estado === 'fim' ? Math.PI/2 + (F.lado > 0 ? 0.12 : -0.12) : reto; F.yaw = lerpAngle(F.yaw, base, Math.min(1, dt*(A.estado === 'fim' ? 5 : 10)));
+    F.segura = F.bolas > 0 && F.ab < 0.4 && !F.festa && !F.triste && (F.tiro ? F.tiro.t < AD_ARMA : true);
+    if(F.papel === 'bella') adPoeBella(F, dt); else adPose(F, dt); F.bola.visible = F.segura; F.bola.position.copy(F.mao);
+  });
+  // a mira
+  if((A.estado === 'joga' || A.estado === 'conta') && !A.q && !parado) adMira(dt); A.mira.visible = (A.estado === 'joga' || A.estado === 'conta') && !A.q && !parado; A.mira.position.set(A.mx, A.my, -AD_Z + 0.35); const pode = adPode(); A.mira.scale.setScalar(lerp(A.mira.scale.x, pode ? 1 : 0.75, Math.min(1, dt*12))); A.mira.material.opacity = eu.ab > 0.5 ? 0.35 : 1;
+  if(A._pode !== pode){ A._pode = pode; $('alvo-lanca').classList.toggle('espera', !pode); }
+  // as bolas no ar
+  let vindo = false;
+  A.voos.forEach(v=>{
+    const s = (agora - v.t0)/1000 - AD_ARMA; if(!v.solto){ if(s < 0) return; v.solto = true; v.de.copy(v.F.mao); v.m = new THREE.Mesh(v.F.bola.geometry, v.F.bola.material); v.m.castShadow = true; A.root.add(v.m); }
+    if(!v.feito){ const u = Math.min(1, s/v.voo), z = v.y < AD_MUR ? v.z + (v.z > 0 ? -0.58 : 0.58) : v.z; v.m.position.set(lerp(v.de.x, v.x, u), lerp(v.de.y, v.y, u) + 0.34*4*u*(1 - u), lerp(v.de.z, z, u)); v.m.scale.setScalar(1.15); if(v.F === ele && u > 0.12) vindo = true; if(u >= 1) adChega(v); }
+    else if(v.segue){                            // passou: continua até a lona e deixa a mancha lá
+      const d = v.z > 0 ? 1 : -1, u = (s - v.voo)/0.28; v.m.position.set(v.x + (v.x - v.de.x)*0.28*u, v.y - 0.32*u, v.z + d*1.2*u); if(u >= 1){ v.m.visible = false; v.segue = false; v.fim = 0; if(d < 0 && Math.abs(v.m.position.x) < 2.4 && v.m.position.y < 2.4){ adMancha(v.m.position.x, Math.max(0.35, v.m.position.y), -(AD_Z + 1.25) + 0.035, adCor(v.F.papel), 0.55); lutaSom(150, 0.12, 0.07); } }
+    }
+  });
+  A.voos = A.voos.filter(v=>{ const fica = !v.feito || v.segue || (v.fim && agora < v.fim); if(!fica && v.m) A.root.remove(v.m); return fica; });
+  { const dica = vindo && eu.papel === 'bella' && !eu.abaixa && A.estado === 'joga' && adAgora() >= eu.livre; if(A._dica !== dica){ A._dica = dica; $('ad-abaixa').classList.toggle('dica', dica); } const esp = A.estado !== 'joga' || (!eu.abaixa && adAgora() < eu.livre); if(A._esp !== esp){ A._esp = esp; $('ad-abaixa').classList.toggle('espera', esp); } $('ad-abaixa').classList.toggle('on', !!eu.abaixa); }
+  A.gotas.forEach(f=>{ if(!f.q.visible) return; f.t += dt; f.v.y -= dt*7; f.q.position.addScaledVector(f.v, dt); if(f.t > 0.9 || f.q.position.y < 0.02) f.q.visible = false; });
+  // câmera: atrás e acima do meu boneco; no fim, de lado, para ver as roupas pintadas
+  Player.x = 0; Player.z = 0; const tg = Math.tan(camera.fov*Math.PI/360), fim = A.estado === 'fim', d = Math.max(2.75/2/tg, 4.7/2/(tg*camera.aspect));
+  if(fim) _lp.set(0.5 + Math.max(2.45/2/tg, 2.9/2/(tg*camera.aspect)), 1.3, 0); else _lp.set(A.eu.x*0.7, 2.0 + Math.max(0, A.eu.alto - 1.3)*1.5, -AD_Z + Math.max(5.6, d)); if(!A.cam || (fim && !A.camFim)) A.cam = _lp.clone(); A.camFim = fim; A.cam.lerp(_lp, Math.min(1, dt*4)); camera.position.copy(A.cam); if(fim) camera.lookAt(0.5, 1.0, 0); else camera.lookAt(A.cam.x*0.4, 0.96, -AD_Z);
+}
+function adMira(dt){
+  const A = AD; let x = Joystick.vecX, y = -Joystick.vecY; const t = readKeyboardMove(); x += -t.r; y += t.f; const m = Math.hypot(x, y); let q = 0; if(m > 0.12) q = Math.pow(Math.min(1, m), 1.4)*2.1/m;
+  const k = Math.min(1, dt*14); A.mvx = lerp(A.mvx, x*q, k); A.mvy = lerp(A.mvy, y*q, k); A.mx = clamp(A.mx + A.mvx*dt, -2.1, 2.1); A.my = clamp(A.my + A.mvy*dt, 0.35, 1.9);
+}
+const _adPl = new THREE.Plane(new THREE.Vector3(0, 0, 1), AD_Z - 0.35);
+function adMouse(x, y){ if(!AD.active || AD.q) return; _avP.set(x/window.innerWidth*2 - 1, 1 - y/window.innerHeight*2); _avR.setFromCamera(_avP, camera); const p = _avR.ray.intersectPlane(_adPl, new THREE.Vector3()); if(p){ AD.mx = clamp(p.x, -2.1, 2.1); AD.my = clamp(p.y, 0.35, 1.9); } }
+
+/* ---------- botões ---------- */
+$('an-dois').addEventListener('click', ()=>{ if(traveling) return; Audio1.click(); closeModal('alvo-nivel-modal'); const abre = ()=>{ Dupla.jogo = 'alvo'; duplaTela(window.RTCPeerConnection && window.WebSocket ? 'inicio' : 'erro'); openModal('kart-dupla-modal'); }; if(Alvo.active){ alvoEnd(); travel('games', 'alvos', 'Voltando para a sala de games…'); setTimeout(abre, 1200); return; } abre(); });
+$('alvo-exit').addEventListener('click', adExit);
+$('am-exit').addEventListener('click', adExit);
+$('alvo-lanca').addEventListener('pointerdown', ()=>{ if(AD.active) adLanca(); });
+{ const b = $('ad-abaixa'); b.addEventListener('pointerdown', e=>{ e.preventDefault(); adAbaixa(true); }); ['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t, ()=>adAbaixa(false))); b.addEventListener('contextmenu', e=>e.preventDefault()); }
+$('ad-op').addEventListener('click', e=>{ const b = e.target.closest('button'); if(b) adResponde(+b.dataset.o); });
+$('alvo-toque').addEventListener('pointermove', e=>{ if(e.pointerType === 'mouse') adMouse(e.clientX, e.clientY); });
+$('alvo-toque').addEventListener('pointerdown', e=>{ if(AD.active && e.pointerType === 'mouse' && e.button === 0){ adMouse(e.clientX, e.clientY); adLanca(); } });
+window.addEventListener('keydown', e=>{ if(!AD.active || isAnyModalOpen()) return; if(AD.q){ if(/^[1-4]$/.test(e.key)) adResponde(e.key - 1); return; } if(e.code === 'Space'){ e.preventDefault(); if(!e.repeat) adLanca(); } else if(e.code === 'KeyC'){ if(!e.repeat) adAbaixa(true); } else if(e.code.startsWith('Arrow')) e.preventDefault(); });
+window.addEventListener('keyup', e=>{ if(AD.active && e.code === 'KeyC') adAbaixa(false); });
 </script>
 
 <script>
@@ -8008,6 +8361,7 @@ function updateAvatarModel(dt){
   if(Kart.active && kartDriveAnim(dt)) return;      // no kart, a animação é a de dirigir
   if(Ride.active && rideAnim(dt)) return;           // no carro, sentada no banco de trás
   if(Alvo.active && alvoAnim(dt)) return;           // na barraca, jogando a bola
+  if(AD.active && adAnim(dt)) return;               // na arena, com a bola de tinta
   if(Luta.active && lutaAnim(dt)) return;           // no ringue, guarda, socos e defesa
   const S = avatarRig.state, H = Iza.holder, W = Workout;
   const swimming = W.active && W.kind === 'swim' && W.swim && W.swim.moving;
@@ -9188,6 +9542,8 @@ function animate(){
       updateLuta(dt); updateSun();
     } else if(Alvo.active){
       updateAlvo(dt); updateSun();
+    } else if(AD.active){
+      updateAD(dt); updateSun();
     } else if(Kart.active){
       updateKart(dt); updateSun();
     } else if(Ride.active){
