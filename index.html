@@ -380,7 +380,7 @@ button:focus-visible{outline:3px solid #fff; outline-offset:2px; box-shadow:0 0 
 .am-card.current{border-color:var(--brand); background:#eef7f1;}
 .am-ico{width:52px; height:52px; flex:none; border-radius:14px; color:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; font-family:var(--font-display);} .am-ico b{font-size:19px; font-weight:800;}
 .am-txt{display:flex; flex-direction:column; min-width:0; line-height:1.15;} .am-txt b{font-family:var(--font-display); font-size:18px;} .am-txt small{font-family:var(--font-body); font-weight:800; font-size:12.5px; color:var(--ink-soft);}
-.dest-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px;} .dest-btn{font-size:18px; padding:16px 8px;} .dest-btn[data-dest="tour"]{grid-column:1/-1;}
+.dest-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px;} .dest-btn{font-size:18px; padding:16px 8px;}
 #wk-panel{position:fixed; top:0; right:0; bottom:0; width:min(380px,46%); z-index:60; background:#fffdf7; box-shadow:-8px 0 30px rgba(0,0,0,.25); display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:18px 18px; text-align:center;}
 #wk-panel.show{display:flex;}
 #wk-close{position:absolute; top:10px; right:10px;}
@@ -407,6 +407,7 @@ body.lesson #chip-zone, body.workout #chip-zone, body.lesson #mission-card, body
 #btn-home .ic{width:20px; height:20px;} #btn-home:active{transform:translateY(2px); box-shadow:0 2px 0 rgba(0,0,0,.22);} #btn-home.hidden{display:none;} #btn-home.atras{z-index:20;} #btn-home.ir{background:var(--brand);}
 #atalho-modal .modal-card{max-width:680px; text-align:center;} #at-grid{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:14px;}
 .at-card{flex:0 1 calc((100% - 24px)/3); display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px 8px 12px; background:#fff; border:2px solid var(--line); border-radius:16px; box-shadow:0 4px 0 #e2d9c6; color:var(--ink); font-family:var(--font-display); font-weight:800; font-size:18px; line-height:1.1; transition:transform .06s;} .at-card:active{transform:translateY(3px); box-shadow:0 1px 0 #e2d9c6;}
+@media (max-height:400px){ #checkout-modal .opt-btn{padding-top:10px; padding-bottom:10px;} #checkout-modal #checkout-feedback{min-height:0;} #btn-checkout-cancel{margin-top:6px !important;} }
 @media (max-height:480px){ #at-grid{margin-top:8px; gap:10px;} .at-card{padding:10px 6px 9px; font-size:17px; gap:6px;} }
 /* corrida de kart */
 #kart-hud{position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:26; display:none; gap:8px; pointer-events:none; font-family:var(--font-display);}
@@ -556,7 +557,7 @@ body.lesson #lesson-exit{display:block;}
   #challenge-modal .modal-card{max-width:600px; padding:12px 16px 10px;} #challenge-question{margin:4px 0 8px;} #challenge-question.long{font-size:18px; line-height:1.2;} .opts{gap:8px;} .opt-btn.text{font-size:16px; padding:9px 8px;} #challenge-hint-text{font-size:14px; padding:6px 10px; margin-bottom:8px;} #challenge-feedback{font-size:14px;} #challenge-hint-btn{margin-top:4px;}
   #wk-panel{gap:8px; padding:10px 12px;} #wk-text{font-size:17px; min-height:44px;} #wk-btn, #wk-tread{font-size:22px; padding:16px 8px;} #wk-aim{flex-direction:row; gap:6px;} #wk-aim button{flex:1; font-size:14px; padding:14px 2px;} #wk-tiles{gap:7px;} #wk-tiles .mv-tile{padding:8px 6px;} #wk-tiles .mv-tile b{font-size:26px;} #wk-count-big{font-size:38px;} #wk-count-small{font-size:18px;} body.workout #challenge-question{font-size:20px; margin:4px 0 8px;} body.workout .opt-btn{padding:8px 6px; font-size:21px;}
   #activity-modal .modal-card{max-width:760px; padding-top:16px;} #activity-modal h2{font-size:21px; margin-bottom:10px;} #am-grid{grid-template-columns:repeat(3,1fr); gap:8px;} .am-card{padding:8px;} .am-ico{width:40px; height:40px; font-size:20px;} .am-ico b{font-size:14px;} .am-txt b{font-size:15px;} .am-txt small{font-size:11.5px;}
-  .dest-grid{grid-template-columns:repeat(4,1fr);} .dest-btn{font-size:15px; padding:12px 6px; white-space:nowrap;}
+  .dest-grid{grid-template-columns:repeat(3,1fr);} .dest-btn{font-size:15px; padding:12px 6px; white-space:nowrap;}
   #moves-modal .modal-card{max-width:640px;} #mv-tiles{grid-template-columns:repeat(4,1fr);} .mv-tile{padding:10px 6px;} .mv-tile b{font-size:30px;}
   #checkout-modal .modal-card{max-width:780px; flex-direction:row; align-items:stretch;}
   #checkout-modal .receipt{flex:0 0 44%; margin:14px 0 14px 14px; max-height:none; border-radius:8px;}
@@ -595,6 +596,7 @@ body.lesson #lesson-exit{display:block;}
   <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2a7.500 7.500 0 0 0-7.500 7.500c0 5.300 6 11.300 6.900 12.200a.9.9 0 0 0 1.200 0c.9-.9 6.900-6.900 6.900-12.200A7.500 7.500 0 0 0 12 2Zm0 10.300a2.900 2.900 0 1 1 0-5.800 2.900 2.900 0 0 1 0 5.800Z"/></symbol>
   <symbol id="i-dumbbell" viewBox="0 0 24 24"><path fill="currentColor" d="M3.500 7.500A1.500 1.500 0 0 1 5 6h1a1.500 1.500 0 0 1 1.500 1.500V11h9V7.500A1.500 1.500 0 0 1 18 6h1a1.500 1.500 0 0 1 1.500 1.500V9h.500a1.500 1.500 0 0 1 1.500 1.500v3A1.500 1.500 0 0 1 21 15h-.500v1.500A1.500 1.500 0 0 1 19 18h-1a1.500 1.500 0 0 1-1.500-1.500V13h-9v3.500A1.500 1.500 0 0 1 6 18H5a1.500 1.500 0 0 1-1.500-1.500V15H3a1.500 1.500 0 0 1-1.500-1.500v-3A1.500 1.500 0 0 1 3 9h.500V7.500Z"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.200c2.700-.900 5.400-.700 8 .800v13.500c-2.600-1.500-5.300-1.700-8-.800V5.200Zm18 0v13.500c-2.700-.900-5.400-.700-8 .800V6c2.600-1.500 5.300-1.700 8-.800Z"/></symbol>
+  <symbol id="i-bread" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" transform="rotate(-35 12 12)" d="M6.200 6.600h11.600a5.400 5.400 0 0 1 0 10.800H6.200a5.400 5.400 0 0 1 0-10.800ZM6.300 9l1.700 5.400 1.700-.550L8 8.450ZM10.900 9l1.700 5.400 1.700-.550-1.700-5.400ZM15.500 9l1.700 5.400 1.700-.550-1.700-5.400Z"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24"><path fill="currentColor" d="M5 8h14l-1 12.2A2 2 0 0 1 16 22H8a2 2 0 0 1-2-1.8L5 8Zm4-1V6a3 3 0 0 1 6 0v1h-2V6a1 1 0 0 0-2 0v1H9Z"/></symbol>
 </svg>
 
@@ -776,7 +778,7 @@ body.lesson #lesson-exit{display:block;}
 
 <!-- CARRINHO -->
 <div id="cart-panel">
-  <h2><svg class="ic"><use href="#i-cart"/></svg>Meu carrinho</h2>
+  <h2><svg class="ic"><use href="#i-cart"/></svg><span id="cart-titulo">Meu carrinho</span></h2>
   <div class="sub" id="cart-sub">Leve até o caixa para pagar.</div>
   <div id="cart-list"></div>
   <div id="cart-empty">Seu carrinho está vazio.<br>Ande pelos corredores e pegue os produtos da lista!</div>
@@ -802,7 +804,7 @@ body.lesson #lesson-exit{display:block;}
 <div class="modal-overlay" id="checkout-modal">
   <div class="modal-card">
     <div class="receipt">
-      <div class="rh"><b>MERCADINHO DA IZABELLA</b><br>CUPOM DE COMPRA<br><span id="receipt-date"></span></div>
+      <div class="rh"><b id="receipt-loja">MERCADINHO DA IZABELLA</b><br>CUPOM DE COMPRA<br><span id="receipt-date"></span></div>
       <div class="sep"></div>
       <div id="checkout-lines"></div>
       <div class="sep"></div>
@@ -824,7 +826,7 @@ body.lesson #lesson-exit{display:block;}
   <div class="modal-card">
     <h2>Falta dinheiro</h2>
     <div id="insufficient-text" style="font-weight:700; font-size:17px; margin-bottom:6px; line-height:1.4;"></div>
-    <div style="color:var(--ink-soft); font-weight:700; font-size:14px;">Responda desafios nos totens azuis para ganhar mais, ou tire algum produto do carrinho.</div>
+    <div id="insuf-dica" style="color:var(--ink-soft); font-weight:700; font-size:14px;">Responda desafios nos totens azuis para ganhar mais, ou tire algum produto do carrinho.</div>
     <div class="modal-actions">
       <button class="btn secondary" id="btn-open-cart-from-insuf">Ver carrinho</button>
       <button class="btn" id="btn-back-to-challenges">Entendi</button>
@@ -1344,19 +1346,24 @@ const PRODUCTS = [
   { id:'detergente', name:'Detergente', price:3, category:'Limpeza', spot:{kind:'gondola', g:3, side:-1, z:-5.5} },
   { id:'sabao_po',   name:'Sabão em Pó', price:14, category:'Limpeza', spot:{kind:'gondola', g:3, side:-1, z:0.5} },
 ];
-const PRODUCT_BY_ID = Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));
+/* o que só existe na padaria: fica fora de PRODUCTS para não entrar nas listas do mercado (o leite é o mesmo de lá) */
+const PAD_PRODUCTS = [
+  { id:'paofrances',  name:'Pão francês',   price:1, category:'Padaria' },
+  { id:'paodequeijo', name:'Pão de queijo', price:2, category:'Padaria' },
+];
+const PRODUCT_BY_ID = Object.fromEntries(PRODUCTS.concat(PAD_PRODUCTS).map(p=>[p.id,p]));
 const PRODUCE_KIND = { maca:'apple', banana:'banana', laranja:'orange', uva:'grapes', morango:'strawberry', batata:'potato', cenoura:'carrot', alface:'lettuce', cebola:'onion', tomate:'tomato' };
 const THUMBS = {}; // id -> dataURL (miniaturas renderizadas dos modelos 3D)
 
 /* ============================== 5. ESTADO ================================ */
-const TRACK_IDS = ['shop','school','club','gym','car'];
+const TRACK_IDS = ['shop','padaria','school','club','gym','car'];
 const GameState = {
   soundOn: true, musicOn: true, quality: IS_MOBILE ? 'low' : 'high',
   wallet: 10, points: 0, streak: 0, bestStreak: 0,
   correctCount: 0, wrongCount: 0, moneyEarnedTotal: 0, moneySpentTotal: 0,
   difficultyLevel: 1, randomList: null,
   track: 'shop',                                       // atividade escolhida no menu
-  tracks: { shop:{i:0,done:false}, school:{i:0,done:false}, club:{i:0,done:false}, gym:{i:0,done:false}, car:{i:0,done:false} },
+  tracks: { shop:{i:0,done:false}, padaria:{i:0,done:false}, school:{i:0,done:false}, club:{i:0,done:false}, gym:{i:0,done:false}, car:{i:0,done:false} },
   shopCorrect: 0,                                      // acertos de primeira que contam para a lista atual
   guardian: 'papai', petWalk: false, _school: {}, schoolTotals: {}, carAt: 'home',
   listOpen: !IS_MOBILE,   // no celular a lista começa fechada para não tampar a tela
@@ -1374,7 +1381,7 @@ function saveState(){
   try{ localStorage.setItem(SAVE_KEY, JSON.stringify({
     v:SAVE_VERSION, wallet:GameState.wallet, points:GameState.points, track:GameState.track, tracks:GameState.tracks,
     school:GameState._school, schoolTotals:GameState.schoolTotals, carAt:GameState.carAt,
-    randomList:GameState.randomList, listPaid:!!GameState._listComplete, listSeen:!!GameState._listSeen, putAway:!!GameState._putAway, guardian:GameState.guardian, guardianV:2, petWalk:!!GameState.petWalk, lutaVisao:GameState.lutaVisao||'lado',
+    randomList:GameState.randomList, listPaid:!!GameState._listComplete, listSeen:!!GameState._listSeen, putAway:!!GameState._putAway, padPago:!!GameState._padPago, guardian:GameState.guardian, guardianV:2, petWalk:!!GameState.petWalk, lutaVisao:GameState.lutaVisao||'lado',
     stageCorrect:GameState.shopCorrect, bestStreak:GameState.bestStreak, safeCrossings:GameState.safeCrossings||0,
     difficultyLevel:GameState.difficultyLevel, unlocked:GameState.unlocked, soundOn:GameState.soundOn, musicOn:GameState.musicOn,
     quality:GameState.quality, avatarCfg:GameState.avatarCfg, listOpen:GameState.listOpen,
@@ -1388,7 +1395,7 @@ const V4_ORDER = [null,'shop','school','shop','club','school','shop','gym','shop
 function tracksFromLinear(i, v, done){
   if(v <= 2) i = i < V2_TO_V3.length ? V2_TO_V3[i] : i + 3;
   if(v <= 3) i = i < V3_TO_V4.length ? V3_TO_V4[i] : i + 4;
-  const t = { shop:{i:0,done:false}, school:{i:0,done:false}, club:{i:0,done:false}, gym:{i:0,done:false}, car:{i:0,done:false} };
+  const t = { shop:{i:0,done:false}, padaria:{i:0,done:false}, school:{i:0,done:false}, club:{i:0,done:false}, gym:{i:0,done:false}, car:{i:0,done:false} };
   for(let k=0; k<i; k++){ const tr = k < V4_ORDER.length ? V4_ORDER[k] : 'shop'; if(tr) t[tr].i++; }
   const cur = i < V4_ORDER.length ? (V4_ORDER[i] || 'shop') : 'shop';
   if(done && V4_ORDER[i] !== null) t[cur].done = true;
@@ -1411,7 +1418,7 @@ function loadState(){
       wallet: d.wallet === undefined ? GameState.wallet : d.wallet, points:d.points||0, tracks: tr.tracks, track: tr.track,
       randomList: list, bestStreak:d.bestStreak||0, safeCrossings:d.safeCrossings||0,
       _school: Object.assign({}, d.school||{}), schoolTotals: Object.assign({}, d.schoolTotals||{}), carAt: 'home',
-      _listComplete: known && !!d.listPaid, _listSeen: known && (!!d.listSeen || !!d.listPaid), _putAway: known && !!d.putAway, guardian: (d.guardianV >= 2 && d.guardian !== 'vovoh' && d.guardian) || 'papai', petWalk: !!d.petWalk,
+      _listComplete: known && !!d.listPaid, _listSeen: known && (!!d.listSeen || !!d.listPaid), _putAway: known && !!d.putAway, _padPago: !!d.padPago, guardian: (d.guardianV >= 2 && d.guardian !== 'vovoh' && d.guardian) || 'papai', petWalk: !!d.petWalk,
       shopCorrect: known ? (d.stageCorrect||0) : 0,
       difficultyLevel: clamp(d.difficultyLevel||1, 1, 6), unlocked:Object.assign({}, GameState.unlocked, d.unlocked||{}),
       listOpen: d.listOpen!==undefined ? !!d.listOpen : GameState.listOpen,
@@ -1432,6 +1439,7 @@ const TRACKS = {
     { title:'Almoço de domingo', reward:10, answers:5, list:[['arroz',1],['feijao',1],['batata',1],['cenoura',1],['alface',1]] },
     { title:'Salada de frutas',  reward:10, answers:6, list:[['maca',2],['banana',3],['laranja',2],['uva',1],['morango',1],['iogurte',1]] },
     { title:'Compra do mês',     reward:15, answers:7, list:[['arroz',1],['feijao',1],['macarrao',1],['oleo',1],['acucar',1],['ovos',1],['leite',2]] } ] },
+  padaria:{ label:'Ir à padaria', short:'Padaria', color:'#a35a12', glyph:'bread', hint:'A padaria fica do outro lado da avenida, ao lado da academia.' },
   school:{ label:'Ir à escola', short:'Escola', color:'#2f7cf6', glyph:'book', hint:'A escola fica do outro lado da avenida, depois da Rua do Sol.', pool:['lesson','book','letters','seq'], dayName:'Dia de aula', stages:[
     { title:'Primeiro dia de aula', reward:10, tasks:{ lesson:1 } },
     { title:'Hora da leitura',      reward:10, tasks:{ book:1, letters:1 } },
@@ -1459,6 +1467,7 @@ function makeRandomList(k){
   return out;
 }
 function stageOf(track, i){
+  if(track === 'padaria') return padEtapa(i);
   const T = TRACKS[track];
   if(i < T.stages.length){ const s = T.stages[i]; return Object.assign({ track, type: track === 'shop' ? 'list' : 'tasks', place: track === 'shop' ? null : track }, s); }
   const k = i - T.stages.length + 1;
@@ -1478,18 +1487,20 @@ function nextStageInfo(track){
   if(track === 'shop' && t.done && t.i + 1 >= TRACKS.shop.stages.length) return { title:`Lista surpresa ${t.i + 2 - TRACKS.shop.stages.length}`, started:false };
   const st = stageOf(track, t.done ? t.i + 1 : t.i);
   let started = false;
+  if(track === 'padaria') return { title: st.title, started: !t.done && !!GameState._padPago };
   if(!t.done){ if(track === 'shop') started = !!GameState._listSeen; else started = Object.keys(st.tasks).some(k=>(GameState._school[k]||0) > 0); }
   return { title: st.title, started };
 }
 // Passos de uma etapa de lista: ver a lista em casa -> comprar -> guardar em casa (+ acertos exigidos)
 function stageStep(m){
   if(m.tasks) return 'tasks';
+  if(m.type === 'pad') return !GameState._padPago ? 'pad' : (naPadaria() ? 'sair' : 'done');       // comprar e pagar -> ir embora
   if(!GameState._listSeen) return 'see';
   if(!GameState._listComplete) return 'shop';
   if(!GameState._putAway) return 'home';
   return answersDone(m) < m.answers ? 'more' : 'done';
 }
-function currentList(){ const m = currentMission(); return (m.type === 'list' && !GameState.missionDone && GameState._listSeen && !GameState._listComplete) ? m.list : []; }
+function currentList(){ const m = currentMission(); if(m.type === 'pad') return (naPadaria() && !GameState.missionDone && !GameState._padPago) ? m.list : []; if(naPadaria()) return []; return (m.type === 'list' && !GameState.missionDone && GameState._listSeen && !GameState._listComplete) ? m.list : []; }
 function cartCounts(){ const c = {}; GameState.cart.forEach(i=>{ c[i.id] = (c[i.id]||0)+1; }); return c; }
 function listTotal(list){ return list.reduce((s,[id,q])=>s + PRODUCT_BY_ID[id].price*q, 0); }
 function listSatisfied(list, counts){ return list.filter(([id,q])=>(counts[id]||0) >= q).length; }
@@ -1497,11 +1508,13 @@ function answersDone(m){ return Math.min(m.answers||0, GameState.shopCorrect); }
 function schoolTaskDone(m, k){ return Math.min(m.tasks[k], GameState._school[k]||0); }
 function missionProgress(m){
   if(m.tasks){ const ks = Object.keys(m.tasks); return [ks.reduce((a,k)=>a + schoolTaskDone(m,k), 0), ks.reduce((a,k)=>a + m.tasks[k], 0)]; }
+  if(m.type === 'pad') return GameState._padPago ? [m.list.length + 1, m.list.length + 1] : [listSatisfied(m.list, cartCounts()), m.list.length + 1];
   const got = GameState._listComplete ? m.list.length : (GameState._listSeen ? listSatisfied(m.list, cartCounts()) : 0);
   return [answersDone(m) + got + (GameState._putAway ? 1 : 0), m.answers + m.list.length + 1];
 }
 function missionDesc(m){
   const step = stageStep(m), where = zone ? zone.id : 'home';
+  if(m.type === 'pad') return padDesc(step);
   if(step === 'tasks') return where === m.place ? PLACES_INFO[m.place].inside : PLACES_INFO[m.place].way;
   if(step === 'see') return where === 'home' ? 'Abra a geladeira para ver o que está faltando em casa.' : 'Volte para casa e abra a geladeira para ver a lista de compras.';
   if(step === 'shop') return where === 'market' ? `Acerte ${m.answers} desafios de primeira e compre tudo da lista (R$ ${listTotal(m.list)}).` : `Vá ao mercado comprar a lista (R$ ${listTotal(m.list)}). Atravesse só na faixa, com o sinal verde.`;
@@ -1539,6 +1552,7 @@ function chooseTrack(track){
   if(t.done){            // a etapa anterior dessa atividade já terminou: passa para a próxima
     t.i++; t.done = false;
     if(track === 'shop'){ GameState.randomList = null; GameState._listComplete = false; GameState._listSeen = false; GameState._putAway = false; GameState.shopCorrect = 0; }
+    else if(track === 'padaria') GameState._padPago = false;
     else Object.keys(stageOf(track, t.i).tasks).concat(TRACKS[track].pool).forEach(k=>{ delete GameState._school[k]; });
     resetMissionStats();
   }
@@ -2825,7 +2839,7 @@ function buildHairGeometry(style, colorHex){
 function costumeSpec(cfg, role){
   const o = cfg.outfitColor;
   const S = { top:o, sleeve:'short', bottom:'shorts', bottomColor:0x2b3a67, legs:'skin', sock:0xffffff, shoe:0xffffff, shoeAccent:o, boot:false, extras:[] };
-  if(role === 'cashier'){ return Object.assign(S, { top:0x1f7a4d, sleeve:'short', bottom:'pants', bottomColor:0x2d3138, legs:'pants', shoe:0x222222, shoeAccent:0x222222, extras:['apron','badge'] }); }
+  if(role === 'cashier'){ return Object.assign(S, { top: cfg.uniforme || 0x1f7a4d, sleeve:'short', bottom:'pants', bottomColor:0x2d3138, legs:'pants', shoe:0x222222, shoeAccent:0x222222, extras:['apron','badge'] }); }
   if(role === 'baker'){ return Object.assign(S, { top:0xfafafa, sleeve:'long', bottom:'pants', bottomColor:0x3a3a3a, legs:'pants', shoe:0x222222, shoeAccent:0x222222, extras:['chefhat','apronWhite'] }); }
   if(role === 'shopper'){ return Object.assign(S, { top:cfg.outfitColor, sleeve:'short', bottom:'pants', bottomColor:0x3a5a8a, legs:'pants', shoe:0x5a3a2a, shoeAccent:0x5a3a2a, extras:[] }); }
   if(cfg.costume === 'hero') return Object.assign(S, { top:o, sleeve:'long', bottom:'skirt', bottomColor:0x6d28d9, legs:'skin', shoe:o, shoeAccent:0xffc93c, boot:true, extras:['cape','tiara','chestStar','belt'] });
@@ -3611,9 +3625,9 @@ function buildCity(){
   tree(11, -17, 1, false); tree(37, -12, 0.9, false);
   addCollider(8, 40, -40, -8.4, 7);
   interactables.push({ pos:{x:24, z:-7.4}, type:'door', data:{ to:'school', spawn:'gate', label:'Escola Aprender Brincando', sub:'Entrar na escola', fade:'Entrando na escola…' }, radius:2.0, markerY:1.8 });
-  building(47, -15, 12, 11, 7.5, facadeTex({ wall:'#f3c9a0', floors:2, cols:4, shop:{ name:'PADARIA PÃO QUENTE', color:'#a35a12', sub:'Pão fresquinho' } }), 0x7a4a2a);
+  building(47, -15, 12, 11, 7.5, facadeTex({ wall:'#f3c9a0', floors:2, cols:4, shop:{ name:' ', color:'#a35a12', sub:'Pão fresquinho' } }), 0x7a4a2a);
   building(60, -15, 12, 11, 10.2, facadeTex({ wall:'#cfd8e6', floors:3, cols:4, shop:{ name:'ACADEMIA CORPO ATIVO', color:'#e5484d', sub:'Venha treinar' } }), 0x6a7078);
-  entradaAcademia();
+  entradaAcademia(); entradaPadaria();
   [[47,0xff8a1f,2.9],[60,0xe5484d,3.4]].forEach(([x,c,y])=>{ const aw = new THREE.Mesh(boxG(10.5, 0.1, 1.5), mat(c, 0.8)); aw.position.set(x, y, -8.9); aw.rotation.x = 0.22; aw.castShadow = true; Z.add(aw); });
   addCollider(40, 67, -40, -9.4, 9);
   interactables.push({ pos:{x:60, z:-7.7}, type:'door', data:{ to:'gym', spawn:'door', label:'Academia Corpo Ativo', sub:'Entrar na academia', fade:'Entrando na academia…' }, radius:2.0, markerY:1.75 });
@@ -3871,6 +3885,7 @@ function onFridge(){
   const m = currentMission(); const step = stageStep(m);
   Audio1.click();
   if(GameState.missionDone){ showToast('Tudo guardado! Toque no cartão da etapa para escolher o que fazer.', 'info'); return; }
+  if(m.type === 'pad'){ showToast('A geladeira está cheia. Hoje o que falta é da padaria: pão, leite e pão de queijo!', 'info'); return; }
   if(step === 'tasks'){ showToast(`A geladeira está cheia. Hoje é dia de ${PLACES_INFO[m.place].name}!`, 'info'); return; }
   if(step === 'see'){
     showHomeModal('Está faltando em casa', listHtml(m), 'Vamos ao mercado!', ()=>{ GameState._listSeen = true; setMissionCardOpen(true); saveState(); updateMissionHUD(); showToast('Lista anotada! Atravesse só na faixa, com o sinal verde.', 'points'); });
@@ -3898,6 +3913,7 @@ function guidanceKey(){
   const m = currentMission(); const step = stageStep(m);
   if(GameState.missionDone) return 'parabens';
   if(step === 'tasks') return m.place === 'car' ? 'passeio' : ({ school:'escola', club:'clube', gym:'academia' }[m.place] || 'desafios');
+  if(m.type === 'pad') return 'padaria';                 // ainda sem gravação: aparece só o texto
   if(step === 'see') return 'geladeira';
   if(step === 'shop') return 'mercado';
   if(step === 'home') return 'guardar';
@@ -3914,6 +3930,7 @@ function guidanceText(){
   const m = currentMission(); const step = stageStep(m);
   if(GameState.guardian === 'papai' && PAI_FALAS[guidanceKey()] && guidanceKey() !== 'desafios') return PAI_FALAS[guidanceKey()];   // nos desafios o texto continua mostrando quantos faltam
   if(GameState.missionDone) return 'Parabéns, Bella! Você terminou esta etapa. Toque no cartão da etapa para escolher o que fazer agora.';
+  if(m.type === 'pad') return 'Bella, vai na padaria para mim? Compre o que está na lista e confira o troco. A padaria fica do outro lado da avenida, ao lado da academia. Atravesse só na faixa, com o bonequinho verde.';
   if(step === 'tasks') return m.place === 'car' ? 'Hoje é dia de passeio! O vovô está no sofá da sala. Chame ele para levar você de carro.' : 'Hoje é dia de ' + PLACES_INFO[m.place].name + '! ' + PLACES_INFO[m.place].way + ' Atravesse só na faixa, com o bonequinho verde.';
   if(step === 'see') return 'Bella, está faltando comida em casa! Abra a geladeira para ver a lista de compras.';
   if(step === 'shop') return 'A lista já está com você. Para ir ao mercado, atravesse a avenida só na faixa e espere o bonequinho verde.';
@@ -3982,17 +3999,18 @@ function finishPutAway(){
 let bagMesh = null;
 function updateBags(){
   if(!avatarRig) return;
-  const show = !!GameState._listComplete && !GameState._putAway && !Player.cartMesh;
+  const show = ((!!GameState._listComplete && !GameState._putAway) || !!GameState._padSacola) && !Player.cartMesh && !Pad.cesta;
   const hand = avatarRig.arms[1].hand;
   if(show && (!bagMesh || bagMesh.parent !== hand)){
     bagMesh = new THREE.Group();
     const paper = new THREE.MeshStandardMaterial({ color:0xc9a56b, roughness:0.9 });
     const b = new THREE.Mesh(boxG(0.24, 0.26, 0.15), paper); b.position.y = -0.2; b.castShadow = true; bagMesh.add(b);
     const h1 = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.008, 5, 12, Math.PI), paper); h1.position.y = -0.07; bagMesh.add(h1);
-    [[0xe5484d,-0.06],[0x2fa765,0.0],[0xffc93c,0.06]].forEach(([c,x])=>{ const it = new THREE.Mesh(boxG(0.055, 0.12, 0.07), new THREE.MeshStandardMaterial({ color:c, roughness:0.6 })); it.position.set(x, -0.05, 0); bagMesh.add(it); });
+    [[0xe5484d,-0.06],[0x2fa765,0.0],[0xffc93c,0.06]].forEach(([c,x])=>{ const it = new THREE.Mesh(boxG(0.055, 0.12, 0.07), new THREE.MeshStandardMaterial({ color:c, roughness:0.6 })); it.position.set(x, -0.05, 0); it.userData.compras = true; bagMesh.add(it); });
+    [[-0.055,0.02,0.18],[0.0,-0.025,-0.06],[0.055,0.02,-0.2]].forEach(([x,z,r])=>{ const p = new THREE.Mesh(padGeo('bisnaga'), M.fruitMatte); p.scale.setScalar(0.62); p.rotation.set(0, 0, Math.PI/2 + r); p.position.set(x, -0.1, z); p.castShadow = true; p.userData.paes = true; bagMesh.add(p); });
     bagMesh.position.set(0, -0.06, 0.02); linearizeScene(bagMesh); hand.add(bagMesh);
   }
-  if(bagMesh) bagMesh.visible = show && bagMesh.parent === hand;
+  if(bagMesh){ bagMesh.visible = show && bagMesh.parent === hand; const paes = !!GameState._padSacola; bagMesh.children.forEach(c=>{ if(c.userData.paes) c.visible = paes; if(c.userData.compras) c.visible = !paes; }); }
 }
 const _buildAvatarBase = buildAvatar;
 buildAvatar = function(){ _buildAvatarBase(); updateBags(); };
@@ -4642,7 +4660,7 @@ function guardianArticle(){ return guardian().art; }
 function trackIcon(id){
   const T = TRACKS[id];
   if(T.glyph === 'cart') return `<svg class="ic"><use href="#i-cart"/></svg>`;
-  if(['car','wave','dumbbell','book'].includes(T.glyph)) return `<svg class="ic"><use href="#i-${T.glyph}"/></svg>`;
+  if(['car','wave','dumbbell','book','bread'].includes(T.glyph)) return `<svg class="ic"><use href="#i-${T.glyph}"/></svg>`;
   return `<b>${T.glyph}</b>`;
 }
 function openActivityMenu(){
@@ -4688,6 +4706,7 @@ const Ride = { active:false, car:null, mesh:null, phase:'', dest:null, back:fals
 const DESTS = {
   school:{ label:'Escola',   to:'para a escola', x:24, side:'esquerdo', arrive:[24, -6.9, Math.PI], escort:[26.3, -6.7] },
   club:  { label:'Clube',    to:'para o clube', x:54, side:'direito',  arrive:[54, 7.2, 0],        escort:[56.3, 7.0] },
+  padaria:{ label:'Padaria', to:'para a padaria', x:47, side:'esquerdo', arrive:[47, -7.4, Math.PI], escort:[44.4, -7.0] },
   gym:   { label:'Academia', to:'para a academia', x:60, side:'esquerdo', arrive:[60, -7.4, Math.PI], escort:[62.3, -7.0] },
   games: { label:'Sala de games', to:'para a sala de games', x:-16.8, side:'direito', arrive:[-16.8, 6.9, 0], escort:[-14.2, 6.9] },
   tour:  { label:'Só passear', x:70 },
@@ -4771,7 +4790,7 @@ function rideAlterna(dt){
 }
 function rideTroca(v){ if(!Ride.corte) Ride.corte = { t:0, v }; }
 function rideEscolhe(titulo, fala, escolhe){
-  showHomeModal(titulo, `<p class="hm-tip" style="margin-bottom:10px">${fala}</p><div class="dest-grid">` + ['school','club','gym','games','tour'].map(k=>`<button class="btn secondary dest-btn" data-dest="${k}">${DESTS[k].label}</button>`).join('') + `</div>`, 'Agora não');
+  showHomeModal(titulo, `<p class="hm-tip" style="margin-bottom:10px">${fala}</p><div class="dest-grid">` + ['padaria','school','club','gym','games','tour'].map(k=>`<button class="btn secondary dest-btn" data-dest="${k}">${DESTS[k].label}</button>`).join('') + `</div>`, 'Agora não');
   document.querySelectorAll('.dest-btn').forEach(b=>b.addEventListener('click', ()=>{ closeModal('home-modal'); escolhe(b.dataset.dest); }));
 }
 /* A Bella chama com a voz gravada (sounds/bella/fala-carro.mp3) e só depois o vovô responde, por texto. */
@@ -5136,6 +5155,7 @@ function goHome(){
 /* dentro de casa o botão "Casa" vira "Ir para…": leva direto para a porta de cada lugar, sem ir andando */
 const ATALHOS = [
   { id:'market', nome:'Mercado',       cor:'#c2570a', ic:'cart',     em:[-35, -8.4, Math.PI] },
+  { id:'padaria', nome:'Padaria',      cor:'#a35a12', ic:'bread',    em:[47, -6.4, Math.PI] },
   { id:'school', nome:'Escola',        cor:'#2468d6', ic:'book',     em:[24, -6.3, Math.PI] },
   { id:'club',   nome:'Clube',         cor:'#137ba8', ic:'wave',     em:[54, 6.4, 0] },
   { id:'gym',    nome:'Academia',      cor:'#c9343a', ic:'dumbbell', em:[60, -6.4, Math.PI] },
@@ -8017,6 +8037,231 @@ window.addEventListener('keyup', e=>{ if(AD.active && e.code === 'KeyC') adAbaix
 </script>
 
 <script>
+/* ==================== 51E. PADARIA ====================
+   A Bella entra, pega uma cesta, escolhe pão, leite e pão de queijo, paga no caixa
+   (com a conta do troco) e vai embora com a sacola. A etapa termina quando ela sai.
+   O carrinho, o cupom e o troco são os mesmos do mercado. */
+Zones.city.spawns.padaria = [47, -7.4, 0];
+const Pad = { cesta:null, geos:{} };
+const naPadaria = ()=>!!zone && zone.id === 'padaria';
+
+/* ---------- os pães ---------- */
+function padPinta(g, cor){ const n = g.attributes.position.count, a = new Float32Array(n*3), p = g.attributes.position, c = new THREE.Color(); for(let i=0;i<n;i++){ cor(c, p.getX(i), p.getY(i), p.getZ(i)); c.convertSRGBToLinear(); a[i*3] = c.r; a[i*3+1] = c.g; a[i*3+2] = c.b; } g.setAttribute('color', new THREE.BufferAttribute(a, 3)); return g; }
+const _padA = new THREE.Color(), _padB = new THREE.Color();
+function padMistura(c, a, b, t){ return c.copy(_padA.set(a)).lerp(_padB.set(b), clamp(t, 0, 1)); }
+/* pão francês: casca dourada, pontas afinadas e o corte claro no meio */
+function padPao(volta, comp, sx, sy, sz){
+  const g = new THREE.SphereGeometry(1, volta, comp).rotateZ(Math.PI/2), p = g.attributes.position;
+  const corte = (x, y, z)=>y > 0 ? Math.exp(-Math.pow(z/0.2, 2))*clamp((0.86 - Math.abs(x))*5, 0, 1) : 0;
+  padPinta(g, (c, x, y, z)=>{ padMistura(c, 0xf0b564, 0xb9692a, 0.2 + 0.5*clamp(y, 0, 1) + 0.35*Math.pow(Math.abs(x), 4)); const k = corte(x, y, z); if(k > 0.02) c.lerp(_padB.set(0xfbe7bd), k*0.92); });
+  for(let i=0;i<p.count;i++){ const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = corte(x, y, z), beira = y > 0 ? Math.exp(-Math.pow((Math.abs(z) - 0.36)/0.14, 2))*clamp((0.8 - Math.abs(x))*4, 0, 1) : 0; p.setY(i, Math.max(-0.62, y - 0.17*k + 0.09*beira)); }
+  g.scale(sx, sy, sz); g.translate(0, sy*0.62, 0); g.computeVertexNormals(); return g;
+}
+/* pão de queijo: bolinha amarela, irregular, com o topo tostado */
+function padQueijo(seg, r){
+  const g = new THREE.SphereGeometry(1, seg, Math.round(seg*0.7)), n = (x, y, z)=>Math.sin(x*5.1 + y*2.7)*Math.cos(z*4.3 - y*3.1);
+  padPinta(g, (c, x, y, z)=>padMistura(c, 0xf3c65a, 0xc26f1c, clamp(y*0.6 + 0.12 + n(x*1.7, y, z*1.7)*0.4, 0, 0.9)));
+  const p = g.attributes.position; for(let i=0;i<p.count;i++){ const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + 0.055*n(x, y, z); p.setXYZ(i, x*k, Math.max(-0.66, y*k*0.92), z*k); }
+  g.scale(r, r, r); g.translate(0, r*0.66, 0); g.computeVertexNormals(); return g;
+}
+function padSonho(){ return mergeGeos([ tint(xf(new THREE.TorusGeometry(0.062, 0.034, 8, 18), 0, 0.034, 0, Math.PI/2), 0xd8944a), tint(xf(new THREE.TorusGeometry(0.062, 0.032, 8, 18), 0, 0.043, 0, Math.PI/2, 0, 0, 1, 1, 0.9), 0xff8fb0) ], true); }
+function padGeo(k){ return Pad.geos[k] || (Pad.geos[k] = { pao:()=>padPao(14, 7, 0.098, 0.05, 0.055), paoHi:()=>padPao(28, 18, 0.098, 0.05, 0.055), bisnaga:()=>padPao(14, 9, 0.27, 0.052, 0.058), queijo:()=>padQueijo(10, 0.044), queijoHi:()=>padQueijo(24, 0.044), sonho:padSonho }[k]()); }
+/* usado na miniatura, na lista e dentro da cesta */
+function padModelo(id){ const m = new THREE.Mesh(padGeo(id === 'paofrances' ? 'paoHi' : 'queijoHi'), M.fruitMatte); m.castShadow = true; return m; }
+
+/* ---------- etapas ---------- */
+const PAD_PLURAL = { paofrances:'pães franceses', paodequeijo:'pães de queijo', leite:'leites' };
+const PAD_ETAPAS = [
+  { title:'Pão quentinho',      reward:5,  list:[['paofrances',2],['leite',1],['paodequeijo',1]] },
+  { title:'Café com a família', reward:10, list:[['paofrances',4],['leite',1],['paodequeijo',3]] },
+  { title:'Visita em casa',     reward:15, list:[['paofrances',5],['leite',2],['paodequeijo',4]] }
+];
+function padEtapa(i){
+  const base = { track:'padaria', type:'pad', place:'padaria' };
+  if(i < PAD_ETAPAS.length) return Object.assign(base, PAD_ETAPAS[i]);
+  const k = i - PAD_ETAPAS.length + 1;
+  return Object.assign(base, { title:`Manhã na padaria ${k}`, reward:10, list:[['paofrances', 3 + k % 4],['leite', 1 + k % 2],['paodequeijo', 2 + (k*3) % 5]] });
+}
+function padDesc(step){
+  const m = currentMission();
+  if(step === 'done') return 'Compra feita!';
+  if(step === 'sair') return 'Compra paga! Agora é só ir embora: saia pela porta.';
+  if(!naPadaria()) return 'Vá à padaria comprar a lista. Ela fica do outro lado da avenida, ao lado da academia. Atravesse só na faixa, com o sinal verde.';
+  if(!GameState.hasCart) return 'Pegue uma cesta perto da entrada e compre a lista.';
+  return listSatisfied(m.list, cartCounts()) === m.list.length ? 'Está tudo na cesta! Agora pague no caixa.' : `Compre tudo da lista (R$ ${listTotal(m.list)}) e pague no caixa.`;
+}
+function padFalta(){                              // o que ainda não está na cesta, para o aviso do caixa
+  const m = currentMission(); if(m.type !== 'pad' || GameState.missionDone || GameState._padPago) return '';
+  const c = cartCounts(), f = m.list.map(([id, q])=>[PRODUCT_BY_ID[id], q - (c[id]||0)]).filter(e=>e[1] > 0).map(([p, q])=>`${q} ${q > 1 ? PAD_PLURAL[p.id] : p.name.toLowerCase()}`);
+  return f.length ? f.slice(0, -1).join(', ') + (f.length > 1 ? ' e ' : '') + f[f.length-1] : '';
+}
+
+/* ---------- a cesta na mão e a sacola ---------- */
+function padCestaMalha(){
+  initPadMaterials(); const g = new THREE.Group(), add = (geo, k)=>{ const m = new THREE.Mesh(geo, M[k]); m.castShadow = true; g.add(m); return m; };
+  add(xf(boxG(0.34, 0.02, 0.22), 0, -0.3, 0), 'pdVime');
+  [-1,1].forEach(s=>{ add(xf(boxG(0.36, 0.13, 0.016), 0, -0.24, s*0.112), 'pdVime'); add(xf(boxG(0.016, 0.13, 0.22), s*0.172, -0.24, 0), 'pdVime'); add(xf(boxG(0.38, 0.022, 0.026), 0, -0.172, s*0.114), 'woodDark'); add(xf(boxG(0.026, 0.022, 0.25), s*0.176, -0.172, 0), 'woodDark'); });
+  add(xf(new THREE.TorusGeometry(0.165, 0.011, 7, 20, Math.PI), 0, -0.172, 0), 'woodDark');
+  const items = new THREE.Group(); items.scale.setScalar(0.9); items.position.y = -0.225; g.add(items); g.userData.items = items;
+  return g;
+}
+function padPrende(){ if(Pad.cesta && avatarRig){ const h = avatarRig.arms[1].hand; if(Pad.cesta.parent !== h) h.add(Pad.cesta); } }
+function padPegaCesta(){
+  if(Pad.cesta) return;
+  Pad.cesta = padCestaMalha(); linearizeScene(Pad.cesta); Pad.cesta.position.set(0, -0.03, 0.02); Pad.cesta.rotation.y = Math.PI/2; padPrende();
+  GameState.hasCart = true; GameState._padSacola = false;
+  Audio1.pick(); showToast('Cesta na mão! Agora é só escolher.', 'info'); updateBags(); renderCartPanel(); updateMissionHUD();
+}
+function padDevolve(){ if(!Pad.cesta) return; if(Pad.cesta.parent) Pad.cesta.parent.remove(Pad.cesta); Pad.cesta = null; GameState.hasCart = false; renderCartPanel(); }
+function padPagou(){
+  const m = currentMission(); if(m.type === 'pad' && !GameState.missionDone) GameState._padPago = true;
+  GameState._padSacola = true; padDevolve(); updateBags(); saveState();
+  setTimeout(()=>{ if(naPadaria()) showToast('Padeiro: “Obrigado, Bella! Volte sempre!”', 'points'); }, 1700);
+}
+const _buildAvatarPad = buildAvatar;
+buildAvatar = function(){ _buildAvatarPad(); padPrende(); };
+/* os textos do carrinho e do cupom falam em cesta enquanto ela está na padaria */
+function padTextos(on){
+  $('cart-titulo').textContent = on ? 'Minha cesta' : 'Meu carrinho';
+  $('cart-empty').innerHTML = on ? 'Sua cesta está vazia.<br>Pegue os produtos da lista!' : 'Seu carrinho está vazio.<br>Ande pelos corredores e pegue os produtos da lista!';
+  $('receipt-loja').textContent = on ? 'PADARIA PÃO QUENTE' : 'MERCADINHO DA IZABELLA';
+  $('insuf-dica').textContent = on ? 'Responda desafios no totem azul para ganhar mais, ou tire algum produto da cesta.' : 'Responda desafios nos totens azuis para ganhar mais, ou tire algum produto do carrinho.';
+  $('btn-open-cart-from-insuf').textContent = on ? 'Ver cesta' : 'Ver carrinho';
+  renderCartPanel();
+}
+
+/* ---------- a entrada, na rua ---------- */
+DOOR_INSIDE.padaria = (g, W, H)=>{ DOOR_INSIDE.base(g, W, H, '#fdebc8', '#d9b98c'); g.fillStyle = '#6b4428'; g.fillRect(W*0.2, H*0.5, W*0.6, H*0.22); g.fillStyle = '#e8d2a8'; g.fillRect(W*0.19, H*0.485, W*0.62, H*0.025);
+  for(let r=0;r<2;r++){ const y = H*(0.24 + r*0.12); g.fillStyle = '#8a5a30'; g.fillRect(W*0.22, y + H*0.045, W*0.56, H*0.014); for(let i=0;i<7;i++){ g.fillStyle = '#d18a3c'; g.beginPath(); g.ellipse(W*(0.265 + i*0.078), y + H*0.025, W*0.034, H*0.02, 0, 0, 7); g.fill(); g.fillStyle = '#f8dfae'; g.fillRect(W*(0.248 + i*0.078), y + H*0.014, W*0.034, H*0.006); } } };
+const puxadorPao = (add, x, y)=>{ [-0.2, 0.2].forEach(o=>add('alu', new THREE.CylinderGeometry(0.014, 0.014, 0.12, 8), x, y + o*0.7, 0.06, Math.PI/2)); add('ptMadeira', new THREE.SphereGeometry(1, 14, 10).scale(0.06, 0.29, 0.05), x, y, 0.13); [-0.13, 0, 0.13].forEach(o=>add('ptBranco', boxG(0.07, 0.018, 0.012), x, y + o, 0.176, 0, 0, 0.5)); };
+function entradaPadaria(){
+  initPadMaterials();
+  const E = entrada({ x:47, z:-9.48, s:1, w:2.0, h:2.02, d:0.98, moldura:'pdMarrom', dentro:'padaria', tapete:'#a35a12', folha:folhaVidro('pdMarrom', puxadorPao, 'ptMadeira') });
+  [-1,1].forEach(k=>{ luminaria(E, k*1.42, 1.66, 0.0); vaso(E, k*1.75, 0.5, 'pdTijolo'); });
+  placaFrente(E, 6.2, 0.78, 0, 3.5, 0.95, (g, W, H)=>{ g.fillStyle = '#7a3a0c'; rr(g,0,0,W,H,40); g.fill(); g.strokeStyle = '#ffd98a'; g.lineWidth = 6; rr(g,10,10,W-20,H-20,32); g.stroke(); textC(g, 'PADARIA PÃO QUENTE', W/2, H/2+6, W-90, H*0.66, '#fff3cf', 800); });
+  // cavalete na calçada
+  const c = makeSign(0.72, 0.94, 288, 376, (g, W, H)=>{ g.fillStyle = '#6b4428'; g.fillRect(0,0,W,H); g.fillStyle = '#26332d'; g.fillRect(16,16,W-32,H-32); textC(g, 'HOJE TEM', W/2, 70, W-70, 40, '#ffe7b0', 800); textC(g, 'PÃO', W/2, 142, W-60, 88, '#ffffff', 800); textC(g, 'QUENTINHO', W/2, 216, W-60, 52, '#ffffff', 800); textC(g, 'e pão de queijo', W/2, 296, W-60, 34, '#ffe7b0', 700, FONT_B); });
+  c.position.set(3.35, 0.5, 0.92); c.rotation.x = -0.16; E.G.add(c); E.geo('woodDark', boxG(0.72, 0.94, 0.025), 3.35, 0.5, 0.73, 0.16); addCollider(47 + 2.95, 47 + 3.75, -8.95, -8.4, 1);
+  interactables.push({ pos:{x:47, z:-7.7}, type:'door', data:{ to:'padaria', spawn:'door', label:'Padaria Pão Quente', sub:'Entrar na padaria', fade:'Entrando na padaria…' }, radius:2.0, markerY:1.75 });
+}
+
+/* ---------- o salão ---------- */
+function initPadMaterials(){
+  if(M.pdMarrom) return; initDoorMaterials();
+  M.pdMarrom = mat(0x7a4522, 0.6); M.pdTijolo = mat(0xb9552e, 0.75); M.pdParede = mat(0xfdeccb, 0.92); M.pdCreme = mat(0xf6e2b8, 0.6);
+  M.pdFogo = mat(0xff8a2a, 0.7, { emissive:0xff6a10, emissiveIntensity:0.85 }); M.pdQuente = mat(0xffd98a, 0.6, { emissive:0xffc050, emissiveIntensity:0.55 });
+  M.pdPiso = new THREE.MeshStandardMaterial({ roughness:0.5, map: ctex(256, 256, (g, w, h)=>{       // ladrilho hidráulico
+    g.fillStyle = '#efe0c2'; g.fillRect(0,0,w,h); g.fillStyle = '#cf8f5e'; [[0,0],[w,0],[0,h],[w,h]].forEach(([x,y])=>{ g.beginPath(); g.arc(x, y, 78, 0, 7); g.fill(); }); g.fillStyle = '#efe0c2'; [[0,0],[w,0],[0,h],[w,h]].forEach(([x,y])=>{ g.beginPath(); g.arc(x, y, 60, 0, 7); g.fill(); });
+    g.fillStyle = '#7ea38b'; for(let i=0;i<4;i++){ g.save(); g.translate(w/2, h/2); g.rotate(i*Math.PI/2); g.beginPath(); g.moveTo(0,0); g.quadraticCurveTo(26, -34, 0, -74); g.quadraticCurveTo(-26, -34, 0, 0); g.fill(); g.restore(); }
+    g.fillStyle = '#d9a95e'; g.beginPath(); g.arc(w/2, h/2, 13, 0, 7); g.fill(); [[0,0],[w,0],[0,h],[w,h]].forEach(([x,y])=>{ g.beginPath(); g.arc(x, y, 22, 0, 7); g.fill(); });
+    g.strokeStyle = 'rgba(90,60,35,.22)'; g.lineWidth = 3; g.strokeRect(0,0,w,h); }, { wrap:true }) });
+  M.pdAzulejo = new THREE.MeshStandardMaterial({ roughness:0.3, map: ctex(256, 128, (g, w, h)=>{ g.fillStyle = '#d5cbb8'; g.fillRect(0,0,w,h); [0,1].forEach(r=>{ for(let i=-1;i<2;i++){ g.fillStyle = '#fffdf6'; g.fillRect(i*128 + (r ? 64 : 0) + 3, r*64 + 3, 122, 58); } }); }, { wrap:true }) });
+  M.pdGelo = mat(0x9fcdee, 0.6);
+  M.pdRotulo = new THREE.MeshStandardMaterial({ roughness:0.6, map: ctex(128, 160, (g, w, h)=>{ g.fillStyle = '#ffffff'; g.fillRect(0,0,w,h); g.fillStyle = '#2468d6'; g.fillRect(0,0,w,h*0.44); g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(0,h*0.44); g.quadraticCurveTo(w*0.25,h*0.34,w*0.5,h*0.44); g.quadraticCurveTo(w*0.75,h*0.54,w,h*0.44); g.lineTo(w,h*0.6); g.lineTo(0,h*0.6); g.fill(); textC(g, 'LEITE', w/2, h*0.23, w-14, 42, '#ffffff', 800); g.fillStyle = '#22303f'; g.beginPath(); g.ellipse(w*0.3,h*0.76,w*0.15,h*0.09,0.4,0,7); g.ellipse(w*0.72,h*0.84,w*0.12,h*0.07,-0.3,0,7); g.fill(); }) });
+  M.pdVime = new THREE.MeshStandardMaterial({ roughness:0.85, map: ctex(128, 64, (g, w, h)=>{ g.fillStyle = '#9c6b34'; g.fillRect(0,0,w,h); for(let y=0;y<4;y++) for(let x=0;x<8;x++){ g.fillStyle = (x + y) % 2 ? '#d9a860' : '#c18d47'; g.fillRect(x*16 + 1, y*16 + 2, 14, 12); } }, { wrap:true }) });
+}
+function padPlano(key, w, h, x, y, z, ry, tw, th){ addStatic(key, xf(uvScale(new THREE.PlaneGeometry(w, h), w/tw, h/(th||tw)), x, y, z, 0, ry, 0)); }
+function padPlaca(w, h, x, y, z, ry, linhas, rx){ // lousinha: [texto, altura (0 a 1), tamanho, cor]
+  const s = makeSign(w, h, Math.round(w*420), Math.round(h*420), (g, W, H)=>{ g.fillStyle = '#6b4428'; g.fillRect(0,0,W,H); const b = Math.min(W,H)*0.06; g.fillStyle = '#26332d'; g.fillRect(b,b,W-2*b,H-2*b); linhas.forEach(([t, k, tam, cor])=>textC(g, t, W/2, H*k, W - 5*b, H*tam, cor || '#ffffff', 800)); });
+  s.position.set(x, y, z); s.rotation.set(rx||0, ry||0, 0); Z.add(s); return s;
+}
+function buildPadaria(){
+  initPadMaterials(); const H = 3.3, L = 6, F = 4.5;
+  // piso, teto e paredes: azulejo até 1,2 m, friso e parede clara
+  hplane('pdPiso', L*2, F*2, 0, 0, 0, 0.5); addStatic('ceilHome', xf(new THREE.PlaneGeometry(L*2, F*2), 0, H, 0, Math.PI/2, 0, 0));
+  sBox('pdParede', L*2 + 0.3, H, 0.15, 0, H/2, -F - 0.075); sBox('pdParede', L*2 + 0.3, H, 0.15, 0, H/2, F + 0.075); [-1,1].forEach(s=>sBox('pdParede', 0.15, H, F*2, s*(L + 0.075), H/2, 0));
+  padPlano('pdAzulejo', L*2, 1.2, 0, 0.6, -F + 0.006, 0, 0.4, 0.2); [-1,1].forEach(s=>{ padPlano('pdAzulejo', F*2, 1.2, s*(L - 0.006), 0.6, 0, -s*Math.PI/2, 0.4, 0.2); sBox('pdTijolo', 0.03, 0.07, F*2, s*(L - 0.015), 1.23, 0); padPlano('pdAzulejo', L - 1.05, 1.2, s*(1.05 + (L - 1.05)/2), 0.6, F - 0.006, Math.PI, 0.4, 0.2); sBox('pdTijolo', L - 1.05, 0.07, 0.03, s*(1.05 + (L - 1.05)/2), 1.23, F - 0.015); });
+  sBox('pdTijolo', L*2, 0.07, 0.03, 0, 1.23, -F + 0.015);
+  for(let x=-4; x<=4; x+=4) for(let z=-0.6; z<=2.8; z+=3.4) sBox('lightEmit', 1.2, 0.05, 0.3, x, H - 0.03, z);
+  // porta e janelas da frente
+  sBox('ptglassPorta', 1.8, 2.3, 0.04, 0, 1.15, F - 0.03); sBox('pdMarrom', 2.05, 0.12, 0.1, 0, 2.36, F - 0.04); [-1,1].forEach(s=>sBox('pdMarrom', 0.12, 2.36, 0.1, s*0.97, 1.18, F - 0.04)); sBox('pdMarrom', 0.06, 2.3, 0.08, 0, 1.15, F - 0.04);
+  interactables.push({ pos:{x:0, z:3.7}, type:'door', data:{ to:'city', spawn:'padaria', label:'Porta da padaria', sub:'Sair para a rua', fade:'Saindo da padaria…', check:padSaiCheck }, radius:1.3, markerY:2.62 });
+  [-1,1].forEach(s=>{ const v = makeSign(3.2, 1.25, 640, 250, (g, W, Hh)=>{ const c = g.createLinearGradient(0,0,0,Hh); c.addColorStop(0,'#8fd0f2'); c.addColorStop(1,'#e2f4fb'); g.fillStyle = c; g.fillRect(0,0,W,Hh); g.fillStyle = '#f0cfa0'; g.fillRect(W*0.08,Hh*0.3,W*0.26,Hh*0.5); g.fillStyle = '#b5532f'; g.fillRect(W*0.06,Hh*0.24,W*0.3,Hh*0.08); g.fillStyle = '#cfe0b8'; g.fillRect(W*0.62,Hh*0.36,W*0.3,Hh*0.44); g.fillStyle = '#4f9a48'; [0.42,0.5,0.56].forEach(x=>{ g.beginPath(); g.arc(W*x, Hh*0.55, Hh*0.17, 0, 7); g.fill(); }); g.fillStyle = '#c9c4ba'; g.fillRect(0,Hh*0.8,W,Hh*0.2); }, { glow:0.35 }); v.position.set(s*3.5, 2.02, F - 0.02); v.rotation.y = Math.PI; Z.add(v); sBox('pdMarrom', 3.36, 0.08, 0.08, s*3.5, 2.68, F - 0.04); sBox('pdMarrom', 3.36, 0.08, 0.12, s*3.5, 1.36, F - 0.05); [-1.64, 0, 1.64].forEach(d=>sBox('pdMarrom', 0.07, 1.3, 0.07, s*3.5 + d, 2.02, F - 0.04)); });
+
+  // ---------------- PÃO FRANCÊS: cestos de vime, encostados no fundo ----------------
+  sBox('woodDark', 2.3, 0.42, 0.62, -4.3, 0.21, -3.42); sBox('woodDark', 2.3, 0.9, 0.62, -4.3, 0.45, -4.12); sBox('wood', 2.36, 0.04, 0.66, -4.3, 0.44, -3.42); sBox('wood', 2.36, 0.04, 0.66, -4.3, 0.92, -4.12);
+  [[0.46, -3.42],[0.94, -4.12]].forEach(([y, z])=>[-5.02, -4.3, -3.58].forEach(x=>{
+    sBox('pdVime', 0.64, 0.02, 0.5, x, y + 0.01, z); [-1,1].forEach(s=>{ sBox('pdVime', 0.66, 0.17, 0.025, x, y + 0.095, z + s*0.25); sBox('pdVime', 0.025, 0.17, 0.5, x + s*0.32, y + 0.095, z); sBox('woodDark', 0.68, 0.025, 0.04, x, y + 0.185, z + s*0.25); sBox('woodDark', 0.04, 0.025, 0.54, x + s*0.32, y + 0.185, z); });
+    for(let c=0;c<2;c++) for(let j=0;j<3;j++) for(let i=0;i<2+(c ? 0 : 1);i++) addInst('pdpao', ()=>padGeo('pao'), M.fruitMatte, x + (c ? -0.1 + i*0.2 : -0.2 + i*0.2) + rrange(-0.015,0.015), y + 0.08 + c*0.075, z - 0.15 + j*0.15 + rrange(-0.01,0.01), Math.PI/2*0 + rrange(-0.28,0.28), rrange(0.95,1.08), rpick([0xffffff,0xfff3e2,0xf3e2cc]));
+  }));
+  padPlaca(1.9, 0.62, -4.3, 1.98, -F + 0.03, 0, [['PÃO FRANCÊS', 0.34, 0.3, '#ffe7b0'],['R$ 1 cada', 0.7, 0.24]]);
+  addCollider(-5.5, -3.1, -4.5, -3.05, 1.2); contactShadow(-4.3, -3.7, 2.4, 1.3);
+  padProduto('paofrances', -4.3, -2.35, -4.3, 1.62, -3.6);
+
+  // ---------------- LEITE: geladeira de vidro na parede esquerda ----------------
+  const gx = -5.62, gz = -0.65; sBox('white', 0.7, 0.3, 1.7, gx, 0.15, gz); sBox('white', 0.7, 0.34, 1.7, gx, 2.05, gz); sBox('white', 0.05, 1.6, 1.7, gx - 0.32, 1.09, gz); [-0.825, 0.825].forEach(d=>sBox('white', 0.7, 1.6, 0.05, gx, 1.09, gz + d));
+  [0.31, 0.72, 1.13, 1.54].forEach((y, n)=>{ sBox('alu', 0.6, 0.02, 1.6, gx, y, gz); const k = getSku('leite'); for(let i=0;i<9;i++) for(let j=0;j<2;j++) addInst('pdleite', k.geo, k.material, gx + 0.18 - j*0.2, y + 0.01, gz - 0.66 + i*0.165, Math.PI/2, 1.12); });
+  addStatic('pdGelo', xf(new THREE.PlaneGeometry(1.62, 1.58), gx - 0.29, 1.09, gz, 0, Math.PI/2, 0));
+  { const k = getSku('leite'); if(!k.geo.boundingBox) k.geo.computeBoundingBox(); const bb = k.geo.boundingBox, lw = (bb.max.x - bb.min.x)*1.12, lh = (bb.max.y - bb.min.y)*1.12;     // a frente da caixa (+z) fica virada para a sala
+    [0.31, 0.72, 1.13, 1.54].forEach(y=>{ for(let i=0;i<9;i++) addInst('pdrotulo', ()=>new THREE.PlaneGeometry(lw*0.94, lh*0.56).rotateY(Math.PI/2), M.pdRotulo, gx + 0.18 + bb.max.z*1.12 + 0.004, y + 0.01 + lh*0.34, gz - 0.66 + i*0.165, 0, 1); }); }
+  sBox('lightEmit', 0.03, 0.03, 1.55, gx + 0.26, 1.86, gz); addStatic('glassCase', xf(new THREE.PlaneGeometry(1.6, 1.58), gx + 0.352, 1.09, gz, 0, Math.PI/2, 0)); sBox('alu', 0.03, 1.6, 0.03, gx + 0.36, 1.09, gz); [-0.09, 0.09].forEach(d=>sBox('metalDark', 0.03, 0.5, 0.03, gx + 0.39, 1.1, gz + d));
+  const gl = makeSign(1.6, 0.27, 800, 135, (g, W, Hh)=>{ g.fillStyle = '#2468d6'; g.fillRect(0,0,W,Hh); textC(g, 'LEITE  •  R$ 5', W/2, Hh/2 + 5, W - 60, 92, '#ffffff', 800); }, { glow:0.25 }); gl.position.set(gx + 0.356, 2.05, gz); gl.rotation.y = Math.PI/2; Z.add(gl);
+  addCollider(-6, -5.22, gz - 0.87, gz + 0.87, 2.2); contactShadow(gx, gz, 0.8, 1.8);
+  padProduto('leite', -4.5, gz, -5.1, 1.5, gz);
+
+  // ---------------- BALCÃO: vitrine de doces, estufa do pão de queijo e caixa ----------------
+  const bz = -2.45, x0 = -2.0, x1 = 3.1, bl = x1 - x0, bx = (x0 + x1)/2;
+  sBox('pdMarrom', bl, 0.5, 0.8, bx, 0.25, bz); sBox('pdTijolo', bl, 0.07, 0.02, bx, 0.44, bz + 0.41); sBox('pdCreme', bl - 0.04, 0.02, 0.72, bx, 0.51, bz); sBox('alu', bl - 0.04, 0.015, 0.5, bx, 0.82, bz - 0.08); sBox('pdMarrom', bl, 0.6, 0.03, bx, 0.8, bz - 0.385); sBox('stone', bl + 0.06, 0.05, 0.86, bx, 1.12, bz); [x0 + 0.02, x1 - 0.02].forEach(x=>sBox('pdMarrom', 0.04, 0.6, 0.8, x, 0.8, bz)); addStatic('glassCase', xf(new THREE.PlaneGeometry(bl, 0.58), bx, 0.81, bz + 0.4)); sBox('lightEmit', bl - 0.2, 0.02, 0.03, bx, 1.08, bz + 0.33);
+  for(let i=0;i<9;i++){ const x = x0 + 0.36 + i*0.55; if(i % 2) for(let a=0;a<3;a++) addInst('pdsonho', ()=>padGeo('sonho'), M.fruit, x - 0.17 + a*0.17, 0.52, bz + 0.2, 0, 0.95, rpick([0xffffff,0xffffff,0xb98a5a])); else addInst('pdbolo', cakeGeo, M.fruit, x, 0.52, bz + 0.1, 0, 1.15, rpick([0xffffff,0xffe0f0,0xf0e0ff])); for(let a=0;a<2;a++) addInst('pdpao', ()=>padGeo('pao'), M.fruitMatte, x - 0.12 + a*0.24, 0.83, bz - 0.02, Math.PI/2, 1.1, 0xffffff); }
+  // estufa: vidro, luz quente e bandejas cheias
+  const ex = -0.95, ey = 1.145; sBox('alu', 1.3, 0.05, 0.56, ex, ey + 0.025, bz); sBox('pdTijolo', 1.34, 0.09, 0.6, ex, ey + 0.66, bz); [-1,1].forEach(s=>[-1,1].forEach(t=>sBox('alu', 0.03, 0.58, 0.03, ex + s*0.63, ey + 0.33, bz + t*0.26))); sBox('pdQuente', 1.2, 0.02, 0.4, ex, ey + 0.6, bz); sBox('alu', 1.2, 0.012, 0.44, ex, ey + 0.32, bz);
+  addStatic('glassCase', xf(new THREE.PlaneGeometry(1.24, 0.56), ex, ey + 0.33, bz + 0.265)); [-1,1].forEach(s=>addStatic('glassCase', xf(new THREE.PlaneGeometry(0.5, 0.56), ex + s*0.635, ey + 0.33, bz, 0, Math.PI/2, 0)));
+  [0.055, 0.33].forEach(y=>{ for(let c=0;c<2;c++) for(let i=0;i<11-c;i++) for(let j=0;j<4-c;j++) addInst('pdqueijo', ()=>padGeo('queijo'), M.fruitMatte, ex - 0.5 + i*0.1 + c*0.05, ey + y + c*0.062, bz - 0.15 + j*0.1 + c*0.05, rand()*7, rrange(0.98,1.12), rpick([0xffffff,0xfff0d8,0xffe6bc])); });
+  const eq = makeSign(1.26, 0.2, 756, 120, (g, W, Hh)=>{ g.fillStyle = '#a5431d'; g.fillRect(0,0,W,Hh); textC(g, 'PÃO DE QUEIJO  •  R$ 2', W/2, Hh/2 + 4, W - 40, 80, '#fff3cf', 800); }, { glow:0.2 }); eq.position.set(ex, ey + 0.76, bz + 0.31); Z.add(eq); sBox('pdTijolo', 1.3, 0.22, 0.03, ex, ey + 0.76, bz + 0.29);
+  padProduto('paodequeijo', ex, -1.42, ex, 2.3, bz + 0.2);
+  // caixa
+  const cx = 4.1; sBox('pdMarrom', 1.95, 1.02, 0.8, cx, 0.51, bz); sBox('pdTijolo', 1.95, 0.07, 0.02, cx, 0.86, bz + 0.41); sBox('stone', 2.0, 0.05, 0.86, cx + 0.01, 1.045, bz); addStatic('pdMarrom', xf(boxG(0.9, 1.04, 0.8), 5.55, 0.52, bz)); sBox('stone', 0.92, 0.05, 0.86, 5.56, 1.045, bz);
+  sBox('metalDark', 0.44, 0.13, 0.4, cx + 0.3, 1.135, bz - 0.05); sBox('black', 0.4, 0.3, 0.04, cx + 0.3, 1.38, bz - 0.12); const tela = makeSign(0.35, 0.24, 210, 144, (g, W, Hh)=>{ g.fillStyle = '#0e2a4a'; g.fillRect(0,0,W,Hh); textC(g, 'CAIXA', W/2, Hh*0.36, W-20, 46, '#ffffff', 800); textC(g, 'Bom dia!', W/2, Hh*0.72, W-20, 32, '#ffd98a', 800); }, { glow:0.8 }); tela.position.set(cx + 0.3, 1.38, bz - 0.095); Z.add(tela);
+  sBox('black', 0.11, 0.05, 0.17, cx - 0.35, 1.095, bz + 0.2); for(let i=0;i<4;i++) sBox('pdCreme', 0.28, 0.012, 0.34, cx - 0.62, 1.078 + i*0.013, bz - 0.1);
+  padPlaca(0.9, 0.34, cx, 0.52, bz + 0.415, 0, [['PAGUE AQUI', 0.52, 0.42, '#ffe7b0']]);
+  interactables.push({ pos:{x:cx, z:-1.4}, center:{x:cx, z:bz}, type:'checkout', data:{ lane:'da padaria' }, radius:1.35, markerY:2.2 });
+  // portinhola de serviço e barreira de tudo que fica atrás do balcão
+  sBox('wood', 1.06, 0.72, 0.05, -2.56, 0.62, bz + 0.1); sBox('woodDark', 1.1, 0.06, 0.07, -2.56, 1.0, bz + 0.1); const so = makeSign(0.86, 0.22, 430, 110, (g, W, Hh)=>{ g.fillStyle = '#fff6df'; g.fillRect(0,0,W,Hh); textC(g, 'SÓ FUNCIONÁRIOS', W/2, Hh/2 + 3, W - 30, 54, '#7a4522', 800); }); so.position.set(-2.56, 0.68, bz + 0.13); Z.add(so);
+  addCollider(-3.12, 6, -4.5, -2.02, 1.3); contactShadow(bx, bz, bl, 0.9); contactShadow(4.8, bz, 2.6, 0.9);
+
+  // ---------------- ATRÁS DO BALCÃO: forno, prateleiras e quadro ----------------
+  addStatic('brick', xf(uvScale(boxG(1.9, 2.0, 0.6), 2.4, 2.6), -0.75, 1.0, -4.2)); sBox('stone', 2.0, 0.07, 0.68, -0.75, 2.03, -4.18); const boca = new THREE.Shape(); boca.moveTo(-0.6, 0); boca.lineTo(0.6, 0); boca.lineTo(0.6, 0.25); boca.absarc(0, 0.25, 0.6, 0, Math.PI, false); boca.lineTo(-0.6, 0);
+  addStatic('black', xf(new THREE.ShapeGeometry(boca, 20), -0.75, 0.98, -3.893)); addStatic('pdFogo', xf(new THREE.ShapeGeometry(boca, 20).scale(0.82, 0.72, 1), -0.75, 1.0, -3.888)); for(let i=0;i<4;i++) addInst('pdpao', ()=>padGeo('pao'), M.fruitMatte, -1.13 + i*0.25, 1.0, -3.84, 0, 1.15, 0xffffff); sBox('stone', 1.36, 0.05, 0.16, -0.75, 0.97, -3.84);
+  [1.35, 1.8, 2.25].forEach((y, r)=>{ sBox('wood', 2.6, 0.04, 0.36, 1.75, y, -4.3); [0.55, 2.95].forEach(x=>sBox('woodDark', 0.04, 0.16, 0.3, x, y - 0.1, -4.32)); for(let i=0;i<(r === 1 ? 11 : 4);i++) if(r === 1) addInst('pdpao', ()=>padGeo('pao'), M.fruitMatte, 0.62 + i*0.225, y + 0.02, -4.26, Math.PI/2 + rrange(-0.12,0.12), 1.15, rpick([0xffffff,0xfff0dc])); else for(let j=0;j<2;j++) addInst('pdbisnaga', ()=>padGeo('bisnaga'), M.fruitMatte, 0.82 + i*0.62, y + 0.02, -4.35 + j*0.13, rrange(-0.04,0.04), 1, rpick([0xffffff,0xf6e4cc])); });
+  const nome = makeSign(4.4, 0.6, 1320, 180, (g, W, Hh)=>{ g.fillStyle = '#a5431d'; rr(g,0,0,W,Hh,50); g.fill(); g.strokeStyle = '#ffe2a6'; g.lineWidth = 6; rr(g,12,12,W-24,Hh-24,40); g.stroke(); textC(g, 'PADARIA PÃO QUENTE', W/2, Hh/2 + 7, W - 110, 118, '#fff3cf', 800); }, { transparent:true, glow:0.15 }); nome.position.set(0.6, 2.82, -F + 0.05); Z.add(nome);
+  padPlaca(1.9, 1.2, 4.55, 2.0, -F + 0.03, 0, [['HOJE', 0.18, 0.15, '#ffe7b0'],['Pão francês   R$ 1', 0.4, 0.13],['Pão de queijo   R$ 2', 0.6, 0.13],['Leite   R$ 5', 0.8, 0.13]]);
+
+  // ---------------- MESINHAS, CESTAS E TOTEM ----------------
+  [[4.7, 0.75],[4.7, 2.85]].forEach(([x, z])=>{ addStatic('wood', xf(new THREE.CylinderGeometry(0.46, 0.46, 0.04, 24), x, 0.74, z)); addStatic('metalDark', xf(new THREE.CylinderGeometry(0.035, 0.035, 0.72, 8), x, 0.37, z)); addStatic('metalDark', xf(new THREE.CylinderGeometry(0.24, 0.26, 0.03, 18), x, 0.015, z));
+    [-0.72, 0.72].forEach(d=>{ addStatic('pdTijolo', xf(new THREE.CylinderGeometry(0.19, 0.19, 0.06, 18), x + d, 0.46, z)); addStatic('metalDark', xf(new THREE.CylinderGeometry(0.03, 0.03, 0.44, 8), x + d, 0.22, z)); addStatic('metalDark', xf(new THREE.CylinderGeometry(0.16, 0.17, 0.02, 16), x + d, 0.01, z)); });
+    addStatic('white', xf(new THREE.CylinderGeometry(0.12, 0.09, 0.015, 18), x - 0.14, 0.768, z)); addInst('pdqueijo', ()=>padGeo('queijo'), M.fruitMatte, x - 0.17, 0.776, z, 1, 1.05, 0xffffff); addInst('pdqueijo', ()=>padGeo('queijo'), M.fruitMatte, x - 0.09, 0.776, z + 0.03, 2, 1.05, 0xffffff); addStatic('white', xf(new THREE.CylinderGeometry(0.04, 0.03, 0.07, 14), x + 0.17, 0.795, z - 0.08)); addStatic('woodDark', xf(new THREE.CylinderGeometry(0.035, 0.035, 0.004, 14), x + 0.17, 0.829, z - 0.08));
+    addCollider(x - 0.92, x + 0.92, z - 0.46, z + 0.46, 0.8); contactShadow(x, z, 1.4, 0.8); });
+  const qx = 2.25, qz = 2.3; sBox('woodDark', 0.62, 0.3, 0.46, qx, 0.15, qz); for(let i=0;i<4;i++){ sBox('pdVime', 0.46 - i*0.004, 0.075, 0.32, qx, 0.34 + i*0.08, qz); sBox('woodDark', 0.49, 0.018, 0.35, qx, 0.38 + i*0.08, qz); } addStatic('woodDark', xf(new THREE.TorusGeometry(0.21, 0.013, 7, 20, Math.PI), qx, 0.63, qz));
+  addCollider(qx - 0.33, qx + 0.33, qz - 0.26, qz + 0.26, 0.9); contactShadow(qx, qz, 0.7, 0.5);
+  interactables.push({ pos:{x:qx - 0.1, z:qz}, type:'cart_pickup', data:{ cesta:true }, radius:1.45, markerY:1.35 });
+  addTotem(-4.6, 1.75, 1);
+
+  // vapor saindo dos pães
+  const nuvem = ctex(64, 64, (g, w, h)=>{ const c = g.createRadialGradient(32,32,0,32,32,32); c.addColorStop(0,'rgba(255,255,255,.75)'); c.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle = c; g.fillRect(0,0,w,h); });
+  const vap = [[-4.9,1.15,-4.0],[-4.3,0.68,-3.4],[-3.7,1.15,-4.0],[-1.0,1.55,-3.7],[-0.5,1.55,-3.7]].map(([x, y, z], i)=>{ const s = new THREE.Sprite(new THREE.SpriteMaterial({ map:nuvem, transparent:true, depthWrite:false, opacity:0 })); s.position.set(x, y, z); Z.add(s); return { s, x, y, f:i*0.43 }; });
+  animated.push({ update(dt, t){ vap.forEach(v=>{ const u = (t*0.32 + v.f) % 1; v.s.position.set(v.x + Math.sin(t*1.3 + v.f*9)*0.05, v.y + u*0.5, v.s.position.z); v.s.scale.setScalar(0.16 + u*0.24); v.s.material.opacity = Math.sin(u*Math.PI)*0.34; }); } });
+
+  spawnNPCs([
+    { role:'baker', cfg:{ skin:0xb07650, hairColor:0x2a1a12, hairStyle:'curto', outfitColor:0xffffff, costume:'casual' }, pos:[0.95, -3.35], yaw:0, scale:1.3 },
+    { role:'cashier', cfg:{ skin:0xf3c9a4, hairColor:0x6b3f22, hairStyle:'coque', outfitColor:0xa5431d, uniforme:0xb9552e, costume:'casual' }, pos:[4.0, -3.3], yaw:0, scale:1.24 }
+  ]);
+  placeProps('padaria');
+}
+PROPS.padaria = [ ['pottedPlant', 5.6, 0, -1.35, 0, { h:1.15, c:0.28 }], ['pottedPlant', -5.6, 0, 4.05, 1, { h:1.15, c:0.28 }], ['kitchenCoffeeMachine', 5.6, 1.07, -2.5, 0, { h:0.4 }], ['plantSmall1', 2.75, 1.145, -2.4, 0, { h:0.28 }] ];
+function padProduto(id, px, pz, mx, my, mz){ interactables.push({ pos:{x:px, z:pz}, type:'product', data:PRODUCT_BY_ID[id], radius:1.3, markerY:my, markerAt:{ x:mx, y:my, z:mz } }); }
+function padSaiCheck(){ if(GameState.cart.length) return 'Antes de sair, pague no caixa (ou tire as coisas da cesta).'; return null; }
+defineZone('padaria', { name:'Padaria', build: buildPadaria, camDist:3.5, ceil:3.3, pitch:0.46,
+  bounds:{ minX:-6, maxX:6, minZ:-4.5, maxZ:4.5 },
+  light:{ hemi:0.74, sun:0.44, dir:[1.5,16,3], fog:[30,90] },
+  spawns:{ door:[0, 1.5, Math.PI] },
+  onEnter(){ padTextos(true); setTimeout(()=>{ if(naPadaria() && !Pad.cesta) showToast('Padeiro: “Bom dia, Bella! O que vai ser hoje?”', 'info'); }, 900); },
+  onLeave(){ padDevolve(); padTextos(false); setTimeout(()=>{ if(GameState._padPago && currentMission().type === 'pad') checkMissionProgress(); }, 900); } });
+/* a sacola da padaria vai na mão até em casa */
+const _homeEnterPad = Zones.home.onEnter;
+Zones.home.onEnter = function(s){ if(_homeEnterPad) _homeEnterPad.call(this, s); GameState._padSacola = false; if(GameState._padPago) setTimeout(()=>{ if(GameState.gameStarted && currentMission().type === 'pad') checkMissionProgress(); }, 900); };
+</script>
+
+<script>
 /* ============================ 52. MÚSICA DE FUNDO ============================
    Na rua e nos outros lugares toca "Party and Gameover loop" (tema alegre), em
    sounds/musica-fundo.mp3; dentro de casa toca "Lovely Town" (calma), em
@@ -8812,6 +9057,7 @@ function interactionLabel(it){
   if(!it) return null;
   if(it.type === 'product') return { verb:'Pegar', title: it.data.name, sub: it.data.category, price: it.data.price, thumb: THUMBS[it.data.id] };
   if(it.type === 'challenge') return { verb:'Responder', title:'Totem de desafio', sub:'Acerte de primeira e ganhe dinheiro', icon:'?' };
+  if(it.type === 'cart_pickup' && it.data && it.data.cesta) return Pad.cesta ? null : { verb:'Pegar', title:'Cesta', sub:'Para levar as compras', icon:'cart' };
   if(it.type === 'cart_pickup') return Player.cartMesh ? null : { verb:'Pegar', title:'Carrinho', sub:'Para levar as compras', icon:'cart' };
   if(it.type === 'door') return { verb: it.data.locked ? 'Olhar' : (it.data.to === 'city' ? 'Sair' : 'Entrar'), title: it.data.label, sub: it.data.sub, icon:'door' };
   if(it.type === 'fridge') return { verb:'Abrir', title:'Geladeira', sub: stageStep(currentMission()) === 'home' ? 'Guardar as compras' : 'Ver o que falta em casa', icon:'list' };
@@ -8820,7 +9066,7 @@ function interactionLabel(it){
   if(it.type === 'pet') return GameState.petWalk ? { verb:'Deixar', title:'Cachorrinho', sub:'Deixar descansando em casa', icon:'star' } : { verb:'Passear', title:'Cachorrinho', sub:'Levar para passear na guia', icon:'star' };
   if(it.type === 'activity') return { verb:'Começar', title: it.data.label, sub: it.data.sub, icon:'star' };
   if(it.type === 'car') return it.data.back ? { verb:'Voltar', title:'Vovô', sub:'Voltar para casa de carro', icon:'car' } : { verb:'Passear', title:'Carro da família', sub:'Chamar o vovô para dirigir', icon:'car' };
-  if(it.type === 'checkout') return { verb:'Pagar', title:`Caixa ${it.data.lane}`, sub: GameState.cart.length ? `${GameState.cart.length} ${GameState.cart.length>1?'itens':'item'} • total R$ ${cartTotal()}` : 'Carrinho vazio', icon:'R$' };
+  if(it.type === 'checkout') return { verb:'Pagar', title:`Caixa ${it.data.lane}`, sub: GameState.cart.length ? `${GameState.cart.length} ${GameState.cart.length>1?'itens':'item'} • total R$ ${cartTotal()}` : (naPadaria() ? 'Cesta vazia' : 'Carrinho vazio'), icon:'R$' };
   return null;
 }
 function updateInteractables(dt, t){
@@ -8834,7 +9080,7 @@ function updateInteractables(dt, t){
       const dm = Math.hypot(Player.x - it.marker.position.x, Player.z - it.marker.position.z);
       if(it.type === 'product'){ const inList = listIds.includes(it.data.id); visible = visible && (dm < 7.5 || inList); s *= inList ? 1.15 : 1; }
       if(it.type === 'checkout'){ visible = GameState.cart.length > 0; }
-      if(it.type === 'cart_pickup'){ visible = !Player.cartMesh; }
+      if(it.type === 'cart_pickup'){ visible = !Player.cartMesh && !(it.data && it.data.cesta && (Pad.cesta || GameState._padPago)); }
       if(it.type === 'door' && it.data.locked){ visible = dm < 16; }
       if(nearest === it) s *= 1.18;
       // colado na câmera ele taparia a tela: some até ficar a uma distância boa
@@ -8878,6 +9124,7 @@ function tryInteract(){
   else if(it.type === 'car') onCar(it);
 }
 function pickUpCart(it){
+  if(it.data && it.data.cesta){ padPegaCesta(); return; }
   if(Player.cartMesh) return;
   GameState.hasCart = true;
   Player.cartMesh = pickupCart;
@@ -8899,6 +9146,7 @@ function updateCartFollow(dt){
 function makeProductModel(id){
   const g = new THREE.Group();
   if(SKUS[id]){ g.add(skuMesh(id)); return g; }
+  if(PAD_PRODUCTS.some(p=>p.id === id)){ g.add(padModelo(id)); return g; }
   const kind = PRODUCE_KIND[id];
   const fm = (k)=>{ const m = new THREE.Mesh(fruitGeo(k), (k==='potato'||k==='onion'||k==='lettuce') ? M.fruitMatte : M.fruit); m.castShadow = true; return m; };
   if(kind === 'strawberry'){
@@ -8913,11 +9161,11 @@ function makeProductModel(id){
   return g;
 }
 function addProductToCart(p){
-  if(!GameState.hasCart){ showToast('Pegue um carrinho na entrada primeiro!', 'info'); Audio1.wrong(); return; }
-  if(GameState.cart.length >= 18){ showToast('O carrinho está cheio! Vá ao caixa.', 'info'); return; }
+  if(!GameState.hasCart){ showToast(naPadaria() ? 'Pegue uma cesta perto da entrada primeiro!' : 'Pegue um carrinho na entrada primeiro!', 'info'); Audio1.wrong(); return; }
+  if(GameState.cart.length >= 18){ showToast(naPadaria() ? 'A cesta está cheia! Vá ao caixa.' : 'O carrinho está cheio! Vá ao caixa.', 'info'); return; }
   GameState.cart.push({ id:p.id, name:p.name, price:p.price });
   Audio1.pick();
-  showToast(`${p.name} no carrinho • R$ ${p.price}`, 'info', THUMBS[p.id]);
+  showToast(`${p.name} ${naPadaria() ? 'na cesta' : 'no carrinho'} • R$ ${p.price}`, 'info', THUMBS[p.id]);
   addCartVisual(p.id);
   if(avatarRig) avatarRig.state.celebrate = 0;
   renderCartPanel();
@@ -8926,7 +9174,7 @@ function addProductToCart(p){
   _lastPromptKey = '';
 }
 function addCartVisual(id){
-  const c = Player.cartMesh; if(!c) return;
+  const c = Player.cartMesh || Pad.cesta; if(!c) return;
   const items = c.userData.items; const i = items.children.length; if(i >= 18) return;
   const m = makeProductModel(id);
   const col = i%3, row = Math.floor(i/3)%2, layer = Math.floor(i/6);
@@ -8934,10 +9182,11 @@ function addCartVisual(id){
   m.rotation.y = (i*1.7)%Math.PI;
   const box = new THREE.Box3().setFromObject(m); const h = box.max.y - box.min.y;
   if(h > 0.25){ m.rotation.z = Math.PI/2; m.position.y += 0.05; }
+  if(c === Pad.cesta){ m.position.set(-0.115 + col*0.115, layer*0.06, -0.055 + row*0.11); m.rotation.y = Math.PI/2 + (i*0.9)%0.7 - 0.35; if(h > 0.18){ m.rotation.set(0, 0, 0); m.position.y -= 0.075; } linearizeScene(m); }
   items.add(m);
 }
 function rebuildCartVisual(){
-  const c = Player.cartMesh; if(!c) return;
+  const c = Player.cartMesh || Pad.cesta; if(!c) return;
   const items = c.userData.items; while(items.children.length) items.remove(items.children[0]);
   GameState.cart.forEach(i=>addCartVisual(i.id));
 }
@@ -8960,7 +9209,7 @@ function renderCartPanel(){
   $('cart-wallet-val').textContent = fmt(GameState.wallet);
   $('cart-total').style.display = groups.length ? 'flex' : 'none';
   $('cart-wallet').style.display = groups.length ? 'flex' : 'none';
-  $('cart-sub').textContent = GameState.hasCart ? 'Leve até o caixa para pagar.' : 'Pegue um carrinho perto da entrada.';
+  $('cart-sub').textContent = GameState.hasCart ? 'Leve até o caixa para pagar.' : naPadaria() ? 'Pegue uma cesta perto da entrada.' : 'Pegue um carrinho perto da entrada.';
   const badge = $('cart-badge');
   badge.classList.toggle('hidden', GameState.cart.length === 0); badge.textContent = GameState.cart.length;
 }
@@ -8971,7 +9220,9 @@ function checkShoppingListProgress(){ /* progresso da lista aparece no HUD; a mi
 /* ============================= 26. CAIXA / TROCO ============================ */
 let checkoutState = null;
 function openCheckoutModal(){
-  if(GameState.cart.length === 0){ showToast('Seu carrinho está vazio!', 'info'); return; }
+  if(GameState.cart.length === 0){ showToast(naPadaria() ? 'Sua cesta está vazia!' : 'Seu carrinho está vazio!', 'info'); return; }
+  const falta = naPadaria() ? padFalta() : '';
+  if(falta){ Audio1.click(); showHomeModal('Caixa da padaria', `<p class="hm-say">Oi, Bella! Confira a sua lista: ainda falta pegar <b>${falta}</b>.</p>`, 'Vou pegar!'); return; }
   const total = cartTotal(), wallet = GameState.wallet;
   if(wallet < total){
     $('insufficient-text').innerHTML = `Você tem <b>R$ ${wallet}</b> e a compra deu <b>R$ ${total}</b>.<br>Faltam <b style="color:#e5484d">R$ ${total-wallet}</b>.`;
@@ -9005,6 +9256,7 @@ function answerCheckout(idx){
   if(!checkoutState || checkoutState.answered) return;
   checkoutState.answered = true;
   const correct = idx === checkoutState.q.correctIndex;
+  if(currentMission().type === 'pad' && !GameState.missionDone){ const st = GameState.currentMissionStats; st.answered++; if(correct) st.correct++; else st.wrong++; }
   const buttons = document.querySelectorAll('#checkout-options .opt-btn');
   const fb = $('checkout-feedback');
   if(correct){
@@ -9031,6 +9283,7 @@ function finalizePurchase(total){
   }
   GameState.cart = [];
   rebuildCartVisual();
+  if(naPadaria()) padPagou();
   renderCartPanel(); updateHUD(); saveState();
   if(avatarRig) avatarRig.state.celebrate = 1.2;
   spawnConfetti(0.5);
@@ -9137,6 +9390,10 @@ function updateMissionHUD(){
     list.classList.remove('two');
     Object.keys(m.tasks).forEach(k=>{ const done = schoolTaskDone(m,k) >= m.tasks[k]; const li = document.createElement('div'); li.className = 'li goal' + (done?' done':''); const need = m.tasks[k], have = schoolTaskDone(m,k); li.innerHTML = `<b class="q" style="background:#8e44d8">★</b><span>${SCHOOL_TASKS[k].label}${need>1?` (${have} de ${need})`:''}</span><span class="ck">${done?'✓':''}</span>`; list.appendChild(li); });
   }
+  if(m.type === 'pad' && !GameState.missionDone){
+    const counts = cartCounts(); list.classList.remove('two');
+    m.list.forEach(([id,q])=>{ const p = PRODUCT_BY_ID[id], have = GameState._padPago ? q : Math.min(q, counts[id]||0), done = have >= q, li = document.createElement('div'); li.className = 'li' + (done?' done':''); li.innerHTML = `<img src="${THUMBS[id]||''}" alt=""><span>${q>1?q+'× ':''}${p.name}</span><span class="ck">${done?'✓':(q>1&&have>0?have:'')}</span>`; list.appendChild(li); });
+  }
   if(m.type === 'list' && !GameState.missionDone && GameState._listSeen){
     const counts = cartCounts();
     list.classList.toggle('two', m.list.length > 4);
@@ -9154,7 +9411,7 @@ function updateMissionHUD(){
   if(GameState.missionDone) setMissionCardOpen(true, true); else setMissionCardOpen(GameState.listOpen);
   const [a,b] = GameState.missionDone ? [1,1] : missionProgress(m);
   $('mission-bar').style.width = (Math.min(1, a/b)*100) + '%';
-  $('mission-count').textContent = b > 1 ? `${a}/${b}` : '';
+  $('mission-count').textContent = b > 1 && !(m.type === 'pad' && !GameState.missionDone) ? `${a}/${b}` : '';
 }
 const minimapCtx = $('minimap').getContext('2d');
 function drawMinimap(){
@@ -9255,7 +9512,7 @@ function setMissionCardOpen(open, temporary){
   if(!temporary) GameState.listOpen = open;
   $('mission-card').classList.toggle('collapsed', !open);
   const t = $('mission-toggle'); t.setAttribute('aria-expanded', String(open));
-  t.textContent = open ? 'Fechar ▴' : (currentMission().type === 'list' ? 'Ver lista ▾' : 'Abrir ▾');
+  t.textContent = open ? 'Fechar ▴' : (['list','pad'].includes(currentMission().type) ? 'Ver lista ▾' : 'Abrir ▾');
 }
 $('mission-toggle').addEventListener('click', e=>{ e.stopPropagation(); Audio1.click(); setMissionCardOpen(!GameState.listOpen); saveState(); });
 $('mission-card').addEventListener('click', ()=>{ if(GameState.missionDone) openActivityMenu(); else { setMissionCardOpen(!GameState.listOpen); saveState(); } });
@@ -9410,8 +9667,8 @@ function renderThumbnails(){
     const dl = new THREE.DirectionalLight(0xffffff, 1.3); dl.position.set(1.5, 3, 2.5); ts.add(dl);
     const cam = new THREE.PerspectiveCamera(28, 1, 0.01, 20);
     const box = new THREE.Box3(), size = new THREE.Vector3(), ctr = new THREE.Vector3();
-    PRODUCTS.forEach(p=>{
-      const m = makeProductModel(p.id); m.rotation.y = -0.5; ts.add(m);
+    PRODUCTS.concat(PAD_PRODUCTS).forEach(p=>{
+      const m = makeProductModel(p.id); m.rotation.y = -0.5; if(p.id === 'paofrances') m.rotation.x = 0.8; ts.add(m);
       box.setFromObject(m); box.getSize(size); box.getCenter(ctr);
       const r = Math.max(size.x, size.y, size.z) * 0.62;
       const dist = r / Math.tan(THREE.MathUtils.degToRad(14));
