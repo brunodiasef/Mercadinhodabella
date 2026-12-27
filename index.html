@@ -430,6 +430,12 @@ body.kart.kt-on #kart-exit{top:calc(12px + var(--safe-t, 0px)); bottom:auto;}
 .kd-dica, .kd-voce, .kd-espera{margin:10px 0 0; font-weight:700; font-size:16px; line-height:1.35; color:var(--ink-soft);} .kd-voce{font-size:19px; color:var(--ink);} .kd-espera{font-family:var(--font-display); font-weight:800; font-size:20px; color:#1f6f46; animation:kdPisca 1.6s ease-in-out infinite;} @keyframes kdPisca{50%{opacity:.55;}}
 .kd-papel{display:flex; align-items:center; justify-content:center; gap:8px; margin-top:12px; font-weight:800; color:var(--ink-soft);} .kd-papel button{min-height:46px; padding:4px 22px; background:#fff; border:2px solid var(--line); border-radius:14px; font-family:var(--font-display); font-weight:800; font-size:18px; color:var(--ink);} .kd-papel button.on{background:#1f8f55; border-color:#1f8f55; color:#fff;}
 .kd-pistas{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px;} .kd-digita{display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:center;} .kd-digita .kd-num{gap:7px;} .kd-digita .kd-num i{width:54px;}
+.fs-sala{display:grid; grid-template-columns:minmax(190px, 0.8fr) 1.5fr; gap:18px; align-items:center; margin-top:12px;} .fs-lado .kd-num{gap:6px; margin:0 0 8px;} .fs-lado .kd-num i{flex:1; width:auto; max-width:52px; height:58px; font-size:36px;} .fs-lado .kd-dica{margin:0 0 12px; font-size:15px;} .fs-lado .btn{width:100%; padding-left:8px; padding-right:8px;} .fs-lado .kd-espera{margin:0;}
+.fs-pilotos{display:grid; grid-template-columns:repeat(3,1fr); gap:9px;} .fs-pilotos button{display:grid; grid-template-columns:auto 1fr; grid-template-rows:1fr 1fr; align-items:center; column-gap:8px; padding:0 8px 0 0; min-height:84px; overflow:hidden; text-align:left; background:#fff; border:3px solid var(--line); border-radius:16px; color:var(--ink);} .fs-pilotos img{grid-row:1/3; width:62px; height:100%; object-fit:cover; object-position:50% 20%; background:color-mix(in srgb, var(--cor) 34%, #fff);} .fs-pilotos b{align-self:end; font-family:var(--font-display); font-size:19px; line-height:1.1;} .fs-pilotos small{align-self:start; font-weight:700; font-size:14px; color:var(--ink-soft);} .fs-pilotos button.eu{border-color:#1f8f55; background:#e6f5ec;} .fs-pilotos .eu small{color:#17683e;} .fs-pilotos button.tem{border-color:var(--cor); opacity:1;}
+.fs-pe{display:flex; align-items:center; justify-content:center; gap:16px; margin-top:12px; font-weight:700; color:var(--ink-soft);}
+.km-lista{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:6px 10px; text-align:left;} .km-lista.duas{grid-template-columns:1fr 1fr; grid-auto-flow:column; grid-template-rows:repeat(3,auto);} .km-lista li{display:flex; align-items:center; gap:8px; padding:0 10px 0 8px; height:44px; overflow:hidden; background:#fff; border:2px solid var(--line); border-radius:12px;} .km-lista li.eu{border-color:#1f8f55; background:#e6f5ec;} .km-lista i{min-width:25px; font-family:var(--font-display); font-style:normal; font-weight:800; font-size:19px;} .km-lista img{width:42px; height:42px; background:color-mix(in srgb, var(--cor) 34%, #fff);} .km-lista b{flex:1; font-family:var(--font-display); font-size:17px;} .km-lista span{font-weight:700; font-size:15px; font-variant-numeric:tabular-nums; color:var(--ink-soft);}
+@media (max-width:760px){ .fs-pilotos img{width:50px;} .fs-pilotos button{column-gap:7px; padding-right:4px;} .fs-pilotos b{font-size:18px;} }
+@media (max-width:560px){ .fs-sala{grid-template-columns:1fr;} .fs-pilotos{grid-template-columns:1fr 1fr;} }
 .kd-teclas{margin-top:14px; display:grid; grid-template-columns:repeat(3,1fr); gap:8px;} .kd-teclas button{min-height:52px; border-radius:14px; border:2px solid var(--line); background:#fff; font-family:var(--font-display); font-weight:800; font-size:26px; line-height:1; color:var(--ink); box-shadow:0 3px 0 #e2d9c6;} .kd-teclas button.txt{font-size:16px;} .kd-teclas button:active{transform:translateY(2px); box-shadow:none;}
 @media (max-height:480px){ #kart-dupla-modal .modal-card{padding:14px 18px 16px;} #kart-dupla-modal h2{margin:0;} .kd-num{margin:8px 0 6px;} .kd-num i{height:62px; font-size:40px;} .kd-dica{margin-top:6px;} .kd-papel, .kd-pistas{margin-top:8px;} .kd-pistas .kp-map svg, #kp-grid .kp-map svg{height:min(110px, 27vh);} #kp-dois, #lr-dois{margin-top:10px;} }
 @media (max-width:560px){ .kd-duas, .kd-digita{grid-template-columns:1fr;} .kd-pistas{gap:8px;} }
@@ -886,7 +892,7 @@ body.lesson #lesson-exit{display:block;}
     <button class="close-x" data-close="kart-pista-modal" aria-label="Fechar">✕</button>
     <h2>Escolha a pista</h2>
     <div id="kp-grid"></div>
-    <button type="button" class="btn secondary" id="kp-dois"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="3" y="2" width="16" height="28" rx="3"/><rect x="29" y="2" width="16" height="28" rx="3"/><path d="M22 16h4"/></svg>Correr a dois, em dois celulares</button>
+    <button type="button" class="btn secondary" id="kp-dois"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="3" y="2" width="16" height="28" rx="3"/><rect x="29" y="2" width="16" height="28" rx="3"/><path d="M22 16h4"/></svg>Correr em família, de 2 a 6 celulares</button>
   </div>
 </div>
 <div class="modal-overlay" id="kart-dupla-modal">
@@ -6145,7 +6151,7 @@ function kartDrawMap(ctx, X, Zf, s){
   KT.P.forEach((p,i)=>{ if(i % 4) return; if(i) ctx.lineTo(X(p.x), Zf(p.z)); else ctx.moveTo(X(p.x), Zf(p.z)); }); ctx.closePath(); ctx.stroke();
   ctx.fillStyle = '#ffffff'; ctx.fillRect(X(KT.P[0].x) - 2, Zf(KT.P[0].z) - 7, 4, 14);
   if(Kart.active) Kart.rivals.forEach(a=>{ ctx.fillStyle = a.cor; ctx.beginPath(); ctx.arc(X(a.x), Zf(a.z), 5, 0, 7); ctx.fill(); });
-  if(Kart.active && Kart.dupla && !Kart.outro.saiu){ ctx.fillStyle = Dupla.papel === 'bella' ? '#2fa765' : '#e0457b'; ctx.beginPath(); ctx.arc(X(Kart.outro.x), Zf(Kart.outro.z), 6, 0, 7); ctx.fill(); }
+  if(Kart.active && Kart.dupla) Kart.outros.forEach(o=>{ if(o.saiu) return; ctx.fillStyle = o.cor; ctx.beginPath(); ctx.arc(X(o.x), Zf(o.z), 6, 0, 7); ctx.fill(); });
 }
 KART_PISTAS.forEach(c=>defineZone(c.zona, { name:c.nome, build: ()=>buildKartTrack(c), camDist:5.0,
   bounds:c.bounds,
@@ -6158,7 +6164,7 @@ const KART_K = 1.45/0.998;                       // a Bella no jogo é 1,45 vez 
 const KART_VMAX = 12.5, KART_LAPS = 3;
 const KART_FILES = ['kart-bella', 'kart-oopi', 'kart-oobi', 'kart-ooli'];
 const KART_RIVAIS = [ { file:'kart-oopi', cor:'#2fa765', nome:'Kart verde' }, { file:'kart-oobi', cor:'#8e5bd6', nome:'Kart roxo' }, { file:'kart-ooli', cor:'#e8b21c', nome:'Kart amarelo' } ];
-const Kart = { active:false, state:'', t:0, me:null, rivals:[], models:null, loading:false, waiting:[], coins:0, boost:0, camYaw:0, wrongT:0, bumpT:0, time:0, place:0, hud:{}, som:null };
+const Kart = { active:false, state:'', t:0, me:null, rivals:[], models:null, loading:false, waiting:[], coins:0, boost:0, camYaw:0, wrongT:0, bumpT:0, time:0, place:0, hud:{}, som:null, outros:[], extras:{} };
 function kartLoad(done, quiet){
   const K = Kart; if(K.models){ done(); return; }
   K.waiting.push(done); if(K.loading) return; K.loading = true;
@@ -6211,7 +6217,7 @@ function kartReset(){
   Object.assign(K, { state:'count', t:0, coins:0, boost:0, camYaw:s.yaw, wrongT:0, bumpT:0, time:0, place:4, lapSeen:0, beeps:0, hud:{}, resultShown:false, msgT:0 });
   Player.x = s.x; Player.z = s.z; Player.yaw = s.yaw;
   camera.position.set(s.x - Math.sin(s.yaw)*6, 2.8, s.z - Math.cos(s.yaw)*6);
-  if(K.dupla) duplaReset();
+  if(K.dupla) famReset();
   $('kart-count').textContent = ''; $('kart-count').classList.remove('show'); $('kart-msg').classList.remove('show');
 }
 function startKart(n, dupla){
@@ -6253,13 +6259,14 @@ window.addEventListener('blur', ktouchSolta); document.addEventListener('visibil
 function kartBegin(){
   const K = Kart, root = Zones[KT.zona].root;
   if(!K.me){
+    K.limpo = K.models['kart-oopi'].clone(true);
     K.me = { k: kartPrep(K.models['kart-bella']) };
     K.rivals = KART_RIVAIS.map((r, n)=>{ const k = kartPrep(K.models[r.file]); const pil = kartPilot(r.cor); pil.name = 'piloto'; k.scene.add(pil); return { k, cor:r.cor, nome:r.nome, top:0, fase: n*2.1 }; });
     K.kBella = K.me.k; K.todos = K.rivals;
   }
-  K.rivals = K.todos; K.me.k = K.kBella; K.outro = null; if(K.dupla) duplaMonta(); K.todos.forEach(a=>{ a.k.root.visible = !K.dupla || a === K.todos[0]; if(a.k.papai){ a.k.papai.h.visible = K.dupla; a.k.scene.getObjectByName('piloto').visible = !K.dupla; } });
+  K.rivals = K.todos; K.me.k = K.kBella; K.outros = []; K.html = ''; if(K.dupla) famMonta(root);
   root.add(K.kBella.root); K.todos.forEach((a, n)=>{ root.add(a.k.root); a.top = KART_VMAX*KT.tops[n]; kartFarois(a.k); }); kartFarois(K.kBella);
-  K.active = true; kartReset();
+  famMostra(); K.active = true; kartReset();
   document.body.classList.add('kart'); closeCartPanel(); $('interact-prompt').classList.remove('show');
   document.body.classList.toggle('kt-on', !!IS_MOBILE); ktouchSolta();
   if(IS_MOBILE){ $('joystick-zone').style.display = 'none'; $('camera-touch-zone').style.display = 'none'; $('interact-btn-mobile').style.display = 'none'; }
@@ -6269,7 +6276,7 @@ function kartBegin(){
   if(KT.clima === 'noite') K.tip = 'Corrida noturna! Siga os postes e procure o túnel.';
   if(KT.clima === 'chuva') K.tip = 'Pista molhada! Vire com calma e desvie das poças.';
   kartSom(true); chuvaSom(KT.clima === 'chuva'); kartHud(true);
-  if(K.dupla) kartMsg('Esperando o outro celular…', 999);
+  if(K.dupla) kartMsg('Esperando os outros celulares…', 999);
 }
 function kartEnd(manter){                            // desfaz o modo corrida (sem sair do lugar)
   const K = Kart; if(!K.active) return;
@@ -6315,7 +6322,7 @@ function kartShowResult(){
   $('km-body').innerHTML = `<div class="stats"><div class="stat"><b>${lugar}º</b><span>lugar</span></div><div class="stat"><b>${K.coins}</b><span>moedas</span></div><div class="stat"><b>${Math.floor(seg/60)}:${String(seg%60).padStart(2,'0')}</b><span>tempo</span></div></div><p class="km-say">Você ganhou <b>${K.premio} estrelas</b>.${lugar > 1 ? ' Fique no asfalto e pegue as faixas laranja de turbo para chegar na frente.' : ''}</p>`;
   openModal('kart-modal');
 }
-function kartDaBella(){ return Kart.dupla && Dupla.papel === 'papai' ? Kart.outro : Kart.me; }
+function kartDaBella(){ return !Kart.dupla || Dupla.papel === 'bella' ? Kart.me : Kart.outros.find(o=>o.papel === 'bella') || null; }
 function updateKart(dt){
   const K = Kart, me = K.me, P = KT.P, N = KT.N;
   K.t += dt;
@@ -6324,7 +6331,7 @@ function updateKart(dt){
     const n = Math.floor(K.t/0.9), el = $('kart-count');
     if(n !== K.beeps && n >= 1 && n <= 4){ K.beeps = n; el.textContent = n === 4 ? 'JÁ!' : String(4 - n); el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); if(n === 4){ Audio1.correct(); K.state = 'race'; K.t = 0; kartMsg(K.tip, 4.5); } else Audio1.beep(); }
   } else if(K.state === 'race'){ K.time += dt; if(K.t > 0.9) $('kart-count').classList.remove('show'); }
-  else if(K.state === 'finish'){ if(K.t > 2.2 && !K.resultShown){ K.resultShown = true; K.dupla ? duplaPremia() : kartShowResult(); } else if(K.resultShown && !traveling && !isAnyModalOpen()) K.dupla ? openModal('kart-modal') : kartShowResult(); }   // fechou sem escolher: o resultado volta
+  else if(K.state === 'finish'){ if(K.t > 2.2 && !K.resultShown){ K.resultShown = true; K.dupla ? famPremia() : kartShowResult(); } else if(K.resultShown && !traveling && !isAnyModalOpen()) K.dupla ? openModal('kart-modal') : kartShowResult(); }   // fechou sem escolher: o resultado volta
   if(K.msgT > 0){ K.msgT -= dt; if(K.msgT <= 0) kartMsg(null); }
   // ---- comando
   let f = 0, r = 0;
@@ -6410,16 +6417,15 @@ function updateKart(dt){
     if(!a.done && a.prog >= N*KART_LAPS){ a.done = true; }
     if(a.done || a.prog > me.prog) naFrente++;
   });
-  if(K.dupla) duplaAnda(dt);
+  if(K.dupla) famAnda(dt);
   else if(K.state === 'race'){ K.place = 1 + naFrente; if(me.prog >= N*KART_LAPS){ K.place = 1 + K.rivals.filter(a=>a.done).length; kartFinish(); } }
   // ---- desenha
   me.k.root.position.set(me.x, 0, me.z); me.k.root.rotation.y = me.yaw; kartPose(me.k, me.steer, me.v, dt);
   Player.x = me.x; Player.z = me.z; Player.yaw = me.yaw;
   const usaIza = typeof useIzabella === 'function' && useIzabella();
   const atras = usaIza ? 0.184*KART_K : 0.3, baixo = usaIza ? -0.098*KART_K : -0.3;
-  const bk = kartDaBella();                       // na corrida a dois, a Bella pode estar no kart do outro celular
-  avatar.position.set(bk.x - Math.sin(bk.yaw)*atras, baixo, bk.z - Math.cos(bk.yaw)*atras); avatar.rotation.y = bk.yaw;
-  if(K.dupla) duplaMaos(K.todos[0].k);
+  const bk = kartDaBella();                       // na corrida em família, a Bella pode estar no kart de outro celular, ou não correr
+  if(bk) avatar.position.set(bk.x - Math.sin(bk.yaw)*atras, baixo, bk.z - Math.cos(bk.yaw)*atras); if(bk) avatar.rotation.y = bk.yaw;
   animateCharacter(avatarRig, dt, 0, {});
   if(!usaIza && avatarRig.legs){ const [L, R] = avatarRig.legs, [AL, AR] = avatarRig.arms; [L, R].forEach(q=>{ q.hip.rotation.x = -1.5; q.knee.rotation.x = 1.15; q.ankle.rotation.x = 0.3; }); [AL, AR].forEach(A=>{ A.sh.rotation.x = -1.0; A.sh.rotation.z = A.s*0.05; A.el.rotation.x = -0.35; }); }
   // câmera atrás do kart
@@ -6439,7 +6445,7 @@ function kartDriveAnim(dt){
   const A = Iza.actions, H = Iza.holder; H.position.set(0, 0, 0); H.quaternion.identity();
   if(A.drive){
     if(Iza.cur !== 'drive'){ Object.keys(A).forEach(n=>{ if(n !== 'drive' && n !== 'driveL' && n !== 'driveR') A[n].stop(); }); Iza.cur = 'drive'; }
-    const s = clamp(kartDaBella().steer, -1, 1);
+    const s = clamp((kartDaBella() || Kart.me).steer, -1, 1);
     [['drive', 1 - Math.abs(s)], ['driveL', Math.max(0, s)], ['driveR', Math.max(0, -s)]].forEach(([n, w])=>{ const a = A[n]; if(!a) return; if(!a.isRunning()){ a.reset(); a.play(); } a.enabled = true; a.paused = false; a.setEffectiveTimeScale(1); a.setEffectiveWeight(w); });
   } else { izaPlay('squat', 0.1); const a = A.squat; if(a){ a.paused = true; a.time = a.getClip().duration*0.5; } }
   Iza.mixer.update(dt);
@@ -6486,23 +6492,36 @@ openActivityMenu = function(){
 };
 $('kart-exit').addEventListener('click', kartExit);
 $('km-exit').addEventListener('click', ()=>{ closeModal('kart-modal'); kartExit(); });
-$('km-again').addEventListener('click', ()=>{ Audio1.click(); if(Kart.dupla){ if(Dupla.on){ Dupla.denovo.eu = true; duplaManda({ t:'denovo', id:Dupla.corrida }); duplaResultado(); duplaDeNovo(); } return; } closeModal('kart-modal'); kartReset(); kartHud(true); });
+$('km-again').addEventListener('click', ()=>{ Audio1.click(); if(Kart.dupla){ if(Dupla.on && Dupla.host) famComeca(Dupla.pista); return; } closeModal('kart-modal'); kartReset(); kartHud(true); });
 </script>
 
 <script>
-/* ====================== 51A2. KART A DOIS, EM DOIS CELULARES ======================
-   Um celular cria a corrida e mostra um número de 4 dígitos; o outro digita o número.
-   O serviço gratuito do PeerJS (0.peerjs.com) só apresenta um celular ao outro; depois
-   disso eles conversam direto (WebRTC). Só passam a posição do kart e o tempo: nenhum
-   nome, foto, voz ou texto. Quem cria escolhe a pista e quem é a Bella e quem é o papai. */
-const DUPLA_V = 2, DUPLA_PRE = 'cidade-da-bella-kart-', DUPLA_ICE = [{ urls:['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
-const Dupla = { jogo:'kart', on:false, host:false, papel:'bella', etapa:'', num:'', dig:'', ws:null, pc:null, ev:null, st:null, rtt:0.06, ouviu:0, corrida:0, pista:0, pronto:{}, denovo:{}, envia:0, liga:0, tenta:0, papai:null };
+/* ====================== 51A2. JOGAR JUNTO, CADA UM NO SEU CELULAR ======================
+   Kart em família (de 2 a 6 celulares) e luta a dois. Um celular cria e mostra um número de
+   4 dígitos; os outros digitam o número. O serviço gratuito do PeerJS (0.peerjs.com) só
+   apresenta um celular ao outro; depois disso eles conversam direto (WebRTC). No kart, quem
+   criou é o centro: cada celular se liga a ele, e ele repassa a posição de todos. Só passam a
+   posição, o tempo e o piloto escolhido: nenhum nome, foto, voz ou texto. */
+const DUPLA_V = 3, DUPLA_PRE = 'cidade-da-bella-kart-', DUPLA_ICE = [{ urls:['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
+const Dupla = { jogo:'kart', on:false, host:false, papel:'bella', etapa:'', num:'', dig:'', ws:null, links:[], rtt:0.06, corrida:0, pista:0, pronto:{}, denovo:{}, envia:0, liga:0, tenta:0, aberta:false, sessao:0, sala:[], pilotos:[], vaiId:-1, comecou:false };
 const duplaOutro = ()=>Dupla.papel === 'bella' ? 'papai' : 'bella';
-const DUPLA_NOME = { bella:'A Bella', papai:'O papai' };
-const duplaT = ()=>Dupla.jogo === 'luta' ? { fazer:'Lutar a dois', coisa:'a luta', criar:'Criar luta', num:'Número da luta', onde:'Ringue', escolhe:'começar a luta' } : { fazer:'Correr a dois', coisa:'a corrida', criar:'Criar corrida', num:'Número da corrida', onde:'Kart', escolhe:'escolher a pista' };
+const DUPLA_NOME = { bella:'A Bella', papai:'O papai', vovo:'A vovó', vovoh:'O vovô', tio:'O tio', tia:'A tia' };
+/* os seis pilotos: kart (cor), boneco e capacete. "tinta" troca a cor do kart verde dentro da paleta dele */
+const FAMILIA = [
+  { id:'bella', nome:'Bella', cor:'#f0629a' },
+  { id:'papai', nome:'Papai', cor:'#2fa765', kart:0, arq:'models/papai.glb' },
+  { id:'vovo',  nome:'Vovó',  cor:'#dc3c3c', tinta:-4, arq:'models/karts/piloto-vovo.glb',  h:0.87 },
+  { id:'vovoh', nome:'Vovô',  cor:'#3f6fd8', tinta:-2, arq:'models/karts/piloto-vovoh.glb', h:0.93 },
+  { id:'tio',   nome:'Tio',   cor:'#e8b21c', kart:2, arq:'models/tio.glb', aba:[0.675, -0.115, 0.15] },
+  { id:'tia',   nome:'Tia',   cor:'#8e5bd6', kart:1, arq:'models/karts/piloto-tia.glb', h:0.94 }
+];
+const famDe = id=>FAMILIA.find(f=>f.id === id);
+const duplaT = ()=>Dupla.jogo === 'luta' ? { fazer:'Lutar a dois', coisa:'a luta', criar:'Criar luta', num:'Número da luta', onde:'Ringue', dica:'Funciona melhor com os dois celulares no mesmo Wi-Fi.', falhou:'Os dois celulares não conseguiram se ligar. Coloque os dois no mesmo Wi-Fi e tente de novo.' }
+  : { fazer:'Correr em família', coisa:'a corrida', criar:'Criar corrida', num:'Número da corrida', onde:'Kart', dica:'De 2 a 6 celulares, na mesma casa ou em outra cidade.', falhou:'Os celulares não conseguiram se ligar. Entre no Wi-Fi e tente de novo, ou peça para outra pessoa criar a corrida.' };
+function famLembra(p){ try{ if(p) localStorage.setItem('bella-piloto', p); else return famDe(localStorage.getItem('bella-piloto')) ? localStorage.getItem('bella-piloto') : ''; }catch(e){} return ''; }
 
 /* ---------- ligação ---------- */
-function duplaManda(o){ const c = Dupla.ev; if(c && c.readyState === 'open') try{ c.send(JSON.stringify(o)); }catch(e){} }
+function duplaManda(o, so){ const txt = JSON.stringify(o); (so ? [so] : Dupla.links).forEach(L=>{ if(L.ev && L.ev.readyState === 'open') try{ L.ev.send(txt); }catch(e){} }); }
 function duplaServidor(id, aoAbrir, aoFalhar){
   const D = Dupla; let abriu = false, ws;
   const token = Math.random().toString(36).slice(2, 12);
@@ -6510,165 +6529,255 @@ function duplaServidor(id, aoAbrir, aoFalhar){
   D.ws = ws;
   ws.onmessage = e=>{
     if(D.ws !== ws) return; let m; try{ m = JSON.parse(e.data); }catch(x){ return; }
+    const L = D.links.find(l=>l.par === m.src);
     if(m.type === 'OPEN'){ abriu = true; aoAbrir(); }
-    else if(m.type === 'ID-TAKEN') aoFalhar('ocupado');
+    else if(m.type === 'ID-TAKEN'){ D.ws = null; ws.close(); aoFalhar('ocupado'); }
     else if(m.type === 'EXPIRE'){ if(!D.host && D.etapa === 'ligando') duplaErro('Não achei ' + duplaT().coisa + ' ' + D.num + '. Confira o número no outro celular.'); }
     else if(m.type === 'OFFER' && D.host) duplaRecebeConvite(m);
-    else if(m.type === 'ANSWER' && !D.host && D.pc && m.payload && m.payload.sdp) D.pc.setRemoteDescription(m.payload.sdp).then(duplaGelo).catch(()=>{});
-    else if(m.type === 'CANDIDATE' && m.payload && m.payload.candidate && (!D.par || m.src === D.par)){ D.gelo.push(m.payload.candidate); duplaGelo(); }
+    else if(m.type === 'ANSWER' && !D.host && L && m.payload){ if(m.payload.sdp && String(m.payload.sdp.sdp).includes('s=cheia')) duplaErro(D.jogo === 'luta' ? 'Essa luta já tem dois lutadores.' : 'Essa corrida já está cheia: são seis pilotos no máximo.'); else if(m.payload.sdp) L.pc.setRemoteDescription(m.payload.sdp).then(()=>duplaGelo(L)).catch(()=>{}); }
+    else if(m.type === 'CANDIDATE' && L && m.payload && m.payload.candidate){ L.gelo.push(m.payload.candidate); duplaGelo(L); }
   };
   ws.onclose = ()=>{ if(D.ws !== ws) return; D.ws = null; aoFalhar(abriu ? 'caiu' : 'internet'); };
 }
-function duplaGelo(){ const D = Dupla; if(D.pc && D.pc.remoteDescription) D.gelo.splice(0).forEach(c=>D.pc.addIceCandidate(c).catch(()=>{})); }      // os caminhos só valem depois do convite
-function duplaDiz(tipo, extra){ const D = Dupla; if(D.ws && D.ws.readyState === 1) D.ws.send(JSON.stringify({ type:tipo, dst:D.par, payload:Object.assign({ type:'data', connectionId:D.cid }, extra) })); }
-function duplaPc(){
-  const D = Dupla; if(D.pc){ D.pc.onconnectionstatechange = null; D.pc.close(); }
-  const pc = D.pc = new RTCPeerConnection({ iceServers:DUPLA_ICE }); D.gelo = []; D.ev = D.st = null;
-  pc.onicecandidate = e=>{ if(e.candidate && D.pc === pc) duplaDiz('CANDIDATE', { candidate:e.candidate }); };
-  pc.onconnectionstatechange = ()=>{ if(D.pc === pc && pc.connectionState === 'failed') duplaCaiu(); };
-  return pc;
+function duplaGelo(L){ if(L.pc && L.pc.remoteDescription) L.gelo.splice(0).forEach(c=>L.pc.addIceCandidate(c).catch(()=>{})); }      // os caminhos só valem depois do convite
+function duplaDiz(tipo, extra, par, cid){ const D = Dupla; if(D.ws && D.ws.readyState === 1) D.ws.send(JSON.stringify({ type:tipo, dst:par, payload:Object.assign({ type:'data', connectionId:cid }, extra) })); }
+function duplaLink(par, cid){                    // um link por celular do outro lado
+  const D = Dupla, L = { par, cid, pc:new RTCPeerConnection({ iceServers:DUPLA_ICE }), ev:null, st:null, gelo:[], on:false, ouviu:performance.now(), rtt:0.06, papel:'', corre:-1, pronto:-1 };
+  L.pc.onicecandidate = e=>{ if(e.candidate && D.links.includes(L)) duplaDiz('CANDIDATE', { candidate:e.candidate }, par, cid); };
+  L.pc.onconnectionstatechange = ()=>{ if(L.pc.connectionState === 'failed') duplaCaiu(L); };
+  D.links.push(L); return L;
 }
-function duplaCanal(c){
-  const D = Dupla;
-  if(c.label === 'ev'){ D.ev = c; c.onopen = duplaLigou; c.onclose = ()=>{ if(D.ev === c) duplaCaiu(); }; if(c.readyState === 'open') duplaLigou(); }
-  else if(c.label === 'st') D.st = c; else return;
-  c.onmessage = e=>{ if(D.ev !== c && D.st !== c) return; let m; try{ m = JSON.parse(e.data); }catch(x){ return; } D.ouviu = performance.now(); if(c.label === 'st') duplaPosicao(m); else duplaEvento(m); };
+function duplaSolta(L){ const D = Dupla, i = D.links.indexOf(L); if(i >= 0) D.links.splice(i, 1); L.pc.onconnectionstatechange = null; setTimeout(()=>L.pc.close(), 250); D.on = D.links.some(l=>l.on); }          // dá tempo de o aviso de saída chegar
+function duplaCanal(L, c){
+  if(c.label === 'ev'){ L.ev = c; c.onopen = ()=>duplaLigou(L); c.onclose = ()=>duplaCaiu(L); if(c.readyState === 'open') duplaLigou(L); }
+  else if(c.label === 'st') L.st = c; else return;
+  c.onmessage = e=>{ if(!Dupla.links.includes(L)) return; let m; try{ m = JSON.parse(e.data); }catch(x){ return; } L.ouviu = performance.now(); if(c.label === 'st') famPosicao(m, L); else duplaEvento(m, L); };
 }
 function duplaCria(){
   const D = Dupla; duplaLimpa(); D.host = true; D.num = String(1000 + Math.floor(Math.random()*9000)); D.tenta++;
+  if(D.jogo === 'luta'){ if(D.papel !== 'papai') D.papel = 'bella'; } else D.papel = famLembra() || 'bella';
   duplaTela('criando');
-  duplaServidor(DUPLA_PRE + D.num, ()=>{ D.tenta = 0; duplaTela('esperando'); }, m=>{
-    if(D.on) return;
+  duplaServidor(DUPLA_PRE + D.num, ()=>{ D.tenta = 0; D.aberta = true; if(D.jogo === 'luta') duplaTela('esperando'); else { D.etapa = 'sala'; famSala(); } }, m=>{
+    if(D.aberta){ duplaReabre(); return; } if(D.on) return;
     if((m === 'ocupado' || m === 'caiu') && D.tenta < 6){ setTimeout(()=>{ if(D.host && !D.on && duplaAberta()) duplaCria(); }, 500); return; }
     D.tenta = 0; duplaErro('Não consegui criar ' + duplaT().coisa + '. Confira a internet e tente de novo.');
   });
 }
+function duplaReabre(){ const D = Dupla, s = D.sessao; setTimeout(()=>{ if(D.aberta && D.sessao === s && !D.ws) duplaServidor(DUPLA_PRE + D.num, ()=>{}, duplaReabre); }, 3000); }      // o número continua valendo para quem chegar depois
 function duplaRecebeConvite(m){
-  const D = Dupla; if(D.on || !m.payload || !m.payload.sdp) return;
-  D.par = m.src; D.cid = m.payload.connectionId; const pc = duplaPc(); D.par = m.src;
-  pc.ondatachannel = e=>duplaCanal(e.channel);
-  pc.setRemoteDescription(m.payload.sdp).then(()=>{ duplaGelo(); return pc.setLocalDescription(); }).then(()=>duplaDiz('ANSWER', { sdp:pc.localDescription })).catch(()=>{});
+  const D = Dupla, p = m.payload; if(!p || !p.sdp) return;
+  D.links.filter(l=>l.par === m.src).forEach(duplaSolta);
+  if(D.links.filter(l=>l.on).length >= (D.jogo === 'luta' ? 1 : FAMILIA.length - 1)){ duplaDiz('ANSWER', { sdp:{ type:'answer', sdp:'v=0\r\ns=cheia\r\n' } }, m.src, p.connectionId); return; }          // o servidor só repassa resposta com esse formato
+  const L = duplaLink(m.src, p.connectionId); setTimeout(()=>{ if(!L.on && D.links.includes(L)) duplaSolta(L); }, 25000);
+  L.pc.ondatachannel = e=>duplaCanal(L, e.channel);
+  L.pc.setRemoteDescription(p.sdp).then(()=>{ duplaGelo(L); return L.pc.setLocalDescription(); }).then(()=>duplaDiz('ANSWER', { sdp:L.pc.localDescription }, L.par, L.cid)).catch(()=>{});
 }
 function duplaEntra(num){
-  const D = Dupla; duplaLimpa(); D.host = false; D.num = num; D.par = DUPLA_PRE + num; D.cid = 'dc_' + Math.random().toString(36).slice(2, 12);
+  const D = Dupla; duplaLimpa(); D.host = false; D.num = num; const par = DUPLA_PRE + num, cid = 'dc_' + Math.random().toString(36).slice(2, 12);
   duplaTela('ligando');
-  D.liga = setTimeout(()=>{ if(!D.on && D.etapa === 'ligando') duplaErro('Os dois celulares não conseguiram se ligar. Coloque os dois no mesmo Wi-Fi e tente de novo.'); }, 16000);
+  D.liga = setTimeout(()=>{ if(!D.on && D.etapa === 'ligando') duplaErro(duplaT().falhou); }, 20000);
   duplaServidor(DUPLA_PRE + 'j-' + Math.random().toString(36).slice(2, 12), ()=>{
-    const pc = duplaPc(); D.par = DUPLA_PRE + num;
-    duplaCanal(pc.createDataChannel('ev')); duplaCanal(pc.createDataChannel('st', { ordered:false, maxRetransmits:0 }));
-    pc.setLocalDescription().then(()=>duplaDiz('OFFER', { sdp:pc.localDescription, label:D.cid, reliable:true, serialization:'json' })).catch(()=>{});
+    const L = duplaLink(par, cid);
+    duplaCanal(L, L.pc.createDataChannel('ev')); duplaCanal(L, L.pc.createDataChannel('st', { ordered:false, maxRetransmits:0 }));
+    L.pc.setLocalDescription().then(()=>duplaDiz('OFFER', { sdp:L.pc.localDescription, label:cid, reliable:true, serialization:'json' }, par, cid)).catch(()=>{});
   }, ()=>{ if(!D.on && D.etapa === 'ligando') duplaErro('Não consegui procurar ' + duplaT().coisa + '. Confira a internet e tente de novo.'); });
 }
-function duplaLigou(){
-  const D = Dupla; if(D.on) return; D.on = true; D.ouviu = performance.now(); D.rtt = 0.06; clearTimeout(D.liga);
-  duplaManda({ t:'oi', v:DUPLA_V, jogo:D.jogo }); if(D.host) duplaManda({ t:'papel', host:D.papel });
-  const ws = D.ws; D.ws = null; if(ws) setTimeout(()=>ws.close(), 1500);
-  Audio1.correct(); duplaTela(D.host ? 'pista' : 'aguarda');
+function duplaLigou(L){
+  const D = Dupla; if(L.on || !D.links.includes(L)) return;
+  if(D.host && D.links.filter(l=>l.on).length >= (D.jogo === 'luta' ? 1 : FAMILIA.length - 1)){ duplaSolta(L); return; }          // dois chegaram juntos na última vaga
+  L.on = D.on = true; L.ouviu = performance.now(); clearTimeout(D.liga);
+  duplaManda({ t:'oi', v:DUPLA_V, jogo:D.jogo, quer:famLembra() }, L);
+  if(!D.host || D.jogo === 'luta'){ const ws = D.ws; D.ws = null; D.aberta = false; if(ws) setTimeout(()=>ws.close(), 1500); }
+  if(D.host && D.jogo === 'kart') return;                                                       // no kart, espera o "oi" para dar o piloto
+  if(D.host) duplaManda({ t:'papel', host:D.papel }); Audio1.correct(); duplaTela(D.host ? 'pista' : 'aguarda');
 }
 function duplaLimpa(){
-  const D = Dupla, ws = D.ws, pc = D.pc; clearTimeout(D.liga); D.on = false; D.ws = D.pc = D.ev = D.st = null; D.par = ''; D.gelo = []; D.pronto = {}; D.denovo = {};
-  if(ws) ws.close(); if(pc){ pc.onconnectionstatechange = null; setTimeout(()=>pc.close(), 250); }          // dá tempo de o aviso de saída chegar
+  const D = Dupla, ws = D.ws; clearTimeout(D.liga); clearTimeout(D.espera); D.ws = null; D.aberta = false; D.sessao++; D.links.slice().forEach(duplaSolta); D.on = false; D.pronto = {}; D.denovo = {}; D.sala = []; D.comecou = false; D.vaiId = -1;
+  if(ws) ws.close();
 }
-function duplaSai(){ if(Dupla.on) duplaManda({ t:'sair' }); duplaLimpa(); Dupla.etapa = ''; Dupla.host = false; }
-function duplaCaiu(saiu){                        // o outro celular saiu ou perdeu a internet
-  const D = Dupla, K = Kart; if(!D.on) return; duplaLimpa(); const nome = DUPLA_NOME[duplaOutro()], txt = saiu ? nome + ' saiu ' + (D.jogo === 'luta' ? 'da luta.' : 'da corrida.') : 'A ligação com o outro celular caiu.';
+function duplaSai(){ duplaManda({ t:'sair' }); duplaLimpa(); Dupla.etapa = ''; Dupla.host = false; }
+function duplaCaiu(L, saiu){                     // o celular do outro lado saiu ou perdeu a internet
+  const D = Dupla, K = Kart; if(!D.links.includes(L)) return;
+  if(!L.on){ duplaSolta(L); if(!D.host && D.etapa === 'ligando') duplaErro(duplaT().falhou); return; }
+  if(D.host && D.jogo === 'kart'){               // a sala continua com quem ficou
+    duplaSolta(L); if(!L.papel) return; duplaManda({ t:'foi', p:L.papel, saiu:!!saiu }); famFoi(L.papel, saiu); famSala();
+    if(K.active && K.dupla && K.state === 'espera'){ if(K.outros.every(o=>o.saiu)){ showToast('Os outros pilotos saíram.', 'info'); kartExit(); } else duplaVai(); } return;
+  }
+  const nome = DUPLA_NOME[duplaOutro()]; duplaLimpa();
+  const txt = !saiu ? 'A ligação com o outro celular caiu.' : D.jogo === 'luta' ? nome + ' saiu da luta.' : 'Quem criou a corrida saiu.';
   if(K.active && K.dupla){
-    if(K.outro.fim === null) K.outro.saiu = true;
     if(K.state === 'espera'){ showToast(txt, 'info'); kartExit(); return; }
-    if(K.outro.saiu){ K.outro.k.root.visible = false; if(D.papel === 'papai') avatar.visible = false; }
-    kartMsg(txt, 3); duplaResultado();
+    K.outros.forEach(o=>{ if(o.fim === null) o.saiu = true; }); famEsconde(); kartMsg(txt, 3); famResultado();
   } else if(Luta.active && Luta.dupla){ showToast(txt, 'info'); if(Luta.estado === 'fim') ldResultado(); }
   else if(duplaAberta()) duplaErro(txt); else showToast(txt, 'info');
 }
 setInterval(()=>{                                // batimento: mede a demora e percebe quando o outro some
   const D = Dupla; if(D.ws && D.ws.readyState === 1 && (D.bat = (D.bat || 0) + 1) % 5 === 0) D.ws.send('{"type":"HEARTBEAT"}');
   if(D.etapa && !duplaAberta() && !Kart.active && !(Luta.active && Luta.dupla) && !traveling){ duplaSai(); return; }                       // fechou a janela ou foi para casa
-  if(!D.on) return; duplaManda({ t:'p', a:performance.now() }); if(performance.now() - D.ouviu > 9000) duplaCaiu();
+  if(!D.on) return; duplaManda({ t:'p', a:performance.now() }); D.links.slice().forEach(L=>{ if(L.on && performance.now() - L.ouviu > 9000) duplaCaiu(L); });
+  if(Kart.active && Kart.dupla && Kart.resultShown) famResultado();
 }, 1000);
 window.addEventListener('pagehide', ()=>{ if(Dupla.etapa || Dupla.on) duplaSai(); });
 
 /* ---------- recados entre os celulares ---------- */
-function duplaEvento(m){
-  const D = Dupla, K = Kart; if(!m || !D.on) return;
-  if(m.t === 'p') duplaManda({ t:'q', a:m.a });
-  else if(m.t === 'q'){ const r = (performance.now() - m.a)/1000; if(r >= 0 && r < 3) D.rtt = lerp(D.rtt, r, 0.3); }
-  else if(m.t === 'oi'){ if(m.v !== DUPLA_V){ duplaLimpa(); duplaErro('Os celulares estão com versões diferentes do jogo. Feche e abra o jogo nos dois.'); } else if(!D.host){ D.jogo = m.jogo === 'luta' ? 'luta' : 'kart'; if(D.etapa === 'aguarda') duplaTela('aguarda'); } }
+function duplaEvento(m, L){
+  const D = Dupla, K = Kart; if(!m || !L.on) return;
+  if(m.t === 'p') duplaManda({ t:'q', a:m.a }, L);
+  else if(m.t === 'q'){ const r = (performance.now() - m.a)/1000; if(r >= 0 && r < 3) L.rtt = lerp(L.rtt, r, 0.3); D.rtt = Math.max(...D.links.filter(l=>l.on).map(l=>l.rtt)); }
+  else if(m.t === 'oi'){
+    if(m.v !== DUPLA_V){ if(D.host && D.jogo === 'kart'){ duplaSolta(L); showToast('Um celular está com o jogo em outra versão. Feche e abra o jogo nele.', 'info'); return; } duplaLimpa(); duplaErro('Os celulares estão com versões diferentes do jogo. Feche e abra o jogo nos dois.'); }
+    else if(!D.host){ D.jogo = m.jogo === 'luta' ? 'luta' : 'kart'; if(D.etapa === 'aguarda') duplaTela('aguarda'); }
+    else if(D.jogo === 'kart' && !L.papel){ L.papel = famLivre(m.quer); if(!L.papel){ duplaSolta(L); return; } Audio1.correct(); famSala(); if(D.etapa === 'corrida') showToast(DUPLA_NOME[L.papel] + ' entrou e corre na próxima.', 'info'); }
+  }
   else if(m.t === 'papel' && !D.host){ D.papel = m.host === 'papai' ? 'bella' : 'papai'; if(D.etapa === 'aguarda') duplaTela('aguarda'); }
-  else if(m.t === 'corre' && !D.host && KART_PISTAS[m.n] && Number.isFinite(m.id)){ D.papel = m.host === 'papai' ? 'bella' : 'papai'; duplaCorre(m.n, m.id); }
+  else if(m.t === 'sala' && !D.host && Array.isArray(m.l) && famDe(m.eu)){ D.sala = m.l.filter(famDe); D.papel = m.eu; D.comecou = !!m.c; if(D.etapa !== 'corrida') duplaTela('sala'); }
+  else if(m.t === 'quero' && D.host && D.jogo === 'kart' && famDe(m.p)){ if(!(K.active && L.corre === D.corrida) && famLivre(m.p) === m.p) L.papel = m.p; famSala(); }
+  else if(m.t === 'corre' && !D.host && KART_PISTAS[m.n] && Number.isFinite(m.id) && Array.isArray(m.ps) && m.ps.every(famDe) && m.ps.includes(D.papel)) famCorre(m.n, m.id, m.ps);
   else if(m.t === 'luta' && !D.host && Number.isFinite(m.id)){ D.papel = m.host === 'papai' ? 'bella' : 'papai'; ldVai(m.id); }
   else if(['ls','lc','le','ld','lr','lk','lw','lg','lp','ln','lf'].includes(m.t)) ldEvento(m);
-  else if(m.t === 'pronto' && m.id === D.corrida){ D.pronto.outro = true; duplaVai(); }
-  else if(m.t === 'vai' && !D.host && m.id === D.corrida) duplaLargada();
-  else if(m.t === 'fim' && m.id === D.corrida && Number.isFinite(m.tempo) && K.dupla){ K.outro.fim = m.tempo; if(K.state === 'race') kartMsg(DUPLA_NOME[duplaOutro()] + ' já chegou! Termine a sua corrida.', 2.4); duplaResultado(); }
+  else if(m.t === 'pronto'){ L.pronto = m.id; duplaVai(); }
+  else if(m.t === 'vai' && !D.host && m.id === D.corrida){ D.vaiId = m.id; setTimeout(duplaLargada, clamp(+m.e || 0, 0, 400)); }
+  else if(m.t === 'fim' && m.id === D.corrida && Number.isFinite(m.tempo)){ const p = D.host ? L.papel : m.p; if(D.host) D.links.forEach(l=>{ if(l !== L) duplaManda({ t:'fim', id:m.id, p, tempo:m.tempo }, l); }); famChegou(p, m.tempo); }
+  else if(m.t === 'foi' && !D.host) famFoi(m.p, m.saiu);
   else if(m.t === 'denovo' && m.id === D.corrida){ D.denovo.outro = true; duplaResultado(); duplaDeNovo(); }
-  else if(m.t === 'sair') duplaCaiu(true);
+  else if(m.t === 'sair') duplaCaiu(L, true);
 }
-function duplaPosicao(m){
-  const o = Kart.outro; if(!Kart.dupla || !o || !Array.isArray(m) || m.length !== 9 || !m.every(Number.isFinite) || m[0] !== Dupla.corrida || m[1] <= o.seq) return;
-  o.seq = m[1]; o.p = { x:clamp(m[2], -90, 90), z:clamp(m[3], -90, 90), yaw:m[4], w:clamp(m[5], -4, 4), v:clamp(m[6], -4, 22), steer:clamp(m[7], -1, 1), prog:m[8], em:performance.now() };
+function duplaPronto(){
+  const D = Dupla, t0 = performance.now(), id = D.corrida;
+  (function espera(){                            // só avisa que está pronto depois que os bonecos carregaram
+    if(!Kart.active || D.corrida !== id) return;
+    if(!D.on){ showToast('A ligação com o outro celular caiu.', 'info'); traveling = false; kartExit(); return; }
+    if(D.pilotos.some(p=>FamBonecos[p] && FamBonecos[p].estado === 'vindo') && performance.now() - t0 < 12000){ setTimeout(espera, 150); return; }
+    D.pronto.eu = true; if(!D.host) duplaManda({ t:'pronto', id }); if(!D.host && D.vaiId === id) duplaLargada(); else duplaVai();
+  })();
 }
-function duplaCorre(n, id){                      // os dois celulares vão para a mesma pista
-  const D = Dupla; D.corrida = id; D.pista = n; D.pronto = {}; D.denovo = {}; D.etapa = 'corrida';
-  if(D.host) duplaManda({ t:'corre', n, id, host:D.papel });
+function duplaVai(semEsperar){                   // quem criou dá a largada quando todos avisaram; espera no máximo 25 segundos por alguém lento
+  const D = Dupla; if(!D.host || !D.pronto.eu) return; const vao = D.links.filter(l=>l.on && (D.jogo === 'luta' || l.corre === D.corrida)); if(!vao.length) return;
+  if(!semEsperar && vao.some(l=>l.pronto !== D.corrida)){ if(D.jogo === 'kart' && D.esperaId !== D.corrida){ D.esperaId = D.corrida; clearTimeout(D.espera); D.espera = setTimeout(()=>{ if(D.corrida === D.esperaId) duplaVai(true); }, 25000); } return; }
+  clearTimeout(D.espera); D.pronto = {}; const r = Math.min(0.8, Math.max(...vao.map(l=>l.rtt))); vao.forEach(l=>duplaManda({ t:'vai', id:D.corrida, e:Math.max(0, Math.round((r - l.rtt)*500)) }, l)); setTimeout(duplaLargada, r*500);      // cada um espera o recado chegar no mais distante
+}
+function duplaLargada(){ if(Dupla.jogo === 'luta'){ if(Luta.active && Luta.dupla && Luta.estado === 'espera') ldRound(1); return; } const K = Kart; if(!K.active || !K.dupla || K.state !== 'espera') return; kartMsg(null); K.state = 'count'; K.t = 0; K.beeps = 0; }
+function duplaDeNovo(){ const D = Dupla; if(D.host && D.denovo.eu && D.denovo.outro) ldVai(D.corrida + 1); }
+function duplaResultado(){ if(Dupla.jogo === 'luta') ldResultado(); else famResultado(); }
+
+/* ---------- a sala da corrida ---------- */
+function famOcupados(){ const D = Dupla; return [D.papel].concat(D.links.filter(l=>l.on && l.papel).map(l=>l.papel)); }
+function famLivre(quer){ const o = famOcupados(); return [quer, 'papai', 'bella', 'vovo', 'vovoh', 'tio', 'tia'].find(p=>famDe(p) && !o.includes(p)) || ''; }
+function famSala(){                              // quem criou conta para todos quem está na sala
+  const D = Dupla; if(!D.host || D.jogo !== 'kart') return; D.sala = famOcupados();
+  D.links.forEach(L=>{ if(L.on && L.papel) duplaManda({ t:'sala', l:D.sala, eu:L.papel, c:D.etapa === 'corrida' }, L); });
+  if(D.etapa === 'sala' || D.etapa === 'pista') duplaTela(D.etapa);
+}
+function famEscolhe(p){ const D = Dupla; if(D.sala.includes(p)) return; famLembra(p); if(D.host){ D.papel = p; famSala(); } else duplaManda({ t:'quero', p }); }
+function famComeca(n){                           // quem criou escolheu a pista: a Bella sai na frente e os outros revezam
+  const D = Dupla, id = D.corrida + 1, L = D.links.filter(l=>l.on && l.papel); if(!L.length) return;
+  const ps = FAMILIA.map(f=>f.id).filter(p=>p !== 'bella' && famOcupados().includes(p)); for(let i=0;i<id % ps.length;i++) ps.push(ps.shift()); if(famOcupados().includes('bella')) ps.unshift('bella');
+  L.forEach(l=>{ l.corre = id; duplaManda({ t:'corre', n, id, ps }, l); }); famCorre(n, id, ps);
+}
+function famCorre(n, id, ps){                    // todos os celulares vão para a mesma pista
+  const D = Dupla; Object.assign(D, { corrida:id, pista:n, pilotos:ps, pronto:{}, denovo:{}, etapa:'corrida', jogo:'kart' }); ps.forEach(famCarrega);
   ['kart-dupla-modal','kart-pista-modal','kart-modal'].forEach(closeModal); if(Kart.active) kartEnd(true);
   let vezes = 0; (function vai(){ if(!D.on || D.corrida !== id) return; if(traveling){ if(vezes++ < 40) setTimeout(vai, 200); return; } startKart(n, true); })();
 }
-function duplaPronto(){ const D = Dupla; if(!D.on){ showToast('A ligação com o outro celular caiu.', 'info'); traveling = false; kartExit(); return; } D.pronto.eu = true; duplaManda({ t:'pronto', id:D.corrida }); duplaVai(); }
-function duplaVai(){ const D = Dupla; if(!D.host || !D.pronto.eu || !D.pronto.outro) return; D.pronto = {}; duplaManda({ t:'vai', id:D.corrida }); setTimeout(duplaLargada, Math.min(400, D.rtt*500)); }      // quem criou espera o recado chegar no outro
-function duplaLargada(){ if(Dupla.jogo === 'luta'){ if(Luta.active && Luta.dupla && Luta.estado === 'espera') ldRound(1); return; } const K = Kart; if(!K.active || !K.dupla || K.state !== 'espera') return; kartMsg(null); K.state = 'count'; K.t = 0; K.beeps = 0; }
-function duplaDeNovo(){ const D = Dupla; if(D.host && D.denovo.eu && D.denovo.outro) D.jogo === 'luta' ? ldVai(D.corrida + 1) : duplaCorre(D.pista, D.corrida + 1); }
+function famFoi(p, saiu){                        // um dos pilotos saiu; a corrida continua
+  const K = Kart, o = K.active && K.dupla && K.outros.find(q=>q.papel === p), txt = DUPLA_NOME[p] + (saiu ? ' saiu da corrida.' : ' perdeu a ligação.');
+  if(o && o.fim === null){ o.saiu = true; famEsconde(); kartMsg(txt, 2.4); famResultado(); } else showToast(txt, 'info');
+}
+function famChegou(p, tempo){ const K = Kart, o = K.active && K.dupla && K.outros.find(q=>q.papel === p); if(!o || o.fim !== null) return; o.fim = tempo; o.saiu = false; if(K.state === 'race') kartMsg(DUPLA_NOME[p] + ' já chegou! Termine a sua corrida.', 2.4); famResultado(); }
 
 /* ---------- na pista ---------- */
-function duplaMonta(){                           // troca os karts de lugar: neste celular dirige quem foi escolhido
-  const K = Kart, eu = Dupla.papel; const kB = K.kBella, kP = K.todos[0].k;
-  K.me.k = eu === 'bella' ? kB : kP; K.rivals = []; K.outro = { k: eu === 'bella' ? kP : kB };
-  duplaPapai(kP);
+function famKart(p){                             // o kart de cada um; o vermelho e o azul são o verde com outra tinta
+  const K = Kart, f = famDe(p); if(p === 'bella') return K.kBella; if(f.kart !== undefined) return K.todos[f.kart].k;
+  if(!K.extras[p]){
+    const s = K.limpo.clone(true); s.traverse(o=>{ if(!o.isMesh || !o.geometry.attributes.uv) return; const g = o.geometry.clone(), u = g.attributes.uv = g.attributes.uv.clone(); for(let i=0;i<u.count;i++) if(u.getY(i) >= 0.75 && Math.floor(u.getX(i)*16) === 9) u.setX(i, u.getX(i) + f.tinta/16); o.geometry = g; });
+    K.extras[p] = kartPrep(s); const b = kartPilot(f.cor); b.name = 'piloto'; K.extras[p].scene.add(b);
+  }
+  return K.extras[p];
 }
-function duplaReset(){
-  const K = Kart, me = K.me, o = K.outro, N = KT.N, sB = kartGridSlot(1), sP = kartGridSlot(0), eu = Dupla.papel === 'bella' ? sB : sP, ele = eu === sB ? sP : sB;
+function famMonta(root){                         // neste celular dirige quem foi escolhido
+  const K = Kart, D = Dupla; K.rivals = []; K.me.k = famKart(D.papel);
+  K.outros = D.pilotos.filter(p=>p !== D.papel).map(p=>({ papel:p, k:famKart(p), cor:famDe(p).cor, nome:famDe(p).nome }));
+  D.pilotos.forEach(p=>{ const k = famKart(p); k.papel = p; root.add(k.root); kartFarois(k); if(p !== 'bella') famBoneco(k, p); if(!k.placa){ k.placa = famPlaca(famDe(p)); k.root.add(k.placa); } });
+}
+function famMostra(){                            // depois de montar: só ficam na pista os karts de quem corre
+  const K = Kart, D = Dupla; [K.kBella].concat(K.todos.map(a=>a.k), Object.values(K.extras)).forEach(k=>{
+    const corre = K.dupla ? k === K.me.k || K.outros.some(o=>o.k === k && !o.saiu) : k === K.kBella || K.todos.some(a=>a.k === k), b = k.scene.getObjectByName('piloto');
+    k.root.visible = corre; if(k.placa) k.placa.visible = !!K.dupla && k !== K.me.k; if(k.pil) k.pil.h.visible = !!K.dupla; if(b) b.visible = !(K.dupla && k.pil);
+  });
+  const b = kartDaBella(); avatar.visible = !!b && !b.saiu;
+}
+function famEsconde(){ if(Kart.active && Kart.dupla) famMostra(); }
+function famPlaca(f){                            // o nome em cima do kart
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map:ctex(256, 80, (c,w,h)=>{ c.clearRect(0,0,w,h); c.fillStyle = f.cor; rr(c, 6, 6, w-12, h-12, 32); c.fill(); c.lineWidth = 5; c.strokeStyle = '#ffffff'; c.stroke(); textC(c, f.nome, w/2, h/2+4, w-50, 50, f.id === 'tio' ? '#2b2205' : '#ffffff', 800); }), transparent:true, depthWrite:false, fog:false }));
+  s.scale.set(1.25, 0.39, 1); s.position.set(0, 2.2, -0.3); return s;
+}
+function famReset(){
+  const K = Kart, D = Dupla, me = K.me, N = KT.N, S = p=>kartGridSlot(D.pilotos.indexOf(p)), eu = S(D.papel);
   Object.assign(me, { x:eu.x, z:eu.z, yaw:eu.yaw, dir:eu.yaw, v:0, steer:0, idx:eu.i, prog:eu.i - N, w:0, yawA:eu.yaw });
-  Object.assign(o, { x:ele.x, z:ele.z, yaw:ele.yaw, v:0, steer:0, prog:ele.i - N, seq:0, p:null, fim:null, saiu:false }); o.k.root.visible = true; avatar.visible = true;
-  me.k.root.position.set(me.x, 0, me.z); me.k.root.rotation.y = me.yaw; o.k.root.position.set(o.x, 0, o.z); o.k.root.rotation.y = o.yaw;
-  K.camYaw = me.yaw; K.place = 1; K.state = 'espera'; K.seq = 0; K.meuTempo = null; Player.x = me.x; Player.z = me.z; Player.yaw = me.yaw;
-  camera.position.set(me.x - Math.sin(me.yaw)*6, 2.8, me.z - Math.cos(me.yaw)*6);
+  me.k.root.position.set(me.x, 0, me.z); me.k.root.rotation.y = me.yaw;
+  K.outros.forEach(o=>{ const s = S(o.papel); Object.assign(o, { x:s.x, z:s.z, yaw:s.yaw, v:0, steer:0, prog:s.i - N, seq:0, p:null, fim:null, saiu:false }); o.k.root.position.set(o.x, 0, o.z); o.k.root.rotation.y = o.yaw; });
+  K.camYaw = me.yaw; K.place = D.pilotos.indexOf(D.papel) + 1; K.state = 'espera'; K.seq = 0; K.meuTempo = null; Player.x = me.x; Player.z = me.z; Player.yaw = me.yaw;
+  camera.position.set(me.x - Math.sin(me.yaw)*6, 2.8, me.z - Math.cos(me.yaw)*6); famMostra();
 }
-function duplaAnda(dt){                          // o kart do outro celular: anda sozinho entre um recado e outro e se corrige aos poucos
-  const K = Kart, me = K.me, o = K.outro, D = Dupla, p = o.p;
+/* cada recado: [corrida, [piloto, vez, x, z, rumo, giro, velocidade, volante, caminho, idade], …] */
+function famPosicao(m, L){
+  const K = Kart, D = Dupla, F = Number.isFinite; if(!K.active || !K.dupla || !Array.isArray(m) || m[0] !== D.corrida) return;
+  m.slice(1, 7).forEach(q=>{
+    if(!Array.isArray(q) || q.length !== 10 || !q.every(F)) return; const papel = D.pilotos[q[0]], o = K.outros.find(k=>k.papel === papel); if(!o || q[1] <= o.seq || (D.host && papel !== L.papel)) return;
+    o.seq = q[1]; o.p = { x:clamp(q[2], -90, 90), z:clamp(q[3], -90, 90), yaw:q[4], w:clamp(q[5], -4, 4), v:clamp(q[6], -4, 22), steer:clamp(q[7], -1, 1), prog:q[8], em:performance.now() - L.rtt*500 - clamp(q[9], 0, 2000) };
+  });
+}
+function famEnvia(){
+  const K = Kart, D = Dupla, me = K.me, t = performance.now(), i = p=>D.pilotos.indexOf(p), r = v=>+v.toFixed(2);
+  const todos = [[i(D.papel), ++K.seq, r(me.x), r(me.z), +me.yaw.toFixed(3), r(clamp(me.w, -4, 4)), r(me.v), r(me.steer), me.prog, 0]];
+  if(D.host) K.outros.forEach(o=>{ if(o.p && !o.saiu) todos.push([i(o.papel), o.seq, r(o.p.x), r(o.p.z), +o.p.yaw.toFixed(3), r(o.p.w), r(o.p.v), r(o.p.steer), o.p.prog, Math.round(t - o.p.em)]); });
+  D.links.forEach(L=>{ const c = L.st; if(!L.on || (D.host && L.corre !== D.corrida) || !c || c.readyState !== 'open' || c.bufferedAmount > 4000) return; try{ c.send(JSON.stringify([D.corrida].concat(todos.filter(q=>D.pilotos[q[0]] !== L.papel)))); }catch(e){} });
+}
+function famAnda(dt){                            // os outros karts andam sozinhos entre um recado e outro e se corrigem aos poucos
+  const K = Kart, me = K.me, D = Dupla, agora = performance.now();
   me.w = lerp(me.w, dt > 0 ? (me.yaw - me.yawA)/dt : 0, Math.min(1, dt*12)); me.yawA = me.yaw;
-  D.envia += dt; if(D.envia >= 0.05){ D.envia = 0; const c = D.st; if(c && c.readyState === 'open' && c.bufferedAmount < 4000) try{ c.send(JSON.stringify([D.corrida, ++K.seq, +me.x.toFixed(2), +me.z.toFixed(2), +me.yaw.toFixed(3), +clamp(me.w, -4, 4).toFixed(2), +me.v.toFixed(2), +me.steer.toFixed(2), me.prog])); }catch(e){} }
-  if(p){
-    const idade = (performance.now() - p.em)/1000, parado = idade > 1.2, a = Math.min(0.4, idade + D.rtt/2), ym = p.yaw + p.w*a/2, v = parado ? 0 : p.v;
-    const px = p.x + Math.sin(ym)*p.v*a, pz = p.z + Math.cos(ym)*p.v*a, longe = Math.hypot(px - o.x, pz - o.z) > 7, k = longe ? 1 : Math.min(1, dt*7);
-    o.x += Math.sin(o.yaw)*v*dt; o.z += Math.cos(o.yaw)*v*dt; o.x = lerp(o.x, px, k); o.z = lerp(o.z, pz, k);
-    o.yaw = lerpAngle(o.yaw, p.yaw + p.w*a, longe ? 1 : Math.min(1, dt*11)); o.v = lerp(o.v, v, Math.min(1, dt*8)); o.steer = lerp(o.steer, p.steer, Math.min(1, dt*10)); o.prog = p.prog + p.v*a/KT.ds;
-  }
-  if(!o.saiu){                                   // batida de leve: cada celular empurra só o próprio kart
-    const dx = me.x - o.x, dz = me.z - o.z, d = Math.hypot(dx, dz);
+  D.envia += dt; if(D.envia >= (D.pilotos.length > 3 ? 0.066 : 0.05)){ D.envia = 0; famEnvia(); }
+  K.outros.forEach(o=>{
+    if(o.saiu) return; const p = o.p;
+    if(p){
+      const idade = (agora - p.em)/1000, parado = idade > 1.4, a = clamp(idade, 0, 0.5), ym = p.yaw + p.w*a/2, v = parado ? 0 : p.v;
+      const px = p.x + Math.sin(ym)*p.v*a, pz = p.z + Math.cos(ym)*p.v*a, longe = Math.hypot(px - o.x, pz - o.z) > 7, k = longe ? 1 : Math.min(1, dt*7);
+      o.x += Math.sin(o.yaw)*v*dt; o.z += Math.cos(o.yaw)*v*dt; o.x = lerp(o.x, px, k); o.z = lerp(o.z, pz, k);
+      o.yaw = lerpAngle(o.yaw, p.yaw + p.w*a, longe ? 1 : Math.min(1, dt*11)); o.v = lerp(o.v, v, Math.min(1, dt*8)); o.steer = lerp(o.steer, p.steer, Math.min(1, dt*10)); o.prog = p.prog + p.v*a/KT.ds;
+    }
+    const dx = me.x - o.x, dz = me.z - o.z, d = Math.hypot(dx, dz);          // batida de leve: cada celular empurra só o próprio kart
     if(K.state !== 'espera' && d < 1.45 && d > 0.001){ const e = 1.45 - d; me.x += dx/d*e*0.55; me.z += dz/d*e*0.55; if(K.bumpT <= 0){ K.bumpT = 0.45; me.v *= 0.92; Audio1.click(); } }
-  }
-  o.k.root.position.set(o.x, 0, o.z); o.k.root.rotation.y = o.yaw; kartPose(o.k, o.steer, o.v, dt);
+    o.k.root.position.set(o.x, 0, o.z); o.k.root.rotation.y = o.yaw; kartPose(o.k, o.steer, o.v, dt); famMaos(o.k);
+    if(o.k.placa){ const c = Math.hypot(camera.position.x - o.x, camera.position.z - o.z), e = clamp(c/12, 0.6, 3.2); o.k.placa.scale.set(1.25*e, 0.39*e, 1); o.k.placa.position.y = 2 + 0.18*e; o.k.placa.material.opacity = clamp((c - 3.2)/1.6, 0, 1); }          // de longe o nome cresce, para dar para ler; colado na câmera ele some
+  });
+  famMaos(me.k);
   if(K.state === 'race'){
-    K.place = !o.saiu && (o.fim !== null || o.prog > me.prog) ? 2 : 1;
-    if(me.prog >= KT.N*KART_LAPS){ K.meuTempo = K.time; K.state = 'finish'; K.t = 0; duplaManda({ t:'fim', id:D.corrida, tempo:K.time }); Audio1.complete(); kartMsg('Chegou!', 2.2); }
+    K.place = 1 + K.outros.filter(o=>!o.saiu && (o.fim !== null || o.prog > me.prog)).length;
+    if(me.prog >= KT.N*KART_LAPS){ K.meuTempo = K.time; K.state = 'finish'; K.t = 0; duplaManda({ t:'fim', id:D.corrida, p:D.papel, tempo:K.time }); Audio1.complete(); kartMsg('Chegou!', 2.2); }
   }
 }
-function duplaVenceu(){ const K = Kart, o = K.outro; return o.fim === null || K.meuTempo < o.fim || (K.meuTempo === o.fim && Dupla.host); }
-function duplaPremia(){                          // só depois de dar tempo de o recado do outro chegar
-  const K = Kart, v = duplaVenceu(); K.place = v ? 1 : 2; K.premio = KT.premio[v ? 0 : 1] + Math.floor(K.coins/4);
-  GameState.points += K.premio; updateHUD(); saveState(); duplaResultado(true); openModal('kart-modal');
+/* a ordem de chegada é a mesma em todos os celulares: tempo e, no empate, a ordem da largada */
+function famOrdem(){
+  const K = Kart, D = Dupla, v = [{ papel:D.papel, fim:K.meuTempo, eu:true }].concat(K.outros), vaga = o=>D.pilotos.indexOf(o.papel);
+  return v.slice().sort((a, b)=>a.fim !== null && b.fim !== null ? a.fim - b.fim || vaga(a) - vaga(b) : a.fim !== null ? -1 : b.fim !== null ? 1 : (a.saiu ? 1 : 0) - (b.saiu ? 1 : 0) || vaga(a) - vaga(b));
 }
-function duplaResultado(forca){
-  if(Dupla.jogo === 'luta'){ ldResultado(); return; }
-  const K = Kart, D = Dupla, o = K.outro; if(!K.active || !K.dupla || (!forca && !K.resultShown)) return;
+function famPremia(){                            // só depois de dar tempo de os recados chegarem
+  const K = Kart, n = famOrdem().findIndex(o=>o.eu); K.place = n + 1; K.premio = KT.premio[Math.min(n, KT.premio.length - 1)] + Math.floor(K.coins/4);
+  GameState.points += K.premio; updateHUD(); saveState(); famResultado(true); openModal('kart-modal');
+}
+function famResultado(forca){
+  const K = Kart, D = Dupla; if(!K.active || !K.dupla || (!forca && !K.resultShown)) return;
   const tempo = s=>{ const d = Math.round(s*10), g = Math.floor(d/10); return `${Math.floor(g/60)}:${String(g%60).padStart(2,'0')},${d%10}`; };
-  const nome = DUPLA_NOME[duplaOutro()], v = duplaVenceu(), correndo = o.fim === null && !o.saiu;
-  $('km-title').textContent = v ? 'Você venceu!' : nome + ' chegou primeiro!';
-  $('km-body').innerHTML = `<div class="stats"><div class="stat"><b>${tempo(K.meuTempo)}</b><span>seu tempo</span></div><div class="stat"><b>${o.fim === null ? '…' : tempo(o.fim)}</b><span>${duplaOutro() === 'papai' ? 'tempo do papai' : 'tempo da Bella'}</span></div><div class="stat"><b>${K.coins}</b><span>moedas</span></div></div><p class="km-say">Você ganhou <b>${K.premio} estrelas</b>. ${
-    !D.on ? 'O outro celular não está mais ligado.' : correndo ? nome + ' ainda está correndo…' : D.denovo.eu ? 'Esperando o outro celular querer correr de novo…' : D.denovo.outro ? nome + ' quer correr de novo!' : D.host ? '' : 'Quem criou a corrida pode escolher outra pista.'}</p>`;
-  $('km-outra').style.display = D.on && D.host ? '' : 'none'; $('km-outra').disabled = correndo; $('km-again').style.display = D.on ? '' : 'none'; $('km-again').disabled = !!D.denovo.eu;
+  const L = famOrdem(), n = L.findIndex(o=>o.eu), correndo = K.outros.filter(o=>o.fim === null && !o.saiu); K.place = n + 1;
+  $('km-title').textContent = n === 0 ? 'Você venceu!' : `Você chegou em ${n + 1}º lugar!`;
+  const frase = !D.on ? (D.host ? 'Os outros pilotos já saíram.' : 'A ligação com a corrida acabou.') : correndo.length ? (correndo.length === 1 ? DUPLA_NOME[correndo[0].papel] + ' ainda está correndo…' : 'Ainda tem gente correndo…') : D.host ? '' : 'Quem criou a corrida começa a próxima.';
+  const html = `<ol class="km-lista${L.length > 3 ? ' duas' : ''}">${L.map((o, i)=>`<li class="${o.eu ? 'eu' : ''}" style="--cor:${famDe(o.papel).cor}"><i>${o.fim !== null ? i + 1 + 'º' : ''}</i><img src="icons/pilotos/${o.papel}.webp" alt=""><b>${famDe(o.papel).nome}</b><span>${o.fim !== null ? tempo(o.fim) : o.saiu ? 'saiu' : 'correndo…'}</span></li>`).join('')}</ol><p class="km-say">Você ganhou <b>${K.premio} estrelas</b>. ${frase}</p>`;
+  if(K.html !== html){ K.html = html; $('km-body').innerHTML = html; }
+  const manda = D.on && D.host, espera = correndo.length > 0 && K.t < 30;
+  ['km-outra','km-again'].forEach(i=>{ $(i).style.display = manda ? '' : 'none'; $(i).disabled = espera; });
 }
 
-/* ---------- o papai sentado no kart, com as mãos no volante ---------- */
+/* ---------- cada um sentado no seu kart, com as mãos no volante ---------- */
 const _dA = new THREE.Vector3(), _dB = new THREE.Vector3(), _dC = new THREE.Vector3(), _dD = new THREE.Vector3(), _dQ = new THREE.Quaternion(), _dQ2 = new THREE.Quaternion(), _dY = new THREE.Vector3(0, 1, 0);
 function duplaAponta(b, dir){ b.getWorldQuaternion(_dQ); _dC.copy(_dY).applyQuaternion(_dQ); _dQ2.setFromUnitVectors(_dC, dir); _dQ.premultiply(_dQ2); b.parent.getWorldQuaternion(_dQ2); b.quaternion.copy(_dQ2.invert().multiply(_dQ)); }
 function duplaAlcanca(o1, o2, l1, l2, alvo, lado){      // dobra braço ou perna para a ponta chegar no alvo; "lado" é para onde o cotovelo ou o joelho aponta
@@ -6677,39 +6786,48 @@ function duplaAlcanca(o1, o2, l1, l2, alvo, lado){      // dobra braço ou perna
   _dD.copy(lado).addScaledVector(_dB, -lado.dot(_dB)).normalize().multiplyScalar(h).addScaledVector(_dB, a);
   const meio = _dA.clone().add(_dD); duplaAponta(o1, _dD.normalize()); o2.getWorldPosition(meio); duplaAponta(o2, _dD.copy(alvo).sub(meio).normalize());
 }
-const DP = { alt:1.72, y:0.64, z:-0.33, incl:-0.08, pe:[0.17, 0.42, 0.26] };
-function duplaPapai(k){
-  if(k.papai || k.pedindo || !THREE.GLTFLoader) return; k.pedindo = true;
-  const g = GUARDIANS.find(q=>q.id === 'papai'); if(!g) return;
-  paiReady(g, F=>new THREE.GLTFLoader().parse(F.buffer.slice(0), '', gltf=>{
-    const m = gltf.scene, h = new THREE.Group(), e = DP.alt/PAI_H; m.traverse(o=>{ if(o.isMesh){ o.castShadow = true; o.frustumCulled = false; if(o.material){ o.material.metalness = 0; o.material.roughness = Math.max(0.6, o.material.roughness); } } });
-    const c = gltf.animations.find(a=>a.name === 'idle'); if(c){ const mx = new THREE.AnimationMixer(m); mx.clipAction(c).play(); mx.update(0); }
-    h.add(m); h.scale.setScalar(e); h.position.set(0, DP.y, DP.z); k.root.add(h);
-    const b = {}; ['raiz','coluna','peito','pescoco','cabeca','braco.L','braco.R','antebraco.L','antebraco.R','coxa.L','coxa.R','canela.L','canela.R','pe.L','pe.R'].forEach(n=>{ b[n.replace('.','')] = m.getObjectByName(n) || m.getObjectByName(n.replace('.','')); });
-    k.papai = { h, b, e, pegas:null }; const p = k.scene.getObjectByName('piloto'); if(p) p.visible = false;
-    duplaSenta(k); duplaCapacete(k);
-  }), ()=>{ k.pedindo = false; });
+const FP = { quadril:[0.5395, -0.33], incl:-0.08, pe:[0.17, 0.42, 0.26] };
+/* capacete de cada um, a partir do osso da cabeça (ou do tronco, na tia): altura, frente e tamanho */
+const FAM_CASCO = { papai:[0.182, 0.006, 1.42, 1.38, 1.12], tio:[0.1733, 0.0, 1.4, 1.38, 1.2], vovo:[0.17, 0.0, 1.3, 1.3, 1.1], vovoh:[0.17, 0.0, 1.3, 1.3, 1.1], tia:[0.75, 0.0, 1.45, 1.4, 1.3] };
+const FamBonecos = {}; let famEquip = null;
+function famCarrega(p){                          // baixa o boneco uma vez só e já guarda
+  const f = famDe(p); if(!f || !f.arq || !THREE.GLTFLoader || (FamBonecos[p] && FamBonecos[p].estado !== 'falhou')) return; const B = FamBonecos[p] = { estado:'vindo', cena:null, clipe:null, fila:[] };
+  new THREE.GLTFLoader().load(f.arq, g=>{ B.cena = g.scene; B.clipe = g.animations.find(a=>a.name === 'idle'); B.estado = 'pronto'; B.fila.splice(0).forEach(q=>q()); }, undefined, ()=>{ B.estado = 'falhou'; });
 }
-function duplaSenta(k){
-  const P = k.papai, b = P.b, r = k.root; r.updateMatrixWorld(true);
+function famBoneco(k, p){
+  if(k.pil) return; famCarrega(p); const B = FamBonecos[p]; if(!B) return; if(B.estado === 'vindo'){ B.fila.push(()=>{ famBoneco(k, p); famEsconde(); }); return; } if(B.estado !== 'pronto') return;
+  const f = famDe(p), m = B.cena, h = new THREE.Group(), e = 0.9053*(f.h || 1);
+  m.traverse(o=>{ if(o.isMesh){ o.castShadow = true; o.frustumCulled = false; if(o.material){ o.material.metalness = 0; o.material.roughness = Math.max(0.6, o.material.roughness); } if(f.aba){ const q = o.geometry.attributes.position; for(let i=0;i<q.count;i++) if(q.getY(i) > f.aba[0]) q.setZ(i, clamp(q.getZ(i), f.aba[1], f.aba[2])); } } });          // o boné do tio cabe dentro do capacete
+  if(B.clipe){ const mx = new THREE.AnimationMixer(m); mx.clipAction(B.clipe).play(); mx.update(0); }
+  const b = {}; ['raiz','coluna','peito','pescoco','cabeca','braco.L','braco.R','antebraco.L','antebraco.R','mao.L','mao.R','coxa.L','coxa.R','canela.L','canela.R','pe.L','pe.R'].forEach(n=>{ b[n.replace('.','')] = m.getObjectByName(n) || m.getObjectByName(n.replace('.','')); });
+  h.add(m); h.scale.setScalar(e); k.root.add(h); h.position.set(0, 0, 0); k.root.updateMatrixWorld(true);
+  const q = k.root.worldToLocal(b.coxaL.getWorldPosition(new THREE.Vector3())); h.position.set(0, FP.quadril[0] - q.y, FP.quadril[1]);
+  k.pil = { h, b, e, pegas:null, med:{ braco:b.antebracoL.position.length()*e, ante:(b.maoL.position.length() + 0.039)*e, coxa:b.canelaL.position.length()*e, canela:b.peL.position.length()*e } };
+  if(!B.clipe) [['L', 1], ['R', -1]].forEach(([s, x])=>{ b['braco' + s].rotateY(x*Math.PI/2); b['antebraco' + s].rotateY(x*Math.PI/2); });          // os bonecos leves vêm com a palma para cima: vira para o volante
+  famSenta(k); famCapacete(k, p);
+}
+function famSenta(k){
+  const P = k.pil, b = P.b, r = k.root, M = P.med; r.updateMatrixWorld(true);
   const q = r.getWorldQuaternion(new THREE.Quaternion()), v = (x, y, z)=>new THREE.Vector3(x, y, z).applyQuaternion(q), pt = (x, y, z)=>r.localToWorld(new THREE.Vector3(x, y, z));
-  duplaAponta(b.coluna, v(0, 1, DP.incl).normalize()); duplaAponta(b.peito, v(0, 1, DP.incl).normalize()); duplaAponta(b.pescoco, v(0, 1, 0.12).normalize()); duplaAponta(b.cabeca, v(0, 1, 0.03).normalize());
-  [['L', 1], ['R', -1]].forEach(([s, x])=>{ duplaAlcanca(b['coxa' + s], b['canela' + s], 0.351*P.e, 0.367*P.e, pt(DP.pe[0]*x, DP.pe[1], DP.pe[2]), v(0.35*x, 1, 0.1)); duplaAponta(b['pe' + s], v(0.1*x, 0.55, 0.8).normalize()); });
-  if(k.sw){ const c = r.worldToLocal(k.sw.getWorldPosition(new THREE.Vector3())); k.sw.quaternion.copy(k.swBase); k.sw.updateWorldMatrix(true, false); P.pegas = [1, -1].map(x=>k.sw.worldToLocal(pt(c.x + 0.13*x, c.y + 0.02, c.z - 0.03))); P.eixo = c; }
-  duplaMaos(k);
+  [['coluna', FP.incl], ['peito', FP.incl], ['pescoco', 0.12], ['cabeca', 0.03]].forEach(([n, z])=>{ if(b[n]) duplaAponta(b[n], v(0, 1, z).normalize()); });
+  [['L', 1], ['R', -1]].forEach(([s, x])=>{ duplaAlcanca(b['coxa' + s], b['canela' + s], M.coxa, M.canela, pt(FP.pe[0]*x, FP.pe[1], FP.pe[2]), v(0.35*x, 1, 0.1)); duplaAponta(b['pe' + s], v(0.1*x, 0.55, 0.8).normalize()); });
+  if(k.sw){ const c = r.worldToLocal(k.sw.getWorldPosition(new THREE.Vector3())); k.sw.quaternion.copy(k.swBase); k.sw.updateWorldMatrix(true, false); P.pegas = [1, -1].map(x=>k.sw.worldToLocal(pt(c.x + 0.13*x, c.y + 0.02, c.z - 0.03))); }
+  famMaos(k);
 }
-function duplaMaos(k){                           // as mãos acompanham o volante
-  const P = k.papai; if(!P || !P.pegas) return; k.root.updateMatrixWorld(true); k.root.getWorldQuaternion(_dQ); const q = _dQ.clone();
-  [['L', 0, 1], ['R', 1, -1]].forEach(([s, i, x])=>{ const lado = new THREE.Vector3(0.75*x, -0.75, -0.1).applyQuaternion(q); duplaAlcanca(P.b['braco' + s], P.b['antebraco' + s], 0.309*P.e, 0.27*P.e, k.sw.localToWorld(P.pegas[i].clone()), lado); });
+function famMaos(k){                             // as mãos acompanham o volante
+  const P = k.pil; if(!P || !P.pegas) return; k.root.updateMatrixWorld(true); k.root.getWorldQuaternion(_dQ); const q = _dQ.clone();
+  [['L', 0, 1], ['R', 1, -1]].forEach(([s, i, x])=>{ const lado = new THREE.Vector3(0.75*x, -0.75, -0.1).applyQuaternion(q); duplaAlcanca(P.b['braco' + s], P.b['antebraco' + s], P.med.braco, P.med.ante, k.sw.localToWorld(P.pegas[i].clone()), lado); });
 }
-function duplaCapacete(k){                       // o mesmo capacete da Bella, no tamanho da cabeça do papai
-  new THREE.GLTFLoader().load('models/roupas/equipamentos.glb', gltf=>{
-    let c = null; gltf.scene.traverse(o=>{ if(o.isMesh && o.name === 'capacete_kart') c = o; }); if(!c || !k.papai || k.papai.casco) return;
+function famCapacete(k, p){                      // o mesmo capacete da Bella, na cor do kart e no tamanho da cabeça de cada um
+  if(!famEquip) famEquip = new Promise(ok=>new THREE.GLTFLoader().load('models/roupas/equipamentos.glb', g=>{ let c = null; g.scene.traverse(o=>{ if(o.isMesh && o.name === 'capacete_kart') c = o; }); ok(c); }, undefined, ()=>ok(null)));
+  famEquip.then(c=>{
+    if(!c || !k.pil || k.pil.casco) return; const T = FAM_CASCO[p], osso = k.pil.b.cabeca || k.pil.b.coluna;
     const g = c.geometry.clone(); g.deleteAttribute('skinIndex'); g.deleteAttribute('skinWeight'); g.attributes.color = g.attributes.color.clone(); g.computeBoundingBox(); const m = new THREE.Vector3(); g.boundingBox.getCenter(m); g.translate(-m.x, -m.y, -m.z);
-    const casco = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors:true, roughness:0.6, metalness:0 })); casco.castShadow = true; k.papai.casco = casco;
-    const cor = g.attributes.color, u = cor.array.constructor === Float32Array ? 1 : cor.array.constructor === Uint8Array ? 255 : 65535;
-    for(let i=0;i<cor.count;i++){ const r = cor.getX(i)/u; if(r - cor.getY(i)/u > 0.3) cor.setXYZ(i, r*0.08*u, r*0.42*u, r*0.27*u); }      // o rosa vira o verde do kart dele
-    casco.rotation.y = -Math.PI/2; casco.scale.set(1.3, 1.3, 1.08); casco.position.set(0, 1.435, -0.325); k.root.add(casco); k.root.updateMatrixWorld(true); k.papai.b.cabeca.attach(casco);
+    const casco = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors:true, roughness:0.6, metalness:0 })); casco.castShadow = true; k.pil.casco = casco;
+    const cor = g.attributes.color, u = cor.array.constructor === Float32Array ? 1 : cor.array.constructor === Uint8Array ? 255 : 65535, C = new THREE.Color(famDe(p).cor).convertSRGBToLinear();
+    for(let i=0;i<cor.count;i++){ const r = cor.getX(i)/u; if(r - cor.getY(i)/u > 0.3) cor.setXYZ(i, Math.min(1, r*C.r*1.1)*u, Math.min(1, r*C.g*1.1)*u, Math.min(1, r*C.b*1.1)*u); }      // o rosa vira a cor do kart
+    k.root.updateMatrixWorld(true); const o = k.root.worldToLocal(osso.getWorldPosition(new THREE.Vector3()));
+    casco.rotation.y = -Math.PI/2; casco.scale.set(T[2], T[3], T[4]).multiplyScalar(k.pil.e/0.9053); casco.position.set(0, o.y + T[0]*k.pil.e, o.z + T[1]*k.pil.e); k.root.add(casco); k.root.updateMatrixWorld(true); osso.attach(casco);
   });
 }
 
@@ -6717,27 +6835,36 @@ function duplaCapacete(k){                       // o mesmo capacete da Bella, n
 const duplaAberta = ()=>$('kart-dupla-modal').classList.contains('show');
 function duplaErro(txt){ duplaLimpa(); Dupla.erro = txt; Audio1.wrong(); duplaTela('erro'); if(!duplaAberta()) openModal('kart-dupla-modal'); }
 function duplaPapelHtml(){ return `<div class="kd-papel" role="group" aria-label="Quem joga neste celular"><span>Neste celular:</span>${[['bella','Bella'],['papai','Papai']].map(([k, n])=>`<button type="button" data-papel="${k}" class="${Dupla.papel === k ? 'on' : ''}" aria-pressed="${Dupla.papel === k}">${n}</button>`).join('')}</div>`; }
+function famSalaHtml(){
+  const D = Dupla, S = D.sala.length ? D.sala : [D.papel], falta = D.host && !D.links.some(l=>l.on && l.papel);
+  const base = D.host ? (falta ? '<p class="kd-espera">Esperando a família…</p>' : '<button type="button" class="btn" data-ir="pistas">Escolher a pista</button>') : `<p class="kd-espera">${D.comecou ? 'A corrida já começou. Você entra na próxima!' : 'Quem criou já vai escolher a pista…'}</p>`;
+  return `<div class="fs-sala"><div class="fs-lado"><div class="kd-num" aria-label="Número ${D.num.split('').join(' ')}">${D.num.split('').map(d=>`<i>${d}</i>`).join('')}</div><p class="kd-dica">Nos outros celulares: Kart, <b>Correr em família</b>, <b>Tenho o número</b>.</p>${base}</div><div class="fs-pilotos" role="group" aria-label="Escolha o seu piloto">${FAMILIA.map(f=>{ const eu = D.papel === f.id, tem = !eu && S.includes(f.id); return `<button type="button" data-piloto="${f.id}" class="${eu ? 'eu' : tem ? 'tem' : ''}" style="--cor:${f.cor}" aria-pressed="${eu}"${tem ? ' disabled' : ''}><img src="icons/pilotos/${f.id}.webp" alt=""><b>${f.nome}</b><small>${eu ? 'Você' : tem ? 'Entrou' : 'Livre'}</small></button>`; }).join('')}</div></div>`;
+}
 function duplaTela(etapa){
-  const D = Dupla, box = $('kd-corpo'), T = $('kd-titulo'), X = duplaT(); D.etapa = etapa;
+  const D = Dupla, box = $('kd-corpo'), T = $('kd-titulo'), X = duplaT(), luta = D.jogo === 'luta'; D.etapa = etapa;
   const por = (t, h)=>{ T.textContent = t; box.innerHTML = h; };
-  if(etapa === 'inicio') por(X.fazer, `<div class="kd-duas"><button type="button" class="kd-op" data-ir="criar"><b>${X.criar}</b><small>Aparece um número para digitar no outro celular</small></button><button type="button" class="kd-op azul" data-ir="digitar"><b>Tenho o número</b><small>O outro celular já criou ${X.coisa}</small></button></div><p class="kd-dica">Funciona melhor com os dois celulares no mesmo Wi-Fi.</p>`);
+  if(etapa === 'inicio') por(X.fazer, `<div class="kd-duas"><button type="button" class="kd-op" data-ir="criar"><b>${X.criar}</b><small>Aparece um número para digitar ${luta ? 'no outro celular' : 'nos outros celulares'}</small></button><button type="button" class="kd-op azul" data-ir="digitar"><b>Tenho o número</b><small>O outro celular já criou ${X.coisa}</small></button></div><p class="kd-dica">${X.dica}</p>`);
   else if(etapa === 'criando') por(X.fazer, `<p class="kd-espera">Criando ${X.coisa}…</p>`);
   else if(etapa === 'esperando') por(X.num, `<div class="kd-num" aria-label="Número ${D.num.split('').join(' ')}">${D.num.split('').map(d=>`<i>${d}</i>`).join('')}</div><p class="kd-dica">No outro celular: ${X.onde}, <b>${X.fazer}</b>, <b>Tenho o número</b>.</p>${duplaPapelHtml()}<p class="kd-espera">Esperando o outro celular…</p>`);
   else if(etapa === 'digitar') por('Digite o número', `<div class="kd-digita"><div><div class="kd-num">${[0,1,2,3].map(i=>`<i class="${i === D.dig.length ? 'vez' : ''}">${D.dig[i] || ''}</i>`).join('')}</div><p class="kd-dica">Ele aparece no celular que criou ${X.coisa}.</p></div><div class="kd-teclas">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('')}<button type="button" data-ir="inicio" class="txt">Voltar</button><button type="button" data-n="0">0</button><button type="button" data-n="x" class="txt">Apagar</button></div></div>`);
   else if(etapa === 'ligando') por(X.fazer, `<p class="kd-espera">Procurando ${X.coisa} ${D.num}…</p>`);
-  else if(etapa === 'pista' && D.jogo === 'luta') por('Ligados!', `${duplaPapelHtml()}<p class="kd-dica"><b>Alto</b>: o outro abaixa. <b>Baixo</b>: o outro recua. <b>Defender</b> segura os dois, mas cansa.</p><div class="modal-actions"><button type="button" class="btn" data-ir="lutar">Começar a luta</button></div>`);
-  else if(etapa === 'pista') por('Ligados! Escolha a pista', `${duplaPapelHtml()}<div class="kd-pistas">${KART_PISTAS.map((c, n)=>`<button type="button" class="kp-card" data-pista="${n}"><span class="kp-map">${kartDesenho(c)}</span><span class="kp-nivel" style="background:${c.cor}">${c.nivel}</span><b>${c.nome}</b></button>`).join('')}</div>`);
-  else if(etapa === 'aguarda') por('Ligados!', `<p class="kd-voce">Neste celular você é <b>${D.papel === 'bella' ? 'a Bella' : 'o papai'}</b>.</p><p class="kd-espera">${D.jogo === 'luta' ? 'O outro celular já vai começar a luta…' : 'O outro celular está escolhendo a pista…'}</p>`);
+  else if(etapa === 'sala') por('Quem vai correr?', famSalaHtml());
+  else if(etapa === 'pista' && luta) por('Ligados!', `${duplaPapelHtml()}<p class="kd-dica"><b>Alto</b>: o outro abaixa. <b>Baixo</b>: o outro recua. <b>Defender</b> segura os dois, mas cansa.</p><div class="modal-actions"><button type="button" class="btn" data-ir="lutar">Começar a luta</button></div>`);
+  else if(etapa === 'pista'){ const n = famOcupados().length; por('Escolha a pista', `<div class="kd-pistas">${KART_PISTAS.map((c, i)=>`<button type="button" class="kp-card" data-pista="${i}"><span class="kp-map">${kartDesenho(c)}</span><span class="kp-nivel" style="background:${c.cor}">${c.nivel}</span><b>${c.nome}</b></button>`).join('')}</div><div class="fs-pe"><button type="button" class="btn secondary" data-ir="sala">Ver a sala</button><span>${n === 1 ? 'Só você na sala' : n + ' pilotos na sala'}</span></div>`); }
+  else if(etapa === 'aguarda') por('Ligados!', luta ? `<p class="kd-voce">Neste celular você é <b>${D.papel === 'bella' ? 'a Bella' : 'o papai'}</b>.</p><p class="kd-espera">O outro celular já vai começar a luta…</p>` : '<p class="kd-espera">Entrando na sala…</p>');
   else if(etapa === 'erro') por('Não deu certo', `<p class="kd-voce">${D.erro}</p><div class="modal-actions"><button type="button" class="btn" data-ir="inicio">Tentar de novo</button></div>`);
 }
 $('kd-corpo').addEventListener('click', e=>{
-  const b = e.target.closest('button'), D = Dupla; if(!b) return; Audio1.click();
+  const b = e.target.closest('button'), D = Dupla; if(!b || b.disabled) return; Audio1.click();
   if(b.dataset.ir === 'criar') duplaCria();
   else if(b.dataset.ir === 'lutar'){ if(D.on && D.host) ldVai(D.corrida + 1); }
+  else if(b.dataset.ir === 'pistas'){ if(D.host) duplaTela('pista'); }
+  else if(b.dataset.ir === 'sala'){ if(D.host) duplaTela('sala'); }
   else if(b.dataset.ir === 'digitar'){ D.dig = ''; duplaTela('digitar'); }
   else if(b.dataset.ir === 'inicio'){ duplaLimpa(); duplaTela('inicio'); }
+  else if(b.dataset.piloto) famEscolhe(b.dataset.piloto);
   else if(b.dataset.papel){ D.papel = b.dataset.papel; if(D.on) duplaManda({ t:'papel', host:D.papel }); duplaTela(D.etapa); }
-  else if(b.dataset.pista && D.on && D.host) duplaCorre(+b.dataset.pista, D.corrida + 1);
+  else if(b.dataset.pista && D.on && D.host) famComeca(+b.dataset.pista);
   else if(b.dataset.n) duplaDigita(b.dataset.n);
 });
 function duplaDigita(n){ const D = Dupla; if(D.etapa !== 'digitar') return; if(n === 'x') D.dig = D.dig.slice(0, -1); else if(D.dig.length < 4) D.dig += n; duplaTela('digitar'); if(D.dig.length === 4) duplaEntra(D.dig); }

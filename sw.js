@@ -1,6 +1,6 @@
 /* A Cidade de Bella: guarda os arquivos do jogo no aparelho para ele abrir sem internet.
    Ao publicar uma versão nova do jogo, aumente o número abaixo. */
-const VERSAO = 'cidade-de-bella-v33';
+const VERSAO = 'cidade-de-bella-v34';
 const ARQUIVOS = [
   './',
   'index.html',
@@ -58,6 +58,12 @@ const ARQUIVOS = [
   'icons/apple-touch-icon.jpg',
   'icons/icon-192.jpg',
   'icons/icon-512.jpg',
+  'icons/pilotos/bella.webp',
+  'icons/pilotos/papai.webp',
+  'icons/pilotos/vovo.webp',
+  'icons/pilotos/vovoh.webp',
+  'icons/pilotos/tio.webp',
+  'icons/pilotos/tia.webp',
 ];
 
 self.addEventListener('install', event => {
