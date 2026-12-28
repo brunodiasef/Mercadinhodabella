@@ -408,7 +408,7 @@ body.lesson #chip-zone, body.workout #chip-zone, body.lesson #mission-card, body
 #atalho-modal .modal-card{max-width:680px; text-align:center;} #at-grid{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:14px;}
 .at-card{flex:0 1 calc((100% - 24px)/3); display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px 8px 12px; background:#fff; border:2px solid var(--line); border-radius:16px; box-shadow:0 4px 0 #e2d9c6; color:var(--ink); font-family:var(--font-display); font-weight:800; font-size:18px; line-height:1.1; transition:transform .06s;} .at-card:active{transform:translateY(3px); box-shadow:0 1px 0 #e2d9c6;}
 @media (max-height:400px){ #checkout-modal .opt-btn{padding-top:10px; padding-bottom:10px;} #checkout-modal #checkout-feedback{min-height:0;} #btn-checkout-cancel{margin-top:6px !important;} }
-@media (max-height:480px){ #at-grid{margin-top:8px; gap:10px;} .at-card{padding:10px 6px 9px; font-size:17px; gap:6px;} }
+@media (max-height:480px){ #at-grid{margin-top:8px; gap:10px;} .at-card{flex-basis:calc((100% - 30px)/4); padding:10px 4px 9px; font-size:16px; gap:6px;} }
 /* corrida de kart */
 #kart-hud{position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:26; display:none; gap:8px; pointer-events:none; font-family:var(--font-display);}
 body.kart #kart-hud{display:flex;}
@@ -594,6 +594,7 @@ body.lesson #lesson-exit{display:block;}
   <symbol id="i-car" viewBox="0 0 24 24"><path fill="currentColor" d="M6.3 5h11.4a2 2 0 0 1 1.9 1.4L21 11h.5a1.5 1.5 0 0 1 1.5 1.5V17a1 1 0 0 1-1 1h-1v1.5a1.5 1.5 0 0 1-3 0V18H6v1.5a1.5 1.5 0 0 1-3 0V18H2a1 1 0 0 1-1-1v-4.5A1.5 1.5 0 0 1 2.5 11H3l1.4-4.6A2 2 0 0 1 6.3 5Zm.4 2-1.2 4h13l-1.2-4H6.7ZM5.5 13a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm13 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></symbol>
   <symbol id="i-wave" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 9c1.6 0 1.6-1.6 3.2-1.6S7.300 9 8.900 9s1.600-1.600 3.200-1.600S13.700 9 15.300 9s1.600-1.600 3.200-1.600S20.100 9 21.500 9M2.500 15.500c1.600 0 1.600-1.600 3.200-1.600s1.600 1.600 3.200 1.600 1.600-1.600 3.200-1.600 1.600 1.600 3.200 1.600 1.600-1.600 3.200-1.600 1.600 1.600 3 1.600"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2a7.500 7.500 0 0 0-7.500 7.500c0 5.300 6 11.300 6.900 12.200a.9.9 0 0 0 1.200 0c.9-.9 6.900-6.900 6.900-12.200A7.500 7.500 0 0 0 12 2Zm0 10.300a2.900 2.900 0 1 1 0-5.800 2.900 2.900 0 0 1 0 5.800Z"/></symbol>
+  <symbol id="i-friends" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="7.4" cy="7.600" r="3.300"/><circle cx="16.600" cy="7.600" r="3.300"/><path d="M1.800 20.500v-2.200c0-3.300 2.400-5.700 5.600-5.700 1.900 0 3.500.800 4.600 2.200 1.100-1.400 2.700-2.200 4.600-2.200 3.200 0 5.600 2.400 5.600 5.700v2.200h-9.300v-2.200h-1.800v2.200Z"/></g></symbol>
   <symbol id="i-dumbbell" viewBox="0 0 24 24"><path fill="currentColor" d="M3.500 7.500A1.500 1.500 0 0 1 5 6h1a1.500 1.500 0 0 1 1.500 1.500V11h9V7.500A1.500 1.500 0 0 1 18 6h1a1.500 1.500 0 0 1 1.500 1.500V9h.500a1.500 1.500 0 0 1 1.500 1.500v3A1.500 1.500 0 0 1 21 15h-.500v1.500A1.500 1.500 0 0 1 19 18h-1a1.500 1.500 0 0 1-1.500-1.500V13h-9v3.500A1.500 1.500 0 0 1 6 18H5a1.500 1.500 0 0 1-1.500-1.500V15H3a1.500 1.500 0 0 1-1.500-1.500v-3A1.500 1.500 0 0 1 3 9h.500V7.500Z"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.200c2.700-.900 5.400-.700 8 .800v13.500c-2.600-1.500-5.300-1.700-8-.800V5.200Zm18 0v13.500c-2.700-.900-5.400-.700-8 .800V6c2.600-1.500 5.300-1.700 8-.800Z"/></symbol>
   <symbol id="i-bread" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" transform="rotate(-35 12 12)" d="M6.200 6.600h11.600a5.400 5.400 0 0 1 0 10.800H6.200a5.400 5.400 0 0 1 0-10.800ZM6.300 9l1.700 5.400 1.700-.550L8 8.450ZM10.900 9l1.700 5.400 1.700-.550-1.700-5.400ZM15.500 9l1.700 5.400 1.700-.550-1.700-5.400Z"/></symbol>
@@ -1356,14 +1357,14 @@ const PRODUCE_KIND = { maca:'apple', banana:'banana', laranja:'orange', uva:'gra
 const THUMBS = {}; // id -> dataURL (miniaturas renderizadas dos modelos 3D)
 
 /* ============================== 5. ESTADO ================================ */
-const TRACK_IDS = ['shop','padaria','school','club','gym','car'];
+const TRACK_IDS = ['shop','padaria','school','club','amiga','gym','car'];
 const GameState = {
   soundOn: true, musicOn: true, quality: IS_MOBILE ? 'low' : 'high',
   wallet: 10, points: 0, streak: 0, bestStreak: 0,
   correctCount: 0, wrongCount: 0, moneyEarnedTotal: 0, moneySpentTotal: 0,
   difficultyLevel: 1, randomList: null,
   track: 'shop',                                       // atividade escolhida no menu
-  tracks: { shop:{i:0,done:false}, padaria:{i:0,done:false}, school:{i:0,done:false}, club:{i:0,done:false}, gym:{i:0,done:false}, car:{i:0,done:false} },
+  tracks: { amiga:{i:0,done:false}, shop:{i:0,done:false}, padaria:{i:0,done:false}, school:{i:0,done:false}, club:{i:0,done:false}, gym:{i:0,done:false}, car:{i:0,done:false} },
   shopCorrect: 0,                                      // acertos de primeira que contam para a lista atual
   guardian: 'papai', petWalk: false, _school: {}, schoolTotals: {}, carAt: 'home',
   listOpen: !IS_MOBILE,   // no celular a lista começa fechada para não tampar a tela
@@ -1395,7 +1396,7 @@ const V4_ORDER = [null,'shop','school','shop','club','school','shop','gym','shop
 function tracksFromLinear(i, v, done){
   if(v <= 2) i = i < V2_TO_V3.length ? V2_TO_V3[i] : i + 3;
   if(v <= 3) i = i < V3_TO_V4.length ? V3_TO_V4[i] : i + 4;
-  const t = { shop:{i:0,done:false}, padaria:{i:0,done:false}, school:{i:0,done:false}, club:{i:0,done:false}, gym:{i:0,done:false}, car:{i:0,done:false} };
+  const t = { amiga:{i:0,done:false}, shop:{i:0,done:false}, padaria:{i:0,done:false}, school:{i:0,done:false}, club:{i:0,done:false}, gym:{i:0,done:false}, car:{i:0,done:false} };
   for(let k=0; k<i; k++){ const tr = k < V4_ORDER.length ? V4_ORDER[k] : 'shop'; if(tr) t[tr].i++; }
   const cur = i < V4_ORDER.length ? (V4_ORDER[i] || 'shop') : 'shop';
   if(done && V4_ORDER[i] !== null) t[cur].done = true;
@@ -1447,6 +1448,9 @@ const TRACKS = {
   club:{ label:'Ir ao clube', short:'Clube', color:'#1f9bd1', glyph:'wave', hint:'O clube fica na calçada da sua casa, depois da praça.', pool:['court','pool','sun','snack','signs'], dayName:'Dia de clube', stages:[
     { title:'Tarde no clube',         reward:10, tasks:{ pool:1, court:1 } },
     { title:'Fim de semana no clube', reward:15, tasks:{ sun:1, snack:1, signs:1, pool:1 } } ] },
+  amiga:{ label:'Visitar a amiga', short:'Amiga', color:'#8b5cc7', glyph:'friends', hint:'A amiga é sua vizinha: siga pela sua calçada até a casa lilás, sem atravessar a rua.', pool:['amBalanco','amEscorrega','amPiscina'], dayName:'Visita', stages:[
+    { title:'Tarde na casa da amiga', reward:10, tasks:{ amBalanco:1, amEscorrega:1 } },
+    { title:'Dia de piscina',         reward:15, tasks:{ amPiscina:1, amBalanco:1, amEscorrega:1 } } ] },
   gym:{ label:'Ir à academia', short:'Academia', color:'#e5484d', glyph:'dumbbell', hint:'A academia fica do outro lado da avenida, ao lado da padaria.', pool:['circuit','treadmill','weights','moves'], dayName:'Treino', stages:[
     { title:'Dia de academia',    reward:10, tasks:{ circuit:1, treadmill:1 } },
     { title:'Campeã da academia', reward:15, tasks:{ weights:1, moves:1, treadmill:1 } } ] },
@@ -1457,6 +1461,7 @@ const TRACKS = {
 const PLACES_INFO = {
   school:{ name:'escola', inside:'Faça as atividades da lista. Cada sala tem uma!', way:'A escola fica do outro lado da avenida, depois da Rua do Sol.' },
   club:{ name:'clube', inside:'Faça as atividades da lista: procure as estrelas roxas.', way:'O clube fica na calçada da sua casa, depois da praça (atravesse a Rua do Sol).' },
+  amiga:{ name:'visitar a amiga', inside:'Brinque com a amiga no quintal: procure as estrelas roxas.', way:'A amiga mora na casa lilás, ao lado da sua. Siga pela calçada, sem atravessar a rua.' },
   gym:{ name:'academia', inside:'Faça as atividades da lista: procure as estrelas roxas.', way:'A academia fica do outro lado da avenida, ao lado da padaria.' },
   car:{ name:'passeio', inside:'', way:'Chame o vovô no sofá da sala e escolha aonde ir.' },
 };
@@ -3640,12 +3645,12 @@ function buildCity(){
 
   // ---------- SUDOESTE: casas ----------
   house(-58, 13.5, 0xa8d0e6, 0x9a4a30, { treeSide:-1 });
-  house(-44, 13.5, 0xf6c7a0, 0x7a3a26, { door:'#2a5a8a', box:0x2f7cf6 });
+  house(-44, 13.5, 0xcdb4ee, 0x8c4a5e, { door:'#ff7fa8', box:0xff8fb8, plate:'CASA DA AMIGA' }); amigaFrente();
   house(-30, 13.5, 0xffe08a, 0xb5532f, { door:'#d6336c', box:0xff2e88, plate:'CASA DA BELLA', treeSide:-1, driveway:true });
   buildFamilyCar();
   buildGamesFront();                              // sala de games (no lugar da quarta casa)
   // muros dos quintais: só o caminho da casa da Bella fica aberto
-  addCollider(-67, -31.0, 8.5, 40, 3.4); addCollider(-29.0, -7.6, 8.5, 40, 3.4); addCollider(-31.2, -28.8, 13.3, 40, 3.4);
+  addCollider(-67, -45.0, 8.5, 40, 3.4); addCollider(-43.0, -31.0, 8.5, 40, 3.4); addCollider(-45.2, -42.8, 13.3, 40, 3.4); addCollider(-29.0, -7.6, 8.5, 40, 3.4); addCollider(-31.2, -28.8, 13.3, 40, 3.4);
   interactables.push({ pos:{x:-30, z:12.2}, type:'door', data:{ to:'home', spawn:'door', label:'Casa da Bella', sub:'Entrar em casa', fade:'Chegando em casa…' }, radius:2.0, markerY:2.7 });
   addTotem(-21.5, 7.55, -1);
 
@@ -3912,7 +3917,7 @@ let _paiVoice = null;
 function guidanceKey(){
   const m = currentMission(); const step = stageStep(m);
   if(GameState.missionDone) return 'parabens';
-  if(step === 'tasks') return m.place === 'car' ? 'passeio' : ({ school:'escola', club:'clube', gym:'academia' }[m.place] || 'desafios');
+  if(step === 'tasks') return m.place === 'car' ? 'passeio' : ({ school:'escola', club:'clube', gym:'academia', amiga:'amiga' }[m.place] || 'desafios');
   if(m.type === 'pad') return 'padaria';                 // ainda sem gravação: aparece só o texto
   if(step === 'see') return 'geladeira';
   if(step === 'shop') return 'mercado';
@@ -3931,13 +3936,14 @@ function guidanceText(){
   if(GameState.guardian === 'papai' && PAI_FALAS[guidanceKey()] && guidanceKey() !== 'desafios') return PAI_FALAS[guidanceKey()];   // nos desafios o texto continua mostrando quantos faltam
   if(GameState.missionDone) return 'Parabéns, Bella! Você terminou esta etapa. Toque no cartão da etapa para escolher o que fazer agora.';
   if(m.type === 'pad') return 'Bella, vai na padaria para mim? Compre o que está na lista e confira o troco. A padaria fica do outro lado da avenida, ao lado da academia. Atravesse só na faixa, com o bonequinho verde.';
+  if(m.place === 'amiga') return 'Hoje é dia de visitar a amiga! Ela mora na casa lilás, ao lado da nossa. Vá pela calçada, sem atravessar a rua. E na piscina, só com um adulto por perto, tá?';
   if(step === 'tasks') return m.place === 'car' ? 'Hoje é dia de passeio! O vovô está no sofá da sala. Chame ele para levar você de carro.' : 'Hoje é dia de ' + PLACES_INFO[m.place].name + '! ' + PLACES_INFO[m.place].way + ' Atravesse só na faixa, com o bonequinho verde.';
   if(step === 'see') return 'Bella, está faltando comida em casa! Abra a geladeira para ver a lista de compras.';
   if(step === 'shop') return 'A lista já está com você. Para ir ao mercado, atravesse a avenida só na faixa e espere o bonequinho verde.';
   if(step === 'home') return 'Que bom que você voltou! Vamos guardar as compras? É só abrir a geladeira.';
   return `Faltam ${m.answers - answersDone(m)} desafios para terminar a etapa. Tem totem na calçada e na praça!`;
 }
-function onTalk(it){ if(it && it.data.vovo){ onVovo(); return; } Audio1.click(); showHomeModal(guardian().label, `<p class="hm-say">${guidanceText()}</p>`, 'Tá bom!'); playPaiVoice(guidanceKey()); }
+function onTalk(it){ if(it && it.data.amiga){ amigaConversa(); return; } if(it && it.data.vovo){ onVovo(); return; } Audio1.click(); showHomeModal(guardian().label, `<p class="hm-say">${guidanceText()}</p>`, 'Tá bom!'); playPaiVoice(guidanceKey()); }
 $('hm-btn').addEventListener('click', stopPaiVoice);
 
 /* guardar as compras: cada coisa no seu lugar */
@@ -4660,7 +4666,7 @@ function guardianArticle(){ return guardian().art; }
 function trackIcon(id){
   const T = TRACKS[id];
   if(T.glyph === 'cart') return `<svg class="ic"><use href="#i-cart"/></svg>`;
-  if(['car','wave','dumbbell','book','bread'].includes(T.glyph)) return `<svg class="ic"><use href="#i-${T.glyph}"/></svg>`;
+  if(['car','wave','dumbbell','book','bread','friends'].includes(T.glyph)) return `<svg class="ic"><use href="#i-${T.glyph}"/></svg>`;
   return `<b>${T.glyph}</b>`;
 }
 function openActivityMenu(){
@@ -5158,6 +5164,7 @@ const ATALHOS = [
   { id:'padaria', nome:'Padaria',      cor:'#a35a12', ic:'bread',    em:[47, -6.4, Math.PI] },
   { id:'school', nome:'Escola',        cor:'#2468d6', ic:'book',     em:[24, -6.3, Math.PI] },
   { id:'club',   nome:'Clube',         cor:'#137ba8', ic:'wave',     em:[54, 6.4, 0] },
+  { id:'amiga',  nome:'Casa da amiga', cor:'#8b5cc7', ic:'friends',  em:[-44, 10.4, 0] },
   { id:'gym',    nome:'Academia',      cor:'#c9343a', ic:'dumbbell', em:[60, -6.4, Math.PI] },
   { id:'games',  nome:'Sala de games', cor:'#8e44d8', ic:'trophy',   em:[-16.8, 6.5, 0] }
 ];
@@ -8603,6 +8610,7 @@ function pegaAtualiza(dt){
 function updateAvatarModel(dt){
   if(!avatarRig || avatarRig.model !== Iza || !Iza.holder || Iza.holder.parent !== avatar) return;
   ossosVoltam();
+  if(Amiga.jogo && amBella(dt)) return;             // no quintal da amiga
   if(Kart.active && kartDriveAnim(dt)) return;      // no kart, a animação é a de dirigir
   if(Ride.active && rideAnim(dt)) return;           // no carro, sentada no banco de trás
   if(Alvo.active && alvoAnim(dt)) return;           // na barraca, jogando a bola
@@ -8883,6 +8891,385 @@ function updatePet(dt){
 </script>
 
 <script>
+/* ==================== 51F. CASA DA AMIGA ====================
+   A Duda é a vizinha da Bella: mora na casa ao lado. A porta da rua dá no quintal, onde as duas
+   brincam no balanço, no escorregador e na piscina, com a mãe da Duda por perto. As contas saem do
+   que elas acabaram de fazer. A Duda (models/amiga.glb) foi feita no Blender a partir da primeira
+   boneca do jogo: personagem-amiga/blender/faz_amiga.py. Para trocar o nome dela, mude só aqui: */
+const AMIGA_NOME = 'Duda';
+Zones.city.spawns.amiga = [-44, 10.7, Math.PI];
+Object.assign(SCHOOL_TASKS, {
+  amBalanco:{ label:'Balanço com a ' + AMIGA_NOME, where:'quintal da amiga' },
+  amEscorrega:{ label:'Escorregador com a ' + AMIGA_NOME, where:'quintal da amiga' },
+  amPiscina:{ label:'Piscina com a ' + AMIGA_NOME, where:'quintal da amiga' }
+});
+const naAmiga = ()=>!!zone && zone.id === 'amiga';
+/* medidas do quintal */
+const AM_BAL = { x:-5.8, z:1.7, alto:2.35, corda:1.84, lug:[-0.68, 0.68] };                       // lug: Bella e Duda, a partir do meio
+const AM_ESC = { z:5.1, x0:2.35, x1:3.25, x2:4.15, x3:7.45, alto:1.5, deg:6 };                     // pé da escada, começo e fim da plataforma, fim da rampa
+const AM_PIS = { x0:2.7, x1:8.7, z0:-4.3, z1:0.9, agua:-0.1, fundo:-0.95 };
+const amRampaY = x=>{ const u = clamp((x - AM_ESC.x2)/(AM_ESC.x3 - AM_ESC.x2 - 0.45), 0, 1); return AM_ESC.alto + 0.02 - (AM_ESC.alto - 0.2)*u*u*(3 - 2*u); };
+
+/* ---------- na rua: a casa lilás, com balões no portão ---------- */
+function amigaFrente(){
+  initAmMaterials();
+  [[-45.05,'amCoral',1.75],[-45.35,'amAmar',1.5],[-42.95,'amAzul',1.75],[-42.65,'amVerde',1.5]].forEach(([x, k, y])=>{ addStatic(k, xf(new THREE.SphereGeometry(0.17, 14, 10), x, y, 8.6, 0, 0, 0, 1, 1.18, 1)); amCano('white', [x, y - 0.19, 8.6], [Math.sign(x + 44)*1.05 - 44, 0.75, 8.6], 0.006); });
+  interactables.push({ pos:{x:-44, z:12.2}, type:'door', data:{ to:'amiga', spawn:'door', label:'Casa da ' + AMIGA_NOME, sub:'Visitar a amiga', fade:'Tocando a campainha…' }, radius:2.0, markerY:1.95 });
+}
+
+/* ---------- a Duda ---------- */
+const Duda = { root:null, holder:null, mixer:null, actions:{}, cur:null, pronta:false, carregando:false, x:-1.7, z:-1.4, yaw:2.4, alvo:null, anda:0, aceno:0, p:null, it:null, mapa:{}, look:0 };
+function dudaCarrega(){
+  if(Duda.pronta || Duda.carregando || !THREE.GLTFLoader) return; Duda.carregando = true;
+  const L = new THREE.GLTFLoader(); if(window.MeshoptDecoder) L.setMeshoptDecoder(MeshoptDecoder);
+  L.load('models/amiga.glb', g=>{
+    const m = g.scene; m.traverse(o=>{ if(o.isMesh){ o.castShadow = true; o.frustumCulled = false; o.material.metalness = 0; o.material.roughness = 0.75; Duda.mat = o.material; } });
+    Duda.mapa.brincar = Duda.mat.map;
+    const dentro = new THREE.Group(); dentro.add(m); dentro.scale.setScalar(1.40/0.998); dentro.rotation.y = -Math.PI/2;
+    Duda.holder = new THREE.Group(); Duda.holder.add(dentro); Duda.root.add(Duda.holder); Duda.mixer = new THREE.AnimationMixer(m);
+    const n = {}; g.animations.forEach(c=>{ izaRemoveDrift(c); n[c.name] = c; });
+    if(n.idle && THREE.AnimationUtils && THREE.AnimationUtils.subclip){ const q = THREE.AnimationUtils.subclip(n.idle, 'idle', 0, 125, 30); if(q.duration > 1) n.idle = q; }
+    m.updateMatrixWorld(true); if(n.walk) izaLockWalk(n.walk, m.getObjectByName('Hip'));
+    Object.keys(n).forEach(k=>{ Duda.actions[k] = Duda.mixer.clipAction(n[k]); }); if(Duda.actions.idle) Duda.actions.idle.setLoop(THREE.LoopPingPong, Infinity);
+    Duda.pronta = true; Duda.carregando = false; dudaRoupa(Duda.roupa || 'brincar');
+  }, undefined, e=>{ Duda.carregando = false; console.warn('A amiga não carregou:', e && e.message); });
+}
+function dudaRoupa(k){
+  Duda.roupa = k; if(!Duda.pronta) return;
+  if(Duda.mapa[k]){ Duda.mat.map = Duda.mapa[k]; Duda.mat.needsUpdate = true; return; }
+  new THREE.TextureLoader().load('models/amiga-piscina.jpg', t=>{ const b = Duda.mapa.brincar; t.flipY = b.flipY; t.encoding = b.encoding; t.wrapS = b.wrapS; t.wrapT = b.wrapT; t.anisotropy = b.anisotropy; Duda.mapa[k] = t; if(Duda.roupa === k) dudaRoupa(k); }, undefined, ()=>{});
+}
+function dudaToca(nome, fade){
+  const a = Duda.actions[nome]; if(!a || Duda.cur === nome) return; const de = Duda.actions[Duda.cur];
+  a.reset(); a.enabled = true; a.paused = false; a.setEffectiveTimeScale(1); a.setEffectiveWeight(1); a.play(); if(de) de.crossFadeTo(a, fade === undefined ? 0.2 : fade, false); Duda.cur = nome;
+}
+const dudaFala = (t, tipo)=>showToast(`${AMIGA_NOME}: “${t}”`, tipo || 'info');
+
+/* ---------- poses: as mesmas para a Bella e para a Duda ----------
+   p = { x, y, z, yaw, pitch, clip, rate, quadril:[x,y,z] (onde o quadril senta), pernas:{ coxa, canela } em graus para baixo,
+         maos:[esq, dir] em pontos do mundo, eixo: direção do que a mão segura } */
+function amOssos(H){
+  if(H.amOs) return H.amOs; const N = n=>H.getObjectByName(n);
+  const br = ['L','R'].map(L=>{ const D = { up:N(L + '_Upperarm'), fo:N(L + '_Forearm'), ha:N(L + '_Hand'), lado:L === 'L' ? 1 : -1, dd:['Index','Mid','Ring','Pinky'].map(d=>[1,2,3].map(k=>N(L + '_' + d + k))) }; return D; });
+  return H.amOs = { br, pe:['L','R'].map(L=>({ co:N(L + '_Thigh'), ca:N(L + '_Calf'), pe:N(L + '_Foot'), lado:L === 'L' ? 1 : -1 })), cabeca:N('Head') };
+}
+const _amV = Array.from({ length:4 }, ()=>new THREE.Vector3());
+function amPoe(root, p){ root.rotation.order = 'YXZ'; root.rotation.set(p.pitch || 0, p.yaw || 0, 0); if(!p.quadril) root.position.set(p.x, p.y || 0, p.z); }
+function amPosa(root, H, p){
+  const O = amOssos(H); H.position.set(0, 0, 0); H.quaternion.identity(); amPoe(root, p); root.updateMatrixWorld(true);
+  const Q = root.getWorldQuaternion(new THREE.Quaternion()), W = (x, y, z)=>new THREE.Vector3(x, y, z).applyQuaternion(Q);
+  if(p.quadril){                                  // encaixa o quadril no assento
+    const h = O.pe[0].co.getWorldPosition(_amV[0]).add(O.pe[1].co.getWorldPosition(_amV[1])).multiplyScalar(0.5).sub(root.getWorldPosition(_amV[2]));
+    root.position.set(p.quadril[0], p.quadril[1], p.quadril[2]).sub(h); root.updateMatrixWorld(true);
+  }
+  if(p.pernas) O.pe.forEach(G=>{ const a = p.pernas.coxa*Math.PI/180, b = p.pernas.canela*Math.PI/180;
+    ossoAponta(G.co, W(G.lado*0.1, -Math.sin(a), Math.cos(a)).normalize()); ossoAponta(G.ca, W(0, -Math.sin(b), Math.cos(b)).normalize()); ossoAponta(G.pe, W(0, -Math.sin(b - 1.1), Math.cos(b - 1.1)).normalize()); });
+  if(p.maos) O.br.forEach((D, k)=>{ const m = p.maos[k]; if(!m) return; const l = D.lado;
+    if(p.aberta) bracoIK(D, m, W(l*0.9, -0.5, -0.3), W(0, 0.4, 1), W(l*0.15, 1, 0.2));
+    else bracoIK(D, m, W(l*0.7, -0.7, -0.3), p.eixo ? p.eixo.clone() : W(0, 1, 0), W(-l*0.55, 0.1, 0.85));
+    if(p.fecha) D.dd.forEach(o=>o.forEach((b, j)=>{ if(!_ossosMexidos.has(b)) _ossosMexidos.set(b, b.quaternion.clone()); b.quaternion.multiply(_pq[0].setFromAxisAngle(_pv[0].set(1, 0, 0), -l*[0.9, 1.3, 0.9][j])); })); });
+}
+/* a Bella: chamada por updateAvatarModel no lugar das animações comuns */
+function amBella(dt){
+  const p = Amiga.pb; if(!p) return false; const festa = avatarRig.state.celebrate > 0 && !p.quadril && !p.fica;
+  const c = festa ? 'jump' : p.clip || 'idle'; izaPlay(c, 0.2); const a = Iza.actions[c]; if(a){ a.paused = false; a.setEffectiveTimeScale(festa ? 1.15 : p.rate || 1); }
+  Iza.mixer.update(dt); amPosa(avatar, Iza.holder, festa ? { x:p.x, y:p.y, z:p.z, yaw:p.yaw } : p); return true;
+}
+/* o boneco de código (a "Bonequinha") faz as mesmas poses com as juntas dele */
+function amCodigo(p){
+  const R = avatarRig; amPoe(avatar, p); if(p.quadril){ const h = new THREE.Vector3(0, 0.63, 0).applyQuaternion(avatar.quaternion); avatar.position.set(p.quadril[0], p.quadril[1], p.quadril[2]).sub(h); }
+  if(p.clip === 'swim' && !useIzabella()){ avatar.rotation.set(Math.PI/2, p.yaw, 0); avatar.position.set(p.x - Math.sin(p.yaw)*0.55, AM_PIS.agua + 0.03, p.z); const f = Amiga.fase*7.5; R.arms.forEach((A, i)=>{ A.sh.rotation.x = f + (i ? Math.PI : 0); }); R.legs.forEach((G, i)=>{ G.hip.rotation.x = Math.sin(f*2.2 + (i ? Math.PI : 0))*0.28; }); R.head.rotation.x = -0.95; }
+  if(p.pernas) R.legs.forEach(G=>{ const a = p.pernas.coxa*Math.PI/180, b = p.pernas.canela*Math.PI/180; G.hip.rotation.x = -(Math.PI/2 - a); G.knee.rotation.x = Math.max(0, b - a); });
+  if(p.frente !== undefined) R.arms.forEach(A=>{ A.sh.rotation.x = -1.4*p.frente; A.sh.rotation.z = A.s*(1.25 - 1.2*p.frente); A.el.rotation.x = -0.25; });
+  else if(p.maos) R.arms.forEach(A=>{ A.sh.rotation.x = p.aberta ? 0 : -1.5; A.sh.rotation.z = A.s*(p.aberta ? 2.6 : 0.25); A.el.rotation.x = p.aberta ? -0.15 : -0.9; });
+}
+function dudaAtualiza(dt){
+  if(!Duda.root || !naAmiga()) return;
+  if(!avatarRig || avatarRig.model !== Iza) ossosVoltam();                                          // com a Bonequinha, quem desfaz os giros do quadro passado é aqui
+  const p = Duda.p, R = Duda.root;
+  if(p){ if(!Duda.pronta) return; const f = Duda.festa > 0 && !p.quadril; if(Duda.festa > 0) Duda.festa -= dt;
+    const c = f ? 'jump' : p.clip || 'idle'; dudaToca(c); const a = Duda.actions[c]; if(a) a.setEffectiveTimeScale(p.rate || 1); Duda.mixer.update(dt); amPosa(R, Duda.holder, f ? { x:p.x, y:p.y, z:p.z, yaw:p.yaw } : p); Duda.x = p.x; Duda.z = p.z; Duda.yaw = p.yaw; return; }
+  // solta no quintal: anda até o lugar dela, olha para a Bella e acena
+  let v = 0;
+  if(Duda.alvo){ const dx = Duda.alvo[0] - Duda.x, dz = Duda.alvo[1] - Duda.z, d = Math.hypot(dx, dz), perto = Math.hypot(Player.x - Duda.x, Player.z - Duda.z) < 1.0;
+    if(d < 0.08 || perto){ Duda.alvo = null; } else { v = 1.7; Duda.x += dx/d*Math.min(d, v*dt); Duda.z += dz/d*Math.min(d, v*dt); Duda.yaw = lerpAngle(Duda.yaw, Math.atan2(dx, dz), Math.min(1, dt*8)); } }
+  const db = Math.hypot(Player.x - Duda.x, Player.z - Duda.z);
+  if(!v && db < 9) Duda.yaw = lerpAngle(Duda.yaw, Math.atan2(Player.x - Duda.x, Player.z - Duda.z), Math.min(1, dt*4));
+  if(!v && db < 4 && !Duda.viu){ Duda.viu = true; Duda.aceno = 2.6; } if(db > 6) Duda.viu = false;
+  R.rotation.order = 'YXZ'; R.rotation.set(0, Duda.yaw, 0); R.position.set(Duda.x, 0, Duda.z);
+  if(Duda.it){ Duda.it.pos.x = Duda.x; Duda.it.pos.z = Duda.z; Duda.it.hidden = v > 0; if(Duda.it.marker){ Duda.it.marker.position.x = Duda.x; Duda.it.marker.position.z = Duda.z; } }
+  if(!Duda.pronta) return;
+  dudaToca(v ? 'walk' : 'idle'); if(v) Duda.actions.walk.setEffectiveTimeScale(1); Duda.mixer.update(dt); Duda.holder.position.set(0, 0, 0);
+  if(Duda.aceno > 0 && !v){ Duda.aceno -= dt; const D = amOssos(Duda.holder).br[1], k = clamp(Math.min(Duda.aceno, 2.6 - Duda.aceno)*4, 0, 1), Q = R.getWorldQuaternion(new THREE.Quaternion()), W = (x, y, z)=>new THREE.Vector3(x, y, z).applyQuaternion(Q); R.updateMatrixWorld(true);
+    ossoAponta(D.up, W(-0.45 - 0.3*k, -1 + 1.15*k, 0.15).normalize()); ossoAponta(D.fo, W(-0.25 + Math.sin(elapsed*9)*0.32*k, -1 + 2*k, 0.12).normalize()); }
+}
+const _amUpdAvatar = updateAvatarModel;
+updateAvatarModel = function(dt){ _amUpdAvatar(dt); dudaAtualiza(dt); };
+function dudaNoCaminho(x, z){ if(!naAmiga() || Duda.p) return false; const d = Math.hypot(x - Duda.x, z - Duda.z); return d < 0.5 && d < Math.hypot(Player.x - Duda.x, Player.z - Duda.z); }
+
+/* ---------- materiais e cenário ---------- */
+function initAmMaterials(){
+  if(M.amLilas) return; initDoorMaterials();
+  const c = { amLilas:0xcdb4ee, amTurq:0x19b5ad, amAmar:0xffc93c, amCoral:0xff6f61, amRosa:0xff8fb8, amCerca:0xfbf8f0, amCorda:0xe7d3a4, amAzul:0x3f8efc, amVerde:0x6cc24a, amRoxo:0x9b6bdf };
+  Object.keys(c).forEach(k=>{ M[k] = mat(c[k], 0.55); });
+  M.amareia = mat(0xd9b777, 0.95);
+  M.amRampa = mat(0xffc93c, 0.28, { side:THREE.DoubleSide });
+  M.amAzulejo = new THREE.MeshStandardMaterial({ roughness:0.35, map:ctex(128, 128, (g, w, h)=>{ g.fillStyle = '#e4fbff'; g.fillRect(0,0,w,h); for(let y=0;y<4;y++) for(let x=0;x<4;x++){ g.fillStyle = ['#58c3e6','#46b5de','#6fd0ec','#38a8d6'][(x*3 + y*5 + x*y) % 4]; g.fillRect(x*32 + 1.5, y*32 + 1.5, 29, 29); } }, { wrap:true }) });
+  M.amAgua = new THREE.MeshStandardMaterial({ color:0x1fa3e0, roughness:0.05, metalness:0.05, transparent:true, opacity:0.62, depthWrite:false, map:ctex(256, 256, (g, w, h)=>{ g.fillStyle = '#a5e3f8'; g.fillRect(0,0,w,h); g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 4; for(let i=0;i<30;i++){ const x = rand()*w, y = rand()*h; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x+22, y-14, x+44, y+14, x+66, y); g.stroke(); } }, { wrap:true, repeat:[2.4, 2] }) });
+  M.amGota = new THREE.MeshBasicMaterial({ color:0xe6faff, transparent:true, opacity:0.9 });
+  M.amAnel = new THREE.MeshBasicMaterial({ color:0xffffff, transparent:true, opacity:0.5, depthWrite:false });
+  M.amBola = new THREE.MeshStandardMaterial({ roughness:0.4, map:ctex(192, 64, (g, w, h)=>{ ['#ff6f61','#ffffff','#ffc93c','#ffffff','#3f8efc','#ffffff'].forEach((k, i)=>{ g.fillStyle = k; g.fillRect(i*w/6, 0, w/6 + 1, h); }); }) });
+}
+const amCano = (key, a, b, r)=>{ const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), g = new THREE.CylinderGeometry(r, r, d.length(), 10); g.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()))); g.translate((A.x + B.x)/2, (A.y + B.y)/2, (A.z + B.z)/2); addStatic(key, g); };
+function amFaixa(pts, larg, key){                 // fita que acompanha uma curva no plano x-y
+  const n = pts.length, pos = [], uv = [], idx = []; pts.forEach(([x, y, z], i)=>{ pos.push(x, y, z - larg/2, x, y, z + larg/2); uv.push(i/(n - 1), 0, i/(n - 1), 1); if(i < n - 1){ const a = i*2; idx.push(a, a+1, a+2, a+1, a+3, a+2); } });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, M[key]); m.castShadow = true; m.receiveShadow = true; Z.add(m); return m;
+}
+function buildAmiga(){
+  initAmMaterials(); const P = AM_PIS, B = 0.75;
+  // gramado em volta do buraco da piscina, deque de pedra e caminho
+  const x0 = P.x0 - B, x1 = P.x1 + B, z0 = P.z0 - B, z1 = P.z1 + B;
+  hplane('grass', x0 + 26, 44, (x0 - 26)/2, 0, 0, 3); hplane('grass', 26 - x1, 44, (x1 + 26)/2, 0, 0, 3); hplane('grass', x1 - x0, z0 + 22, (x0 + x1)/2, 0, (z0 - 22)/2, 3); hplane('grass', x1 - x0, 22 - z1, (x0 + x1)/2, 0, (z1 + 22)/2, 3);
+  [[P.x0 - B/2, B, (P.z0 + P.z1)/2, z1 - z0],[P.x1 + B/2, B, (P.z0 + P.z1)/2, z1 - z0]].forEach(([x, w, z, d])=>hplane('paving', w, d, x, 0.02, z, 1.2)); [P.z0 - B/2, P.z1 + B/2].forEach(z=>hplane('paving', P.x1 - P.x0, B, (P.x0 + P.x1)/2, 0.02, z, 1.2));
+  hplane('paving', 11, 2.3, 0, 0.022, -5.9, 1.4);
+  for(let i=0;i<5;i++) addStatic('curb', xf(new THREE.CylinderGeometry(0.34, 0.36, 0.05, 14), -0.35*i - 0.2 + (i % 2)*0.25, 0.02, -4.2 + i*0.95));
+  // ---------------- PISCINA ----------------
+  const pw = P.x1 - P.x0, pd = P.z1 - P.z0, pcx = (P.x0 + P.x1)/2, pcz = (P.z0 + P.z1)/2, ph = -P.fundo;
+  hplane('amAzulejo', pw, pd, pcx, P.fundo, pcz, 0.8);
+  const par = (w, x, z, ry)=>addStatic('amAzulejo', xf(uvScale(new THREE.PlaneGeometry(w, ph), w/0.8, ph/0.8), x, P.fundo/2, z, 0, ry, 0));
+  par(pw, pcx, P.z0, 0); par(pw, pcx, P.z1, Math.PI); par(pd, P.x0, pcz, Math.PI/2); par(pd, P.x1, pcz, -Math.PI/2);
+  [P.z0 - 0.09, P.z1 + 0.09].forEach(z=>sBox('white', pw + 0.36, 0.07, 0.2, pcx, 0.035, z)); [P.x0 - 0.09, P.x1 + 0.09].forEach(x=>sBox('white', 0.2, 0.07, pd, x, 0.035, pcz));
+  const agua = new THREE.Mesh(new THREE.PlaneGeometry(pw, pd), M.amAgua); agua.rotation.x = -Math.PI/2; agua.position.set(pcx, P.agua, pcz); agua.renderOrder = 3; Z.add(agua);
+  for(let i=0;i<3;i++) sBox('white', 0.9, 0.24*(3 - i), 0.32, P.x0 + 0.6, P.fundo + 0.12*(3 - i), P.z1 - 0.16 - i*0.32);      // degraus
+  [-0.05, 1.2].forEach(o=>{ addStatic('chrome', xf(new THREE.TorusGeometry(0.34, 0.025, 8, 16, Math.PI), P.x0 + 0.03 + o, 0.12, P.z1, 0, Math.PI/2, 0)); });
+  addStatic('amRosa', xf(new THREE.TorusGeometry(0.36, 0.12, 10, 22), P.x1 - 0.75, P.agua + 0.04, P.z0 + 0.7, Math.PI/2)); addStatic('white', xf(new THREE.TorusGeometry(0.36, 0.122, 10, 4, 0.7), P.x1 - 0.75, P.agua + 0.04, P.z0 + 0.7, Math.PI/2)); addStatic('amAmar', xf(new THREE.TorusGeometry(0.3, 0.1, 10, 20), P.x0 + 0.7, P.agua + 0.03, P.z0 + 0.65, Math.PI/2));
+  addCollider(P.x0 - 0.12, P.x1 + 0.12, P.z0 - 0.12, P.z1 + 0.12, 0.2);
+  Amiga.bola = new THREE.Mesh(new THREE.SphereGeometry(0.19, 20, 14), M.amBola); Amiga.bola.castShadow = true; Z.add(Amiga.bola); Amiga.bola.position.set(pcx + 0.7, P.agua + 0.1, pcz - 1.1);
+  Amiga.aneis = [0, 1].map(()=>{ const m = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.345, 30), M.amAnel.clone()); m.rotation.x = -Math.PI/2; m.position.y = P.agua + 0.012; m.renderOrder = 4; m.visible = false; Z.add(m); return m; });
+  Amiga.gotas = Array.from({ length:26 }, ()=>{ const m = new THREE.Mesh(new THREE.SphereGeometry(0.035, 7, 5), M.amGota); m.visible = false; Z.add(m); return { m, v:new THREE.Vector3() }; });
+  animated.push({ update(dt, t){ M.amAgua.map.offset.set(Math.sin(t*0.35)*0.06, t*0.025);
+    Amiga.gotas.forEach(g=>{ if(!g.m.visible) return; g.v.y -= 7*dt; g.m.position.addScaledVector(g.v, dt); if(g.m.position.y < P.agua - 0.02 && g.v.y < 0) g.m.visible = false; });
+    if(!Amiga.jogo){ Amiga.bola.position.y = P.agua + 0.1 + Math.sin(t*1.7)*0.02; Amiga.bola.rotation.z = Math.sin(t*0.8)*0.25; const v = Math.sin(t*1.2)*0.045; Amiga.cad.forEach((c, i)=>{ c.rotation.x = i ? v : -v*0.7; }); } } });
+  activity(2.0, -2.6, P.x0 + 0.9, -2.6, 'amPiscina', 'Piscina', 'Nadar e jogar bola com a ' + AMIGA_NOME, 1.2);
+
+  // ---------------- BALANÇO ----------------
+  const S = AM_BAL, xa = S.x - 1.62, xb = S.x + 1.62; Amiga.cad = [];
+  [xa, xb].forEach(x=>{ [-1, 1].forEach(s=>amCano('amTurq', [x, 0, S.z + s*0.95], [x, S.alto + 0.06, S.z + s*0.03], 0.055)); amCano('amTurq', [x, 0.75, S.z - 0.66], [x, 0.75, S.z + 0.66], 0.035); addCollider(x - 0.1, x + 0.1, S.z - 0.95, S.z + 0.95, 1.4); });
+  amCano('amCoral', [xa - 0.16, S.alto + 0.06, S.z], [xb + 0.16, S.alto + 0.06, S.z], 0.06); [xa - 0.16, xb + 0.16].forEach(x=>addStatic('amAmar', xf(new THREE.SphereGeometry(0.095, 14, 10), x, S.alto + 0.06, S.z)));
+  S.lug.forEach((lx, i)=>{ const g = new THREE.Group(); g.position.set(S.x + lx, S.alto, S.z); const add = (geo, k)=>{ const m = new THREE.Mesh(geo, M[k]); m.castShadow = true; g.add(m); };
+    [-0.27, 0.27].forEach(o=>{ add(xf(new THREE.CylinderGeometry(0.014, 0.014, S.corda, 7), o, -S.corda/2, 0), 'amCorda'); add(xf(new THREE.TorusGeometry(0.035, 0.012, 6, 12), o, -0.02, 0), 'chrome'); });
+    add(xf(boxG(0.62, 0.045, 0.27), 0, -S.corda, 0), i ? 'amRosa' : 'amAmar'); Z.add(g); Amiga.cad.push(g); });
+  hplane('amareia', 3.9, 3.4, S.x, 0.012, S.z, 1); addCollider(xa, xb, S.z - 0.2, S.z + 0.2, 0.9);
+  activity(S.x + 0.1, S.z - 1.75, S.x, S.z, 'amBalanco', 'Balanço', 'Balançar junto com a ' + AMIGA_NOME, 2.75);
+
+  // ---------------- ESCORREGADOR ----------------
+  const E = AM_ESC, ez = E.z, l = 0.36, dy = E.alto/E.deg, dx = (E.x1 - E.x0)/E.deg;
+  sBox('amTurq', E.x2 - E.x1, 0.08, l*2 + 0.1, (E.x1 + E.x2)/2, E.alto - 0.04, ez); [E.x1 + 0.05, E.x2 - 0.05].forEach(x=>[-1, 1].forEach(s=>amCano('amCoral', [x, 0, ez + s*(l + 0.02)], [x, E.alto + 0.75, ez + s*(l + 0.02)], 0.042)));
+  [-1, 1].forEach(s=>{ const z = ez + s*(l + 0.02); amCano('amCoral', [E.x0 - 0.05, 0, z], [E.x1 + 0.05, E.alto, z], 0.036); amCano('amAmar', [E.x0 - 0.02, 0.62, z], [E.x1 + 0.05, E.alto + 0.62, z], 0.026); amCano('amAmar', [E.x0 - 0.02, 0.1, z], [E.x0 - 0.02, 0.62, z], 0.026); [0.4, 0.72].forEach(h=>amCano('amAmar', [E.x1 + 0.05, E.alto + h, z], [E.x2 - 0.05, E.alto + h, z], 0.026)); });
+  for(let i=1;i<E.deg;i++) sBox('amAmar', 0.17, 0.04, l*2, E.x0 + dx*i, dy*i, ez);
+  const tel = new THREE.ConeGeometry(0.82, 0.55, 4); tel.rotateY(Math.PI/4); tel.scale(1, 1, 0.85); addStatic('amRoxo', xf(tel, (E.x1 + E.x2)/2, E.alto + 1.75, ez)); [E.x1 + 0.05, E.x2 - 0.05].forEach(x=>[-1, 1].forEach(s=>amCano('amCoral', [x, E.alto + 0.7, ez + s*(l + 0.02)], [x, E.alto + 1.5, ez + s*(l + 0.02)], 0.032)));
+  const cur = []; for(let i=0;i<=26;i++){ const x = E.x2 + (E.x3 - E.x2)*i/26; cur.push([x, amRampaY(x), ez]); } amFaixa(cur, 0.6, 'amRampa');
+  [-1, 1].forEach(s=>{ const bor = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cur.map(([x, y])=>new THREE.Vector3(x, y + 0.075, ez + s*0.32))), 40, 0.05, 8, false), M.amCoral); bor.castShadow = true; Z.add(bor); });
+  amCano('amTurq', [6.0, 0, ez], [6.0, amRampaY(6.0) - 0.02, ez], 0.045); amCano('amTurq', [7.1, 0, ez], [7.1, amRampaY(7.1) - 0.02, ez], 0.045); hplane('amareia', 1.9, 1.7, E.x3 + 0.75, 0.013, ez, 1);
+  addCollider(E.x0 - 0.1, E.x3 + 0.05, ez - 0.45, ez + 0.45, 1.5);
+  activity(1.75, ez - 0.35, E.x0 + 0.3, ez, 'amEscorrega', 'Escorregador', 'Subir a escada e descer', 2.35);
+
+  // ---------------- CASA (fundos, com varanda) ----------------
+  const hz = -7.05; sBox('amLilas', 12.4, 3.3, 5, 0, 1.65, hz - 2.5);
+  const fr = makeSign(12.4, 3.3, 1240, 330, (g, W, H)=>{ g.fillStyle = '#cdb4ee'; g.fillRect(0,0,W,H); noiseFill(g, W, H, 0.03, 700); g.fillStyle = '#b596de'; g.fillRect(0, H*0.9, W, H*0.1); for(let y=0.12;y<0.9;y+=0.13){ g.fillStyle = 'rgba(90,60,140,.09)'; g.fillRect(0, H*y, W, 2); }
+    g.fillStyle = '#ffffff'; g.fillRect(W*0.5 - 72, H*0.27, 144, H*0.73); g.fillStyle = '#ff7fa8'; g.fillRect(W*0.5 - 60, H*0.31, 120, H*0.69); g.fillStyle = '#d9f1fb'; g.fillRect(W*0.5 - 44, H*0.36, 88, H*0.26); g.fillStyle = '#ffffff'; g.fillRect(W*0.5 - 3, H*0.36, 6, H*0.26); g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(W*0.5 - 44, H*0.68, 88, H*0.24); g.fillStyle = '#ffd23f'; g.beginPath(); g.arc(W*0.5 + 46, H*0.66, 6, 0, 7); g.fill();
+    [0.2, 0.8].forEach(c=>{ const x = W*c; g.fillStyle = '#fff'; g.fillRect(x - 92, H*0.29, 184, H*0.4); const k = g.createLinearGradient(0, H*0.3, 0, H*0.68); k.addColorStop(0, '#9fd3ec'); k.addColorStop(1, '#e8f7fc'); g.fillStyle = k; g.fillRect(x - 82, H*0.32, 164, H*0.34); g.fillStyle = 'rgba(255,143,184,.75)'; [-1, 1].forEach(s=>{ g.beginPath(); g.moveTo(x + s*82, H*0.32); g.lineTo(x + s*30, H*0.32); g.quadraticCurveTo(x + s*40, H*0.52, x + s*82, H*0.6); g.fill(); }); g.fillStyle = '#fff'; g.fillRect(x - 3, H*0.32, 6, H*0.34); g.fillRect(x - 82, H*0.48, 164, 5); }); });
+  fr.position.set(0, 1.65, hz + 0.012); Z.add(fr);
+  const tri = new THREE.Shape([new THREE.Vector2(-3.2, 0), new THREE.Vector2(3.2, 0), new THREE.Vector2(0, 2.0)]), rg = new THREE.ExtrudeGeometry(tri, { depth:13.2, bevelEnabled:false }); rg.translate(0, 0, -6.6); rg.rotateY(Math.PI/2); uvScale(rg, 0.6, 0.6); const te = new THREE.Mesh(rg, new THREE.MeshStandardMaterial({ color:0xb06a7f, roughness:0.8, map:M.roofTile.map })); te.position.set(0, 3.3, hz - 2.5); te.castShadow = true; Z.add(te);
+  sBox('amCerca', 5.2, 0.1, 1.5, 0, 2.66, hz + 0.75); [-2.45, 2.45].forEach(x=>{ sBox('amCerca', 0.13, 2.62, 0.13, x, 1.31, hz + 1.38); addCollider(x - 0.12, x + 0.12, hz + 1.26, hz + 1.5, 2.6); });
+  const pl = makeSign(3.7, 0.5, 1110, 150, (g, W, H)=>{ g.fillStyle = '#ffffff'; rr(g, 0, 0, W, H, 46); g.fill(); g.strokeStyle = '#ff8fb8'; g.lineWidth = 8; rr(g, 9, 9, W - 18, H - 18, 38); g.stroke(); textC(g, 'BEM-VINDA, BELLA!', W/2, H/2 + 6, W - 90, 92, '#7a3fb5', 800); }, { transparent:true, glow:0.12 }); pl.position.set(0, 2.98, hz + 1.5); Z.add(pl); sBox('amCerca', 3.8, 0.06, 0.05, 0, 2.7, hz + 1.48);
+  [[-2.35,'amCoral',3.35],[-2.62,'amAmar',3.12],[2.35,'amAzul',3.35],[2.62,'amVerde',3.12]].forEach(([x, k, y])=>{ addStatic(k, xf(new THREE.SphereGeometry(0.2, 16, 12), x, y, hz + 1.5, 0, 0, 0, 1, 1.18, 1)); amCano('white', [x, y - 0.22, hz + 1.5], [Math.sign(x)*2.45, 2.7, hz + 1.42], 0.006); });
+  addCollider(-6.4, 6.4, -12, hz + 0.1, 3.4);
+  interactables.push({ pos:{x:0, z:-6.2}, type:'door', data:{ to:'city', spawn:'amiga', label:'Porta da casa da ' + AMIGA_NOME, sub:'Voltar para a rua', fade:'Tchau, ' + AMIGA_NOME + '!' }, radius:1.15, markerY:2.35 });
+  // mesa do lanche, com a mãe por perto
+  const mx = -4.1, mz = -5.2; addStatic('wood', xf(new THREE.CylinderGeometry(0.62, 0.62, 0.05, 26), mx, 0.74, mz)); addStatic('white', xf(new THREE.CylinderGeometry(0.05, 0.05, 0.72, 10), mx, 0.37, mz)); addStatic('white', xf(new THREE.CylinderGeometry(0.3, 0.34, 0.04, 20), mx, 0.02, mz)); addInst('ambolo', cakeGeo, M.fruit, mx - 0.12, 0.77, mz, 0, 1.5, 0xffe0f0);
+  addStatic('glassCase', xf(new THREE.CylinderGeometry(0.09, 0.075, 0.24, 14), mx + 0.3, 0.885, mz - 0.05)); addStatic('amCoral', xf(new THREE.CylinderGeometry(0.078, 0.066, 0.17, 14), mx + 0.3, 0.86, mz - 0.05)); [[0.12, 0.3],[0.36, 0.25]].forEach(([a, b])=>addStatic('amAmar', xf(new THREE.CylinderGeometry(0.04, 0.032, 0.1, 12), mx + a, 0.815, mz + b)));
+  umbrella(mx, mz, 'umbrellaR'); [[-0.95, 0.1],[0.95, 0.1]].forEach(([a, b])=>{ addStatic('amRosa', xf(new THREE.CylinderGeometry(0.21, 0.21, 0.06, 18), mx + a, 0.46, mz + b)); addStatic('white', xf(new THREE.CylinderGeometry(0.035, 0.035, 0.44, 8), mx + a, 0.22, mz + b)); }); addCollider(mx - 1.15, mx + 1.15, mz - 0.55, mz + 0.55, 0.8); contactShadow(mx, mz, 1.6, 1.4);
+  // espreguiçadeiras e toalhas ao lado da piscina
+  [[3.6, 'amCoral'],[5.0, 'amAzul']].forEach(([x, k])=>{ sBox('white', 0.62, 0.1, 1.15, x, 0.26, -5.95); sBox(k, 0.5, 0.03, 1.05, x, 0.325, -5.95); [[-0.26,-0.5],[0.26,-0.5],[-0.26,0.5],[0.26,0.5]].forEach(([a, b])=>sBox('alu', 0.04, 0.24, 0.04, x + a, 0.12, -5.95 + b)); addCollider(x - 0.36, x + 0.36, -6.6, -5.36, 0.4); });
+  // cerca branca, cerca viva e portãozinho de flores
+  const cerca = (a, b, fixo, eixoX)=>{ for(let t=a; t<=b + 0.01; t+=0.24){ const x = eixoX ? t : fixo, z = eixoX ? fixo : t; addInst(eixoX ? 'amripaX' : 'amripaZ', ()=>mergeGeos([boxG(eixoX ? 0.13 : 0.035, 1.05, eixoX ? 0.035 : 0.13).translate(0, 0.525, 0), new THREE.CylinderGeometry(0.065, 0.065, 0.035, 14).rotateX(Math.PI/2).rotateY(eixoX ? 0 : Math.PI/2).translate(0, 1.05, 0)]), M.amCerca, x, 0, z, 0, 1); } [0.34, 0.86].forEach(y=>sBox('amCerca', eixoX ? b - a : 0.04, 0.08, eixoX ? 0.04 : b - a, eixoX ? (a + b)/2 : fixo, y, eixoX ? fixo : (a + b)/2)); };
+  cerca(-9.7, 9.7, 7.6, true); cerca(-7, 7.5, -9.75, false); cerca(-7, 7.5, 9.75, false);
+  for(let x=-9.4;x<=9.5;x+=1.15) addStatic('hedge', xf(new THREE.SphereGeometry(0.72, 8, 6), x, 0.62, 8.5, 0, 0, 0, 1, 1.1, 0.8)); [-10.65, 10.65].forEach(x=>{ for(let z=-7;z<=7.6;z+=1.15) addStatic('hedge', xf(new THREE.SphereGeometry(0.72, 8, 6), x, 0.62, z, 0, 0, 0, 0.8, 1.1, 1)); }); [-1, 1].forEach(s=>sBox('amCerca', 3.5, 1.2, 0.06, s*8.0, 0.6, hz + 0.05));
+  addCollider(-11, 11, 7.45, 9, 1.4); addCollider(-11, -9.6, -8, 9, 1.4); addCollider(9.6, 11, -8, 9, 1.4);
+  for(let i=0;i<34;i++){ const a = rand(), x = i < 20 ? rrange(-9.2, 9.2) : (i % 2 ? -9.35 : 9.35), z = i < 20 ? 7.2 : rrange(-6, 6.8); addStatic(rpick(['flowerR','flowerY','flowerP']), xf(new THREE.SphereGeometry(0.1, 7, 5), x, 0.27 + a*0.08, z)); addStatic('leaf', xf(new THREE.SphereGeometry(0.15, 6, 5), x, 0.11, z)); }
+  // casas dos vizinhos ao longe, para o quintal não ficar solto no nada
+  [[-16, 13, 0xa8d0e6],[-3, 15, 0xffe08a],[11, 14, 0xf6c7a0]].forEach(([x, z, c], i)=>{ const b = new THREE.Mesh(boxG(9, 3.6, 5), mat(c, 0.9)); b.position.set(x, 1.8, z); Z.add(b); const r = te.clone(); r.scale.set(0.72, 0.95, 0.95); r.position.set(x, 3.6, z); Z.add(r); });
+  // ---------------- PERSONAGENS ----------------
+  spawnNPCs([{ role:'shopper', cfg:{ skin:0xf3c9a4, hairColor:0x8a4a20, hairStyle:'coque', outfitColor:0x2fa7a0, costume:'casual' }, pos:[-2.75, -5.35], yaw:0.5, scale:1.25 }]);
+  Duda.root = new THREE.Group(); Z.add(Duda.root); Duda.root.position.set(Duda.x, 0, Duda.z);
+  interactables.push(Duda.it = { pos:{x:Duda.x, z:Duda.z}, type:'talk', data:{ amiga:true }, radius:1.5, markerY:1.95 });
+  placeProps('amiga');
+}
+PROPS.amiga = [ ['tree_fat', -8.2, 0, 5.9, 0, { h:3.6, c:0.3 }], ['tree_detailed', 8.4, 0, 6.6, 1, { h:3.4, c:0.3 }], ['tree_oak', -13, 0, 10, 0, { h:5.6, far:true }], ['tree_default', 4, 0, 12, 0, { h:5.2, far:true }], ['tree_detailed', 13.6, 0, -2, 0, { h:5.4, far:true }], ['tree_fat', -13.6, 0, -3, 0, { h:5, far:true }], ['plant_bushLarge', -8.7, 0, -5.9, 0, { h:0.9, c:0.4 }], ['plant_bushDetailed', 0.4, 0, 6.7, 0, { h:0.7 }], ['flower_redA', -1.7, 0, 6.6, 0, { h:0.42 }], ['flower_yellowB', 1.6, 0, 6.8, 0, { h:0.42 }], ['flower_purpleA', -3.3, 0, 6.7, 1, { h:0.42 }], ['mushroom_redGroup', -7.4, 0, 6.4, 0, { h:0.24 }], ['bear', -4.95, 0.49, -5.1, 0.6, { h:0.32 }], ['pottedPlant', 1.55, 0, -6.55, 0, { h:0.95 }], ['pottedPlant', -1.55, 0, -6.55, 1, { h:0.95 }] ];
+
+/* ---------- conversa ---------- */
+const Amiga = { jogo:null, pb:null, fase:0, bola:null, cad:[], aneis:[], gotas:[] };
+function amigaConversa(){
+  Audio1.click(); const L = [['amBalanco','Balanço'],['amEscorrega','Escorregador'],['amPiscina','Piscina']];
+  showHomeModal(AMIGA_NOME, `<p class="hm-say">${pick(['Oi, Bella! Do que vamos brincar?', 'Que bom que você veio! O que vai ser agora?', 'Eba, você chegou! Escolhe a brincadeira!'])}</p><div class="dest-grid" style="margin-top:12px">` + L.map(([k, n])=>`<button class="btn secondary am-brinca" data-k="${k}">${n}</button>`).join('') + '</div>', 'Agora não');
+  document.querySelectorAll('.am-brinca').forEach(b=>b.addEventListener('click', ()=>{ closeModal('home-modal'); startActivity(b.dataset.k); }));
+}
+/* ---------- o que é igual nas três brincadeiras ---------- */
+function amComeca(kind, o, J){
+  enterWorkout(kind, o); Object.assign(J, { kind, i:0, right:0 }); Amiga.jogo = J; Duda.alvo = null; Duda.festa = 0;
+  $('wk-dots').innerHTML = J.rounds.map(()=>'<i></i>').join('');
+  Workout.pose = dt=>{ Amiga.fase += dt; J.anda(dt); if(Amiga.pb) amCodigo(Amiga.pb); };
+  Workout.onExit = ()=>{ Amiga.jogo = null; Amiga.pb = null; Duda.p = null; Duda.x = o.duda[0]; Duda.z = o.duda[1]; Duda.alvo = [-1.7, -1.4]; Duda.viu = true; Amiga.cad.forEach(c=>{ c.rotation.x = 0; }); Amiga.aneis.forEach(a=>{ a.visible = false; }); if(J.sai) J.sai(); };
+}
+const amVale = J=>Workout.active && Amiga.jogo === J;
+function amDepois(J, seg, f){ setTimeout(()=>{ if(amVale(J)) f(); }, seg*1000); }
+function amRodada(J, nome){ [...$('wk-dots').children].forEach((d, i)=>{ d.className = i < J.i ? 'ok' : i === J.i ? 'now' : ''; }); $('wk-badge').textContent = `${nome} • ${J.i + 1} de ${J.rounds.length}`; }
+function amBotao(txt, cls, f){ const b = $('wk-tread'); b.textContent = txt; b.className = cls || ''; b.style.display = ''; b.disabled = false; Amiga.toque = f; Workout.state = 'am'; }
+function amSemBotao(){ $('wk-tread').style.display = 'none'; Amiga.toque = null; }
+$('wk-tread').addEventListener('click', ()=>{ if(Amiga.jogo && Workout.active && Workout.state === 'am' && Amiga.toque) Amiga.toque(); });
+function amPergunta(J, nome, cor, q, f){ amSemBotao(); wkSay('Agora pense na conta!'); amDepois(J, 0.5, ()=>wkAsk(`${nome} • ${J.i + 1} de ${J.rounds.length}`, cor, q, r=>{ if(!amVale(J)) return; J.right += r.right; Workout.state = 'payoff'; f(r); })); }
+function amFesta(){ avatarRig.state.celebrate = 1.0; Duda.festa = 1.1; }
+function amProxima(J, comeca, task, titulo){ amDepois(J, 1.7, ()=>{ J.i++; if(J.i < J.rounds.length){ comeca(); return; } exitWorkout(); finishRun({ task, n:J.rounds.length, right:J.right, doneTitle:titulo }); }); }
+
+/* ------------------------------ BALANÇO ------------------------------ */
+function balRodada(tipo){
+  if(tipo === 'soma'){ const a = randInt(4, 6), b = a - randInt(1, 2); return { n:a, duda:b, passo:1, say:`Balance <b>${a} vezes</b>.<br>Aperte quando estiver lá atrás!`, q:()=>numQ(`Você balançou ${a} vezes e a ${AMIGA_NOME} balançou ${b}. Quantas vezes ao todo?`, a + b, `Some: ${a} + ${b}.`, 3), fim:`${a} + ${b} = ${a + b} balanços!` }; }
+  if(tipo === 'dois') return { n:4, duda:4, passo:2, say:'Agora as duas juntas!<br>Conte de <b>2 em 2</b>: uma volta de cada uma.', q:()=>numQ('De 2 em 2: 2, 4, 6, 8, __', 10, 'Aumenta de 2 em 2: 8 + 2.', 3), fim:'10! Você contou de 2 em 2.' };
+  const n = randInt(3, 5), t = n + randInt(3, 6); return { n, duda:n, passo:1, say:`A brincadeira é de <b>${t} balanços</b>.<br>Comece!`, q:()=>numQ(`A brincadeira é de ${t} balanços. Você já fez ${n}. Quantos faltam?`, t - n, `Faça ${t} − ${n}.`, 3), fim:`${n} + ${t - n} = ${t}. Isso mesmo!` };
+}
+function startBalanco(){
+  const S = AM_BAL, W0 = 2.75, J = { rounds:['soma', 'dois', 'falta'].map(balRodada), g:[{ A:0.1, f:0, c:0 }, { A:0.1, f:0.7, c:0 }] };
+  amComeca('balanco', { at:[S.x + S.lug[0], S.z], cam:[S.x + 1.7, 1.35, S.z + 4.05], look:[S.x + 0.05, 1.1, S.z], badge:'BALANÇO', color:'#14857f', duda:[S.x + 2.4, S.z - 1.2] }, J);
+  J.anda = dt=>{
+    J.g.forEach((G, i)=>{
+      const antes = Math.cos(G.f); G.f += W0*dt; const agora = Math.cos(G.f);
+      if(i === 0) G.A = Math.max(0.1, G.A - dt*(J.conta ? 0.022 : 0.05)); else G.A = lerp(G.A, J.conta && G.c >= J.rounds[J.i].duda && J.rounds[J.i].passo === 1 ? 0.12 : 0.5, Math.min(1, dt*0.9));
+      G.th = G.A*Math.cos(G.f); G.v = -Math.sin(G.f);                                             // th > 0: atrás; th < 0: na frente
+      if(antes > -0.985 && agora <= -0.985 && J.conta){ if(i === 1){ if(G.A > 0.25 && G.c < J.rounds[J.i].duda) G.c++; } else if(G.A > 0.24) balConta(J); }
+      Amiga.cad[i].rotation.x = G.th;
+      const s = Math.sin(G.th), c = Math.cos(G.th), x = S.x + S.lug[i], pt = (o, r, f)=>new THREE.Vector3(x + o, S.alto - r*c + f*(-s), S.z - r*s + f*c);      // ponto do balanço: r metros abaixo da trave, f metros à frente
+      const e = 0.5 + 0.5*clamp(-G.v*1.4*Math.min(1, G.A*3), -1, 1), h = pt(0, S.corda - 0.115, -0.02);
+      const p = { x, y:0, z:S.z, yaw:0, pitch:G.th + 0.1*(e - 0.5)*-1, quadril:[h.x, h.y, h.z], pernas:{ coxa:6 - 8*e, canela:lerp(98, 22, e) }, maos:[pt(0.27, S.corda - 0.52, 0.02), pt(-0.27, S.corda - 0.52, 0.02)], eixo:pt(0, 0, 0).sub(pt(0, 1, 0)), fecha:true };
+      if(i) Duda.p = p; else Amiga.pb = p;
+    });
+    if(J.conta){ const b = $('wk-tread'), G = J.g[0], bom = Math.cos(G.f) > 0.45; b.className = bom ? 'sun' : ''; }
+  };
+  balComeca(J);
+}
+function balComeca(J){ const R = J.rounds[J.i]; amRodada(J, 'BALANÇO'); J.g.forEach(G=>{ G.c = 0; }); J.conta = true; wkSay(R.say); wkCount('0', R.passo === 2 ? 'balanços das duas' : 'balanços da Bella');
+  amBotao('IMPULSO!', '', ()=>{ const G = J.g[0], bom = Math.cos(G.f) > 0.45; G.A = Math.min(0.72, G.A + (bom ? 0.2 : 0.07)); Audio1.pick(); $('wk-count-small').textContent = bom ? 'Boa! Bem na hora!' : 'Aperte lá atrás!'; }); }
+function balConta(J){ const R = J.rounds[J.i], G = J.g[0]; if(G.c >= R.n) return; G.c++; Audio1.beep(); wkCount(String(G.c*R.passo), R.passo === 2 ? 'balanços das duas' : G.c === 1 ? 'balanço da Bella' : 'balanços da Bella');
+  if(G.c < R.n) return; J.conta = false; amPergunta(J, 'BALANÇO', '#14857f', R.q, ()=>{ wkSay(R.fim); dudaFala(pick(['Que alto!', 'Segura firme, Bella!', 'De novo, de novo!'])); amProxima(J, ()=>balComeca(J), 'amBalanco', 'Balanço nas alturas!'); }); }
+
+/* ------------------------------ ESCORREGADOR ------------------------------ */
+const escDegrau = k=>[AM_ESC.x0 + (AM_ESC.x1 - AM_ESC.x0)/AM_ESC.deg*k - 0.13, AM_ESC.alto/AM_ESC.deg*k];
+function escPose(q){                              // q: { fase:'sobe'|'topo'|'desce'|'chao'|'espera', k, x }
+  const E = AM_ESC, y90 = Math.PI/2;
+  if(q.fase === 'sobe'){ const [x, y] = escDegrau(q.k), mv = Math.abs(q.k - q.quer) > 0.02, no = q.k > 0.02, V = s=>new THREE.Vector3(x + 0.27, y + 0.24 + 0.62, E.z + s*(0.36 + 0.02));
+    return { x, y, z:E.z, yaw:y90, pitch:no ? 0.12 : 0, clip:mv ? 'walk' : 'idle', rate:1.5, maos:no ? [V(-1), V(1)] : null, fecha:no, eixo:new THREE.Vector3(E.x1 - E.x0, E.alto, 0).normalize(), fica:no }; }
+  if(q.fase === 'topo') return { x:q.x, y:E.alto, z:E.z, yaw:y90, clip:q.anda ? 'walk' : 'idle', fica:true };
+  if(q.fase === 'desce'){ const x = q.x, y = amRampaY(x), a = Math.atan2(amRampaY(x - 0.08) - amRampaY(x + 0.08), 0.16), g = a*180/Math.PI, up = q.t > 0.25 ? 1 : 0.4;
+    return { x, y:0, z:E.z, yaw:y90, pitch:a*0.45 - 0.16, quadril:[x, y + 0.1, E.z], pernas:{ coxa:g*0.55 + 2, canela:g*0.55 + 9 }, aberta:true, maos:[-1, 1].map(s=>new THREE.Vector3(x - 0.05 + a*0.2, y + 0.55 + 0.5*up, E.z + s*(0.36 - 0.06*up))) }; }
+  return { x:q.x, y:0, z:q.z === undefined ? E.z : q.z, yaw:q.yaw, clip:q.anda ? 'walk' : 'idle' };
+}
+function escAnda(q, dt){                          // faz a pessoa subir, sentar, descer e sair
+  const E = AM_ESC;
+  if(q.fase === 'sobe'){ if(q.k < q.quer) q.k = Math.min(q.quer, q.k + dt*3); else if(q.quer >= E.deg){ q.fase = 'topo'; q.x = escDegrau(E.deg)[0]; q.anda = true; } }
+  else if(q.fase === 'topo'){ const X = E.x2 - 0.22; if(q.x < X){ q.x = Math.min(X, q.x + dt*1.3); q.anda = true; } else { q.anda = false; if(q.auto) escDesce(q); } }
+  else if(q.fase === 'desce'){ q.t += dt; q.v = Math.min(3.4, q.v + dt*(1.0 + 7*Math.max(0, amRampaY(q.x - 0.05) - amRampaY(q.x + 0.05))/0.1*0.5)); if(q.x > E.x3 - 0.75) q.v = Math.max(0.9, q.v - dt*7); q.x += q.v*dt; if(q.x >= E.x3 - 0.02){ q.fase = 'chao'; q.x = E.x3 + 0.32; q.z = E.z; q.yaw = Math.PI/2; q.espera = 0.9; if(q.fim){ const f = q.fim; q.fim = null; f(); } } }
+  else if(q.fase === 'chao'){ q.espera -= dt; if(q.espera < 0 && !q.fica){ q.fase = 'volta'; } }
+  else if(q.fase === 'volta'){ const alvo = q.volta.find(a=>!a.ok); if(!alvo){ q.fase = 'fila'; q.anda = false; q.yaw = q.yawFila; q.volta.forEach(a=>{ a.ok = false; }); return; } const dx = alvo[0] - q.x, dz = alvo[1] - q.z, d = Math.hypot(dx, dz); q.anda = true; if(d < 0.06){ alvo.ok = true; return; } const v = Math.min(d, dt*3.1); q.x += dx/d*v; q.z += dz/d*v; q.yaw = lerpAngle(q.yaw, Math.atan2(dx, dz), Math.min(1, dt*10)); }
+}
+function escDesce(q){ q.fase = 'desce'; q.x = AM_ESC.x2 - 0.05; q.v = 0.4; q.t = 0; Audio1.pick(); }
+function escSobe(q, auto, fim){ Object.assign(q, { fase:'sobe', k:0, quer:auto ? AM_ESC.deg : 0, auto, fim, anda:false }); if(q.volta) q.volta.forEach(a=>{ a.ok = false; }); }
+function startEscorrega(){
+  const E = AM_ESC, N = E.deg, k = randInt(2, 4), z0 = E.z - 0.95;
+  const fila = s=>({ fase:'fila', x:E.x0 - (s ? 0.75 : 0.2), z:z0 + (s ? 0.1 : 0), yaw:Math.PI/2, yawFila:0.5, volta:[[E.x3 + 0.3, z0],[E.x0 - (s ? 0.75 : 0.2), z0 + (s ? 0.1 : 0)]] });
+  const J = { rounds:[ { t:'falta', k }, { t:'juntas' }, { t:'vez' } ], b:fila(0), d:fila(1) };
+  amComeca('escorrega', { at:[E.x0 - 0.13, E.z], yaw:Math.PI/2, cam:[E.x0 + 1.4, 1.7, E.z - 4.0], look:[E.x0 + 1.4, 1.12, E.z], badge:'ESCORREGADOR', color:'#b3541e', duda:[1.2, E.z - 1.6] }, J);
+  J.anda = dt=>{ escAnda(J.b, dt); escAnda(J.d, dt); Amiga.pb = escPose(J.b); Duda.p = escPose(J.d); const q = J.d.fase === 'desce' || J.d.fase === 'sobe' ? J.d : J.b, x = q.fase === 'sobe' ? escDegrau(q.k)[0] : q.x; const cx = clamp(x, 2.6, 6.4); Workout.cam = [cx + 0.35, 1.7, E.z - 4.0]; Workout.look = [cx + 0.35, 1.12, E.z]; };
+  escComeca(J);
+}
+function escSubir(J, ate, f){ amBotao('SUBIR!', '', ()=>{ const q = J.b; if(q.quer >= ate || q.quer - q.k > 0.6) return; q.quer++; Audio1.beep(); wkCount(String(q.quer), q.quer === 1 ? 'degrau' : 'degraus'); if(q.quer >= ate){ $('wk-tread').disabled = true; amDepois(J, 0.7, f); } }); }
+function escDescer(J, f){ wkSay('Lá em cima! Sente e <b>escorregue</b>!'); amBotao('ESCORREGAR!', 'sun', ()=>{ if(J.b.fase !== 'topo') return; amSemBotao(); J.b.fim = ()=>{ avatarRig.state.celebrate = 0.8; Audio1.coin(); f(); }; escDesce(J.b); }); }
+function escComeca(J){
+  const R = J.rounds[J.i], N = AM_ESC.deg, C = '#b3541e', nome = 'ESCORREGADOR', T = f=>amProxima(J, f, 'amEscorrega', 'Escorregador completo!'); amRodada(J, nome); wkCount('0', 'degraus');
+  if(R.t === 'falta'){
+    escSobe(J.b); wkSay(`A escada tem <b>${N} degraus</b>.<br>Suba contando!`);
+    escSubir(J, R.k, ()=>amPergunta(J, nome, C, ()=>numQ(`A escada tem ${N} degraus. Você já subiu ${R.k}. Quantos faltam?`, N - R.k, `Faça ${N} − ${R.k}.`, 3), ()=>{
+      wkSay(`Faltam <b>${N - R.k}</b>. Continue subindo!`); escSubir(J, N, ()=>escDescer(J, ()=>{ wkSay(`${R.k} + ${N - R.k} = ${N} degraus!`); amDepois(J, 1.1, ()=>{ dudaFala('Agora é a minha vez!'); escSobe(J.d, true, ()=>{ Duda.festa = 0.8; T(()=>escComeca(J)); }); }); })); }));
+  } else if(R.t === 'juntas'){
+    J.b.volta.forEach(a=>{ a.ok = false; }); wkSay(`Cada uma na sua vez.<br>A <b>${AMIGA_NOME}</b> desce primeiro!`); amSemBotao();
+    escSobe(J.d, true, ()=>{ Duda.festa = 0.8; J.d.fica = false; escSobe(J.b); wkSay('Agora é a sua vez.<br>Suba contando!'); wkCount('0', 'degraus');
+      escSubir(J, N, ()=>escDescer(J, ()=>amDepois(J, 0.9, ()=>amPergunta(J, nome, C, ()=>numQ(`A ${AMIGA_NOME} subiu ${N} degraus e você também subiu ${N}. Quantos degraus as duas subiram?`, N*2, `Some: ${N} + ${N}.`, 3), ()=>{ wkSay(`${N} + ${N} = ${N*2} degraus!`); amFesta(); T(()=>escComeca(J)); })))); });
+  } else {
+    escSobe(J.b); wkSay('Vamos revezar: <b>uma vez cada uma</b>.<br>Comece você!');
+    escSubir(J, N, ()=>escDescer(J, ()=>amDepois(J, 0.9, ()=>amPergunta(J, nome, C, ()=>txtQ(`A vez foi assim: Bella, ${AMIGA_NOME}, Bella, ${AMIGA_NOME}, Bella. De quem é a vez agora?`, `Da ${AMIGA_NOME}`, ['Da Bella','Das duas juntas','De ninguém'], 'Uma vez cada uma: depois da Bella vem a ' + AMIGA_NOME + '.', 'math'), ()=>{ wkSay(`É a vez da <b>${AMIGA_NOME}</b>. Revezar é legal!`); escSobe(J.d, true, ()=>{ amFesta(); T(()=>escComeca(J)); }); }))));
+  }
+}
+
+/* ------------------------------ PISCINA ------------------------------ */
+function amRespinga(x, z, n, forca){ let k = 0; for(const g of Amiga.gotas){ if(g.m.visible) continue; const a = Math.random()*6.28, r = 0.4 + Math.random()*0.9; g.m.visible = true; g.m.position.set(x + Math.cos(a)*0.12, AM_PIS.agua + 0.03, z + Math.sin(a)*0.12); g.v.set(Math.cos(a)*r, (1.5 + Math.random()*1.5)*(forca || 1), Math.sin(a)*r); g.m.scale.setScalar(0.6 + Math.random()*0.8); if(++k >= n) break; } }
+function startPiscinaAmiga(){
+  if(traveling) return; traveling = true; Audio1.door(); $('fade-text').textContent = 'Vestindo a roupa de piscina…'; $('fade').classList.add('on');
+  setTimeout(()=>{ if(!naAmiga()){ traveling = false; $('fade').classList.remove('on'); return; } setSwimsuit(true); dudaRoupa('piscina'); piscinaAbre(); setTimeout(()=>{ $('fade').classList.remove('on'); traveling = false; showToast(`Mãe da ${AMIGA_NOME}: “Protetor passado! Podem entrar, estou aqui olhando.”`, 'info'); }, 260); }, 420);
+}
+function piscinaAbre(){
+  const P = AM_PIS, cx = (P.x0 + P.x1)/2, cz = (P.z0 + P.z1)/2 + 0.35, XA = P.x0 + 1.0, XB = P.x1 - 1.0, n = randInt(3, 5), m = randInt(3, 4), tot = m*2 + 2*randInt(1, 3);
+  const J = { rounds:[ { t:'bola', n }, { t:'nada' }, { t:'falta', n:m, tot } ], pos:[cx - 1.2, cx + 1.2], z:[cz, cz], dir:[1, -1], quem:0, u:-1, br:[1, 0], cx, cz };
+  amComeca('piscina', { at:[2.0, -2.6], cam:[cx, 1.5, cz + 3.3], look:[cx, 0.0, cz], badge:'PISCINA', color:'#0f7fb0', duda:[1.3, -3.4] }, J);
+  J.sai = ()=>{ setSwimsuit(false); dudaRoupa('brincar'); Amiga.bola.position.set(cx + 0.7, P.agua + 0.1, (P.z0 + P.z1)/2 - 1.1); };
+  const mao = (i, alt)=>new THREE.Vector3(J.pos[i] + J.dir[i]*(0.36 - 0.12*alt), P.fundo + 1.0 + 0.5*alt, J.z[i]);
+  J.anda = dt=>{
+    // bola: quem segura levanta os braços e solta; ela faz um arco até a outra
+    if(J.nado){ const N = J.nado; if(N.anda){ N.x += N.dir*2.3*dt; N.t += dt; if((N.pinga -= dt) < 0){ N.pinga = 0.16; J.pos.forEach((x, i)=>amRespinga(x - N.dir*0.45, J.z[i], 2, 0.7)); } if((N.dir > 0 ? XB - N.x : N.x - XA) <= 0){ N.x = N.dir > 0 ? XB : XA; N.anda = false; N.dir = -N.dir; N.fim(); } } J.pos = [N.x, N.x]; J.z = [cz + 0.6, cz - 0.6]; J.dir = [N.dir, N.dir]; const vx = lerp(cx, N.x, 0.75); Workout.cam = [vx, 1.75, cz + 3.9]; Workout.look = [vx, -0.1, cz]; }
+    else if(J.u >= 0){ J.u += dt/(J.voa ? 0.85 : 0.38); if(J.u >= 1){ if(!J.voa){ J.voa = true; J.u = 0; Audio1.pick(); } else { J.voa = false; J.u = -1; J.quem = 1 - J.quem; amRespinga(J.pos[J.quem] + J.dir[J.quem]*0.3, J.z[J.quem], 7, 0.8); J.chegou && J.chegou(); } } }
+    if(!J.nado){ const q = J.quem, o = 1 - q; if(J.voa){ const u = clamp(J.u, 0, 1), a = mao(q, 0.8), b = mao(o, 0.15); Amiga.bola.position.lerpVectors(a, b, u); Amiga.bola.position.y += Math.sin(u*Math.PI)*0.75; Amiga.bola.rotation.z -= dt*7*J.dir[q]; } else Amiga.bola.position.copy(mao(q, J.u >= 0 ? Math.sin(J.u*Math.PI/2)*0.8 : 0.0)); }
+    else Amiga.bola.position.set(P.x1 - 0.5, P.agua + 0.1, P.z1 - 0.45);
+    [0, 1].forEach(i=>{ const x = J.pos[i], z = J.z[i], yaw = J.dir[i] > 0 ? Math.PI/2 : -Math.PI/2; let p;
+      if(J.nado && J.nado.anda) p = { x, y:P.agua - 0.23, z, yaw, clip:'swim', rate:1.5, fica:true };
+      else { const tem = !J.nado && (J.quem === i ? !J.voa : J.voa && J.u > 0.35), alt = J.quem === i && J.u >= 0 && !J.voa ? Math.sin(J.u*Math.PI/2)*0.8 : J.voa && J.quem === i ? Math.max(0, 0.8 - J.u*2) : 0.05; J.br[i] = lerp(J.br[i], tem || (J.quem === i && J.voa && J.u < 0.4) ? 1 : 0, Math.min(1, dt*9)); const b = J.br[i], y = P.fundo + Math.sin(Amiga.fase*2.1 + i*2)*0.014, f = J.dir[i], bx = Math.sin(Amiga.fase*1.8 + i)*0.05;
+        const perto = s=>new THREE.Vector3(x + f*(0.33 - 0.12*alt), P.fundo + 0.98 + 0.5*alt, z - s*f*0.17), solta = s=>new THREE.Vector3(x + f*0.16, P.agua + 0.02 + bx, z - s*f*0.5);
+        p = { x, y, z, yaw, clip:'idle', aberta:true, fica:true, frente:b, maos:[1, -1].map(s=>solta(s).lerp(perto(s), b)) }; if((i ? Duda.festa : avatarRig.state.celebrate) > 0) p.maos = [1, -1].map(s=>new THREE.Vector3(x, P.fundo + 1.42 + Math.sin(Amiga.fase*14)*0.05, z - s*f*0.3)); }
+      if(i){ Duda.p = p; } else Amiga.pb = p;
+      const a = Amiga.aneis[i], k = (Amiga.fase*0.7 + i*0.5) % 1; a.visible = !(J.nado && J.nado.anda); a.position.x = x; a.position.z = z; a.scale.setScalar(0.85 + k*0.9); a.material.opacity = 0.5*(1 - k); });
+  };
+  pisComeca(J);
+}
+function pisComeca(J){
+  const R = J.rounds[J.i], C = '#0f7fb0', nome = 'PISCINA', T = ()=>amProxima(J, ()=>pisComeca(J), 'amPiscina', 'Que delícia de piscina!'), G = f=>{ wkSay(f); amFesta(); amRespinga(J.pos[0], J.z[0], 10); amRespinga(J.pos[1], J.z[1], 10); T(); }; amRodada(J, nome);
+  if(R.t === 'nada'){
+    const P = AM_PIS, L = Math.round(P.x1 - P.x0); J.nado = { x:P.x0 + 1.0, dir:1, anda:false, t:0, pinga:0, v:0 }; wkSay(`A piscina tem <b>${L} metros</b>.<br>Nadem juntas, ida e volta!`); wkCount('0', 'travessias');
+    const vai = ()=>amBotao(J.nado.v ? 'VOLTAR!' : 'NADAR!', '', ()=>{ $('wk-tread').disabled = true; Amiga.toque = null; Audio1.pick(); J.nado.anda = true; });
+    J.nado.fim = ()=>{ J.nado.v++; Audio1.beep(); wkCount(String(J.nado.v), J.nado.v === 1 ? 'travessia' : 'travessias'); if(J.nado.v < 2){ vai(); return; } amPergunta(J, nome, C, ()=>numQ(`A piscina tem ${L} metros. Vocês nadaram ida e volta. Quantos metros cada uma nadou?`, L*2, `Ida e volta: ${L} + ${L}.`, 4), ()=>G(`${L} + ${L} = ${L*2} metros!`)); };
+    vai(); return;
+  }
+  J.nado = null; Workout.cam = [J.cx, 1.5, J.cz + 3.3]; Workout.look = [J.cx, 0.0, J.cz]; J.pos = [J.cx - 1.2, J.cx + 1.2]; J.z = [J.cz, J.cz]; J.dir = [1, -1]; J.quem = 0; J.u = -1; J.voa = false; let b = 0, d = 0; const falta = R.t === 'falta';
+  wkSay(falta ? `Agora são <b>${R.tot} jogadas</b> ao todo.<br>Conte as duas juntas!` : `Jogue a bola para a ${AMIGA_NOME}<br><b>${R.n} vezes</b>.`); wkCount('0', 'jogadas');
+  const mostra = ()=>{ Audio1.beep(); wkCount(String(b + d), b + d === 1 ? 'jogada' : 'jogadas'); };
+  const joga = ()=>amBotao('JOGAR!', '', ()=>{ if(J.u >= 0 || J.quem) return; $('wk-tread').disabled = true; b++; mostra(); J.u = 0; });
+  J.chegou = ()=>{ if(J.quem === 1){ if(!falta && b >= R.n){ fim(); return; } amDepois(J, 0.35, ()=>{ d++; mostra(); J.u = 0; }); } else if(falta && b >= R.n) fim(); else joga(); };
+  const fim = ()=>falta ? amPergunta(J, nome, C, ()=>numQ(`São ${R.tot} jogadas ao todo. Vocês já fizeram ${b + d}. Quantas faltam?`, R.tot - b - d, `Faça ${R.tot} − ${b + d}.`, 3), ()=>G(`${b + d} + ${R.tot - b - d} = ${R.tot}. Muito bem!`)) : amPergunta(J, nome, C, ()=>numQ(`Você jogou a bola ${b} vezes e a ${AMIGA_NOME} jogou ${d}. Quantas jogadas ao todo?`, b + d, `Some: ${b} + ${d}.`, 3), ()=>G(`${b} + ${d} = ${b + d} jogadas!`));
+  joga();
+}
+const _startActivityAmiga = startActivity;
+startActivity = function(kind){
+  if(Workout.active) return;
+  if(kind === 'amBalanco'){ Audio1.click(); startBalanco(); return; }
+  if(kind === 'amEscorrega'){ Audio1.click(); startEscorrega(); return; }
+  if(kind === 'amPiscina'){ Audio1.click(); startPiscinaAmiga(); return; }
+  _startActivityAmiga(kind);
+};
+defineZone('amiga', { name:'Casa da Amiga', build:buildAmiga, camDist:4.2, pitch:0.36,
+  bounds:{ minX:-10, maxX:10, minZ:-7, maxZ:8 },
+  light:{ hemi:0.72, sun:1.12, dir:[9,20,10], fog:[60,160] },
+  spawns:{ door:[0, -5.1, 0] },
+  onEnter(){ dudaCarrega(); Object.assign(Duda, { x:-2.6, z:0.6, yaw:2.6, alvo:[-0.75, -2.9], viu:false, p:null }); setTimeout(()=>{ if(naAmiga() && !Workout.active) dudaFala('Oi, Bella! Que bom que você veio! Vamos brincar?'); }, 1100); } });
+</script>
+
+<script>
 /* ============================== 22. CÂMERA ================================= */
 const CameraCtl = { yaw: Math.PI, pitch: 0.34, distance: IS_MOBILE ? 4.6 : 4.2, curDist: 4.2, minPitch: 0.06, maxPitch: 0.95 };
 function cameraBlocked(x, y, z){
@@ -8958,7 +9345,7 @@ function collides(x, z, pad){
   pad = pad === undefined ? 0.3 : pad;
   for(const c of colliders){ if(x+pad > c.minX && x-pad < c.maxX && z+pad > c.minZ && z-pad < c.maxZ) return true; }
   for(const n of npcs){ if(Math.hypot(x - n.root.position.x, z - n.root.position.z) < 0.5) return true; }
-  return false;
+  return dudaNoCaminho(x, z);
 }
 function cartCollides(x, z, yaw){
   for(const k of [0.75, 1.3]){ if(collides(x + Math.sin(yaw)*k, z + Math.cos(yaw)*k, 0.27)) return true; }
@@ -9062,6 +9449,7 @@ function interactionLabel(it){
   if(it.type === 'door') return { verb: it.data.locked ? 'Olhar' : (it.data.to === 'city' ? 'Sair' : 'Entrar'), title: it.data.label, sub: it.data.sub, icon:'door' };
   if(it.type === 'fridge') return { verb:'Abrir', title:'Geladeira', sub: stageStep(currentMission()) === 'home' ? 'Guardar as compras' : 'Ver o que falta em casa', icon:'list' };
   if(it.type === 'talk' && it.data.vovo) return { verb:'Falar', title:'Vovô', sub:'Vovô, me leva de carro?', icon:'talk' };
+  if(it.type === 'talk' && it.data.amiga) return { verb:'Falar', title:AMIGA_NOME, sub:'Do que vamos brincar?', icon:'talk' };
   if(it.type === 'talk') return { verb:'Falar', title: guardian().label, sub:'O que eu faço agora?', icon:'talk' };
   if(it.type === 'pet') return GameState.petWalk ? { verb:'Deixar', title:'Cachorrinho', sub:'Deixar descansando em casa', icon:'star' } : { verb:'Passear', title:'Cachorrinho', sub:'Levar para passear na guia', icon:'star' };
   if(it.type === 'activity') return { verb:'Começar', title: it.data.label, sub: it.data.sub, icon:'star' };
